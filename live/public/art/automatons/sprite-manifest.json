@@ -1,0 +1,103 @@
+{
+  "format": "agent-sprites-build-manifest",
+  "version": 1,
+  "name": "automatons",
+  "source": "generator",
+  "build": {
+    "tool": {
+      "name": "agent-sprites",
+      "version": "0.109.0",
+      "identity": {
+        "version": 1,
+        "source": {
+          "algorithm": "sha256-runtime-source-v1",
+          "scope": "package+lock+scripts+server",
+          "sha256": "9e54e63290e74562da92a1ba0cbe7d79b64189aaafcca8813e6c7fbaf4fc876d"
+        },
+        "node": {
+          "version": "v24.18.0",
+          "modules": "137",
+          "platform": "win32",
+          "arch": "x64"
+        },
+        "dependencies": {
+          "canvas": "3.2.3",
+          "better-sqlite3": "12.11.1",
+          "sharp": "0.35.4"
+        }
+      }
+    },
+    "inputs": [
+      {
+        "path": "sprite-project.json",
+        "sha256": "335f3df2898f870309b725e74b63dc5e30654977d631d4da03300c848c7873ac"
+      },
+      {
+        "path": "generate.mjs",
+        "sha256": "71a9f55f0d406ef42c006ece9cd568578ceb2aad84bda48ec92923051d928584"
+      }
+    ]
+  },
+  "generatorInput": {
+    "bytes": 52266,
+    "sha256": "eb923f48e190e659dfb9caf731c281525130743f2df928ff25d599f329de7e70",
+    "stderr": {
+      "text": "",
+      "totalBytes": 0,
+      "truncated": false
+    }
+  },
+  "files": {
+    "sheet": "automatons.png",
+    "atlas": "automatons.atlas.json",
+    "project": "automatons.project.json",
+    "contactSheet": "contact.png",
+    "preview": "preview.html",
+    "verification": "verification.json",
+    "operations": "operations.json",
+    "normalSheet": "automatons.normal.png",
+    "normalAtlas": "automatons.normal.atlas.json"
+  },
+  "integrity": {
+    "automatons.png": {
+      "bytes": 2844,
+      "sha256": "dce6467ed9806443f87f4fbab967d914133320f00b551427ebd963930438b935"
+    },
+    "automatons.atlas.json": {
+      "bytes": 13163,
+      "sha256": "a4ae758c8ee02abde2cafb12e2f0162f719a1a4976177c13ec2d483c494e618e"
+    },
+    "automatons.project.json": {
+      "bytes": 142554,
+      "sha256": "4fef14f7c7d7cb5995b10f65b9da7569c119487f5ebfd7b97fe36eb413c0290f"
+    },
+    "contact.png": {
+      "bytes": 37911,
+      "sha256": "6d6b557ce8fa889bb72a6dd285abc806eff83f0fccb59ad152ab6e46f7fe860f"
+    },
+    "preview.html": {
+      "bytes": 17208,
+      "sha256": "d242e0e8020f74b16033604325ca45b33ba8c1af7a0c809054693b493f75c0f2"
+    },
+    "verification.json": {
+      "bytes": 465,
+      "sha256": "e4765841f1801134530831b15faf61ec3a5810899bdb8403f9f824083304c86d"
+    },
+    "operations.json": {
+      "bytes": 82577,
+      "sha256": "59357542cef449a4bf1aac1de1a717c90c2803daa7735f337fa0813735d40637"
+    },
+    "automatons.normal.png": {
+      "bytes": 2930,
+      "sha256": "5d431ad8071ee5e39fa00495c630ad7533533141579b4ade5a8b4995abfa33f8"
+    },
+    "automatons.normal.atlas.json": {
+      "bytes": 13236,
+      "sha256": "23a069c903d83983764bf43b274f8d2731e0e533c32c8f0bb4cbf6716400b3ce"
+    },
+    ".agent-sprites-build.json": {
+      "bytes": 357,
+      "sha256": "21014bb7d4eaff2e8ddb4555472f6b420dfad29423d6f8c890e9c2c33371b29e"
+    }
+  }
+}

@@ -207,7 +207,11 @@ export async function boot(cfg, PieceClass) {
     } else if (k === 'm') {
       audio.setMuted(!audio.muted);
       setTimeout(() => hud.muted(audio.muted), 60);
-    } else return piece.onKey?.(e);
+    } else {
+      // Keys on a focused control belong to that control.
+      if (e.target instanceof Element && e.target.closest('button, a, input, select')) return;
+      return piece.onKey?.(e);
+    }
     e.preventDefault();
   });
 

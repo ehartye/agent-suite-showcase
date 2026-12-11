@@ -60,6 +60,7 @@ export class Band {
     this.track = index;
     this.section = null;
     const at = ctx.currentTime + 0.12;
+    this.startSec = at;
     bandBus.gain.cancelScheduledValues(ctx.currentTime);
     bandBus.gain.setValueAtTime(1, at);
     this.player = this.audio.lib.playScore(band, score, {
@@ -75,6 +76,25 @@ export class Band {
 
   get beat() {
     return this.player?.beat ?? 0;
+  }
+
+  /** Beats since the score started at an audio time, not wrapped at the loop (for scheduling ahead). */
+  beatAt(sec) {
+    return this.score ? ((sec - this.startSec) * this.score.bpm) / 60 : 0;
+  }
+
+  /** Audio time of an absolute beat. */
+  timeOf(beat) {
+    return this.startSec + (beat * 60) / this.score.bpm;
+  }
+
+  /** Chord tones (pitch classes) sounding at an absolute beat. */
+  tonesAt(beat) {
+    const s = this.score;
+    if (!s?.harmony?.length) return this.tones;
+    const b = ((beat % s.lengthBeats) + s.lengthBeats) % s.lengthBeats;
+    const h = s.harmony.find((x) => b >= x.beat && b < x.beat + x.beats) ?? s.harmony[0];
+    return h.tones.length ? h.tones : this.tones;
   }
 
   /** Pitch classes of the chord sounding now (falls back to the score's first chord). */
@@ -93,8 +113,8 @@ export class Band {
   }
 
   /** The i-th chord tone upward from a MIDI floor (0 = the first tone at or above floor). */
-  degree(i, floor) {
-    const tones = [...this.tones].sort((a, b) => a - b);
+  degree(i, floor, tonesIn = this.tones) {
+    const tones = [...tonesIn].sort((a, b) => a - b);
     const start = floor - (floor % 12);
     const out = [];
     for (let o = 0; out.length <= i + tones.length; o += 12) for (const pc of tones) if (start + o + pc >= floor) out.push(start + o + pc);

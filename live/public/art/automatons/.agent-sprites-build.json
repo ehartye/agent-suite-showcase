@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "config": "../../../art/automatons/sprite-project.json",
+  "files": [
+    "automatons.png",
+    "automatons.atlas.json",
+    "automatons.project.json",
+    "contact.png",
+    "preview.html",
+    "verification.json",
+    "operations.json",
+    "automatons.normal.png",
+    "automatons.normal.atlas.json",
+    "sprite-manifest.json"
+  ]
+}
