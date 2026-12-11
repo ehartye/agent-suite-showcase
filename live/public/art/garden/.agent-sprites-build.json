@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "config": "../../../art/garden/sprite-project.json",
+  "files": [
+    "garden.png",
+    "garden.atlas.json",
+    "garden.project.json",
+    "contact.png",
+    "preview.html",
+    "verification.json",
+    "operations.json",
+    "garden.normal.png",
+    "garden.normal.atlas.json",
+    "sprite-manifest.json"
+  ]
+}
