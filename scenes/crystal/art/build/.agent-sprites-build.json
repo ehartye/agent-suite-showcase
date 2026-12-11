@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "config": "../sprite-project.json",
+  "files": [
+    "crystal.png",
+    "crystal.atlas.json",
+    "crystal.project.json",
+    "contact.png",
+    "preview.html",
+    "verification.json",
+    "operations.json",
+    "sprite-manifest.json"
+  ]
+}

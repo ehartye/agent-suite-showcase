@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "config": "../sprite-project.json",
+  "files": [
+    "observatory.png",
+    "observatory.atlas.json",
+    "observatory.project.json",
+    "contact.png",
+    "preview.html",
+    "verification.json",
+    "operations.json",
+    "sprite-manifest.json"
+  ]
+}

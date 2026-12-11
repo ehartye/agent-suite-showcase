@@ -1,0 +1,40 @@
+{
+  "ok": true,
+  "frameCount": 51,
+  "dimensions": {
+    "width": 1536,
+    "height": 324
+  },
+  "tags": [
+    "aura",
+    "conjure",
+    "down",
+    "flare",
+    "flip",
+    "gaze",
+    "pixies",
+    "tent"
+  ],
+  "errors": [],
+  "warnings": [
+    {
+      "code": "empty-frame",
+      "path": "frames[15]",
+      "message": "Frame 15 is fully transparent; confirm this is intentional."
+    },
+    {
+      "code": "empty-frame",
+      "path": "frames[28]",
+      "message": "Frame 28 is fully transparent; confirm this is intentional."
+    }
+  ],
+  "artifacts": {
+    "atlas": "crystal.atlas.json",
+    "image": "crystal.png",
+    "contactSheet": "contact.png"
+  },
+  "contactSheet": {
+    "tiles": 24,
+    "frames": 51
+  }
+}

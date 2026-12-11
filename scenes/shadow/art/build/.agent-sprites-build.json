@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "config": "../sprite-project.json",
+  "files": [
+    "shadow.png",
+    "shadow.atlas.json",
+    "shadow.project.json",
+    "contact.png",
+    "preview.html",
+    "verification.json",
+    "operations.json",
+    "sprite-manifest.json"
+  ]
+}

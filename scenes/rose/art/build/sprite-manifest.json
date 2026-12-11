@@ -1,0 +1,93 @@
+{
+  "format": "agent-sprites-build-manifest",
+  "version": 1,
+  "name": "rose",
+  "source": "generator",
+  "build": {
+    "tool": {
+      "name": "agent-sprites",
+      "version": "0.109.0",
+      "identity": {
+        "version": 1,
+        "source": {
+          "algorithm": "sha256-runtime-source-v1",
+          "scope": "package+lock+scripts+server",
+          "sha256": "9e54e63290e74562da92a1ba0cbe7d79b64189aaafcca8813e6c7fbaf4fc876d"
+        },
+        "node": {
+          "version": "v24.18.0",
+          "modules": "137",
+          "platform": "win32",
+          "arch": "x64"
+        },
+        "dependencies": {
+          "canvas": "3.2.3",
+          "better-sqlite3": "12.11.1",
+          "sharp": "0.35.4"
+        }
+      }
+    },
+    "inputs": [
+      {
+        "path": "sprite-project.json",
+        "sha256": "e99fc3e0b1548544af5f0994d6d80cd065b5ac55db52012fb27cb182074208b5"
+      },
+      {
+        "path": "generate.mjs",
+        "sha256": "91eff61abf9df40c72621858fc3197d16c83446c93809142d0247edcd531c131"
+      }
+    ]
+  },
+  "generatorInput": {
+    "bytes": 363132,
+    "sha256": "dd0a5a1e1c85b2fc93c5c8c49f95396eb5519a7f74198cdf9ef1b3e3c88a4b6f",
+    "stderr": {
+      "text": "",
+      "totalBytes": 0,
+      "truncated": false
+    }
+  },
+  "files": {
+    "sheet": "rose.png",
+    "atlas": "rose.atlas.json",
+    "project": "rose.project.json",
+    "contactSheet": "contact.png",
+    "preview": "preview.html",
+    "verification": "verification.json",
+    "operations": "operations.json"
+  },
+  "integrity": {
+    "rose.png": {
+      "bytes": 19713,
+      "sha256": "331a65c9649d6e55d5c52fd7e67dcbb5234a5dae384c16b1f721247bfe4fbfcf"
+    },
+    "rose.atlas.json": {
+      "bytes": 22812,
+      "sha256": "70826f15bbb3dee250181a890094a9c376cf9635ee98805ec10ca8cfffb2233e"
+    },
+    "rose.project.json": {
+      "bytes": 3940798,
+      "sha256": "cd7edfbebb45453a0319f7dd8c2309e081376fc939290aafbf07991e34185291"
+    },
+    "contact.png": {
+      "bytes": 130873,
+      "sha256": "d277bd64cfbcb735556137488fb423bbf431d5adb4d805f3cd15c39960a27b80"
+    },
+    "preview.html": {
+      "bytes": 44574,
+      "sha256": "be5af55588d838158f9ec0b0131a2d58ef04ecd67a9d33f6e5edfdd9ebee0ce1"
+    },
+    "verification.json": {
+      "bytes": 1468,
+      "sha256": "3675275f520d4d29bada93dac81507719647925f085cb550e9116cbd2021775f"
+    },
+    "operations.json": {
+      "bytes": 564059,
+      "sha256": "314a34ac8f2ee4df46178b10852cab00f640bcf6dcbac6032b7ae3533956df26"
+    },
+    ".agent-sprites-build.json": {
+      "bytes": 253,
+      "sha256": "2ee198bb0820c0a23004e5cd641015e149e4080602ebcf0afd98e8db52f70fb0"
+    }
+  }
+}

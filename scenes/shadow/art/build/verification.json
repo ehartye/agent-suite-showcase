@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "frameCount": 49,
+  "dimensions": {
+    "width": 1536,
+    "height": 324
+  },
+  "tags": [
+    "audience",
+    "cast",
+    "cloth",
+    "courtyard",
+    "flare",
+    "glow",
+    "pixies",
+    "tell"
+  ],
+  "errors": [],
+  "warnings": [],
+  "artifacts": {
+    "atlas": "shadow.atlas.json",
+    "image": "shadow.png",
+    "contactSheet": "contact.png"
+  },
+  "contactSheet": {
+    "tiles": 24,
+    "frames": 49
+  }
+}

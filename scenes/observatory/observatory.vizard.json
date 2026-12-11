@@ -1,0 +1,98 @@
+{
+  "schema": "vizard/project@1",
+  "title": "The Observatory",
+  "audio": {
+    "wav": "../../audio/crystal-marimba.wav",
+    "feluccaMeta": "../../audio/crystal-marimba.wav.json",
+    "beatsPerBar": 4
+  },
+  "canvas": {
+    "width": 540,
+    "height": 960,
+    "fps": 30,
+    "seed": 112
+  },
+  "patch": {
+    "scene": "Custom GLSL Shader",
+    "palette": "Blue Hour",
+    "glslFile": "aurora.frag",
+    "flags": {
+      "trails": false,
+      "beatPunch": false
+    }
+  },
+  "stage": {
+    "background": "#0b0e1c",
+    "viz": {
+      "x": 190,
+      "y": 0,
+      "width": 160,
+      "height": 480,
+      "pixelSize": 2,
+      "blend": "screen"
+    }
+  },
+  "sprites": [
+    {
+      "id": "sky",
+      "manifest": "art/build/sprite-manifest.json",
+      "tag": "sky",
+      "scale": 5,
+      "layer": "below"
+    },
+    {
+      "id": "dome",
+      "manifest": "art/build/sprite-manifest.json",
+      "tag": "dome",
+      "scale": 5
+    },
+    {
+      "id": "starlight",
+      "manifest": "art/build/sprite-manifest.json",
+      "tag": "starlight",
+      "scale": 5,
+      "blend": "lighter",
+      "reactions": [
+        {
+          "on": "beat",
+          "threshold": 160,
+          "tag": "shine",
+          "holdBeats": 0.5
+        }
+      ]
+    },
+    {
+      "id": "astronomer",
+      "manifest": "art/build/sprite-manifest.json",
+      "tag": "observe",
+      "scale": 5,
+      "playback": "beat",
+      "reactions": [
+        {
+          "on": {
+            "band": 9
+          },
+          "threshold": 88,
+          "tag": "discover",
+          "holdBeats": 1
+        }
+      ]
+    },
+    {
+      "id": "pixies",
+      "manifest": "art/build/sprite-manifest.json",
+      "tag": "pixies",
+      "scale": 5,
+      "blend": "lighter"
+    }
+  ],
+  "timeline": [
+    {
+      "bar": 5,
+      "stingers": [
+        "Hue"
+      ],
+      "stingerDurationBeats": 2
+    }
+  ]
+}

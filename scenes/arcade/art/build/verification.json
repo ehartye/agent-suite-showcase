@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "frameCount": 47,
+  "dimensions": {
+    "width": 1536,
+    "height": 324
+  },
+  "tags": [
+    "flare",
+    "hit",
+    "idle",
+    "pixies",
+    "room",
+    "spill"
+  ],
+  "errors": [],
+  "warnings": [
+    {
+      "code": "empty-frame",
+      "path": "frames[23]",
+      "message": "Frame 23 is fully transparent; confirm this is intentional."
+    }
+  ],
+  "artifacts": {
+    "atlas": "arcade.atlas.json",
+    "image": "arcade.png",
+    "contactSheet": "contact.png"
+  },
+  "contactSheet": {
+    "tiles": 24,
+    "frames": 47
+  }
+}

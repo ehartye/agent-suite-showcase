@@ -1,0 +1,5 @@
+audio/*.wav
+audio/*.wav.json
+scenes/*/out/
+node_modules/
+.playwright-mcp/
