@@ -3,3 +3,9 @@ audio/*.wav.json
 scenes/*/out/
 node_modules/
 .playwright-mcp/
+live/node_modules/
+live/dist/
+live/public/vendor/
+live/public/art/**/*.project.json
+live/public/art/**/operations.json
+live/public/art/**/preview.html

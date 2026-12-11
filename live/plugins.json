@@ -1,0 +1,35 @@
+{
+  "$comment": "Plugin browser code the vignettes load, pinned to released commits. `npm run plugins:update` resolves each entry's import closure at its sha and rewrites plugins.lock.json with every file's SHA-256; `npm run plugins` fetches exactly the locked files and verifies them into public/vendor/.",
+  "plugins": {
+    "felucca": {
+      "repo": "ehartye/agent-felucca",
+      "tag": "v0.4.0",
+      "sha": "93e75b5e6588a20d6ef74b3f8c8522e031402e1c",
+      "license": "MIT",
+      "entries": [
+        "runtime/browser/felucca-live.js",
+        "runtime/browser/felucca-live-worklet.js"
+      ],
+      "extra": [
+        "runtime/wasm/felucca.wasm",
+        "runtime/browser/felucca-live.d.ts",
+        "LICENSE"
+      ]
+    },
+    "vizard": {
+      "repo": "ehartye/agent-vizard",
+      "tag": "v0.3.0",
+      "sha": "be1cd4f558d2456099f725b836613e061e16d11a",
+      "license": "MPL-2.0",
+      "entries": [
+        "src/browser/vizard-source.js"
+      ],
+      "extra": [
+        "LICENSE",
+        "NOTICE.md",
+        "vendor/vizardfm/LICENSE",
+        "vendor/vizardfm/UPSTREAM.json"
+      ]
+    }
+  }
+}

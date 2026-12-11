@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "config": "../../../art/lantern/sprite-project.json",
+  "files": [
+    "lantern.png",
+    "lantern.atlas.json",
+    "lantern.project.json",
+    "contact.png",
+    "preview.html",
+    "verification.json",
+    "operations.json",
+    "lantern.normal.png",
+    "lantern.normal.atlas.json",
+    "sprite-manifest.json"
+  ]
+}
