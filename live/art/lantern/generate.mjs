@@ -1,4 +1,4 @@
-// A paper lantern for Lantern Choir: idle (a slow sway) and sing (the paper glows as it sings).
+// A paper lantern spirit for Lantern Choir: idle (a slow sway) and sing (the paper glows as it sings).
 // Normal maps: the paper body is a dome, the brass caps are bevelled, so lights in the scene model them.
 import { cellAt, emit, newScene, tag } from '../../../scenes/lib.mjs';
 
@@ -26,6 +26,16 @@ function lantern(cell, sway, lit) {
   for (const k of [-6, -2, 2, 6]) d('line', 'rib', lit ? C.paper : C.paperDim, { x1: cx + k, y1: 15, x2: cx + k * 0.6, y2: 22 });
   d('rect', 'band', C.ink, { x: cx - 8, y: 14, w: 17, h: 1, filled: true, pattern: 'sparse', color2: '#00000000' });
   if (lit) d('rect', 'core', C.glowHot, { x: cx - 1, y: 13, w: 3, h: 4, filled: true });
+  // A face: sleepy eyes while idle; open eyes and a round mouth when it sings.
+  if (lit) {
+    d('rect', 'eye_l', C.ink, { x: cx - 4, y: 11, w: 1, h: 2, filled: true });
+    d('rect', 'eye_r', C.ink, { x: cx + 4, y: 11, w: 1, h: 2, filled: true });
+    d('ellipse', 'mouth', C.ink, { cx, cy: 18, rx: 1, ry: 1 + (sway !== 0 ? 1 : 0), filled: true });
+  } else {
+    d('line', 'eye_l', C.ink, { x1: cx - 5, y1: 12, x2: cx - 3, y2: 12 });
+    d('line', 'eye_r', C.ink, { x1: cx + 3, y1: 12, x2: cx + 5, y2: 12 });
+    d('line', 'smile', C.ink, { x1: cx - 1, y1: 18, x2: cx + 1, y2: 18 });
+  }
   d('rect', 'cap_bottom', C.brass, { x: cx - 4, y: 23, w: 9, h: 2, filled: true }, bevel);
   d('rect', 'cap_bottom_shade', C.brassDark, { x: cx - 4, y: 24, w: 9, h: 1, filled: true });
   d('line', 'tassel', C.brassLit, { x1: cx, y1: 25, x2: cx + sway, y2: 31 });

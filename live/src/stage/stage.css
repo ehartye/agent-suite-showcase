@@ -1,0 +1,88 @@
+/* Shared by the hub and the four pieces. Each page sets --accent (and may set --sky) on <body>. */
+:root {
+  --night: #12142b;
+  --night-deep: #090a17;
+  --bone: #f1e8d4;
+  --bone-dim: #b9b2a3;
+  --rule: #f1e8d424;
+  --accent: #f4a93b;
+  --accent-ink: #1b1206;
+  --display: 'Gloock', 'Iowan Old Style', Georgia, serif;
+  --body: 'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif;
+  --pixel: 'Silkscreen', ui-monospace, monospace;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: radial-gradient(120% 90% at 50% 0%, var(--night) 0%, var(--night-deep) 70%);
+  color: var(--bone);
+  font: 16px/1.5 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+kbd { font: 10px/1 var(--pixel); padding: 3px 4px 2px; border: 1px solid var(--rule); border-radius: 3px; color: var(--bone-dim); margin-left: 6px; }
+
+/* ---------- a piece ---------- */
+body.piece { overflow: hidden; }
+#game { position: fixed; inset: 0 0 var(--rail-h, 64px) 0; touch-action: none; }
+#game canvas { image-rendering: pixelated; }
+body.piece:not(.playing) #game { inset: 0; filter: saturate(0.7) brightness(0.55); transition: filter 0.6s; }
+
+.curtain {
+  position: fixed; inset: 0; display: grid; place-content: center; justify-items: start; gap: 14px;
+  padding: 24px max(24px, calc(50vw - 300px));
+  background: linear-gradient(90deg, #090a17ee 0%, #090a17c0 55%, #090a1700 100%);
+}
+.eyebrow { font: 11px/1.2 var(--pixel); letter-spacing: 0.08em; color: var(--accent); margin: 0; text-transform: lowercase; }
+.curtain h1 { font: 400 clamp(44px, 8vw, 88px)/0.92 var(--display); margin: 0; letter-spacing: -0.01em; max-width: 9ch; }
+.curtain .lede { font-size: clamp(16px, 2vw, 19px); max-width: 34ch; margin: 4px 0 6px; color: var(--bone); }
+.curtain .howto { margin: 4px 0 0; max-width: 40ch; color: var(--bone-dim); font-size: 15px; }
+.curtain .fine { margin: 0; color: var(--bone-dim); font-size: 13px; max-width: 44ch; }
+.begin {
+  font: 700 18px/1 var(--body); min-height: 52px; padding: 0 30px; border-radius: 999px; cursor: pointer;
+  background: var(--accent); color: var(--accent-ink); border: 0;
+  box-shadow: 0 0 0 0 var(--accent); animation: breathe 2.8s ease-in-out infinite;
+}
+.begin:disabled { opacity: 0.7; animation: none; cursor: progress; }
+@keyframes breathe { 50% { box-shadow: 0 0 34px 2px color-mix(in srgb, var(--accent) 55%, transparent); } }
+
+.rail {
+  position: fixed; left: 0; right: 0; bottom: 0; min-height: 64px; display: flex; flex-wrap: wrap; align-items: center;
+  gap: 8px 18px; padding: 10px 16px;
+  background: var(--night-deep); border-top: 1px solid var(--rule);
+}
+.rail[hidden] { display: none; }
+.home { font: 11px/1 var(--pixel); text-decoration: none; color: var(--bone-dim); white-space: nowrap; padding: 8px 4px; }
+.home:hover { color: var(--bone); }
+.rail-group { display: flex; align-items: center; gap: 6px; flex: none; }
+.rail-label { font: 10px/1 var(--pixel); color: var(--bone-dim); margin-right: 4px; display: flex; align-items: center; }
+.chip {
+  font: 600 14px/1 var(--body); min-height: 40px; padding: 0 13px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+  background: transparent; color: var(--bone); border: 1px solid var(--rule);
+}
+.chip:hover { border-color: color-mix(in srgb, var(--accent) 70%, transparent); }
+.chip[aria-checked='true'], .chip[aria-pressed='true'] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.knobs { gap: 14px; }
+.knob { display: grid; gap: 2px; font: 10px/1 var(--pixel); color: var(--bone-dim); }
+.knob input { width: 84px; accent-color: var(--accent); }
+.mute { margin-left: auto; }
+.now {
+  position: fixed; top: 14px; left: 16px; margin: 0; font: 11px/1 var(--pixel); color: var(--bone-dim);
+  text-shadow: 0 1px 0 #000a; pointer-events: none;
+}
+
+@media (max-width: 720px) {
+  .rail { gap: 6px 12px; padding: 8px 10px; }
+  .rail-label kbd { display: none; }
+  .chip { min-height: 36px; padding: 0 10px; font-size: 13px; }
+  .knob input { width: 72px; }
+  .curtain { background: #090a17d9; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .begin { animation: none; }
+  body.piece:not(.playing) #game { transition: none; }
+}

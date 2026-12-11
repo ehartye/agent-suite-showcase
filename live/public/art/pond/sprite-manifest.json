@@ -1,0 +1,103 @@
+{
+  "format": "agent-sprites-build-manifest",
+  "version": 1,
+  "name": "pond",
+  "source": "generator",
+  "build": {
+    "tool": {
+      "name": "agent-sprites",
+      "version": "0.109.0",
+      "identity": {
+        "version": 1,
+        "source": {
+          "algorithm": "sha256-runtime-source-v1",
+          "scope": "package+lock+scripts+server",
+          "sha256": "9e54e63290e74562da92a1ba0cbe7d79b64189aaafcca8813e6c7fbaf4fc876d"
+        },
+        "node": {
+          "version": "v24.18.0",
+          "modules": "137",
+          "platform": "win32",
+          "arch": "x64"
+        },
+        "dependencies": {
+          "canvas": "3.2.3",
+          "better-sqlite3": "12.11.1",
+          "sharp": "0.35.4"
+        }
+      }
+    },
+    "inputs": [
+      {
+        "path": "sprite-project.json",
+        "sha256": "627100d327cfbc799456f698f521ed9bb04ab49e59f2386a02062ae040111313"
+      },
+      {
+        "path": "generate.mjs",
+        "sha256": "8ef51c4a7c5734b7d37921a057ae96e9699c57bf4afc6395a78ad2619a0fd727"
+      }
+    ]
+  },
+  "generatorInput": {
+    "bytes": 20694,
+    "sha256": "9ea75c18d4faffa7928a4039f750167d0ff5c48bfa885ec53adf7c9660efbac3",
+    "stderr": {
+      "text": "",
+      "totalBytes": 0,
+      "truncated": false
+    }
+  },
+  "files": {
+    "sheet": "pond.png",
+    "atlas": "pond.atlas.json",
+    "project": "pond.project.json",
+    "contactSheet": "contact.png",
+    "preview": "preview.html",
+    "verification": "verification.json",
+    "operations": "operations.json",
+    "normalSheet": "pond.normal.png",
+    "normalAtlas": "pond.normal.atlas.json"
+  },
+  "integrity": {
+    "pond.png": {
+      "bytes": 2009,
+      "sha256": "8779c6c5e4845b21c17e51de2218553ceb342c0a2347bc13cda9ab68eb66513d"
+    },
+    "pond.atlas.json": {
+      "bytes": 11561,
+      "sha256": "db530d2728b5544f86755fa2202b9f403e70a1b158c34be4e68392605a13bbb1"
+    },
+    "pond.project.json": {
+      "bytes": 63310,
+      "sha256": "f4038b2b36dc0eb7d026347e8caeb685e5aa364161ed89c7f1d7d6c45cdf755e"
+    },
+    "contact.png": {
+      "bytes": 32514,
+      "sha256": "9e8b2b050517142b73442e2f16d3f7e54590ae0dfb32c47b5864614d6a944bb7"
+    },
+    "preview.html": {
+      "bytes": 15290,
+      "sha256": "3c73268802780981d97b705dbd3f5b89b5eb430494a825ca4ef16843c75ebd1e"
+    },
+    "verification.json": {
+      "bytes": 1021,
+      "sha256": "5fa1666444c02209b715a969f3f68f1daba7dcd5dab197e26717c99ffdd1053c"
+    },
+    "operations.json": {
+      "bytes": 35242,
+      "sha256": "ddf5cb8b3bd3c063e3491d28cd0231db16a19a5537666dca6b134a2f57865a1f"
+    },
+    "pond.normal.png": {
+      "bytes": 1648,
+      "sha256": "1efc0f5758176f375f8354071a1c6a3a31032c181591ad9372ac86ced8b3ecba"
+    },
+    "pond.normal.atlas.json": {
+      "bytes": 11628,
+      "sha256": "77b3f20153422882c6a43326105b859aa04090358277c995c6862252adb8f986"
+    },
+    ".agent-sprites-build.json": {
+      "bytes": 321,
+      "sha256": "c2f2a089541ecbbe6024a9ffe0b6e8ce8266df1dd171ae047260022a7df6028b"
+    }
+  }
+}
