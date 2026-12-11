@@ -9,3 +9,7 @@ live/public/vendor/
 live/public/art/**/*.project.json
 live/public/art/**/operations.json
 live/public/art/**/preview.html
+live/music/renders/
+live/music/.agent-beeps/renders/
+live/music/.agent-beeps/sessions/
+live/music/.agent-beeps/taste/

@@ -1,0 +1,509 @@
+{
+  "schema": "beeps/song@1",
+  "name": "paper-festival",
+  "title": "Paper Festival",
+  "description": "Lantern Choir, track 2: a bright lantern parade in F major with a lydian lift.",
+  "tags": [],
+  "bpm": 108,
+  "meter": 4,
+  "swing": 0.12,
+  "loop": true,
+  "seed": 11,
+  "instruments": {},
+  "progressions": {
+    "a": [
+      [
+        "Fmaj7",
+        4
+      ],
+      [
+        "Gm7",
+        4
+      ],
+      [
+        "Am7",
+        4
+      ],
+      [
+        "Bbmaj7",
+        4
+      ]
+    ],
+    "b": [
+      [
+        "Dm9",
+        4
+      ],
+      [
+        "Bbmaj7",
+        4
+      ],
+      [
+        "C6",
+        4
+      ],
+      [
+        "Fmaj7#11",
+        4
+      ]
+    ]
+  },
+  "tracks": {
+    "kick": {
+      "instrument": "kick",
+      "gainDb": -12,
+      "pan": 0,
+      "sends": {},
+      "keytrack": 0,
+      "humanize": 0,
+      "spread": 0
+    },
+    "rim": {
+      "instrument": "rim",
+      "gainDb": -19,
+      "pan": 0.15,
+      "sends": {},
+      "keytrack": 0,
+      "humanize": 0,
+      "spread": 0
+    },
+    "shaker": {
+      "instrument": "shaker",
+      "gainDb": -22,
+      "pan": -0.25,
+      "sends": {},
+      "keytrack": 0,
+      "humanize": 0.4,
+      "spread": 0
+    },
+    "bass": {
+      "instrument": "pulse-bass",
+      "gainDb": -13,
+      "pan": 0,
+      "cutoff": 1400,
+      "sends": {},
+      "keytrack": 0,
+      "humanize": 0,
+      "spread": 0
+    },
+    "keys": {
+      "instrument": "e-piano",
+      "gainDb": -10,
+      "pan": 0,
+      "sends": {
+        "reverb": -10
+      },
+      "keytrack": 0,
+      "humanize": 0,
+      "spread": 0
+    },
+    "lead": {
+      "instrument": "soft-lead",
+      "gainDb": -12,
+      "pan": 0.05,
+      "sends": {
+        "reverb": -8,
+        "delay": -12
+      },
+      "keytrack": 0,
+      "humanize": 0,
+      "spread": 0
+    }
+  },
+  "patterns": {
+    "kick": {
+      "bars": 1,
+      "transpose": 0,
+      "vel": 1,
+      "steps": "x.....x...x.....",
+      "stepsPerBeat": 4
+    },
+    "rim": {
+      "bars": 1,
+      "transpose": 0,
+      "vel": 1,
+      "steps": "....x.......x..o",
+      "stepsPerBeat": 4
+    },
+    "shaker": {
+      "bars": 1,
+      "transpose": 0,
+      "vel": 1,
+      "steps": "xoxoxoxoxoxoxoxo",
+      "stepsPerBeat": 4
+    },
+    "bass-a": {
+      "bars": 4,
+      "transpose": 0,
+      "vel": 1,
+      "bass": {
+        "progression": "a",
+        "octave": 2,
+        "rhythm": "x..x..x.x..x..x.",
+        "tones": [
+          0
+        ]
+      },
+      "stepsPerBeat": 4
+    },
+    "bass-b": {
+      "bars": 4,
+      "transpose": 0,
+      "vel": 1,
+      "bass": {
+        "progression": "b",
+        "octave": 2,
+        "rhythm": "x..x..x.x.x...x.",
+        "tones": [
+          0
+        ]
+      },
+      "stepsPerBeat": 4
+    },
+    "keys-a": {
+      "bars": 4,
+      "transpose": 0,
+      "vel": 1,
+      "chords": {
+        "progression": "a",
+        "octave": 3,
+        "voicing": "close",
+        "slash": true,
+        "rhythm": "..x...x...x...x.",
+        "strum": 0
+      },
+      "stepsPerBeat": 4
+    },
+    "keys-b": {
+      "bars": 4,
+      "transpose": 0,
+      "vel": 1,
+      "chords": {
+        "progression": "b",
+        "octave": 3,
+        "voicing": "close",
+        "slash": true,
+        "rhythm": "..x...x...x..x.x",
+        "strum": 0
+      },
+      "stepsPerBeat": 4
+    },
+    "lead-a": {
+      "bars": 8,
+      "transpose": 0,
+      "vel": 1,
+      "notes": [
+        [
+          0,
+          "A4",
+          1
+        ],
+        [
+          1,
+          "C5",
+          1
+        ],
+        [
+          2,
+          "E5",
+          1.5
+        ],
+        [
+          3.5,
+          "D5",
+          0.5
+        ],
+        [
+          4,
+          "D5",
+          1
+        ],
+        [
+          5,
+          "Bb4",
+          1
+        ],
+        [
+          6,
+          "G4",
+          2
+        ],
+        [
+          8,
+          "C5",
+          1
+        ],
+        [
+          9,
+          "E5",
+          1
+        ],
+        [
+          10,
+          "A5",
+          1.5
+        ],
+        [
+          11.5,
+          "G5",
+          0.5
+        ],
+        [
+          12,
+          "F5",
+          2
+        ],
+        [
+          14,
+          "D5",
+          2
+        ],
+        [
+          16,
+          "C5",
+          1
+        ],
+        [
+          17,
+          "A4",
+          1
+        ],
+        [
+          18,
+          "C5",
+          1
+        ],
+        [
+          19,
+          "F5",
+          1
+        ],
+        [
+          20,
+          "G5",
+          1.5
+        ],
+        [
+          21.5,
+          "F5",
+          0.5
+        ],
+        [
+          22,
+          "D5",
+          2
+        ],
+        [
+          24,
+          "E5",
+          1
+        ],
+        [
+          25,
+          "C5",
+          1
+        ],
+        [
+          26,
+          "A4",
+          2
+        ],
+        [
+          28,
+          "D5",
+          1
+        ],
+        [
+          29,
+          "C5",
+          1
+        ],
+        [
+          30,
+          "A4",
+          2
+        ]
+      ],
+      "stepsPerBeat": 4
+    },
+    "lead-b": {
+      "bars": 8,
+      "transpose": 0,
+      "vel": 1,
+      "notes": [
+        [
+          0,
+          "F5",
+          1
+        ],
+        [
+          1,
+          "E5",
+          1
+        ],
+        [
+          2,
+          "D5",
+          2
+        ],
+        [
+          4,
+          "A4",
+          2
+        ],
+        [
+          6,
+          "D5",
+          2
+        ],
+        [
+          8,
+          "E5",
+          1
+        ],
+        [
+          9,
+          "G5",
+          1
+        ],
+        [
+          10,
+          "A5",
+          2
+        ],
+        [
+          12,
+          "A5",
+          1
+        ],
+        [
+          13,
+          "B5",
+          1
+        ],
+        [
+          14,
+          "C6",
+          2
+        ],
+        [
+          16,
+          "F5",
+          1
+        ],
+        [
+          17,
+          "A5",
+          1
+        ],
+        [
+          18,
+          "D5",
+          2
+        ],
+        [
+          20,
+          "F5",
+          2
+        ],
+        [
+          22,
+          "D5",
+          2
+        ],
+        [
+          24,
+          "G5",
+          1
+        ],
+        [
+          25,
+          "E5",
+          1
+        ],
+        [
+          26,
+          "C5",
+          2
+        ],
+        [
+          28,
+          "A4",
+          4
+        ]
+      ],
+      "stepsPerBeat": 4
+    }
+  },
+  "sections": {
+    "lanterns": {
+      "bars": 4,
+      "play": {
+        "keys": "keys-a",
+        "shaker": "shaker"
+      },
+      "mix": {
+        "keys": {
+          "cutoff": 1500
+        }
+      },
+      "ramp": false,
+      "mixScope": "song"
+    },
+    "parade": {
+      "bars": 8,
+      "play": {
+        "keys": "keys-a",
+        "shaker": "shaker",
+        "kick": "kick",
+        "rim": "rim",
+        "bass": "bass-a",
+        "lead": "lead-a"
+      },
+      "mix": {
+        "keys": {
+          "cutoff": 6000
+        }
+      },
+      "ramp": {
+        "bars": 2,
+        "at": "start"
+      },
+      "mixScope": "song"
+    },
+    "swirl": {
+      "bars": 8,
+      "play": {
+        "keys": "keys-b",
+        "shaker": "shaker",
+        "kick": "kick",
+        "rim": "rim",
+        "bass": "bass-b",
+        "lead": "lead-b"
+      },
+      "ramp": false,
+      "mixScope": "song"
+    },
+    "rest": {
+      "bars": 4,
+      "play": {
+        "keys": "keys-a",
+        "shaker": "shaker"
+      },
+      "mix": {
+        "keys": {
+          "cutoff": 1500
+        }
+      },
+      "ramp": true,
+      "mixScope": "song"
+    }
+  },
+  "form": [
+    "lanterns",
+    "parade",
+    "swirl",
+    "rest"
+  ],
+  "master": {}
+}

@@ -1,0 +1,12 @@
+{
+  "schema": "felucca/arrangement@1",
+  "name": "Harbor Vespers",
+  "score": "./harbor-vespers.score.json",
+  "fx": { "delaySync": "3/16", "delayFeedback": 30, "reverbSize": 78, "reverbDamp": 40 },
+  "parts": {
+    "pad": { "tracks": ["pad"], "engine": "ANALOG", "preset": "SOFT PAD", "gainDb": -8, "sends": { "chorus": 25, "reverb": 40 } },
+    "bass": { "tracks": ["bass"], "engine": "ANALOG", "preset": "SUB BASS", "gainDb": -6 },
+    "bells": { "tracks": ["bells"], "engine": "FM6", "preset": "GLASS BELL", "gainDb": -12, "pan": 0.2, "sends": { "delay": 25, "reverb": 35 } },
+    "pulse": { "tracks": ["pulse"], "engine": "PHYS", "preset": "MARIMBA", "gainDb": -10, "pan": -0.2, "sends": { "reverb": 15 } }
+  }
+}

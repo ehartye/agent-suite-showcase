@@ -1,0 +1,260 @@
+{
+  "schema": "beeps/song@1",
+  "name": "tide-of-wishes",
+  "title": "Tide of Wishes",
+  "description": "Lantern Choir, track 3: a rocking waltz in A minor; wishes drift out on the tide.",
+  "bpm": 88,
+  "meter": 3,
+  "loop": true,
+  "seed": 23,
+  "progressions": {
+    "t": [
+      [
+        "Am9",
+        6
+      ],
+      [
+        "Fmaj7",
+        6
+      ],
+      [
+        "Cmaj7",
+        6
+      ],
+      [
+        "G6",
+        6
+      ]
+    ],
+    "w": [
+      [
+        "Dm9",
+        6
+      ],
+      [
+        "Am7",
+        6
+      ],
+      [
+        "Bbmaj7",
+        6
+      ],
+      [
+        "E7sus4",
+        3
+      ],
+      [
+        "E7",
+        3
+      ]
+    ]
+  },
+  "tracks": {
+    "koto": {
+      "instrument": "soft-pluck",
+      "gainDb": -11,
+      "pan": -0.15,
+      "humanize": 0.3,
+      "sends": {
+        "reverb": -9
+      }
+    },
+    "cello": {
+      "instrument": "string-pad",
+      "gainDb": -9,
+      "spread": 0.5,
+      "sends": {
+        "reverb": -6
+      }
+    },
+    "bass": {
+      "instrument": "upright-bass",
+      "gainDb": -12
+    },
+    "bell": {
+      "instrument": "bell",
+      "gainDb": -15,
+      "pan": 0.25,
+      "sends": {
+        "reverb": -4,
+        "delay": -10
+      },
+      "transpose": 12
+    }
+  },
+  "patterns": {
+    "koto-t": {
+      "bars": 8,
+      "arp": {
+        "progression": "t",
+        "rate": 2,
+        "shape": "up",
+        "octaves": 1,
+        "octave": 3
+      }
+    },
+    "koto-w": {
+      "bars": 8,
+      "arp": {
+        "progression": "w",
+        "rate": 2,
+        "shape": "updown",
+        "octaves": 1,
+        "octave": 3
+      }
+    },
+    "cello-t": {
+      "bars": 8,
+      "chords": {
+        "progression": "t",
+        "octave": 4,
+        "voicing": "lead"
+      }
+    },
+    "cello-w": {
+      "bars": 8,
+      "chords": {
+        "progression": "w",
+        "octave": 4,
+        "voicing": "lead"
+      }
+    },
+    "bass-t": {
+      "bars": 8,
+      "bass": {
+        "progression": "t",
+        "octave": 2,
+        "rhythm": "x.......x..."
+      }
+    },
+    "bass-w": {
+      "bars": 8,
+      "bass": {
+        "progression": "w",
+        "octave": 2,
+        "rhythm": "x.......x..."
+      }
+    },
+    "bell-t": {
+      "bars": 8,
+      "notes": [
+        [
+          0,
+          "E5",
+          3
+        ],
+        [
+          6,
+          "C5",
+          3
+        ],
+        [
+          12,
+          "G5",
+          3
+        ],
+        [
+          15,
+          "E5",
+          3
+        ],
+        [
+          18,
+          "D5",
+          6
+        ]
+      ]
+    },
+    "bell-w": {
+      "bars": 8,
+      "notes": [
+        [
+          0,
+          "F5",
+          3
+        ],
+        [
+          3,
+          "E5",
+          3
+        ],
+        [
+          6,
+          "C5",
+          3
+        ],
+        [
+          12,
+          "D5",
+          2
+        ],
+        [
+          14,
+          "F5",
+          1
+        ],
+        [
+          15,
+          "E5",
+          3
+        ],
+        [
+          18,
+          "B4",
+          3
+        ],
+        [
+          21,
+          "G#4",
+          3
+        ]
+      ]
+    }
+  },
+  "sections": {
+    "drift": {
+      "bars": 8,
+      "play": {
+        "koto": "koto-t",
+        "bass": "bass-t"
+      }
+    },
+    "swell": {
+      "bars": 8,
+      "play": {
+        "koto": "koto-t",
+        "bass": "bass-t",
+        "cello": "cello-t"
+      },
+      "mix": {
+        "cello": {
+          "gainDb": -9
+        }
+      },
+      "ramp": true
+    },
+    "wish": {
+      "bars": 8,
+      "play": {
+        "koto": "koto-w",
+        "bass": "bass-w",
+        "cello": "cello-w",
+        "bell": "bell-w"
+      }
+    },
+    "return": {
+      "bars": 8,
+      "play": {
+        "koto": "koto-t",
+        "bass": "bass-t",
+        "bell": "bell-t"
+      }
+    }
+  },
+  "form": [
+    "drift",
+    "swell",
+    "wish",
+    "return"
+  ]
+}

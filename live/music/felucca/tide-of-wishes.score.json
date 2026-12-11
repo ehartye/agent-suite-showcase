@@ -1,0 +1,3428 @@
+{
+  "schema": "beeps/score@1",
+  "song": "tide-of-wishes",
+  "title": "Tide of Wishes",
+  "bpm": 88,
+  "meter": 3,
+  "loop": true,
+  "seed": 23,
+  "lengthBeats": 96,
+  "key": {
+    "tonic": "A",
+    "mode": "minor",
+    "confidence": 0.8
+  },
+  "sections": [
+    {
+      "name": "drift",
+      "beat": 0,
+      "endBeat": 24,
+      "bars": 8
+    },
+    {
+      "name": "swell",
+      "beat": 24,
+      "endBeat": 48,
+      "bars": 8
+    },
+    {
+      "name": "wish",
+      "beat": 48,
+      "endBeat": 72,
+      "bars": 8
+    },
+    {
+      "name": "return",
+      "beat": 72,
+      "endBeat": 96,
+      "bars": 8
+    }
+  ],
+  "harmony": [
+    {
+      "beat": 0,
+      "beats": 6,
+      "chord": "Am9",
+      "root": 9,
+      "tones": [
+        0,
+        4,
+        7,
+        9,
+        11
+      ],
+      "bass": null,
+      "track": "koto"
+    },
+    {
+      "beat": 6,
+      "beats": 6,
+      "chord": "Fmaj7",
+      "root": 5,
+      "tones": [
+        0,
+        4,
+        5,
+        9
+      ],
+      "bass": null,
+      "track": "koto"
+    },
+    {
+      "beat": 12,
+      "beats": 6,
+      "chord": "Cmaj7",
+      "root": 0,
+      "tones": [
+        0,
+        4,
+        7,
+        11
+      ],
+      "bass": null,
+      "track": "koto"
+    },
+    {
+      "beat": 18,
+      "beats": 6,
+      "chord": "G6",
+      "root": 7,
+      "tones": [
+        2,
+        4,
+        7,
+        11
+      ],
+      "bass": null,
+      "track": "koto"
+    },
+    {
+      "beat": 24,
+      "beats": 6,
+      "chord": "Am9",
+      "root": 9,
+      "tones": [
+        0,
+        4,
+        7,
+        9,
+        11
+      ],
+      "bass": null,
+      "track": "koto"
+    },
+    {
+      "beat": 30,
+      "beats": 6,
+      "chord": "Fmaj7",
+      "root": 5,
+      "tones": [
+        0,
+        4,
+        5,
+        9
+      ],
+      "bass": null,
+      "track": "koto"
+    },
+    {
+      "beat": 36,
+      "beats": 6,
+      "chord": "Cmaj7",
+      "root": 0,
+      "tones": [
+        0,
+        4,
+        7,
+        11
+      ],
+      "bass": null,
+      "track": "koto"
+    },
+    {
+      "beat": 42,
+      "beats": 6,
+      "chord": "G6",
+      "root": 7,
+      "tones": [
+        2,
+        4,
+        7,
+        11
+      ],
+      "bass": null,
+      "track": "koto"
+    },
+    {
+      "beat": 48,
+      "beats": 6,
+      "chord": "Dm9",
+      "root": 2,
+      "tones": [
+        0,
+        2,
+        4,
+        5,
+        9
+      ],
+      "bass": null,
+      "track": "koto"
+    },
+    {
+      "beat": 54,
+      "beats": 6,
+      "chord": "Am7",
+      "root": 9,
+      "tones": [
+        0,
+        4,
+        7,
+        9
+      ],
+      "bass": null,
+      "track": "koto"
+    },
+    {
+      "beat": 60,
+      "beats": 6,
+      "chord": "Bbmaj7",
+      "root": 10,
+      "tones": [
+        2,
+        5,
+        9,
+        10
+      ],
+      "bass": null,
+      "track": "koto"
+    },
+    {
+      "beat": 66,
+      "beats": 3,
+      "chord": "E7sus4",
+      "root": 4,
+      "tones": [
+        2,
+        4,
+        9,
+        11
+      ],
+      "bass": null,
+      "track": "koto"
+    },
+    {
+      "beat": 69,
+      "beats": 3,
+      "chord": "E7",
+      "root": 4,
+      "tones": [
+        2,
+        4,
+        8,
+        11
+      ],
+      "bass": null,
+      "track": "koto"
+    },
+    {
+      "beat": 72,
+      "beats": 6,
+      "chord": "Am9",
+      "root": 9,
+      "tones": [
+        0,
+        4,
+        7,
+        9,
+        11
+      ],
+      "bass": null,
+      "track": "koto"
+    },
+    {
+      "beat": 78,
+      "beats": 6,
+      "chord": "Fmaj7",
+      "root": 5,
+      "tones": [
+        0,
+        4,
+        5,
+        9
+      ],
+      "bass": null,
+      "track": "koto"
+    },
+    {
+      "beat": 84,
+      "beats": 6,
+      "chord": "Cmaj7",
+      "root": 0,
+      "tones": [
+        0,
+        4,
+        7,
+        11
+      ],
+      "bass": null,
+      "track": "koto"
+    },
+    {
+      "beat": 90,
+      "beats": 6,
+      "chord": "G6",
+      "root": 7,
+      "tones": [
+        2,
+        4,
+        7,
+        11
+      ],
+      "bass": null,
+      "track": "koto"
+    }
+  ],
+  "tracks": {
+    "koto": {
+      "instrument": "soft-pluck",
+      "pitched": true,
+      "gainDb": -11,
+      "pan": -0.15,
+      "cutoff": null,
+      "sends": {
+        "reverb": -9
+      },
+      "notes": 192,
+      "range": [
+        50,
+        71
+      ]
+    },
+    "cello": {
+      "instrument": "string-pad",
+      "pitched": true,
+      "gainDb": -9,
+      "pan": 0,
+      "cutoff": null,
+      "sends": {
+        "reverb": -6
+      },
+      "notes": 38,
+      "range": [
+        62,
+        83
+      ]
+    },
+    "bass": {
+      "instrument": "upright-bass",
+      "pitched": true,
+      "gainDb": -12,
+      "pan": 0,
+      "cutoff": null,
+      "sends": {},
+      "notes": 64,
+      "range": [
+        36,
+        46
+      ]
+    },
+    "bell": {
+      "instrument": "bell",
+      "pitched": true,
+      "gainDb": -15,
+      "pan": 0.25,
+      "cutoff": null,
+      "sends": {
+        "reverb": -4,
+        "delay": -10
+      },
+      "notes": 13,
+      "range": [
+        80,
+        91
+      ]
+    }
+  },
+  "mix": {
+    "cello": [
+      {
+        "beat": 24,
+        "endBeat": 48,
+        "gainDb": -9,
+        "ramp": true
+      }
+    ]
+  },
+  "events": [
+    {
+      "track": "bass",
+      "beat": 0,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "koto",
+      "beat": 0.00016,
+      "beats": 0.45,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 0.494814,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 1.003646,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 0.995337,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 1.4995,
+      "beats": 0.45,
+      "written": 67,
+      "sounding": 67,
+      "vel": 0.971075,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 1.996123,
+      "beats": 0.45,
+      "written": 71,
+      "sounding": 71,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 2,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "koto",
+      "beat": 2.499259,
+      "beats": 0.45,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 2.997843,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 0.981482,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 3,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "koto",
+      "beat": 3.494817,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 0.944349,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 3.999963,
+      "beats": 0.45,
+      "written": 67,
+      "sounding": 67,
+      "vel": 0.964186,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 4.501679,
+      "beats": 0.45,
+      "written": 71,
+      "sounding": 71,
+      "vel": 0.969064,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 5,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "koto",
+      "beat": 5.003972,
+      "beats": 0.45,
+      "written": 57,
+      "sounding": 57,
+      "vel": 0.9612,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 5.495371,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 5.999704,
+      "beats": 0.45,
+      "written": 53,
+      "sounding": 53,
+      "vel": 0.978117,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 6,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "koto",
+      "beat": 6.498781,
+      "beats": 0.45,
+      "written": 57,
+      "sounding": 57,
+      "vel": 0.941921,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 7.001417,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 0.96534,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 7.504211,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 8,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "koto",
+      "beat": 8.003341,
+      "beats": 0.45,
+      "written": 53,
+      "sounding": 53,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 8.497009,
+      "beats": 0.45,
+      "written": 57,
+      "sounding": 57,
+      "vel": 0.991412,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 9,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "koto",
+      "beat": 9.003803,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 0.963982,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 9.495962,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 9.996027,
+      "beats": 0.45,
+      "written": 53,
+      "sounding": 53,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 10.498018,
+      "beats": 0.45,
+      "written": 57,
+      "sounding": 57,
+      "vel": 0.971764,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 10.997961,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 11,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "koto",
+      "beat": 11.502667,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 12,
+      "beats": 0.2375,
+      "written": 36,
+      "sounding": 36,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "koto",
+      "beat": 12.002996,
+      "beats": 0.45,
+      "written": 55,
+      "sounding": 55,
+      "vel": 0.981256,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 12.498746,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 0.952257,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 12.999662,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 13.496649,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 0.984716,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 14,
+      "beats": 0.2375,
+      "written": 36,
+      "sounding": 36,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "koto",
+      "beat": 14.004216,
+      "beats": 0.45,
+      "written": 55,
+      "sounding": 55,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 14.503244,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 0.985389,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 15,
+      "beats": 0.2375,
+      "written": 36,
+      "sounding": 36,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "koto",
+      "beat": 15.000621,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 15.501372,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 0.997754,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 16.003053,
+      "beats": 0.45,
+      "written": 55,
+      "sounding": 55,
+      "vel": 0.987857,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 16.501798,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 17,
+      "beats": 0.2375,
+      "written": 36,
+      "sounding": 36,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "koto",
+      "beat": 17.004414,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 17.501248,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 17.996232,
+      "beats": 0.45,
+      "written": 55,
+      "sounding": 55,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 18,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "koto",
+      "beat": 18.497012,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 19.001629,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 0.995845,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 19.502885,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 0.978271,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 19.99529,
+      "beats": 0.45,
+      "written": 55,
+      "sounding": 55,
+      "vel": 0.94081,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 20,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "koto",
+      "beat": 20.49833,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 0.973921,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 20.998417,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 21,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "koto",
+      "beat": 21.501323,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 22.002143,
+      "beats": 0.45,
+      "written": 55,
+      "sounding": 55,
+      "vel": 0.992918,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 22.500226,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 0.998161,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 23,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "koto",
+      "beat": 23.000564,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 0.981747,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 23.495169,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 23.996996,
+      "beats": 0.45,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 24,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "cello",
+      "beat": 24,
+      "beats": 6,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": -0.5,
+      "pattern": "cello-t"
+    },
+    {
+      "track": "cello",
+      "beat": 24,
+      "beats": 6,
+      "written": 72,
+      "sounding": 72,
+      "vel": 1,
+      "pan": -0.25,
+      "pattern": "cello-t"
+    },
+    {
+      "track": "cello",
+      "beat": 24,
+      "beats": 6,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "cello-t"
+    },
+    {
+      "track": "cello",
+      "beat": 24,
+      "beats": 6,
+      "written": 79,
+      "sounding": 79,
+      "vel": 1,
+      "pan": 0.25,
+      "pattern": "cello-t"
+    },
+    {
+      "track": "cello",
+      "beat": 24,
+      "beats": 6,
+      "written": 83,
+      "sounding": 83,
+      "vel": 1,
+      "pan": 0.5,
+      "pattern": "cello-t"
+    },
+    {
+      "track": "koto",
+      "beat": 24.503453,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 0.942443,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 25.004252,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 0.955636,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 25.500641,
+      "beats": 0.45,
+      "written": 67,
+      "sounding": 67,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 25.998963,
+      "beats": 0.45,
+      "written": 71,
+      "sounding": 71,
+      "vel": 0.996148,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 26,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "koto",
+      "beat": 26.50088,
+      "beats": 0.45,
+      "written": 57,
+      "sounding": 57,
+      "vel": 0.944224,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 27,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "koto",
+      "beat": 27.002268,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 27.502667,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 0.978758,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 28.00022,
+      "beats": 0.45,
+      "written": 67,
+      "sounding": 67,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 28.49599,
+      "beats": 0.45,
+      "written": 71,
+      "sounding": 71,
+      "vel": 0.951487,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 28.997881,
+      "beats": 0.45,
+      "written": 57,
+      "sounding": 57,
+      "vel": 0.994702,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 29,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "koto",
+      "beat": 29.494734,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 0.988879,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 29.995972,
+      "beats": 0.45,
+      "written": 53,
+      "sounding": 53,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 30,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "cello",
+      "beat": 30,
+      "beats": 6,
+      "written": 65,
+      "sounding": 65,
+      "vel": 1,
+      "pan": -0.5,
+      "pattern": "cello-t"
+    },
+    {
+      "track": "cello",
+      "beat": 30,
+      "beats": 6,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": -0.166667,
+      "pattern": "cello-t"
+    },
+    {
+      "track": "cello",
+      "beat": 30,
+      "beats": 6,
+      "written": 72,
+      "sounding": 72,
+      "vel": 1,
+      "pan": 0.166667,
+      "pattern": "cello-t"
+    },
+    {
+      "track": "cello",
+      "beat": 30,
+      "beats": 6,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0.5,
+      "pattern": "cello-t"
+    },
+    {
+      "track": "koto",
+      "beat": 30.499101,
+      "beats": 0.45,
+      "written": 57,
+      "sounding": 57,
+      "vel": 0.981209,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 30.999932,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 31.494754,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 0.97989,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 31.999225,
+      "beats": 0.45,
+      "written": 53,
+      "sounding": 53,
+      "vel": 0.95689,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 32,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "koto",
+      "beat": 32.500373,
+      "beats": 0.45,
+      "written": 57,
+      "sounding": 57,
+      "vel": 0.991858,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 32.996681,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 33,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "koto",
+      "beat": 33.495805,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 34.003503,
+      "beats": 0.45,
+      "written": 53,
+      "sounding": 53,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 34.497797,
+      "beats": 0.45,
+      "written": 57,
+      "sounding": 57,
+      "vel": 0.989112,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 35,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "koto",
+      "beat": 35.002498,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 0.949163,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 35.50496,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 36,
+      "beats": 0.2375,
+      "written": 36,
+      "sounding": 36,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "cello",
+      "beat": 36,
+      "beats": 6,
+      "written": 67,
+      "sounding": 67,
+      "vel": 1,
+      "pan": -0.5,
+      "pattern": "cello-t"
+    },
+    {
+      "track": "cello",
+      "beat": 36,
+      "beats": 6,
+      "written": 71,
+      "sounding": 71,
+      "vel": 1,
+      "pan": -0.166667,
+      "pattern": "cello-t"
+    },
+    {
+      "track": "cello",
+      "beat": 36,
+      "beats": 6,
+      "written": 72,
+      "sounding": 72,
+      "vel": 1,
+      "pan": 0.166667,
+      "pattern": "cello-t"
+    },
+    {
+      "track": "cello",
+      "beat": 36,
+      "beats": 6,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0.5,
+      "pattern": "cello-t"
+    },
+    {
+      "track": "koto",
+      "beat": 36.003097,
+      "beats": 0.45,
+      "written": 55,
+      "sounding": 55,
+      "vel": 0.971528,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 36.498391,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 37.0025,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 37.496395,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 38,
+      "beats": 0.2375,
+      "written": 36,
+      "sounding": 36,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "koto",
+      "beat": 38.00018,
+      "beats": 0.45,
+      "written": 55,
+      "sounding": 55,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 38.500089,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 0.958241,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 39,
+      "beats": 0.2375,
+      "written": 36,
+      "sounding": 36,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "koto",
+      "beat": 39.002999,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 0.987146,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 39.50475,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 39.997975,
+      "beats": 0.45,
+      "written": 55,
+      "sounding": 55,
+      "vel": 0.975433,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 40.505058,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 40.994841,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 41,
+      "beats": 0.2375,
+      "written": 36,
+      "sounding": 36,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "koto",
+      "beat": 41.502825,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 0.993655,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 41.999602,
+      "beats": 0.45,
+      "written": 55,
+      "sounding": 55,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 42,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "cello",
+      "beat": 42,
+      "beats": 6,
+      "written": 67,
+      "sounding": 67,
+      "vel": 1,
+      "pan": -0.5,
+      "pattern": "cello-t"
+    },
+    {
+      "track": "cello",
+      "beat": 42,
+      "beats": 6,
+      "written": 71,
+      "sounding": 71,
+      "vel": 1,
+      "pan": -0.166667,
+      "pattern": "cello-t"
+    },
+    {
+      "track": "cello",
+      "beat": 42,
+      "beats": 6,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0.166667,
+      "pattern": "cello-t"
+    },
+    {
+      "track": "cello",
+      "beat": 42,
+      "beats": 6,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0.5,
+      "pattern": "cello-t"
+    },
+    {
+      "track": "koto",
+      "beat": 42.501409,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 43.003642,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 43.50373,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 44,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "koto",
+      "beat": 44.001815,
+      "beats": 0.45,
+      "written": 55,
+      "sounding": 55,
+      "vel": 0.986334,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 44.504936,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 0.991302,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 44.994774,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 45,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "koto",
+      "beat": 45.498409,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 0.998519,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 45.99518,
+      "beats": 0.45,
+      "written": 55,
+      "sounding": 55,
+      "vel": 0.956638,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 46.496351,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 46.9967,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 47,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "koto",
+      "beat": 47.50478,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 0.954198,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 47.997781,
+      "beats": 0.45,
+      "written": 50,
+      "sounding": 50,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "bass",
+      "beat": 48,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-w"
+    },
+    {
+      "track": "cello",
+      "beat": 48,
+      "beats": 6,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": -0.5,
+      "pattern": "cello-w"
+    },
+    {
+      "track": "cello",
+      "beat": 48,
+      "beats": 6,
+      "written": 65,
+      "sounding": 65,
+      "vel": 1,
+      "pan": -0.25,
+      "pattern": "cello-w"
+    },
+    {
+      "track": "cello",
+      "beat": 48,
+      "beats": 6,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "cello-w"
+    },
+    {
+      "track": "cello",
+      "beat": 48,
+      "beats": 6,
+      "written": 72,
+      "sounding": 72,
+      "vel": 1,
+      "pan": 0.25,
+      "pattern": "cello-w"
+    },
+    {
+      "track": "cello",
+      "beat": 48,
+      "beats": 6,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0.5,
+      "pattern": "cello-w"
+    },
+    {
+      "track": "bell",
+      "beat": 48,
+      "beats": 3,
+      "written": 77,
+      "sounding": 89,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bell-w"
+    },
+    {
+      "track": "koto",
+      "beat": 48.494824,
+      "beats": 0.45,
+      "written": 53,
+      "sounding": 53,
+      "vel": 0.949794,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "koto",
+      "beat": 48.994805,
+      "beats": 0.45,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "koto",
+      "beat": 49.498628,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 0.980295,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "koto",
+      "beat": 49.995955,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 0.948785,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "bass",
+      "beat": 50,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-w"
+    },
+    {
+      "track": "koto",
+      "beat": 50.496611,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 0.981066,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "koto",
+      "beat": 50.999509,
+      "beats": 0.45,
+      "written": 57,
+      "sounding": 57,
+      "vel": 0.968848,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "bass",
+      "beat": 51,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-w"
+    },
+    {
+      "track": "bell",
+      "beat": 51,
+      "beats": 3,
+      "written": 76,
+      "sounding": 88,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bell-w"
+    },
+    {
+      "track": "koto",
+      "beat": 51.499147,
+      "beats": 0.45,
+      "written": 53,
+      "sounding": 53,
+      "vel": 0.98117,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "koto",
+      "beat": 52.001012,
+      "beats": 0.45,
+      "written": 50,
+      "sounding": 50,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "koto",
+      "beat": 52.495723,
+      "beats": 0.45,
+      "written": 53,
+      "sounding": 53,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "bass",
+      "beat": 53,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-w"
+    },
+    {
+      "track": "koto",
+      "beat": 53.004116,
+      "beats": 0.45,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "koto",
+      "beat": 53.500056,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "koto",
+      "beat": 53.995414,
+      "beats": 0.45,
+      "written": 55,
+      "sounding": 55,
+      "vel": 0.940331,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "bass",
+      "beat": 54,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-w"
+    },
+    {
+      "track": "cello",
+      "beat": 54,
+      "beats": 6,
+      "written": 67,
+      "sounding": 67,
+      "vel": 1,
+      "pan": -0.5,
+      "pattern": "cello-w"
+    },
+    {
+      "track": "cello",
+      "beat": 54,
+      "beats": 6,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": -0.166667,
+      "pattern": "cello-w"
+    },
+    {
+      "track": "cello",
+      "beat": 54,
+      "beats": 6,
+      "written": 72,
+      "sounding": 72,
+      "vel": 1,
+      "pan": 0.166667,
+      "pattern": "cello-w"
+    },
+    {
+      "track": "cello",
+      "beat": 54,
+      "beats": 6,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0.5,
+      "pattern": "cello-w"
+    },
+    {
+      "track": "bell",
+      "beat": 54,
+      "beats": 3,
+      "written": 72,
+      "sounding": 84,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bell-w"
+    },
+    {
+      "track": "koto",
+      "beat": 54.503621,
+      "beats": 0.45,
+      "written": 57,
+      "sounding": 57,
+      "vel": 0.962454,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "koto",
+      "beat": 54.999668,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "koto",
+      "beat": 55.498678,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "koto",
+      "beat": 55.995576,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 0.973746,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "bass",
+      "beat": 56,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-w"
+    },
+    {
+      "track": "koto",
+      "beat": 56.50058,
+      "beats": 0.45,
+      "written": 57,
+      "sounding": 57,
+      "vel": 0.994305,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "bass",
+      "beat": 57,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-w"
+    },
+    {
+      "track": "koto",
+      "beat": 57.00031,
+      "beats": 0.45,
+      "written": 55,
+      "sounding": 55,
+      "vel": 0.984871,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "koto",
+      "beat": 57.496776,
+      "beats": 0.45,
+      "written": 57,
+      "sounding": 57,
+      "vel": 0.949433,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "koto",
+      "beat": 57.998281,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "koto",
+      "beat": 58.499855,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "koto",
+      "beat": 58.996369,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "bass",
+      "beat": 59,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-w"
+    },
+    {
+      "track": "koto",
+      "beat": 59.495096,
+      "beats": 0.45,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "koto",
+      "beat": 59.995054,
+      "beats": 0.45,
+      "written": 53,
+      "sounding": 53,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "bass",
+      "beat": 60,
+      "beats": 0.2375,
+      "written": 46,
+      "sounding": 46,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-w"
+    },
+    {
+      "track": "cello",
+      "beat": 60,
+      "beats": 6,
+      "written": 65,
+      "sounding": 65,
+      "vel": 1,
+      "pan": -0.5,
+      "pattern": "cello-w"
+    },
+    {
+      "track": "cello",
+      "beat": 60,
+      "beats": 6,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": -0.166667,
+      "pattern": "cello-w"
+    },
+    {
+      "track": "cello",
+      "beat": 60,
+      "beats": 6,
+      "written": 70,
+      "sounding": 70,
+      "vel": 1,
+      "pan": 0.166667,
+      "pattern": "cello-w"
+    },
+    {
+      "track": "cello",
+      "beat": 60,
+      "beats": 6,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0.5,
+      "pattern": "cello-w"
+    },
+    {
+      "track": "bell",
+      "beat": 60,
+      "beats": 2,
+      "written": 74,
+      "sounding": 86,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bell-w"
+    },
+    {
+      "track": "koto",
+      "beat": 60.500291,
+      "beats": 0.45,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "koto",
+      "beat": 61.001598,
+      "beats": 0.45,
+      "written": 58,
+      "sounding": 58,
+      "vel": 0.950212,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "koto",
+      "beat": 61.499366,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 0.961955,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "bass",
+      "beat": 62,
+      "beats": 0.2375,
+      "written": 46,
+      "sounding": 46,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-w"
+    },
+    {
+      "track": "bell",
+      "beat": 62,
+      "beats": 1,
+      "written": 77,
+      "sounding": 89,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bell-w"
+    },
+    {
+      "track": "koto",
+      "beat": 62.000101,
+      "beats": 0.45,
+      "written": 58,
+      "sounding": 58,
+      "vel": 0.973895,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "koto",
+      "beat": 62.502668,
+      "beats": 0.45,
+      "written": 57,
+      "sounding": 57,
+      "vel": 0.984008,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "koto",
+      "beat": 62.998319,
+      "beats": 0.45,
+      "written": 53,
+      "sounding": 53,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "bass",
+      "beat": 63,
+      "beats": 0.2375,
+      "written": 46,
+      "sounding": 46,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-w"
+    },
+    {
+      "track": "bell",
+      "beat": 63,
+      "beats": 3,
+      "written": 76,
+      "sounding": 88,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bell-w"
+    },
+    {
+      "track": "koto",
+      "beat": 63.502049,
+      "beats": 0.45,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "koto",
+      "beat": 63.999506,
+      "beats": 0.45,
+      "written": 58,
+      "sounding": 58,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "koto",
+      "beat": 64.495763,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 0.985353,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "koto",
+      "beat": 64.99545,
+      "beats": 0.45,
+      "written": 58,
+      "sounding": 58,
+      "vel": 0.976556,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "bass",
+      "beat": 65,
+      "beats": 0.2375,
+      "written": 46,
+      "sounding": 46,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-w"
+    },
+    {
+      "track": "koto",
+      "beat": 65.499477,
+      "beats": 0.45,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "koto",
+      "beat": 65.998295,
+      "beats": 0.45,
+      "written": 52,
+      "sounding": 52,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "bass",
+      "beat": 66,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-w"
+    },
+    {
+      "track": "cello",
+      "beat": 66,
+      "beats": 3,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": -0.5,
+      "pattern": "cello-w"
+    },
+    {
+      "track": "cello",
+      "beat": 66,
+      "beats": 3,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": -0.166667,
+      "pattern": "cello-w"
+    },
+    {
+      "track": "cello",
+      "beat": 66,
+      "beats": 3,
+      "written": 71,
+      "sounding": 71,
+      "vel": 1,
+      "pan": 0.166667,
+      "pattern": "cello-w"
+    },
+    {
+      "track": "cello",
+      "beat": 66,
+      "beats": 3,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0.5,
+      "pattern": "cello-w"
+    },
+    {
+      "track": "bell",
+      "beat": 66,
+      "beats": 3,
+      "written": 71,
+      "sounding": 83,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bell-w"
+    },
+    {
+      "track": "koto",
+      "beat": 66.49555,
+      "beats": 0.45,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "koto",
+      "beat": 66.998421,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 0.986175,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "koto",
+      "beat": 67.500338,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 0.981976,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "koto",
+      "beat": 67.999846,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "bass",
+      "beat": 68,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-w"
+    },
+    {
+      "track": "koto",
+      "beat": 68.498439,
+      "beats": 0.45,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "bass",
+      "beat": 69,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-w"
+    },
+    {
+      "track": "cello",
+      "beat": 69,
+      "beats": 3,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": -0.5,
+      "pattern": "cello-w"
+    },
+    {
+      "track": "cello",
+      "beat": 69,
+      "beats": 3,
+      "written": 68,
+      "sounding": 68,
+      "vel": 1,
+      "pan": -0.166667,
+      "pattern": "cello-w"
+    },
+    {
+      "track": "cello",
+      "beat": 69,
+      "beats": 3,
+      "written": 71,
+      "sounding": 71,
+      "vel": 1,
+      "pan": 0.166667,
+      "pattern": "cello-w"
+    },
+    {
+      "track": "cello",
+      "beat": 69,
+      "beats": 3,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0.5,
+      "pattern": "cello-w"
+    },
+    {
+      "track": "bell",
+      "beat": 69,
+      "beats": 3,
+      "written": 68,
+      "sounding": 80,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bell-w"
+    },
+    {
+      "track": "koto",
+      "beat": 69.001773,
+      "beats": 0.45,
+      "written": 52,
+      "sounding": 52,
+      "vel": 0.981228,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "koto",
+      "beat": 69.504231,
+      "beats": 0.45,
+      "written": 56,
+      "sounding": 56,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "koto",
+      "beat": 69.998973,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "koto",
+      "beat": 70.501016,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "koto",
+      "beat": 70.996451,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 0.98594,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "bass",
+      "beat": 71,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-w"
+    },
+    {
+      "track": "koto",
+      "beat": 71.50285,
+      "beats": 0.45,
+      "written": 56,
+      "sounding": 56,
+      "vel": 0.961294,
+      "pan": 0,
+      "pattern": "koto-w"
+    },
+    {
+      "track": "bass",
+      "beat": 72,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "bell",
+      "beat": 72,
+      "beats": 3,
+      "written": 76,
+      "sounding": 88,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bell-t"
+    },
+    {
+      "track": "koto",
+      "beat": 72.00404,
+      "beats": 0.45,
+      "written": 57,
+      "sounding": 57,
+      "vel": 0.946992,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 72.503093,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 73.002143,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 0.986459,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 73.498462,
+      "beats": 0.45,
+      "written": 67,
+      "sounding": 67,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 74,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "koto",
+      "beat": 74.004824,
+      "beats": 0.45,
+      "written": 71,
+      "sounding": 71,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 74.501348,
+      "beats": 0.45,
+      "written": 57,
+      "sounding": 57,
+      "vel": 0.96323,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 74.994913,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 75,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "koto",
+      "beat": 75.496539,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 0.961576,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 76.004667,
+      "beats": 0.45,
+      "written": 67,
+      "sounding": 67,
+      "vel": 0.982115,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 76.504751,
+      "beats": 0.45,
+      "written": 71,
+      "sounding": 71,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 76.996177,
+      "beats": 0.45,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 77,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "koto",
+      "beat": 77.503716,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 78,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "bell",
+      "beat": 78,
+      "beats": 3,
+      "written": 72,
+      "sounding": 84,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bell-t"
+    },
+    {
+      "track": "koto",
+      "beat": 78.000249,
+      "beats": 0.45,
+      "written": 53,
+      "sounding": 53,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 78.502916,
+      "beats": 0.45,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 79.000065,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 0.963151,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 79.5037,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 80,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "koto",
+      "beat": 80.000256,
+      "beats": 0.45,
+      "written": 53,
+      "sounding": 53,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 80.495077,
+      "beats": 0.45,
+      "written": 57,
+      "sounding": 57,
+      "vel": 0.984824,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 80.999487,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 81,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "koto",
+      "beat": 81.49945,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 0.992319,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 81.99983,
+      "beats": 0.45,
+      "written": 53,
+      "sounding": 53,
+      "vel": 0.981306,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 82.501739,
+      "beats": 0.45,
+      "written": 57,
+      "sounding": 57,
+      "vel": 0.983493,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 83,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "koto",
+      "beat": 83.003546,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 83.500052,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 0.996992,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 83.999179,
+      "beats": 0.45,
+      "written": 55,
+      "sounding": 55,
+      "vel": 0.945658,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 84,
+      "beats": 0.2375,
+      "written": 36,
+      "sounding": 36,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "bell",
+      "beat": 84,
+      "beats": 3,
+      "written": 79,
+      "sounding": 91,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bell-t"
+    },
+    {
+      "track": "koto",
+      "beat": 84.500016,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 0.955988,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 85.003573,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 85.497118,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 86,
+      "beats": 0.2375,
+      "written": 36,
+      "sounding": 36,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "koto",
+      "beat": 86.005161,
+      "beats": 0.45,
+      "written": 55,
+      "sounding": 55,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 86.496269,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 87,
+      "beats": 0.2375,
+      "written": 36,
+      "sounding": 36,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "bell",
+      "beat": 87,
+      "beats": 3,
+      "written": 76,
+      "sounding": 88,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bell-t"
+    },
+    {
+      "track": "koto",
+      "beat": 87.002335,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 87.49587,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 0.957115,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 87.99604,
+      "beats": 0.45,
+      "written": 55,
+      "sounding": 55,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 88.499184,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 89,
+      "beats": 0.2375,
+      "written": 36,
+      "sounding": 36,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "koto",
+      "beat": 89.003536,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 0.948287,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 89.498036,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 0.986858,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 89.996427,
+      "beats": 0.45,
+      "written": 55,
+      "sounding": 55,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 90,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "bell",
+      "beat": 90,
+      "beats": 6,
+      "written": 74,
+      "sounding": 86,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bell-t"
+    },
+    {
+      "track": "koto",
+      "beat": 90.499823,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 0.962539,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 91.000545,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 0.97246,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 91.496183,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 0.958749,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 91.996508,
+      "beats": 0.45,
+      "written": 55,
+      "sounding": 55,
+      "vel": 0.983882,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 92,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "koto",
+      "beat": 92.501252,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 0.986143,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 93,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "koto",
+      "beat": 93.000898,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 0.941125,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 93.498784,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 93.997111,
+      "beats": 0.45,
+      "written": 55,
+      "sounding": 55,
+      "vel": 0.952125,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 94.504426,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 0.977987,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "bass",
+      "beat": 95,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-t"
+    },
+    {
+      "track": "koto",
+      "beat": 95.004673,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 0.955236,
+      "pan": 0,
+      "pattern": "koto-t"
+    },
+    {
+      "track": "koto",
+      "beat": 95.502637,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 0.962114,
+      "pan": 0,
+      "pattern": "koto-t"
+    }
+  ]
+}

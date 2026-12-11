@@ -1,0 +1,320 @@
+{
+  "schema": "beeps/song@1",
+  "name": "tide-of-wishes",
+  "title": "Tide of Wishes",
+  "description": "Lantern Choir, track 3: a rocking waltz in A minor; wishes drift out on the tide.",
+  "tags": [],
+  "bpm": 88,
+  "meter": 3,
+  "swing": 0,
+  "loop": true,
+  "seed": 23,
+  "instruments": {},
+  "progressions": {
+    "t": [
+      [
+        "Am9",
+        6
+      ],
+      [
+        "Fmaj7",
+        6
+      ],
+      [
+        "Cmaj7",
+        6
+      ],
+      [
+        "G6",
+        6
+      ]
+    ],
+    "w": [
+      [
+        "Dm9",
+        6
+      ],
+      [
+        "Am7",
+        6
+      ],
+      [
+        "Bbmaj7",
+        6
+      ],
+      [
+        "E7sus4",
+        3
+      ],
+      [
+        "E7",
+        3
+      ]
+    ]
+  },
+  "tracks": {
+    "koto": {
+      "instrument": "soft-pluck",
+      "gainDb": -11,
+      "pan": -0.15,
+      "sends": {
+        "reverb": -9
+      },
+      "keytrack": 0,
+      "humanize": 0.3,
+      "spread": 0
+    },
+    "cello": {
+      "instrument": "string-pad",
+      "gainDb": -9,
+      "pan": 0,
+      "sends": {
+        "reverb": -6
+      },
+      "keytrack": 0,
+      "humanize": 0,
+      "spread": 0.5
+    },
+    "bass": {
+      "instrument": "upright-bass",
+      "gainDb": -12,
+      "pan": 0,
+      "sends": {},
+      "keytrack": 0,
+      "humanize": 0,
+      "spread": 0
+    },
+    "bell": {
+      "instrument": "bell",
+      "gainDb": -15,
+      "pan": 0.25,
+      "sends": {
+        "reverb": -4,
+        "delay": -10
+      },
+      "keytrack": 0,
+      "transpose": 12,
+      "humanize": 0,
+      "spread": 0
+    }
+  },
+  "patterns": {
+    "koto-t": {
+      "bars": 8,
+      "transpose": 0,
+      "vel": 1,
+      "arp": {
+        "progression": "t",
+        "rate": 2,
+        "shape": "up",
+        "slash": false,
+        "octaves": 1,
+        "octave": 3
+      },
+      "stepsPerBeat": 4
+    },
+    "koto-w": {
+      "bars": 8,
+      "transpose": 0,
+      "vel": 1,
+      "arp": {
+        "progression": "w",
+        "rate": 2,
+        "shape": "updown",
+        "slash": false,
+        "octaves": 1,
+        "octave": 3
+      },
+      "stepsPerBeat": 4
+    },
+    "cello-t": {
+      "bars": 8,
+      "transpose": 0,
+      "vel": 1,
+      "chords": {
+        "progression": "t",
+        "octave": 4,
+        "voicing": "lead",
+        "slash": true,
+        "strum": 0
+      },
+      "stepsPerBeat": 4
+    },
+    "cello-w": {
+      "bars": 8,
+      "transpose": 0,
+      "vel": 1,
+      "chords": {
+        "progression": "w",
+        "octave": 4,
+        "voicing": "lead",
+        "slash": true,
+        "strum": 0
+      },
+      "stepsPerBeat": 4
+    },
+    "bass-t": {
+      "bars": 8,
+      "transpose": 0,
+      "vel": 1,
+      "bass": {
+        "progression": "t",
+        "octave": 2,
+        "rhythm": "x.......x...",
+        "tones": [
+          0
+        ]
+      },
+      "stepsPerBeat": 4
+    },
+    "bass-w": {
+      "bars": 8,
+      "transpose": 0,
+      "vel": 1,
+      "bass": {
+        "progression": "w",
+        "octave": 2,
+        "rhythm": "x.......x...",
+        "tones": [
+          0
+        ]
+      },
+      "stepsPerBeat": 4
+    },
+    "bell-t": {
+      "bars": 8,
+      "transpose": 0,
+      "vel": 1,
+      "notes": [
+        [
+          0,
+          "E5",
+          3
+        ],
+        [
+          6,
+          "C5",
+          3
+        ],
+        [
+          12,
+          "G5",
+          3
+        ],
+        [
+          15,
+          "E5",
+          3
+        ],
+        [
+          18,
+          "D5",
+          6
+        ]
+      ],
+      "stepsPerBeat": 4
+    },
+    "bell-w": {
+      "bars": 8,
+      "transpose": 0,
+      "vel": 1,
+      "notes": [
+        [
+          0,
+          "F5",
+          3
+        ],
+        [
+          3,
+          "E5",
+          3
+        ],
+        [
+          6,
+          "C5",
+          3
+        ],
+        [
+          12,
+          "D5",
+          2
+        ],
+        [
+          14,
+          "F5",
+          1
+        ],
+        [
+          15,
+          "E5",
+          3
+        ],
+        [
+          18,
+          "B4",
+          3
+        ],
+        [
+          21,
+          "G#4",
+          3
+        ]
+      ],
+      "stepsPerBeat": 4
+    }
+  },
+  "sections": {
+    "drift": {
+      "bars": 8,
+      "play": {
+        "koto": "koto-t",
+        "bass": "bass-t"
+      },
+      "ramp": false,
+      "mixScope": "song"
+    },
+    "swell": {
+      "bars": 8,
+      "play": {
+        "koto": "koto-t",
+        "bass": "bass-t",
+        "cello": "cello-t"
+      },
+      "mix": {
+        "cello": {
+          "gainDb": -9
+        }
+      },
+      "ramp": true,
+      "mixScope": "song"
+    },
+    "wish": {
+      "bars": 8,
+      "play": {
+        "koto": "koto-w",
+        "bass": "bass-w",
+        "cello": "cello-w",
+        "bell": "bell-w"
+      },
+      "ramp": false,
+      "mixScope": "song"
+    },
+    "return": {
+      "bars": 8,
+      "play": {
+        "koto": "koto-t",
+        "bass": "bass-t",
+        "bell": "bell-t"
+      },
+      "ramp": false,
+      "mixScope": "song"
+    }
+  },
+  "form": [
+    "drift",
+    "swell",
+    "wish",
+    "return"
+  ],
+  "master": {}
+}

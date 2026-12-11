@@ -1,0 +1,15 @@
+{
+  "schema": "felucca/arrangement@1",
+  "name": "Paper Festival",
+  "score": "./paper-festival.score.json",
+  "fx": { "delaySync": "1/8", "delayFeedback": 25, "reverbSize": 55, "reverbDamp": 45 },
+  "parts": {
+    "drums": {
+      "tracks": [{ "track": "kick", "note": "kick" }, { "track": "rim", "note": "rim" }, { "track": "shaker", "note": "chh" }],
+      "engine": "DRUM", "preset": "ANALOG 808", "gainDb": -5
+    },
+    "bass": { "tracks": ["bass"], "engine": "FM6", "preset": "DX BASS", "gainDb": -6 },
+    "keys": { "tracks": ["keys"], "engine": "FM6", "preset": "E.PIANO", "gainDb": -11, "sends": { "chorus": 20, "reverb": 20 } },
+    "lead": { "tracks": ["lead"], "engine": "LOFI", "preset": "WAVE LEAD", "gainDb": -11, "pan": 0.05, "sends": { "delay": 20, "reverb": 20 } }
+  }
+}

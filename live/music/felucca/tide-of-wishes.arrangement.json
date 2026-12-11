@@ -1,0 +1,57 @@
+{
+  "schema": "felucca/arrangement@1",
+  "name": "Tide of Wishes",
+  "score": "./tide-of-wishes.score.json",
+  "fx": {
+    "delaySync": "1/4",
+    "delayFeedback": 35,
+    "reverbSize": 82,
+    "reverbDamp": 35
+  },
+  "parts": {
+    "koto": {
+      "tracks": [
+        "koto"
+      ],
+      "engine": "PHYS",
+      "preset": "KOTO",
+      "gainDb": -10,
+      "pan": -0.15,
+      "sends": {
+        "reverb": 25
+      }
+    },
+    "cello": {
+      "tracks": [
+        "cello"
+      ],
+      "engine": "PHYS",
+      "preset": "CELLO BOW",
+      "gainDb": -12,
+      "sends": {
+        "reverb": 35
+      }
+    },
+    "bass": {
+      "tracks": [
+        "bass"
+      ],
+      "engine": "ANALOG",
+      "preset": "SUB BASS",
+      "gainDb": -9
+    },
+    "bell": {
+      "tracks": [
+        "bell"
+      ],
+      "engine": "PHYS",
+      "preset": "TEMPLE BELL",
+      "gainDb": -14,
+      "pan": 0.25,
+      "sends": {
+        "delay": 20,
+        "reverb": 45
+      }
+    }
+  }
+}

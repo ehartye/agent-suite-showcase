@@ -1,0 +1,202 @@
+{
+  "schema": "beeps/song@1",
+  "name": "harbor-vespers",
+  "title": "Harbor Vespers",
+  "description": "Lantern Choir, track 1: a calm evening hymn in D dorian. No melody: the visitor sings it on the lanterns.",
+  "tags": [],
+  "bpm": 72,
+  "meter": 4,
+  "swing": 0,
+  "loop": true,
+  "seed": 7,
+  "instruments": {},
+  "progressions": {
+    "v": [
+      [
+        "Dm9",
+        8
+      ],
+      [
+        "G9",
+        8
+      ],
+      [
+        "Fmaj7",
+        8
+      ],
+      [
+        "Cadd9",
+        8
+      ]
+    ]
+  },
+  "tracks": {
+    "pad": {
+      "instrument": "warm-pad",
+      "gainDb": -8,
+      "pan": 0,
+      "cutoff": 1800,
+      "sends": {
+        "reverb": -6
+      },
+      "keytrack": 0,
+      "humanize": 0,
+      "spread": 0.6
+    },
+    "bass": {
+      "instrument": "sub-bass",
+      "gainDb": -12,
+      "pan": 0,
+      "sends": {},
+      "keytrack": 0,
+      "humanize": 0,
+      "spread": 0
+    },
+    "bells": {
+      "instrument": "glass-bell",
+      "gainDb": -16,
+      "pan": 0.2,
+      "sends": {
+        "reverb": -6,
+        "delay": -10
+      },
+      "keytrack": 0,
+      "humanize": 0.3,
+      "spread": 0
+    },
+    "pulse": {
+      "instrument": "mallet",
+      "gainDb": -15,
+      "pan": -0.2,
+      "sends": {},
+      "keytrack": 0,
+      "humanize": 0.4,
+      "spread": 0
+    }
+  },
+  "patterns": {
+    "pad-v": {
+      "bars": 8,
+      "transpose": 0,
+      "vel": 1,
+      "chords": {
+        "progression": "v",
+        "octave": 4,
+        "voicing": "lead",
+        "slash": true,
+        "strum": 0
+      },
+      "stepsPerBeat": 4
+    },
+    "bass-v": {
+      "bars": 8,
+      "transpose": 0,
+      "vel": 1,
+      "bass": {
+        "progression": "v",
+        "octave": 2,
+        "rhythm": "x.......x.......",
+        "tones": [
+          0
+        ]
+      },
+      "stepsPerBeat": 4
+    },
+    "bells-v": {
+      "bars": 8,
+      "transpose": 0,
+      "vel": 1,
+      "arp": {
+        "progression": "v",
+        "rate": 2,
+        "shape": "updown",
+        "slash": false,
+        "octaves": 1,
+        "octave": 5,
+        "rhythm": "x..x..x."
+      },
+      "stepsPerBeat": 4
+    },
+    "pulse-v": {
+      "bars": 8,
+      "transpose": 0,
+      "vel": 1,
+      "arp": {
+        "progression": "v",
+        "rate": 2,
+        "shape": "up",
+        "slash": false,
+        "octaves": 1,
+        "octave": 3,
+        "rhythm": ".x.x.x.x"
+      },
+      "stepsPerBeat": 4
+    }
+  },
+  "sections": {
+    "still": {
+      "bars": 8,
+      "play": {
+        "pad": "pad-v",
+        "pulse": "pulse-v"
+      },
+      "mix": {
+        "pad": {
+          "gainDb": -10,
+          "cutoff": 1200
+        }
+      },
+      "ramp": false,
+      "mixScope": "song"
+    },
+    "gather": {
+      "bars": 8,
+      "play": {
+        "pad": "pad-v",
+        "pulse": "pulse-v",
+        "bass": "bass-v"
+      },
+      "mix": {
+        "pad": {
+          "gainDb": -8,
+          "cutoff": 3200
+        }
+      },
+      "ramp": true,
+      "mixScope": "song"
+    },
+    "choir": {
+      "bars": 8,
+      "play": {
+        "pad": "pad-v",
+        "pulse": "pulse-v",
+        "bass": "bass-v",
+        "bells": "bells-v"
+      },
+      "ramp": false,
+      "mixScope": "song"
+    },
+    "ebb": {
+      "bars": 8,
+      "play": {
+        "pad": "pad-v",
+        "bells": "bells-v"
+      },
+      "mix": {
+        "pad": {
+          "gainDb": -10,
+          "cutoff": 1200
+        }
+      },
+      "ramp": true,
+      "mixScope": "song"
+    }
+  },
+  "form": [
+    "still",
+    "gather",
+    "choir",
+    "ebb"
+  ],
+  "master": {}
+}
