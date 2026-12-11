@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "config": "../../../art/weather-props/sprite-project.json",
+  "files": [
+    "wprops.png",
+    "wprops.atlas.json",
+    "wprops.project.json",
+    "contact.png",
+    "preview.html",
+    "verification.json",
+    "operations.json",
+    "wprops.normal.png",
+    "wprops.normal.atlas.json",
+    "sprite-manifest.json"
+  ]
+}

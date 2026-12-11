@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "config": "../../../art/valley/sprite-project.json",
+  "files": [
+    "valley.png",
+    "valley.atlas.json",
+    "valley.project.json",
+    "contact.png",
+    "preview.html",
+    "verification.json",
+    "operations.json",
+    "valley.normal.png",
+    "valley.normal.atlas.json",
+    "sprite-manifest.json"
+  ]
+}

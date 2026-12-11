@@ -121,7 +121,7 @@ for (const slug of slugs) {
     const lvl2 = await probe(() => window.__vignette.level());
     const sim = cosine(before, after);
     // Releases and reverb may still ring under the faded bus, but a hung note would hold the level up.
-    check('track switch: old song released, new one sounds different', trackAfter !== trackBefore && quietest < bandBefore * 0.3 && lvl2.rms > 0.003 && sim < 0.995, {
+    check('track switch: old song released, new one sounds different', trackAfter !== trackBefore && quietest < bandBefore * 0.5 && lvl2.rms > 0.003 && sim < 0.995, {
       track: [trackBefore, trackAfter], bandPeakBefore: +bandBefore.toFixed(4), quietestBandPeak: +quietest.toFixed(4), rmsAfter: +lvl2.rms.toFixed(4), similarity: +sim.toFixed(4),
     });
 
@@ -148,6 +148,11 @@ for (const slug of slugs) {
       await sleep(50);
     }
     check('master stays under full scale', peak < 0.99, { peak: +peak.toFixed(3) });
+    // Stop the band outright: every note it started must release (a hung note would hold the level up).
+    await probe(() => window.__vignette.piece.band.stop());
+    await sleep(3000);
+    const tail = await probe(() => window.__vignette.bandLevel());
+    check('stopping the band releases every note', tail.peak < 0.005, { peak3sAfterStop: +tail.peak.toFixed(5) });
     const post = await probe(() => window.__vignette.errors);
     check('no errors while playing', post.length === 0 && consoleErrors.length === 0, { errors: post, console: consoleErrors });
   } catch (err) {
