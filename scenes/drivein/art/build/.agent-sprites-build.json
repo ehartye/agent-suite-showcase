@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "config": "../sprite-project.json",
+  "files": [
+    "drivein.png",
+    "drivein.atlas.json",
+    "drivein.project.json",
+    "contact.png",
+    "preview.html",
+    "verification.json",
+    "operations.json",
+    "sprite-manifest.json"
+  ]
+}

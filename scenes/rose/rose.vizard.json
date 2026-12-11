@@ -1,0 +1,114 @@
+{
+  "schema": "vizard/project@1",
+  "title": "The Rose Window",
+  "audio": {
+    "wav": "../../audio/cathedral-tonewheel.wav",
+    "feluccaMeta": "../../audio/cathedral-tonewheel.wav.json",
+    "beatsPerBar": 4
+  },
+  "canvas": {
+    "width": 720,
+    "height": 720,
+    "fps": 30,
+    "seed": 96
+  },
+  "patch": {
+    "preset": "Critter Orbits",
+    "palette": "Afterglow",
+    "params": {
+      "radius": 235,
+      "size": 210,
+      "zoom": 190,
+      "trails": 210,
+      "shapes": 180
+    },
+    "flags": {
+      "symmetry": "4-way",
+      "trails": true
+    }
+  },
+  "stage": {
+    "background": "#0d0b14",
+    "viz": {
+      "x": 160,
+      "y": 50,
+      "width": 400,
+      "height": 400,
+      "pixelSize": 2,
+      "blend": "screen"
+    }
+  },
+  "sprites": [
+    {
+      "id": "glass",
+      "manifest": "art/build/sprite-manifest.json",
+      "tag": "glass",
+      "scale": 5,
+      "layer": "below"
+    },
+    {
+      "id": "room",
+      "manifest": "art/build/sprite-manifest.json",
+      "tag": "room",
+      "scale": 5
+    },
+    {
+      "id": "shafts",
+      "manifest": "art/build/sprite-manifest.json",
+      "tag": "shafts",
+      "scale": 5,
+      "blend": "lighter",
+      "reactions": [
+        {
+          "on": "beat",
+          "threshold": 150,
+          "tag": "shine",
+          "holdBeats": 1
+        }
+      ]
+    },
+    {
+      "id": "organist",
+      "manifest": "art/build/sprite-manifest.json",
+      "tag": "play",
+      "scale": 5,
+      "playback": "beat",
+      "reactions": [
+        {
+          "on": "rms",
+          "threshold": 64,
+          "tag": "swell",
+          "holdBeats": 2
+        }
+      ]
+    },
+    {
+      "id": "front",
+      "manifest": "art/build/sprite-manifest.json",
+      "tag": "front",
+      "scale": 5
+    },
+    {
+      "id": "pixies",
+      "manifest": "art/build/sprite-manifest.json",
+      "tag": "pixies",
+      "scale": 5,
+      "blend": "lighter"
+    }
+  ],
+  "timeline": [
+    {
+      "bar": 3,
+      "palette": "Sakura Pop",
+      "tweenBeats": 4
+    },
+    {
+      "bar": 5,
+      "palette": "Solar Flare"
+    },
+    {
+      "bar": 7,
+      "palette": "Afterglow"
+    }
+  ]
+}

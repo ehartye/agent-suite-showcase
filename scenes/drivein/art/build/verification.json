@@ -1,0 +1,45 @@
+{
+  "ok": true,
+  "frameCount": 48,
+  "dimensions": {
+    "width": 1792,
+    "height": 288
+  },
+  "tags": [
+    "beam",
+    "brake",
+    "cheer",
+    "convertible",
+    "lot",
+    "parked",
+    "pixies",
+    "watch"
+  ],
+  "errors": [],
+  "warnings": [
+    {
+      "code": "empty-frame",
+      "path": "frames[9]",
+      "message": "Frame 9 is fully transparent; confirm this is intentional."
+    },
+    {
+      "code": "empty-frame",
+      "path": "frames[23]",
+      "message": "Frame 23 is fully transparent; confirm this is intentional."
+    },
+    {
+      "code": "empty-frame",
+      "path": "frames[41]",
+      "message": "Frame 41 is fully transparent; confirm this is intentional."
+    }
+  ],
+  "artifacts": {
+    "atlas": "drivein.atlas.json",
+    "image": "drivein.png",
+    "contactSheet": "contact.png"
+  },
+  "contactSheet": {
+    "tiles": 24,
+    "frames": 48
+  }
+}

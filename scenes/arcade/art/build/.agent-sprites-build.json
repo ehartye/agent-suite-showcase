@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "config": "../sprite-project.json",
+  "files": [
+    "arcade.png",
+    "arcade.atlas.json",
+    "arcade.project.json",
+    "contact.png",
+    "preview.html",
+    "verification.json",
+    "operations.json",
+    "sprite-manifest.json"
+  ]
+}

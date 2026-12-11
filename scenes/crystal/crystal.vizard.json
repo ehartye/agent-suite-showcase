@@ -1,0 +1,108 @@
+{
+  "schema": "vizard/project@1",
+  "title": "The Crystal Ball",
+  "audio": {
+    "wav": "../../audio/midnight-acid.wav",
+    "feluccaMeta": "../../audio/midnight-acid.wav.json",
+    "beatsPerBar": 4
+  },
+  "canvas": {
+    "width": 960,
+    "height": 540,
+    "fps": 30,
+    "seed": 126
+  },
+  "patch": {
+    "preset": "DX7 Operator Wireframe"
+  },
+  "stage": {
+    "background": "#1a0a1e",
+    "viz": {
+      "x": 390,
+      "y": 200,
+      "width": 180,
+      "height": 180,
+      "pixelSize": 1
+    }
+  },
+  "sprites": [
+    {
+      "id": "tent",
+      "manifest": "art/build/sprite-manifest.json",
+      "tag": "tent",
+      "scale": 5
+    },
+    {
+      "id": "teller",
+      "manifest": "art/build/sprite-manifest.json",
+      "tag": "gaze",
+      "scale": 5,
+      "playback": "beat",
+      "reactions": [
+        {
+          "on": {
+            "band": 4
+          },
+          "threshold": 132,
+          "tag": "conjure",
+          "holdBeats": 1
+        }
+      ]
+    },
+    {
+      "id": "aura",
+      "manifest": "art/build/sprite-manifest.json",
+      "tag": "aura",
+      "scale": 5,
+      "blend": "lighter",
+      "reactions": [
+        {
+          "on": "beat",
+          "threshold": 180,
+          "tag": "flare",
+          "holdBeats": 0.5
+        }
+      ]
+    },
+    {
+      "id": "cards",
+      "manifest": "art/build/sprite-manifest.json",
+      "tag": "down",
+      "scale": 5,
+      "reactions": [
+        {
+          "on": "beat",
+          "threshold": 240,
+          "tag": "flip",
+          "holdBeats": 2
+        }
+      ]
+    },
+    {
+      "id": "pixies",
+      "manifest": "art/build/sprite-manifest.json",
+      "tag": "pixies",
+      "scale": 5,
+      "blend": "lighter",
+      "playback": "step"
+    }
+  ],
+  "timeline": [
+    {
+      "bar": 3,
+      "palette": "Cyber Magenta"
+    },
+    {
+      "bar": 5,
+      "palette": "Bioluminescent",
+      "stingers": [
+        "Hue"
+      ],
+      "stingerDurationBeats": 1
+    },
+    {
+      "bar": 7,
+      "palette": "DX7 Teal/Olive"
+    }
+  ]
+}

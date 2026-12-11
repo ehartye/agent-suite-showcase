@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "frameCount": 48,
+  "dimensions": {
+    "width": 864,
+    "height": 576
+  },
+  "tags": [
+    "discover",
+    "dome",
+    "observe",
+    "pixies",
+    "shine",
+    "sky",
+    "starlight"
+  ],
+  "errors": [],
+  "warnings": [
+    {
+      "code": "empty-frame",
+      "path": "frames[23]",
+      "message": "Frame 23 is fully transparent; confirm this is intentional."
+    }
+  ],
+  "artifacts": {
+    "atlas": "observatory.atlas.json",
+    "image": "observatory.png",
+    "contactSheet": "contact.png"
+  },
+  "contactSheet": {
+    "tiles": 24,
+    "frames": 48
+  }
+}

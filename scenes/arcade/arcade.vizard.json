@@ -1,0 +1,97 @@
+{
+  "schema": "vizard/project@1",
+  "title": "Arcade After Hours",
+  "audio": {
+    "wav": "../../audio/pocket-chiptune.wav",
+    "feluccaMeta": "../../audio/pocket-chiptune.wav.json",
+    "beatsPerBar": 4
+  },
+  "canvas": {
+    "width": 960,
+    "height": 540,
+    "fps": 30,
+    "seed": 134
+  },
+  "patch": {
+    "preset": "Atari Diamond Pulse"
+  },
+  "stage": {
+    "background": "#0b0820",
+    "viz": {
+      "x": 360,
+      "y": 120,
+      "width": 245,
+      "height": 170,
+      "pixelSize": 2
+    }
+  },
+  "sprites": [
+    {
+      "id": "room",
+      "manifest": "art/build/sprite-manifest.json",
+      "tag": "room",
+      "scale": 5
+    },
+    {
+      "id": "spill",
+      "manifest": "art/build/sprite-manifest.json",
+      "tag": "spill",
+      "scale": 5,
+      "blend": "lighter",
+      "reactions": [
+        {
+          "on": "beat",
+          "threshold": 170,
+          "tag": "flare",
+          "holdBeats": 0.5
+        }
+      ]
+    },
+    {
+      "id": "player",
+      "manifest": "art/build/sprite-manifest.json",
+      "tag": "idle",
+      "scale": 5,
+      "playback": "beat",
+      "reactions": [
+        {
+          "on": {
+            "band": 1
+          },
+          "threshold": 95,
+          "tag": "hit"
+        }
+      ]
+    },
+    {
+      "id": "pixies",
+      "manifest": "art/build/sprite-manifest.json",
+      "tag": "pixies",
+      "scale": 5,
+      "blend": "lighter",
+      "playback": "step",
+      "bounce": {
+        "on": "rms",
+        "pixels": 2
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "bar": 3,
+      "palette": "Vaporwave"
+    },
+    {
+      "bar": 5,
+      "stingers": [
+        "RGB"
+      ],
+      "stingerDurationBeats": 0.5,
+      "palette": "Miami Sunset"
+    },
+    {
+      "bar": 7,
+      "palette": "Vaporwave"
+    }
+  ]
+}

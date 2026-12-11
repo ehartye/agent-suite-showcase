@@ -1,0 +1,135 @@
+{
+  "schema": "vizard/project@1",
+  "title": "The Shadow Theatre",
+  "audio": {
+    "wav": "../../audio/silk-road-resonator.wav",
+    "feluccaMeta": "../../audio/silk-road-resonator.wav.json",
+    "beatsPerBar": 4
+  },
+  "canvas": {
+    "width": 960,
+    "height": 540,
+    "fps": 30,
+    "seed": 108
+  },
+  "patch": {
+    "scene": "Zenith World",
+    "palette": "Monochrome",
+    "params": {
+      "main": "Phoenix",
+      "bg": "Birds",
+      "tropo": "Sparse Clouds",
+      "ground": "Mountains/Rivers",
+      "visualizer": "None"
+    },
+    "flags": {
+      "trails": false,
+      "beatPunch": true
+    }
+  },
+  "stage": {
+    "background": "#070615",
+    "viz": {
+      "x": 280,
+      "y": 70,
+      "width": 400,
+      "height": 250,
+      "pixelSize": 2,
+      "blend": "multiply"
+    }
+  },
+  "sprites": [
+    {
+      "id": "cloth",
+      "manifest": "art/build/sprite-manifest.json",
+      "tag": "cloth",
+      "scale": 5,
+      "layer": "below"
+    },
+    {
+      "id": "courtyard",
+      "manifest": "art/build/sprite-manifest.json",
+      "tag": "courtyard",
+      "scale": 5
+    },
+    {
+      "id": "glow",
+      "manifest": "art/build/sprite-manifest.json",
+      "tag": "glow",
+      "scale": 5,
+      "blend": "lighter",
+      "reactions": [
+        {
+          "on": "beat",
+          "threshold": 130,
+          "tag": "flare",
+          "holdBeats": 0.5
+        }
+      ]
+    },
+    {
+      "id": "teller",
+      "manifest": "art/build/sprite-manifest.json",
+      "tag": "tell",
+      "scale": 5,
+      "playback": "beat",
+      "reactions": [
+        {
+          "on": "rms",
+          "threshold": 125,
+          "tag": "cast",
+          "holdBeats": 1
+        }
+      ]
+    },
+    {
+      "id": "audience",
+      "manifest": "art/build/sprite-manifest.json",
+      "tag": "audience",
+      "scale": 5,
+      "playback": "beat"
+    },
+    {
+      "id": "pixies",
+      "manifest": "art/build/sprite-manifest.json",
+      "tag": "pixies",
+      "scale": 5,
+      "blend": "lighter"
+    }
+  ],
+  "timeline": [
+    {
+      "atSec": 0,
+      "stingers": [
+        "Invert"
+      ],
+      "stingerDurationSec": 600
+    },
+    {
+      "bar": 3,
+      "params": {
+        "main": "Big Bee",
+        "bg": "Winged Sheep",
+        "ground": "Trees"
+      }
+    },
+    {
+      "bar": 5,
+      "params": {
+        "main": "Plane",
+        "bg": "Birds",
+        "tropo": "Flying Leaves",
+        "ground": "Cityscape"
+      }
+    },
+    {
+      "bar": 7,
+      "params": {
+        "main": "Phoenix",
+        "bg": "Birds",
+        "tropo": "Sparse Clouds",
+        "ground": "Mountains/Rivers"
+      }
+    }
+  ]
+}

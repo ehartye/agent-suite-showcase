@@ -1,0 +1,100 @@
+{
+  "schema": "vizard/project@1",
+  "title": "Drive-In Double Feature",
+  "audio": {
+    "wav": "../../audio/neon-groovebox.wav",
+    "feluccaMeta": "../../audio/neon-groovebox.wav.json",
+    "beatsPerBar": 4
+  },
+  "canvas": {
+    "width": 1120,
+    "height": 480,
+    "fps": 30,
+    "seed": 124
+  },
+  "patch": {
+    "preset": "Outrun Cruise"
+  },
+  "stage": {
+    "background": "#05071a",
+    "viz": {
+      "x": 170,
+      "y": 40,
+      "width": 480,
+      "height": 220,
+      "pixelSize": 2
+    }
+  },
+  "sprites": [
+    {
+      "id": "lot",
+      "manifest": "art/build/sprite-manifest.json",
+      "tag": "lot",
+      "scale": 5
+    },
+    {
+      "id": "beam",
+      "manifest": "art/build/sprite-manifest.json",
+      "tag": "beam",
+      "scale": 5,
+      "blend": "lighter"
+    },
+    {
+      "id": "brakes",
+      "manifest": "art/build/sprite-manifest.json",
+      "tag": "parked",
+      "scale": 5,
+      "reactions": [
+        {
+          "on": "beat",
+          "threshold": 100,
+          "tag": "brake",
+          "holdBeats": 0.5
+        }
+      ]
+    },
+    {
+      "id": "viewer",
+      "manifest": "art/build/sprite-manifest.json",
+      "tag": "watch",
+      "scale": 5,
+      "playback": "beat",
+      "reactions": [
+        {
+          "on": "rms",
+          "threshold": 175,
+          "tag": "cheer",
+          "holdBeats": 1
+        }
+      ]
+    },
+    {
+      "id": "convertible",
+      "manifest": "art/build/sprite-manifest.json",
+      "tag": "convertible",
+      "scale": 5
+    },
+    {
+      "id": "pixies",
+      "manifest": "art/build/sprite-manifest.json",
+      "tag": "pixies",
+      "scale": 5,
+      "blend": "lighter",
+      "playback": "step"
+    }
+  ],
+  "timeline": [
+    {
+      "bar": 3,
+      "preset": "Neon Motorbike"
+    },
+    {
+      "bar": 5,
+      "preset": "Cloud & Drops"
+    },
+    {
+      "bar": 7,
+      "preset": "Outrun Cruise"
+    }
+  ]
+}

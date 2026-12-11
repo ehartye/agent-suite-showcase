@@ -1,0 +1,65 @@
+{
+  "ok": true,
+  "frameCount": 58,
+  "dimensions": {
+    "width": 1152,
+    "height": 576
+  },
+  "tags": [
+    "front",
+    "glass",
+    "pixies",
+    "play",
+    "room",
+    "shafts",
+    "shine",
+    "swell"
+  ],
+  "errors": [],
+  "warnings": [
+    {
+      "code": "empty-frame",
+      "path": "frames[25]",
+      "message": "Frame 25 is fully transparent; confirm this is intentional."
+    },
+    {
+      "code": "empty-frame",
+      "path": "frames[26]",
+      "message": "Frame 26 is fully transparent; confirm this is intentional."
+    },
+    {
+      "code": "empty-frame",
+      "path": "frames[27]",
+      "message": "Frame 27 is fully transparent; confirm this is intentional."
+    },
+    {
+      "code": "empty-frame",
+      "path": "frames[28]",
+      "message": "Frame 28 is fully transparent; confirm this is intentional."
+    },
+    {
+      "code": "empty-frame",
+      "path": "frames[29]",
+      "message": "Frame 29 is fully transparent; confirm this is intentional."
+    },
+    {
+      "code": "empty-frame",
+      "path": "frames[30]",
+      "message": "Frame 30 is fully transparent; confirm this is intentional."
+    },
+    {
+      "code": "empty-frame",
+      "path": "frames[31]",
+      "message": "Frame 31 is fully transparent; confirm this is intentional."
+    }
+  ],
+  "artifacts": {
+    "atlas": "rose.atlas.json",
+    "image": "rose.png",
+    "contactSheet": "contact.png"
+  },
+  "contactSheet": {
+    "tiles": 32,
+    "frames": 58
+  }
+}

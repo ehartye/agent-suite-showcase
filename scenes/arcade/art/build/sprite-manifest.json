@@ -1,0 +1,93 @@
+{
+  "format": "agent-sprites-build-manifest",
+  "version": 1,
+  "name": "arcade",
+  "source": "generator",
+  "build": {
+    "tool": {
+      "name": "agent-sprites",
+      "version": "0.109.0",
+      "identity": {
+        "version": 1,
+        "source": {
+          "algorithm": "sha256-runtime-source-v1",
+          "scope": "package+lock+scripts+server",
+          "sha256": "9e54e63290e74562da92a1ba0cbe7d79b64189aaafcca8813e6c7fbaf4fc876d"
+        },
+        "node": {
+          "version": "v24.18.0",
+          "modules": "137",
+          "platform": "win32",
+          "arch": "x64"
+        },
+        "dependencies": {
+          "canvas": "3.2.3",
+          "better-sqlite3": "12.11.1",
+          "sharp": "0.35.4"
+        }
+      }
+    },
+    "inputs": [
+      {
+        "path": "sprite-project.json",
+        "sha256": "973b26845cdd27e5547e6b5b1cab3ca02129dbf1fb0b7b91b9fa4703d115e79d"
+      },
+      {
+        "path": "generate.mjs",
+        "sha256": "01bd8af053e1a321d893ba4fc89ba602700306ddf268f682e94acfc966280c4f"
+      }
+    ]
+  },
+  "generatorInput": {
+    "bytes": 219465,
+    "sha256": "9d4ad25ea191661eb927c72ecb014ea08950d0d4305ef7d03a4fafcc1fe776ec",
+    "stderr": {
+      "text": "",
+      "totalBytes": 0,
+      "truncated": false
+    }
+  },
+  "files": {
+    "sheet": "arcade.png",
+    "atlas": "arcade.atlas.json",
+    "project": "arcade.project.json",
+    "contactSheet": "contact.png",
+    "preview": "preview.html",
+    "verification": "verification.json",
+    "operations": "operations.json"
+  },
+  "integrity": {
+    "arcade.png": {
+      "bytes": 10528,
+      "sha256": "ba3e0a492d2b9f1a0b88871e6909690c9d54646373e349142c46520e23a5e942"
+    },
+    "arcade.atlas.json": {
+      "bytes": 18478,
+      "sha256": "762957f05ec1269f50a723884978942668ce2b00347810e95b91c4c4a5d62987"
+    },
+    "arcade.project.json": {
+      "bytes": 602987,
+      "sha256": "20776d85d7d299178ba5c72ea66cf46e83e2db564e24c2289b3f752b676d7666"
+    },
+    "contact.png": {
+      "bytes": 84459,
+      "sha256": "ec1e025813b403d2d6fa607f1d0e02fb0a12b23f8c440399aedbaa2a695d7aa3"
+    },
+    "preview.html": {
+      "bytes": 30163,
+      "sha256": "684bab9f5eaddd5839a590da3f41665ed7598fc3f00fcb90379404ef76909a7d"
+    },
+    "verification.json": {
+      "bytes": 549,
+      "sha256": "e412667c608200d560e3cdf6dcc731f6e5858f0cf8df2e01e0db5922f2fad8d5"
+    },
+    "operations.json": {
+      "bytes": 348245,
+      "sha256": "24c8c941b35b5050005282270bf8cec18442b958fb66a2dad06c3d69b65d6963"
+    },
+    ".agent-sprites-build.json": {
+      "bytes": 259,
+      "sha256": "c462544f1144b8c594c65974c370acf66c427a61f2483460a1df823bfccb30ef"
+    }
+  }
+}
