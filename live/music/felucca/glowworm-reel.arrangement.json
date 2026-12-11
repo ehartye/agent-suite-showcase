@@ -1,0 +1,55 @@
+{
+  "schema": "felucca/arrangement@1",
+  "name": "Glowworm Reel",
+  "score": "./glowworm-reel.score.json",
+  "fx": {
+    "delaySync": "1/8",
+    "delayFeedback": 25,
+    "reverbSize": 65,
+    "reverbDamp": 40
+  },
+  "parts": {
+    "bed": {
+      "tracks": [
+        "bed"
+      ],
+      "engine": "ANALOG",
+      "preset": "STRINGS",
+      "gainDb": -9,
+      "sends": {
+        "reverb": 35
+      }
+    },
+    "root": {
+      "tracks": [
+        "root"
+      ],
+      "engine": "FM6",
+      "preset": "DX BASS",
+      "gainDb": -2
+    },
+    "breeze": {
+      "tracks": [
+        "breeze"
+      ],
+      "engine": "PHYS",
+      "preset": "KOTO",
+      "gainDb": -5,
+      "sends": {
+        "reverb": 25
+      }
+    },
+    "dew": {
+      "tracks": [
+        "dew"
+      ],
+      "engine": "PHYS",
+      "preset": "MARIMBA",
+      "gainDb": -2,
+      "sends": {
+        "delay": 15,
+        "reverb": 20
+      }
+    }
+  }
+}

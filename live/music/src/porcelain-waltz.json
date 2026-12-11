@@ -1,0 +1,369 @@
+{
+  "schema": "beeps/song@1",
+  "loop": true,
+  "name": "porcelain-waltz",
+  "title": "Porcelain Waltz",
+  "description": "Clockwork Orchestra, track 2: a music-box waltz in A minor that turns to C major, with a flute on top.",
+  "bpm": 96,
+  "meter": 3,
+  "seed": 43,
+  "progressions": {
+    "w": [
+      [
+        "Am",
+        3
+      ],
+      [
+        "E7/G#",
+        3
+      ],
+      [
+        "Am/G",
+        3
+      ],
+      [
+        "D/F#",
+        3
+      ],
+      [
+        "F",
+        3
+      ],
+      [
+        "C/E",
+        3
+      ],
+      [
+        "Dm7",
+        3
+      ],
+      [
+        "E7",
+        3
+      ]
+    ],
+    "p": [
+      [
+        "C",
+        3
+      ],
+      [
+        "G/B",
+        3
+      ],
+      [
+        "Am",
+        3
+      ],
+      [
+        "Em/G",
+        3
+      ],
+      [
+        "F",
+        3
+      ],
+      [
+        "C/E",
+        3
+      ],
+      [
+        "Dm7",
+        3
+      ],
+      [
+        "G7",
+        3
+      ]
+    ]
+  },
+  "tracks": {
+    "rim": {
+      "instrument": "rim",
+      "gainDb": -18
+    },
+    "tick": {
+      "instrument": "hat",
+      "gainDb": -23
+    },
+    "bass": {
+      "instrument": "upright-bass",
+      "gainDb": -12
+    },
+    "keys": {
+      "instrument": "glass-bell",
+      "gainDb": -14,
+      "sends": {
+        "reverb": -8
+      }
+    },
+    "horn": {
+      "instrument": "soft-lead",
+      "gainDb": -12,
+      "sends": {
+        "reverb": -7,
+        "delay": -14
+      }
+    }
+  },
+  "patterns": {
+    "rim": {
+      "bars": 1,
+      "steps": "x..........."
+    },
+    "tick": {
+      "bars": 1,
+      "steps": "....o...o..."
+    },
+    "bass-w": {
+      "bars": 8,
+      "bass": {
+        "progression": "w",
+        "octave": 2,
+        "rhythm": "x..........."
+      }
+    },
+    "bass-p": {
+      "bars": 8,
+      "bass": {
+        "progression": "p",
+        "octave": 2,
+        "rhythm": "x.......x...",
+        "tones": [
+          0,
+          2
+        ]
+      }
+    },
+    "keys-w": {
+      "bars": 8,
+      "arp": {
+        "progression": "w",
+        "rate": 2,
+        "shape": "up",
+        "octaves": 2,
+        "octave": 4
+      }
+    },
+    "keys-p": {
+      "bars": 8,
+      "arp": {
+        "progression": "p",
+        "rate": 2,
+        "shape": "updown",
+        "octaves": 2,
+        "octave": 4
+      }
+    },
+    "horn-w": {
+      "bars": 8,
+      "notes": [
+        [
+          0,
+          "E5",
+          2
+        ],
+        [
+          2,
+          "A5",
+          1
+        ],
+        [
+          3,
+          "G#5",
+          2
+        ],
+        [
+          5,
+          "E5",
+          1
+        ],
+        [
+          6,
+          "G5",
+          2
+        ],
+        [
+          8,
+          "E5",
+          1
+        ],
+        [
+          9,
+          "F#5",
+          2
+        ],
+        [
+          11,
+          "D5",
+          1
+        ],
+        [
+          12,
+          "F5",
+          2
+        ],
+        [
+          14,
+          "A5",
+          1
+        ],
+        [
+          15,
+          "G5",
+          2
+        ],
+        [
+          17,
+          "E5",
+          1
+        ],
+        [
+          18,
+          "F5",
+          1.5
+        ],
+        [
+          19.5,
+          "E5",
+          0.5
+        ],
+        [
+          20,
+          "D5",
+          1
+        ],
+        [
+          21,
+          "B4",
+          3
+        ]
+      ]
+    },
+    "horn-p": {
+      "bars": 8,
+      "notes": [
+        [
+          0,
+          "G5",
+          2
+        ],
+        [
+          2,
+          "E5",
+          1
+        ],
+        [
+          3,
+          "D5",
+          2
+        ],
+        [
+          5,
+          "B4",
+          1
+        ],
+        [
+          6,
+          "C5",
+          2
+        ],
+        [
+          8,
+          "E5",
+          1
+        ],
+        [
+          9,
+          "B4",
+          3
+        ],
+        [
+          12,
+          "A4",
+          2
+        ],
+        [
+          14,
+          "C5",
+          1
+        ],
+        [
+          15,
+          "G4",
+          2
+        ],
+        [
+          17,
+          "C5",
+          1
+        ],
+        [
+          18,
+          "F5",
+          2
+        ],
+        [
+          20,
+          "E5",
+          1
+        ],
+        [
+          21,
+          "D5",
+          3
+        ]
+      ]
+    }
+  },
+  "sections": {
+    "music-box": {
+      "bars": 8,
+      "play": {
+        "keys": "keys-w",
+        "tick": "tick"
+      }
+    },
+    "dance": {
+      "bars": 8,
+      "play": {
+        "keys": "keys-w",
+        "rim": "rim",
+        "tick": "tick",
+        "bass": "bass-w",
+        "horn": "horn-w"
+      }
+    },
+    "turn": {
+      "bars": 8,
+      "play": {
+        "keys": "keys-p",
+        "rim": "rim",
+        "tick": "tick",
+        "bass": "bass-p",
+        "horn": "horn-p"
+      }
+    },
+    "last-turn": {
+      "bars": 8,
+      "play": {
+        "keys": "keys-w",
+        "tick": "tick",
+        "bass": "bass-w",
+        "horn": "horn-w"
+      },
+      "mix": {
+        "horn": {
+          "gainDb": -16
+        }
+      },
+      "ramp": true
+    }
+  },
+  "form": [
+    "music-box",
+    "dance",
+    "turn",
+    "last-turn"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schema": "felucca/arrangement@1",
+  "name": "Tin Parade",
+  "score": "./tin-parade.score.json",
+  "fx": {
+    "delaySync": "1/8",
+    "delayFeedback": 20,
+    "reverbSize": 50,
+    "reverbDamp": 50
+  },
+  "parts": {
+    "drum": {
+      "tracks": [
+        {
+          "track": "kick",
+          "note": "kick"
+        },
+        {
+          "track": "snare",
+          "note": "snare"
+        },
+        {
+          "track": "tick",
+          "note": "chh"
+        }
+      ],
+      "engine": "DRUM",
+      "preset": "CHIP KIT",
+      "gainDb": -6.4
+    },
+    "bass": {
+      "tracks": [
+        "bass"
+      ],
+      "engine": "PHASE",
+      "preset": "BRASS",
+      "gainDb": -5.4
+    },
+    "keys": {
+      "tracks": [
+        "keys"
+      ],
+      "engine": "FM6",
+      "preset": "GLASS BELL",
+      "gainDb": -10.4,
+      "sends": {
+        "reverb": 25
+      }
+    },
+    "horn": {
+      "tracks": [
+        "horn"
+      ],
+      "engine": "ANALOG",
+      "preset": "BRASS",
+      "gainDb": -5.4,
+      "sends": {
+        "reverb": 25
+      }
+    }
+  }
+}

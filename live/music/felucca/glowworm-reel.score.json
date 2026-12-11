@@ -1,0 +1,3789 @@
+{
+  "schema": "beeps/score@1",
+  "song": "glowworm-reel",
+  "title": "Glowworm Reel",
+  "bpm": 104,
+  "meter": 3,
+  "loop": true,
+  "seed": 59,
+  "lengthBeats": 96,
+  "key": {
+    "tonic": "D",
+    "mode": "major",
+    "confidence": 0.92
+  },
+  "sections": [
+    {
+      "name": "hush",
+      "beat": 0,
+      "endBeat": 24,
+      "bars": 8
+    },
+    {
+      "name": "reel",
+      "beat": 24,
+      "endBeat": 48,
+      "bars": 8
+    },
+    {
+      "name": "turn",
+      "beat": 48,
+      "endBeat": 72,
+      "bars": 8
+    },
+    {
+      "name": "hush-out",
+      "beat": 72,
+      "endBeat": 96,
+      "bars": 8
+    }
+  ],
+  "harmony": [
+    {
+      "beat": 0,
+      "beats": 6,
+      "chord": "D",
+      "root": 2,
+      "tones": [
+        2,
+        6,
+        9
+      ],
+      "bass": null,
+      "track": "root"
+    },
+    {
+      "beat": 6,
+      "beats": 3,
+      "chord": "C",
+      "root": 0,
+      "tones": [
+        0,
+        4,
+        7
+      ],
+      "bass": null,
+      "track": "root"
+    },
+    {
+      "beat": 9,
+      "beats": 3,
+      "chord": "G/B",
+      "root": 7,
+      "tones": [
+        2,
+        7,
+        11
+      ],
+      "bass": 11,
+      "track": "root"
+    },
+    {
+      "beat": 12,
+      "beats": 6,
+      "chord": "D",
+      "root": 2,
+      "tones": [
+        2,
+        6,
+        9
+      ],
+      "bass": null,
+      "track": "root"
+    },
+    {
+      "beat": 18,
+      "beats": 3,
+      "chord": "Em7",
+      "root": 4,
+      "tones": [
+        2,
+        4,
+        7,
+        11
+      ],
+      "bass": null,
+      "track": "root"
+    },
+    {
+      "beat": 21,
+      "beats": 3,
+      "chord": "Asus4",
+      "root": 9,
+      "tones": [
+        2,
+        4,
+        9
+      ],
+      "bass": null,
+      "track": "root"
+    },
+    {
+      "beat": 24,
+      "beats": 6,
+      "chord": "D",
+      "root": 2,
+      "tones": [
+        2,
+        6,
+        9
+      ],
+      "bass": null,
+      "track": "root"
+    },
+    {
+      "beat": 30,
+      "beats": 3,
+      "chord": "C",
+      "root": 0,
+      "tones": [
+        0,
+        4,
+        7
+      ],
+      "bass": null,
+      "track": "root"
+    },
+    {
+      "beat": 33,
+      "beats": 3,
+      "chord": "G/B",
+      "root": 7,
+      "tones": [
+        2,
+        7,
+        11
+      ],
+      "bass": 11,
+      "track": "root"
+    },
+    {
+      "beat": 36,
+      "beats": 6,
+      "chord": "D",
+      "root": 2,
+      "tones": [
+        2,
+        6,
+        9
+      ],
+      "bass": null,
+      "track": "root"
+    },
+    {
+      "beat": 42,
+      "beats": 3,
+      "chord": "Em7",
+      "root": 4,
+      "tones": [
+        2,
+        4,
+        7,
+        11
+      ],
+      "bass": null,
+      "track": "root"
+    },
+    {
+      "beat": 45,
+      "beats": 3,
+      "chord": "Asus4",
+      "root": 9,
+      "tones": [
+        2,
+        4,
+        9
+      ],
+      "bass": null,
+      "track": "root"
+    },
+    {
+      "beat": 48,
+      "beats": 6,
+      "chord": "G",
+      "root": 7,
+      "tones": [
+        2,
+        7,
+        11
+      ],
+      "bass": null,
+      "track": "bed"
+    },
+    {
+      "beat": 54,
+      "beats": 6,
+      "chord": "D/F#",
+      "root": 2,
+      "tones": [
+        2,
+        6,
+        9
+      ],
+      "bass": 6,
+      "track": "bed"
+    },
+    {
+      "beat": 60,
+      "beats": 6,
+      "chord": "Em7",
+      "root": 4,
+      "tones": [
+        2,
+        4,
+        7,
+        11
+      ],
+      "bass": null,
+      "track": "bed"
+    },
+    {
+      "beat": 66,
+      "beats": 3,
+      "chord": "C",
+      "root": 0,
+      "tones": [
+        0,
+        4,
+        7
+      ],
+      "bass": null,
+      "track": "bed"
+    },
+    {
+      "beat": 69,
+      "beats": 3,
+      "chord": "D",
+      "root": 2,
+      "tones": [
+        2,
+        6,
+        9
+      ],
+      "bass": null,
+      "track": "bed"
+    },
+    {
+      "beat": 72,
+      "beats": 6,
+      "chord": "D",
+      "root": 2,
+      "tones": [
+        2,
+        6,
+        9
+      ],
+      "bass": null,
+      "track": "root"
+    },
+    {
+      "beat": 78,
+      "beats": 3,
+      "chord": "C",
+      "root": 0,
+      "tones": [
+        0,
+        4,
+        7
+      ],
+      "bass": null,
+      "track": "root"
+    },
+    {
+      "beat": 81,
+      "beats": 3,
+      "chord": "G/B",
+      "root": 7,
+      "tones": [
+        2,
+        7,
+        11
+      ],
+      "bass": 11,
+      "track": "root"
+    },
+    {
+      "beat": 84,
+      "beats": 6,
+      "chord": "D",
+      "root": 2,
+      "tones": [
+        2,
+        6,
+        9
+      ],
+      "bass": null,
+      "track": "root"
+    },
+    {
+      "beat": 90,
+      "beats": 3,
+      "chord": "Em7",
+      "root": 4,
+      "tones": [
+        2,
+        4,
+        7,
+        11
+      ],
+      "bass": null,
+      "track": "root"
+    },
+    {
+      "beat": 93,
+      "beats": 3,
+      "chord": "Asus4",
+      "root": 9,
+      "tones": [
+        2,
+        4,
+        9
+      ],
+      "bass": null,
+      "track": "root"
+    }
+  ],
+  "tracks": {
+    "bed": {
+      "instrument": "warm-pad",
+      "pitched": true,
+      "gainDb": -14,
+      "pan": 0,
+      "cutoff": null,
+      "sends": {
+        "reverb": -6
+      },
+      "notes": 17,
+      "range": [
+        42,
+        62
+      ]
+    },
+    "root": {
+      "instrument": "upright-bass",
+      "pitched": true,
+      "gainDb": -12,
+      "pan": 0,
+      "cutoff": null,
+      "sends": {},
+      "notes": 88,
+      "range": [
+        36,
+        52
+      ]
+    },
+    "breeze": {
+      "instrument": "pluck",
+      "pitched": true,
+      "gainDb": -15,
+      "pan": 0,
+      "cutoff": null,
+      "sends": {
+        "reverb": -9
+      },
+      "notes": 192,
+      "range": [
+        59,
+        86
+      ]
+    },
+    "dew": {
+      "instrument": "mallet",
+      "pitched": true,
+      "gainDb": -14,
+      "pan": 0,
+      "cutoff": null,
+      "sends": {
+        "reverb": -8,
+        "delay": -12
+      },
+      "notes": 40,
+      "range": [
+        69,
+        81
+      ]
+    }
+  },
+  "mix": {
+    "dew": [
+      {
+        "beat": 72,
+        "endBeat": 96,
+        "gainDb": -19,
+        "ramp": true
+      }
+    ]
+  },
+  "events": [
+    {
+      "track": "breeze",
+      "beat": 0,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 0,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 0.5,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 1,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 1,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 1.5,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 1.5,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 2,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 2.5,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 3,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 3,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 3.5,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 4,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 4,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 4.5,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 4.5,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 5,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 5.5,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 6,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 6,
+      "beats": 0.2375,
+      "written": 36,
+      "sounding": 36,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 6.5,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 7,
+      "beats": 0.45,
+      "written": 67,
+      "sounding": 67,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 7,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 7.5,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 7.5,
+      "beats": 0.2375,
+      "written": 36,
+      "sounding": 36,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 8,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 8.5,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 9,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 9,
+      "beats": 0.2375,
+      "written": 47,
+      "sounding": 47,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 9.5,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 10,
+      "beats": 0.45,
+      "written": 67,
+      "sounding": 67,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 10,
+      "beats": 0.2375,
+      "written": 50,
+      "sounding": 50,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 10.5,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 10.5,
+      "beats": 0.2375,
+      "written": 47,
+      "sounding": 47,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 11,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 11.5,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 12,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 12,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 12.5,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 13,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 13,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 13.5,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 13.5,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 14,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 14.5,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 15,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 15,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 15.5,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 16,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 16,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 16.5,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 16.5,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 17,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 17.5,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 18,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 18,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 18.5,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 19,
+      "beats": 0.45,
+      "written": 67,
+      "sounding": 67,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 19,
+      "beats": 0.2375,
+      "written": 47,
+      "sounding": 47,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 19.5,
+      "beats": 0.45,
+      "written": 71,
+      "sounding": 71,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 19.5,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 20,
+      "beats": 0.45,
+      "written": 67,
+      "sounding": 67,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 20.5,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 21,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 21,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 21.5,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 22,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 22,
+      "beats": 0.2375,
+      "written": 52,
+      "sounding": 52,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 22.5,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 22.5,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 23,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 23.5,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 24,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 24,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "dew",
+      "beat": 24,
+      "beats": 1,
+      "written": 81,
+      "sounding": 81,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "dew-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 24.5,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 25,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 25,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "dew",
+      "beat": 25,
+      "beats": 1,
+      "written": 78,
+      "sounding": 78,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "dew-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 25.5,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 25.5,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 26,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "dew",
+      "beat": 26,
+      "beats": 1,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "dew-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 26.5,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 27,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 27,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "dew",
+      "beat": 27,
+      "beats": 1.5,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "dew-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 27.5,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 28,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 28,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 28.5,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 28.5,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "dew",
+      "beat": 28.5,
+      "beats": 0.5,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "dew-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 29,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "dew",
+      "beat": 29,
+      "beats": 1,
+      "written": 72,
+      "sounding": 72,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "dew-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 29.5,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 30,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 30,
+      "beats": 0.2375,
+      "written": 36,
+      "sounding": 36,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "dew",
+      "beat": 30,
+      "beats": 1,
+      "written": 71,
+      "sounding": 71,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "dew-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 30.5,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 31,
+      "beats": 0.45,
+      "written": 67,
+      "sounding": 67,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 31,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "dew",
+      "beat": 31,
+      "beats": 1,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "dew-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 31.5,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 31.5,
+      "beats": 0.2375,
+      "written": 36,
+      "sounding": 36,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 32,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "dew",
+      "beat": 32,
+      "beats": 1,
+      "written": 79,
+      "sounding": 79,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "dew-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 32.5,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 33,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 33,
+      "beats": 0.2375,
+      "written": 47,
+      "sounding": 47,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "dew",
+      "beat": 33,
+      "beats": 2,
+      "written": 78,
+      "sounding": 78,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "dew-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 33.5,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 34,
+      "beats": 0.45,
+      "written": 67,
+      "sounding": 67,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 34,
+      "beats": 0.2375,
+      "written": 50,
+      "sounding": 50,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 34.5,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 34.5,
+      "beats": 0.2375,
+      "written": 47,
+      "sounding": 47,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 35,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "dew",
+      "beat": 35,
+      "beats": 1,
+      "written": 81,
+      "sounding": 81,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "dew-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 35.5,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 36,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 36,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "dew",
+      "beat": 36,
+      "beats": 1,
+      "written": 81,
+      "sounding": 81,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "dew-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 36.5,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 37,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 37,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "dew",
+      "beat": 37,
+      "beats": 1,
+      "written": 78,
+      "sounding": 78,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "dew-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 37.5,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 37.5,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 38,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "dew",
+      "beat": 38,
+      "beats": 1,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "dew-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 38.5,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 39,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 39,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "dew",
+      "beat": 39,
+      "beats": 2,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "dew-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 39.5,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 40,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 40,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 40.5,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 40.5,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 41,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "dew",
+      "beat": 41,
+      "beats": 1,
+      "written": 78,
+      "sounding": 78,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "dew-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 41.5,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 42,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 42,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "dew",
+      "beat": 42,
+      "beats": 1,
+      "written": 79,
+      "sounding": 79,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "dew-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 42.5,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 43,
+      "beats": 0.45,
+      "written": 67,
+      "sounding": 67,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 43,
+      "beats": 0.2375,
+      "written": 47,
+      "sounding": 47,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "dew",
+      "beat": 43,
+      "beats": 1,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "dew-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 43.5,
+      "beats": 0.45,
+      "written": 71,
+      "sounding": 71,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 43.5,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 44,
+      "beats": 0.45,
+      "written": 67,
+      "sounding": 67,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "dew",
+      "beat": 44,
+      "beats": 1,
+      "written": 71,
+      "sounding": 71,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "dew-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 44.5,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 45,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 45,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "dew",
+      "beat": 45,
+      "beats": 3,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "dew-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 45.5,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 46,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 46,
+      "beats": 0.2375,
+      "written": 52,
+      "sounding": 52,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 46.5,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 46.5,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 47,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 47.5,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 48,
+      "beats": 0.45,
+      "written": 67,
+      "sounding": 67,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "root",
+      "beat": 48,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-s"
+    },
+    {
+      "track": "bed",
+      "beat": 48,
+      "beats": 6,
+      "written": 55,
+      "sounding": 55,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bed-s"
+    },
+    {
+      "track": "bed",
+      "beat": 48,
+      "beats": 6,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bed-s"
+    },
+    {
+      "track": "bed",
+      "beat": 48,
+      "beats": 6,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bed-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 48.5,
+      "beats": 0.45,
+      "written": 71,
+      "sounding": 71,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 49,
+      "beats": 0.45,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 49.5,
+      "beats": 0.45,
+      "written": 79,
+      "sounding": 79,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 50,
+      "beats": 0.45,
+      "written": 83,
+      "sounding": 83,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "root",
+      "beat": 50,
+      "beats": 0.2375,
+      "written": 50,
+      "sounding": 50,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 50.5,
+      "beats": 0.45,
+      "written": 86,
+      "sounding": 86,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 51,
+      "beats": 0.45,
+      "written": 67,
+      "sounding": 67,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "root",
+      "beat": 51,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 51.5,
+      "beats": 0.45,
+      "written": 71,
+      "sounding": 71,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 52,
+      "beats": 0.45,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 52.5,
+      "beats": 0.45,
+      "written": 79,
+      "sounding": 79,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 53,
+      "beats": 0.45,
+      "written": 83,
+      "sounding": 83,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "root",
+      "beat": 53,
+      "beats": 0.2375,
+      "written": 50,
+      "sounding": 50,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 53.5,
+      "beats": 0.45,
+      "written": 86,
+      "sounding": 86,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 54,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "root",
+      "beat": 54,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-s"
+    },
+    {
+      "track": "bed",
+      "beat": 54,
+      "beats": 6,
+      "written": 42,
+      "sounding": 42,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bed-s"
+    },
+    {
+      "track": "bed",
+      "beat": 54,
+      "beats": 6,
+      "written": 54,
+      "sounding": 54,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bed-s"
+    },
+    {
+      "track": "bed",
+      "beat": 54,
+      "beats": 6,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bed-s"
+    },
+    {
+      "track": "bed",
+      "beat": 54,
+      "beats": 6,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bed-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 54.5,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 55,
+      "beats": 0.45,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 55.5,
+      "beats": 0.45,
+      "written": 78,
+      "sounding": 78,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 56,
+      "beats": 0.45,
+      "written": 81,
+      "sounding": 81,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "root",
+      "beat": 56,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 56.5,
+      "beats": 0.45,
+      "written": 86,
+      "sounding": 86,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 57,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "root",
+      "beat": 57,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 57.5,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 58,
+      "beats": 0.45,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 58.5,
+      "beats": 0.45,
+      "written": 78,
+      "sounding": 78,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 59,
+      "beats": 0.45,
+      "written": 81,
+      "sounding": 81,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "root",
+      "beat": 59,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 59.5,
+      "beats": 0.45,
+      "written": 86,
+      "sounding": 86,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 60,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "root",
+      "beat": 60,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-s"
+    },
+    {
+      "track": "bed",
+      "beat": 60,
+      "beats": 6,
+      "written": 52,
+      "sounding": 52,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bed-s"
+    },
+    {
+      "track": "bed",
+      "beat": 60,
+      "beats": 6,
+      "written": 55,
+      "sounding": 55,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bed-s"
+    },
+    {
+      "track": "bed",
+      "beat": 60,
+      "beats": 6,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bed-s"
+    },
+    {
+      "track": "bed",
+      "beat": 60,
+      "beats": 6,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bed-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 60.5,
+      "beats": 0.45,
+      "written": 67,
+      "sounding": 67,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 61,
+      "beats": 0.45,
+      "written": 71,
+      "sounding": 71,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 61.5,
+      "beats": 0.45,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 62,
+      "beats": 0.45,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "root",
+      "beat": 62,
+      "beats": 0.2375,
+      "written": 47,
+      "sounding": 47,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 62.5,
+      "beats": 0.45,
+      "written": 79,
+      "sounding": 79,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 63,
+      "beats": 0.45,
+      "written": 83,
+      "sounding": 83,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "root",
+      "beat": 63,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 63.5,
+      "beats": 0.45,
+      "written": 86,
+      "sounding": 86,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 64,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 64.5,
+      "beats": 0.45,
+      "written": 67,
+      "sounding": 67,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 65,
+      "beats": 0.45,
+      "written": 71,
+      "sounding": 71,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "root",
+      "beat": 65,
+      "beats": 0.2375,
+      "written": 47,
+      "sounding": 47,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 65.5,
+      "beats": 0.45,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 66,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "root",
+      "beat": 66,
+      "beats": 0.2375,
+      "written": 36,
+      "sounding": 36,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-s"
+    },
+    {
+      "track": "bed",
+      "beat": 66,
+      "beats": 3,
+      "written": 52,
+      "sounding": 52,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bed-s"
+    },
+    {
+      "track": "bed",
+      "beat": 66,
+      "beats": 3,
+      "written": 55,
+      "sounding": 55,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bed-s"
+    },
+    {
+      "track": "bed",
+      "beat": 66,
+      "beats": 3,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bed-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 66.5,
+      "beats": 0.45,
+      "written": 67,
+      "sounding": 67,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 67,
+      "beats": 0.45,
+      "written": 72,
+      "sounding": 72,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 67.5,
+      "beats": 0.45,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 68,
+      "beats": 0.45,
+      "written": 79,
+      "sounding": 79,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "root",
+      "beat": 68,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 68.5,
+      "beats": 0.45,
+      "written": 84,
+      "sounding": 84,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 69,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "root",
+      "beat": 69,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-s"
+    },
+    {
+      "track": "bed",
+      "beat": 69,
+      "beats": 3,
+      "written": 54,
+      "sounding": 54,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bed-s"
+    },
+    {
+      "track": "bed",
+      "beat": 69,
+      "beats": 3,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bed-s"
+    },
+    {
+      "track": "bed",
+      "beat": 69,
+      "beats": 3,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bed-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 69.5,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 70,
+      "beats": 0.45,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 70.5,
+      "beats": 0.45,
+      "written": 78,
+      "sounding": 78,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 71,
+      "beats": 0.45,
+      "written": 81,
+      "sounding": 81,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "root",
+      "beat": 71,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 71.5,
+      "beats": 0.45,
+      "written": 86,
+      "sounding": 86,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-s"
+    },
+    {
+      "track": "breeze",
+      "beat": 72,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 72,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "dew",
+      "beat": 72,
+      "beats": 1,
+      "written": 81,
+      "sounding": 81,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "dew-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 72.5,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 73,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 73,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "dew",
+      "beat": 73,
+      "beats": 1,
+      "written": 78,
+      "sounding": 78,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "dew-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 73.5,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 73.5,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 74,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "dew",
+      "beat": 74,
+      "beats": 1,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "dew-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 74.5,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 75,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 75,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "dew",
+      "beat": 75,
+      "beats": 1.5,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "dew-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 75.5,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 76,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 76,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 76.5,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 76.5,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "dew",
+      "beat": 76.5,
+      "beats": 0.5,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "dew-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 77,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "dew",
+      "beat": 77,
+      "beats": 1,
+      "written": 72,
+      "sounding": 72,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "dew-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 77.5,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 78,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 78,
+      "beats": 0.2375,
+      "written": 36,
+      "sounding": 36,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "dew",
+      "beat": 78,
+      "beats": 1,
+      "written": 71,
+      "sounding": 71,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "dew-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 78.5,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 79,
+      "beats": 0.45,
+      "written": 67,
+      "sounding": 67,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 79,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "dew",
+      "beat": 79,
+      "beats": 1,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "dew-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 79.5,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 79.5,
+      "beats": 0.2375,
+      "written": 36,
+      "sounding": 36,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 80,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "dew",
+      "beat": 80,
+      "beats": 1,
+      "written": 79,
+      "sounding": 79,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "dew-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 80.5,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 81,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 81,
+      "beats": 0.2375,
+      "written": 47,
+      "sounding": 47,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "dew",
+      "beat": 81,
+      "beats": 2,
+      "written": 78,
+      "sounding": 78,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "dew-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 81.5,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 82,
+      "beats": 0.45,
+      "written": 67,
+      "sounding": 67,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 82,
+      "beats": 0.2375,
+      "written": 50,
+      "sounding": 50,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 82.5,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 82.5,
+      "beats": 0.2375,
+      "written": 47,
+      "sounding": 47,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 83,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "dew",
+      "beat": 83,
+      "beats": 1,
+      "written": 81,
+      "sounding": 81,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "dew-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 83.5,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 84,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 84,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "dew",
+      "beat": 84,
+      "beats": 1,
+      "written": 81,
+      "sounding": 81,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "dew-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 84.5,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 85,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 85,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "dew",
+      "beat": 85,
+      "beats": 1,
+      "written": 78,
+      "sounding": 78,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "dew-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 85.5,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 85.5,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 86,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "dew",
+      "beat": 86,
+      "beats": 1,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "dew-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 86.5,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 87,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 87,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "dew",
+      "beat": 87,
+      "beats": 2,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "dew-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 87.5,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 88,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 88,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 88.5,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 88.5,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 89,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "dew",
+      "beat": 89,
+      "beats": 1,
+      "written": 78,
+      "sounding": 78,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "dew-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 89.5,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 90,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 90,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "dew",
+      "beat": 90,
+      "beats": 1,
+      "written": 79,
+      "sounding": 79,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "dew-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 90.5,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 91,
+      "beats": 0.45,
+      "written": 67,
+      "sounding": 67,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 91,
+      "beats": 0.2375,
+      "written": 47,
+      "sounding": 47,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "dew",
+      "beat": 91,
+      "beats": 1,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "dew-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 91.5,
+      "beats": 0.45,
+      "written": 71,
+      "sounding": 71,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 91.5,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 92,
+      "beats": 0.45,
+      "written": 67,
+      "sounding": 67,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "dew",
+      "beat": 92,
+      "beats": 1,
+      "written": 71,
+      "sounding": 71,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "dew-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 92.5,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 93,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 93,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "dew",
+      "beat": 93,
+      "beats": 3,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "dew-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 93.5,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 94,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 94,
+      "beats": 0.2375,
+      "written": 52,
+      "sounding": 52,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 94.5,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "root",
+      "beat": 94.5,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "root-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 95,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    },
+    {
+      "track": "breeze",
+      "beat": 95.5,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "breeze-r"
+    }
+  ]
+}

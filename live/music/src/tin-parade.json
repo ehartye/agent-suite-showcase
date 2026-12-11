@@ -1,0 +1,412 @@
+{
+  "schema": "beeps/song@1",
+  "loop": true,
+  "name": "tin-parade",
+  "title": "Tin Parade",
+  "description": "Clockwork Orchestra, track 1: a wind-up march in C major for drum, tuba, music box and horn.",
+  "bpm": 116,
+  "meter": 4,
+  "seed": 41,
+  "progressions": {
+    "m": [
+      [
+        "C",
+        4
+      ],
+      [
+        "G/B",
+        4
+      ],
+      [
+        "Am",
+        4
+      ],
+      [
+        "F",
+        4
+      ],
+      [
+        "C/G",
+        4
+      ],
+      [
+        "G7",
+        4
+      ],
+      [
+        "C",
+        8
+      ]
+    ],
+    "t": [
+      [
+        "F",
+        4
+      ],
+      [
+        "C/E",
+        4
+      ],
+      [
+        "Dm7",
+        4
+      ],
+      [
+        "G7",
+        4
+      ],
+      [
+        "F",
+        4
+      ],
+      [
+        "Bb",
+        4
+      ],
+      [
+        "C7",
+        4
+      ],
+      [
+        "F",
+        2
+      ],
+      [
+        "G7",
+        2
+      ]
+    ]
+  },
+  "tracks": {
+    "kick": {
+      "instrument": "kick",
+      "gainDb": -13
+    },
+    "snare": {
+      "instrument": "snare",
+      "gainDb": -16
+    },
+    "tick": {
+      "instrument": "hat",
+      "gainDb": -22
+    },
+    "bass": {
+      "instrument": "pulse-bass",
+      "gainDb": -13
+    },
+    "keys": {
+      "instrument": "glass-bell",
+      "gainDb": -14,
+      "sends": {
+        "reverb": -10
+      }
+    },
+    "horn": {
+      "instrument": "synth-brass",
+      "gainDb": -12,
+      "sends": {
+        "reverb": -9
+      }
+    }
+  },
+  "patterns": {
+    "kick": {
+      "bars": 1,
+      "steps": "X.......x......."
+    },
+    "snare": {
+      "bars": 2,
+      "steps": "....x.......x.x.....x.......xxxx"
+    },
+    "tick": {
+      "bars": 1,
+      "steps": "x.x.x.x.x.x.x.x."
+    },
+    "bass-m": {
+      "bars": 8,
+      "bass": {
+        "progression": "m",
+        "octave": 2,
+        "rhythm": "x...x...x...x...",
+        "tones": [
+          0,
+          2
+        ]
+      }
+    },
+    "bass-t": {
+      "bars": 8,
+      "bass": {
+        "progression": "t",
+        "octave": 2,
+        "rhythm": "x...x...x...x...",
+        "tones": [
+          0,
+          2
+        ]
+      }
+    },
+    "keys-m": {
+      "bars": 8,
+      "arp": {
+        "progression": "m",
+        "rate": 4,
+        "shape": "up",
+        "octaves": 1,
+        "octave": 4
+      }
+    },
+    "keys-t": {
+      "bars": 8,
+      "arp": {
+        "progression": "t",
+        "rate": 4,
+        "shape": "updown",
+        "octaves": 2,
+        "octave": 4
+      }
+    },
+    "horn-m": {
+      "bars": 8,
+      "notes": [
+        [
+          0,
+          "C5",
+          1
+        ],
+        [
+          1,
+          "E5",
+          1
+        ],
+        [
+          2,
+          "G5",
+          1.5
+        ],
+        [
+          3.5,
+          "E5",
+          0.5
+        ],
+        [
+          4,
+          "D5",
+          1
+        ],
+        [
+          5,
+          "B4",
+          1
+        ],
+        [
+          6,
+          "G4",
+          2
+        ],
+        [
+          8,
+          "A4",
+          1
+        ],
+        [
+          9,
+          "C5",
+          1
+        ],
+        [
+          10,
+          "E5",
+          1.5
+        ],
+        [
+          11.5,
+          "C5",
+          0.5
+        ],
+        [
+          12,
+          "F5",
+          2
+        ],
+        [
+          14,
+          "A4",
+          2
+        ],
+        [
+          16,
+          "G4",
+          1
+        ],
+        [
+          17,
+          "C5",
+          1
+        ],
+        [
+          18,
+          "E5",
+          1
+        ],
+        [
+          19,
+          "G5",
+          1
+        ],
+        [
+          20,
+          "F5",
+          1
+        ],
+        [
+          21,
+          "D5",
+          1
+        ],
+        [
+          22,
+          "B4",
+          1
+        ],
+        [
+          23,
+          "D5",
+          1
+        ],
+        [
+          24,
+          "C5",
+          2
+        ],
+        [
+          26,
+          "G4",
+          1
+        ],
+        [
+          27,
+          "B4",
+          1
+        ],
+        [
+          28,
+          "C5",
+          4
+        ]
+      ]
+    },
+    "horn-t": {
+      "bars": 8,
+      "notes": [
+        [
+          0,
+          "A4",
+          4
+        ],
+        [
+          4,
+          "G4",
+          4
+        ],
+        [
+          8,
+          "F4",
+          4
+        ],
+        [
+          12,
+          "G4",
+          2
+        ],
+        [
+          14,
+          "B4",
+          2
+        ],
+        [
+          16,
+          "C5",
+          4
+        ],
+        [
+          20,
+          "D5",
+          4
+        ],
+        [
+          24,
+          "E5",
+          4
+        ],
+        [
+          28,
+          "F5",
+          2
+        ],
+        [
+          30,
+          "D5",
+          2
+        ]
+      ]
+    }
+  },
+  "sections": {
+    "windup": {
+      "bars": 8,
+      "play": {
+        "keys": "keys-m",
+        "tick": "tick"
+      }
+    },
+    "parade": {
+      "bars": 8,
+      "play": {
+        "keys": "keys-m",
+        "tick": "tick",
+        "kick": "kick",
+        "snare": "snare",
+        "bass": "bass-m",
+        "horn": "horn-m"
+      }
+    },
+    "trio": {
+      "bars": 8,
+      "play": {
+        "keys": "keys-t",
+        "tick": "tick",
+        "kick": "kick",
+        "bass": "bass-t",
+        "horn": "horn-t"
+      },
+      "mix": {
+        "horn": {
+          "gainDb": -15
+        }
+      }
+    },
+    "finale": {
+      "bars": 8,
+      "play": {
+        "keys": "keys-m",
+        "tick": "tick",
+        "kick": "kick",
+        "snare": "snare",
+        "bass": "bass-m",
+        "horn": "horn-m"
+      },
+      "mix": {
+        "horn": {
+          "gainDb": -12
+        }
+      }
+    }
+  },
+  "form": [
+    "windup",
+    "parade",
+    "trio",
+    "finale"
+  ]
+}

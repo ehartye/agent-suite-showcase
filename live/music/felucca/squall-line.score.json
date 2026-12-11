@@ -1,0 +1,6787 @@
+{
+  "schema": "beeps/score@1",
+  "song": "squall-line",
+  "title": "Squall Line",
+  "bpm": 124,
+  "meter": 4,
+  "loop": true,
+  "seed": 31,
+  "lengthBeats": 96,
+  "key": {
+    "tonic": "E",
+    "mode": "minor",
+    "confidence": 0.8
+  },
+  "sections": [
+    {
+      "name": "calm",
+      "beat": 0,
+      "endBeat": 16,
+      "bars": 4
+    },
+    {
+      "name": "front",
+      "beat": 16,
+      "endBeat": 48,
+      "bars": 8
+    },
+    {
+      "name": "storm",
+      "beat": 48,
+      "endBeat": 80,
+      "bars": 8
+    },
+    {
+      "name": "passing",
+      "beat": 80,
+      "endBeat": 96,
+      "bars": 4
+    }
+  ],
+  "harmony": [
+    {
+      "beat": 0,
+      "beats": 8,
+      "chord": "Em9",
+      "root": 4,
+      "tones": [
+        2,
+        4,
+        6,
+        7,
+        11
+      ],
+      "bass": null,
+      "track": "fog"
+    },
+    {
+      "beat": 8,
+      "beats": 8,
+      "chord": "Cmaj7",
+      "root": 0,
+      "tones": [
+        0,
+        4,
+        7,
+        11
+      ],
+      "bass": null,
+      "track": "fog"
+    },
+    {
+      "beat": 16,
+      "beats": 4,
+      "chord": "Em7",
+      "root": 4,
+      "tones": [
+        2,
+        4,
+        7,
+        11
+      ],
+      "bass": null,
+      "track": "fog"
+    },
+    {
+      "beat": 20,
+      "beats": 4,
+      "chord": "Fmaj7",
+      "root": 5,
+      "tones": [
+        0,
+        4,
+        5,
+        9
+      ],
+      "bass": null,
+      "track": "fog"
+    },
+    {
+      "beat": 24,
+      "beats": 4,
+      "chord": "G",
+      "root": 7,
+      "tones": [
+        2,
+        7,
+        11
+      ],
+      "bass": null,
+      "track": "fog"
+    },
+    {
+      "beat": 28,
+      "beats": 4,
+      "chord": "D/F#",
+      "root": 2,
+      "tones": [
+        2,
+        6,
+        9
+      ],
+      "bass": 6,
+      "track": "fog"
+    },
+    {
+      "beat": 32,
+      "beats": 4,
+      "chord": "Em7",
+      "root": 4,
+      "tones": [
+        2,
+        4,
+        7,
+        11
+      ],
+      "bass": null,
+      "track": "fog"
+    },
+    {
+      "beat": 36,
+      "beats": 4,
+      "chord": "Fmaj7",
+      "root": 5,
+      "tones": [
+        0,
+        4,
+        5,
+        9
+      ],
+      "bass": null,
+      "track": "fog"
+    },
+    {
+      "beat": 40,
+      "beats": 4,
+      "chord": "G",
+      "root": 7,
+      "tones": [
+        2,
+        7,
+        11
+      ],
+      "bass": null,
+      "track": "fog"
+    },
+    {
+      "beat": 44,
+      "beats": 4,
+      "chord": "D/F#",
+      "root": 2,
+      "tones": [
+        2,
+        6,
+        9
+      ],
+      "bass": 6,
+      "track": "fog"
+    },
+    {
+      "beat": 48,
+      "beats": 4,
+      "chord": "Em7",
+      "root": 4,
+      "tones": [
+        2,
+        4,
+        7,
+        11
+      ],
+      "bass": null,
+      "track": "fog"
+    },
+    {
+      "beat": 52,
+      "beats": 4,
+      "chord": "Fmaj7",
+      "root": 5,
+      "tones": [
+        0,
+        4,
+        5,
+        9
+      ],
+      "bass": null,
+      "track": "fog"
+    },
+    {
+      "beat": 56,
+      "beats": 4,
+      "chord": "G",
+      "root": 7,
+      "tones": [
+        2,
+        7,
+        11
+      ],
+      "bass": null,
+      "track": "fog"
+    },
+    {
+      "beat": 60,
+      "beats": 4,
+      "chord": "D/F#",
+      "root": 2,
+      "tones": [
+        2,
+        6,
+        9
+      ],
+      "bass": 6,
+      "track": "fog"
+    },
+    {
+      "beat": 64,
+      "beats": 4,
+      "chord": "Em7",
+      "root": 4,
+      "tones": [
+        2,
+        4,
+        7,
+        11
+      ],
+      "bass": null,
+      "track": "fog"
+    },
+    {
+      "beat": 68,
+      "beats": 4,
+      "chord": "Fmaj7",
+      "root": 5,
+      "tones": [
+        0,
+        4,
+        5,
+        9
+      ],
+      "bass": null,
+      "track": "fog"
+    },
+    {
+      "beat": 72,
+      "beats": 4,
+      "chord": "G",
+      "root": 7,
+      "tones": [
+        2,
+        7,
+        11
+      ],
+      "bass": null,
+      "track": "fog"
+    },
+    {
+      "beat": 76,
+      "beats": 4,
+      "chord": "D/F#",
+      "root": 2,
+      "tones": [
+        2,
+        6,
+        9
+      ],
+      "bass": 6,
+      "track": "fog"
+    },
+    {
+      "beat": 80,
+      "beats": 8,
+      "chord": "Em9",
+      "root": 4,
+      "tones": [
+        2,
+        4,
+        6,
+        7,
+        11
+      ],
+      "bass": null,
+      "track": "fog"
+    },
+    {
+      "beat": 88,
+      "beats": 8,
+      "chord": "Cmaj7",
+      "root": 0,
+      "tones": [
+        0,
+        4,
+        7,
+        11
+      ],
+      "bass": null,
+      "track": "fog"
+    }
+  ],
+  "tracks": {
+    "fog": {
+      "instrument": "string-pad",
+      "pitched": true,
+      "gainDb": -12,
+      "pan": 0,
+      "cutoff": null,
+      "sends": {
+        "reverb": -6
+      },
+      "notes": 78,
+      "range": [
+        42,
+        66
+      ]
+    },
+    "kick": {
+      "instrument": "kick",
+      "pitched": true,
+      "gainDb": -11,
+      "pan": 0,
+      "cutoff": null,
+      "sends": {},
+      "notes": 48,
+      "range": null
+    },
+    "snare": {
+      "instrument": "snare",
+      "pitched": true,
+      "gainDb": -15,
+      "pan": 0,
+      "cutoff": null,
+      "sends": {},
+      "notes": 24,
+      "range": null
+    },
+    "hat": {
+      "instrument": "hat",
+      "pitched": false,
+      "gainDb": -20,
+      "pan": 0,
+      "cutoff": null,
+      "sends": {},
+      "notes": 296,
+      "range": null
+    },
+    "ohat": {
+      "instrument": "open-hat",
+      "pitched": false,
+      "gainDb": -21,
+      "pan": 0,
+      "cutoff": null,
+      "sends": {},
+      "notes": 8,
+      "range": null
+    },
+    "thunder": {
+      "instrument": "acid-bass",
+      "pitched": true,
+      "gainDb": -14,
+      "pan": 0,
+      "cutoff": 900,
+      "sends": {},
+      "notes": 168,
+      "range": [
+        36,
+        43
+      ]
+    },
+    "bolt": {
+      "instrument": "synth-brass",
+      "pitched": true,
+      "gainDb": -13,
+      "pan": 0,
+      "cutoff": null,
+      "sends": {
+        "reverb": -8,
+        "delay": -10
+      },
+      "notes": 14,
+      "range": [
+        71,
+        79
+      ]
+    }
+  },
+  "mix": {
+    "fog": [
+      {
+        "beat": 0,
+        "endBeat": 0,
+        "cutoff": 1200,
+        "ramp": false
+      },
+      {
+        "beat": 16,
+        "endBeat": 48,
+        "cutoff": 3500,
+        "ramp": true
+      },
+      {
+        "beat": 80,
+        "endBeat": 96,
+        "cutoff": 1200,
+        "ramp": true
+      }
+    ]
+  },
+  "events": [
+    {
+      "track": "fog",
+      "beat": 0,
+      "beats": 8,
+      "written": 52,
+      "sounding": 52,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-c"
+    },
+    {
+      "track": "fog",
+      "beat": 0,
+      "beats": 8,
+      "written": 55,
+      "sounding": 55,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-c"
+    },
+    {
+      "track": "fog",
+      "beat": 0,
+      "beats": 8,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-c"
+    },
+    {
+      "track": "fog",
+      "beat": 0,
+      "beats": 8,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-c"
+    },
+    {
+      "track": "fog",
+      "beat": 0,
+      "beats": 8,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-c"
+    },
+    {
+      "track": "hat",
+      "beat": 0,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.706902,
+      "pan": 0,
+      "pattern": "hat-drizzle"
+    },
+    {
+      "track": "thunder",
+      "beat": 0,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-c"
+    },
+    {
+      "track": "hat",
+      "beat": 0.992683,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.382656,
+      "pan": 0,
+      "pattern": "hat-drizzle"
+    },
+    {
+      "track": "hat",
+      "beat": 1.999702,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.670752,
+      "pan": 0,
+      "pattern": "hat-drizzle"
+    },
+    {
+      "track": "hat",
+      "beat": 2.751201,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.406826,
+      "pan": 0,
+      "pattern": "hat-drizzle"
+    },
+    {
+      "track": "hat",
+      "beat": 3.504141,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.410788,
+      "pan": 0,
+      "pattern": "hat-drizzle"
+    },
+    {
+      "track": "thunder",
+      "beat": 4,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-c"
+    },
+    {
+      "track": "hat",
+      "beat": 4.007155,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.667839,
+      "pan": 0,
+      "pattern": "hat-drizzle"
+    },
+    {
+      "track": "hat",
+      "beat": 5.005015,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.382123,
+      "pan": 0,
+      "pattern": "hat-drizzle"
+    },
+    {
+      "track": "hat",
+      "beat": 6.002846,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.708868,
+      "pan": 0,
+      "pattern": "hat-drizzle"
+    },
+    {
+      "track": "hat",
+      "beat": 6.749786,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.404682,
+      "pan": 0,
+      "pattern": "hat-drizzle"
+    },
+    {
+      "track": "hat",
+      "beat": 7.50348,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.377725,
+      "pan": 0,
+      "pattern": "hat-drizzle"
+    },
+    {
+      "track": "hat",
+      "beat": 7.995682,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.683694,
+      "pan": 0,
+      "pattern": "hat-drizzle"
+    },
+    {
+      "track": "fog",
+      "beat": 8,
+      "beats": 8,
+      "written": 52,
+      "sounding": 52,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-c"
+    },
+    {
+      "track": "fog",
+      "beat": 8,
+      "beats": 8,
+      "written": 55,
+      "sounding": 55,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-c"
+    },
+    {
+      "track": "fog",
+      "beat": 8,
+      "beats": 8,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-c"
+    },
+    {
+      "track": "fog",
+      "beat": 8,
+      "beats": 8,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-c"
+    },
+    {
+      "track": "thunder",
+      "beat": 8,
+      "beats": 0.2375,
+      "written": 36,
+      "sounding": 36,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-c"
+    },
+    {
+      "track": "hat",
+      "beat": 8.994384,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.387944,
+      "pan": 0,
+      "pattern": "hat-drizzle"
+    },
+    {
+      "track": "hat",
+      "beat": 10.006897,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.681608,
+      "pan": 0,
+      "pattern": "hat-drizzle"
+    },
+    {
+      "track": "hat",
+      "beat": 10.750768,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.418688,
+      "pan": 0,
+      "pattern": "hat-drizzle"
+    },
+    {
+      "track": "hat",
+      "beat": 11.499044,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.391045,
+      "pan": 0,
+      "pattern": "hat-drizzle"
+    },
+    {
+      "track": "thunder",
+      "beat": 12,
+      "beats": 0.2375,
+      "written": 36,
+      "sounding": 36,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-c"
+    },
+    {
+      "track": "hat",
+      "beat": 12.003075,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.671708,
+      "pan": 0,
+      "pattern": "hat-drizzle"
+    },
+    {
+      "track": "hat",
+      "beat": 13.002578,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.386589,
+      "pan": 0,
+      "pattern": "hat-drizzle"
+    },
+    {
+      "track": "hat",
+      "beat": 13.99711,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.6802,
+      "pan": 0,
+      "pattern": "hat-drizzle"
+    },
+    {
+      "track": "hat",
+      "beat": 14.750376,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.420447,
+      "pan": 0,
+      "pattern": "hat-drizzle"
+    },
+    {
+      "track": "hat",
+      "beat": 15.498755,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.422712,
+      "pan": 0,
+      "pattern": "hat-drizzle"
+    },
+    {
+      "track": "hat",
+      "beat": 15.996808,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.702508,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "fog",
+      "beat": 16,
+      "beats": 4,
+      "written": 52,
+      "sounding": 52,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 16,
+      "beats": 4,
+      "written": 55,
+      "sounding": 55,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 16,
+      "beats": 4,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 16,
+      "beats": 4,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "kick",
+      "beat": 16,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 16,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 16.248167,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.392194,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 16.5,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 16.50519,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.659573,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 16.746647,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.413363,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 17,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 17.007113,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.689744,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 17.257018,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.383307,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 17.493633,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.666991,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "kick",
+      "beat": 17.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 17.5,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "thunder",
+      "beat": 17.75,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 17.751676,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.386629,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 17.994686,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 18,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 18.249238,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.400635,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "kick",
+      "beat": 18.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 18.5,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 18.501378,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.674289,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 18.743434,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.395527,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 19,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 19.001948,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.735383,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 19.254641,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.408233,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 19.499231,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.727407,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 19.5,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "thunder",
+      "beat": 19.75,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 19.7543,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.678314,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 19.997431,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.682011,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "fog",
+      "beat": 20,
+      "beats": 4,
+      "written": 52,
+      "sounding": 52,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 20,
+      "beats": 4,
+      "written": 53,
+      "sounding": 53,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 20,
+      "beats": 4,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 20,
+      "beats": 4,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "kick",
+      "beat": 20,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 20,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 20.251888,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.402971,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 20.499607,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.736282,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 20.5,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 20.749162,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.386195,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 20.996433,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.675626,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 21,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 21.257194,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.396573,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "kick",
+      "beat": 21.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 21.5,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 21.503088,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.717967,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 21.75,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 21.756479,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.389159,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 21.993536,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 22,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 22.251208,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.389966,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 22.493444,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.730933,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "kick",
+      "beat": 22.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 22.5,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 22.757135,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.393884,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 23,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 23.005006,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.663876,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 23.255534,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.413491,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 23.5,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 23.505654,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.671444,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 23.743488,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.70195,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 23.75,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 23.997736,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.672316,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "fog",
+      "beat": 24,
+      "beats": 4,
+      "written": 50,
+      "sounding": 50,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 24,
+      "beats": 4,
+      "written": 55,
+      "sounding": 55,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 24,
+      "beats": 4,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "kick",
+      "beat": 24,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 24,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 24.244834,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.417015,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 24.5,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 24.500607,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.66784,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 24.745957,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.396381,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 25,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 25.000534,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.735637,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 25.25007,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.411144,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "kick",
+      "beat": 25.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 25.5,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 25.500874,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.737854,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 25.75,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 25.754628,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.413523,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 25.996707,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 26,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 26.257161,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.379944,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 26.494945,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.70908,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "kick",
+      "beat": 26.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 26.5,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 26.756533,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4099,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 26.998876,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.738691,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 27,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 27.244493,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.382225,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 27.49972,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.707876,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 27.5,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 27.748314,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.716755,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 27.75,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 27.999912,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.687514,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "fog",
+      "beat": 28,
+      "beats": 4,
+      "written": 42,
+      "sounding": 42,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 28,
+      "beats": 4,
+      "written": 50,
+      "sounding": 50,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 28,
+      "beats": 4,
+      "written": 54,
+      "sounding": 54,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 28,
+      "beats": 4,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "kick",
+      "beat": 28,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 28,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 28.248176,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.418014,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 28.5,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 28.505318,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.731623,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 28.750065,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.393005,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 29,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 29.005968,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.717867,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 29.253041,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.414154,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "kick",
+      "beat": 29.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 29.5,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 29.506596,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.700128,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 29.748468,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.401869,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 29.75,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "thunder",
+      "beat": 30,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 30.005022,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.989868,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 30.252269,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.418843,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 30.495801,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.698262,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "kick",
+      "beat": 30.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 30.5,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 30.751083,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.392665,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 31,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 31.004872,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.687913,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 31.244877,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.396782,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 31.494703,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.68131,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 31.5,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 31.749142,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.676953,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 31.75,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 31.994096,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.732881,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "fog",
+      "beat": 32,
+      "beats": 4,
+      "written": 52,
+      "sounding": 52,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 32,
+      "beats": 4,
+      "written": 55,
+      "sounding": 55,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 32,
+      "beats": 4,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 32,
+      "beats": 4,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "kick",
+      "beat": 32,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 32,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 32.252844,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.393376,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 32.495097,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.704224,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 32.5,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 32.754098,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.417993,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 32.996312,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.67851,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 33,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 33.242615,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.382059,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 33.49521,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.673971,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "kick",
+      "beat": 33.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 33.5,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "thunder",
+      "beat": 33.75,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 33.756495,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.385369,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 34,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 34.000565,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 34.252551,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.401531,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 34.494392,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.736468,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "kick",
+      "beat": 34.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 34.5,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 34.753783,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.392899,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 35,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 35.000038,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.680162,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 35.250821,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.422724,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 35.493067,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.676106,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 35.5,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "thunder",
+      "beat": 35.75,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 35.751385,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.661264,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "fog",
+      "beat": 36,
+      "beats": 4,
+      "written": 52,
+      "sounding": 52,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 36,
+      "beats": 4,
+      "written": 53,
+      "sounding": 53,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 36,
+      "beats": 4,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 36,
+      "beats": 4,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "kick",
+      "beat": 36,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 36,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 36.005097,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.669186,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 36.242955,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.413042,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 36.5,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 36.50392,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.689421,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 36.74373,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4184,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 36.994028,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.715938,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 37,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 37.249089,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.418708,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 37.495653,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.681932,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "kick",
+      "beat": 37.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 37.5,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 37.744719,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.421427,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 37.75,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 37.997127,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 38,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 38.251486,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.401532,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "kick",
+      "beat": 38.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 38.5,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 38.502714,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.702385,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 38.753577,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.403877,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 39,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 39.005734,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.698681,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 39.244086,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.385885,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 39.495247,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.705219,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 39.5,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "thunder",
+      "beat": 39.75,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 39.756276,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.695322,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "fog",
+      "beat": 40,
+      "beats": 4,
+      "written": 50,
+      "sounding": 50,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 40,
+      "beats": 4,
+      "written": 55,
+      "sounding": 55,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 40,
+      "beats": 4,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "kick",
+      "beat": 40,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 40,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 40.002717,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.665873,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 40.249152,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.415672,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 40.5,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 40.504152,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.723365,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 40.75515,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.39472,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 40.992621,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.734926,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 41,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 41.249263,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.376094,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 41.494202,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.675176,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "kick",
+      "beat": 41.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 41.5,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "thunder",
+      "beat": 41.75,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 41.752492,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.402983,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 42,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 42.005794,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 42.248029,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.419685,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 42.493589,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.731645,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "kick",
+      "beat": 42.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 42.5,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 42.746674,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.422912,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 43,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 43.006849,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.690368,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 43.244758,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.416793,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 43.5,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 43.50189,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.702525,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 43.744275,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.689892,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 43.75,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "fog",
+      "beat": 44,
+      "beats": 4,
+      "written": 42,
+      "sounding": 42,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 44,
+      "beats": 4,
+      "written": 50,
+      "sounding": 50,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 44,
+      "beats": 4,
+      "written": 54,
+      "sounding": 54,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 44,
+      "beats": 4,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "kick",
+      "beat": 44,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 44,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 44.003906,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.741924,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 44.252695,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.404586,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 44.495702,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.735988,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 44.5,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 44.751257,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.411455,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 45,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 45.007345,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.672322,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 45.25305,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.401022,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "kick",
+      "beat": 45.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 45.5,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 45.507121,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.701648,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 45.744208,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.419044,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 45.75,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "thunder",
+      "beat": 46,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 46.00144,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.942889,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 46.251379,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.403646,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 46.494046,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.731135,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "kick",
+      "beat": 46.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 46.5,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 46.747405,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.406732,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 47,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 47.006602,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.671978,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 47.244061,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.378632,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 47.5,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 47.500438,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.686918,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 47.75,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 47.750284,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.686215,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "fog",
+      "beat": 48,
+      "beats": 4,
+      "written": 52,
+      "sounding": 52,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 48,
+      "beats": 4,
+      "written": 55,
+      "sounding": 55,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 48,
+      "beats": 4,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 48,
+      "beats": 4,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "kick",
+      "beat": 48,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 48,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "bolt",
+      "beat": 48,
+      "beats": 0.5,
+      "written": 71,
+      "sounding": 71,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bolt-s"
+    },
+    {
+      "track": "hat",
+      "beat": 48.003113,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.738396,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 48.255787,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.386205,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 48.494439,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.672648,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 48.5,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 48.751349,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.404001,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 48.99398,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.674553,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "snare",
+      "beat": 49,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "snare"
+    },
+    {
+      "track": "thunder",
+      "beat": 49,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 49.250101,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.41334,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 49.494943,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.699739,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "kick",
+      "beat": 49.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 49.5,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "bolt",
+      "beat": 49.5,
+      "beats": 0.25,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bolt-s"
+    },
+    {
+      "track": "thunder",
+      "beat": 49.75,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 49.756458,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.391049,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 50,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 50.003998,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.943487,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 50.246892,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.388655,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "kick",
+      "beat": 50.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 50.5,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 50.506004,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.677542,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 50.75682,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.419021,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 50.993038,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.70542,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "snare",
+      "beat": 51,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "snare"
+    },
+    {
+      "track": "thunder",
+      "beat": 51,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 51.248939,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.422103,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "ohat",
+      "beat": 51.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ohat"
+    },
+    {
+      "track": "thunder",
+      "beat": 51.5,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 51.500881,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.741298,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 51.744619,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.704951,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "snare",
+      "beat": 51.75,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "snare"
+    },
+    {
+      "track": "thunder",
+      "beat": 51.75,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "fog",
+      "beat": 52,
+      "beats": 4,
+      "written": 52,
+      "sounding": 52,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 52,
+      "beats": 4,
+      "written": 53,
+      "sounding": 53,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 52,
+      "beats": 4,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 52,
+      "beats": 4,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "kick",
+      "beat": 52,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 52,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 52.001922,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.659456,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 52.251169,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.403391,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 52.498512,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.727475,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 52.5,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 52.752677,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.408813,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "snare",
+      "beat": 53,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "snare"
+    },
+    {
+      "track": "thunder",
+      "beat": 53,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 53.005712,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.739049,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 53.255522,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.398377,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 53.495765,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.729987,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "kick",
+      "beat": 53.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 53.5,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "thunder",
+      "beat": 53.75,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 53.754841,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.422821,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 53.999321,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 54,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "bolt",
+      "beat": 54,
+      "beats": 0.5,
+      "written": 79,
+      "sounding": 79,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bolt-s"
+    },
+    {
+      "track": "hat",
+      "beat": 54.253228,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.407344,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 54.498726,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.738234,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "kick",
+      "beat": 54.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 54.5,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 54.755449,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.392341,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "snare",
+      "beat": 55,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "snare"
+    },
+    {
+      "track": "thunder",
+      "beat": 55,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "bolt",
+      "beat": 55,
+      "beats": 0.75,
+      "written": 77,
+      "sounding": 77,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bolt-s"
+    },
+    {
+      "track": "hat",
+      "beat": 55.005583,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.688294,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 55.256669,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.41943,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 55.495222,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.689207,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "ohat",
+      "beat": 55.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ohat"
+    },
+    {
+      "track": "thunder",
+      "beat": 55.5,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 55.745081,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.681721,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "snare",
+      "beat": 55.75,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "snare"
+    },
+    {
+      "track": "thunder",
+      "beat": 55.75,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 55.993423,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.734512,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "fog",
+      "beat": 56,
+      "beats": 4,
+      "written": 50,
+      "sounding": 50,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 56,
+      "beats": 4,
+      "written": 55,
+      "sounding": 55,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 56,
+      "beats": 4,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "kick",
+      "beat": 56,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 56,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "bolt",
+      "beat": 56,
+      "beats": 0.25,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bolt-s"
+    },
+    {
+      "track": "hat",
+      "beat": 56.250868,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.399808,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 56.494329,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.66597,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 56.5,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "bolt",
+      "beat": 56.5,
+      "beats": 0.25,
+      "written": 71,
+      "sounding": 71,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bolt-s"
+    },
+    {
+      "track": "hat",
+      "beat": 56.752843,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.396423,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "snare",
+      "beat": 57,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "snare"
+    },
+    {
+      "track": "thunder",
+      "beat": 57,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 57.001158,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.661348,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 57.257295,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.409894,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "kick",
+      "beat": 57.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 57.5,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 57.50263,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.720385,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 57.748394,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.404043,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 57.75,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "thunder",
+      "beat": 58,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 58.001402,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.979787,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 58.251821,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4013,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "kick",
+      "beat": 58.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 58.5,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 58.502047,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.730469,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 58.749098,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.411074,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "snare",
+      "beat": 59,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "snare"
+    },
+    {
+      "track": "thunder",
+      "beat": 59,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 59.00536,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.669556,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 59.24787,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.379913,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "ohat",
+      "beat": 59.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ohat"
+    },
+    {
+      "track": "thunder",
+      "beat": 59.5,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 59.504072,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.699815,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 59.743004,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.74114,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "snare",
+      "beat": 59.75,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "snare"
+    },
+    {
+      "track": "thunder",
+      "beat": 59.75,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 59.997495,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.702002,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "fog",
+      "beat": 60,
+      "beats": 4,
+      "written": 42,
+      "sounding": 42,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 60,
+      "beats": 4,
+      "written": 50,
+      "sounding": 50,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 60,
+      "beats": 4,
+      "written": 54,
+      "sounding": 54,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 60,
+      "beats": 4,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "kick",
+      "beat": 60,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 60,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 60.257262,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.414154,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 60.492875,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.714439,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 60.5,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 60.748527,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.400003,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "snare",
+      "beat": 61,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "snare"
+    },
+    {
+      "track": "thunder",
+      "beat": 61,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 61.003683,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.684718,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 61.243994,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.416784,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "kick",
+      "beat": 61.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 61.5,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 61.506455,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.680954,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 61.75,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 61.751734,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.405959,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 61.99635,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 62,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "bolt",
+      "beat": 62,
+      "beats": 1,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bolt-s"
+    },
+    {
+      "track": "hat",
+      "beat": 62.25175,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.404012,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 62.496476,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.728228,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "kick",
+      "beat": 62.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 62.5,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 62.748758,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.377585,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 62.99817,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.695194,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "snare",
+      "beat": 63,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "snare"
+    },
+    {
+      "track": "thunder",
+      "beat": 63,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 63.247422,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.402853,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "ohat",
+      "beat": 63.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ohat"
+    },
+    {
+      "track": "thunder",
+      "beat": 63.5,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 63.504,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.669508,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "snare",
+      "beat": 63.75,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "snare"
+    },
+    {
+      "track": "thunder",
+      "beat": 63.75,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 63.756439,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.67085,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 63.997916,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.685319,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "fog",
+      "beat": 64,
+      "beats": 4,
+      "written": 52,
+      "sounding": 52,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 64,
+      "beats": 4,
+      "written": 55,
+      "sounding": 55,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 64,
+      "beats": 4,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 64,
+      "beats": 4,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "kick",
+      "beat": 64,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 64,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "bolt",
+      "beat": 64,
+      "beats": 0.5,
+      "written": 71,
+      "sounding": 71,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bolt-s"
+    },
+    {
+      "track": "hat",
+      "beat": 64.254195,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.39012,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 64.494584,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.699713,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 64.5,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 64.745527,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.419062,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 64.99975,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.690546,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "snare",
+      "beat": 65,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "snare"
+    },
+    {
+      "track": "thunder",
+      "beat": 65,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 65.245116,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.396503,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 65.499213,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.66236,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "kick",
+      "beat": 65.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 65.5,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "bolt",
+      "beat": 65.5,
+      "beats": 0.25,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bolt-s"
+    },
+    {
+      "track": "hat",
+      "beat": 65.747371,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.389338,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 65.75,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "thunder",
+      "beat": 66,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 66.002196,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.997382,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 66.254148,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.402007,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "kick",
+      "beat": 66.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 66.5,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 66.50438,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.719953,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 66.753161,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.376594,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 66.997498,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.718373,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "snare",
+      "beat": 67,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "snare"
+    },
+    {
+      "track": "thunder",
+      "beat": 67,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 67.248557,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.39444,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 67.496697,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.74194,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "ohat",
+      "beat": 67.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ohat"
+    },
+    {
+      "track": "thunder",
+      "beat": 67.5,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 67.746368,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.688961,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "snare",
+      "beat": 67.75,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "snare"
+    },
+    {
+      "track": "thunder",
+      "beat": 67.75,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 67.995978,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.710027,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "fog",
+      "beat": 68,
+      "beats": 4,
+      "written": 52,
+      "sounding": 52,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 68,
+      "beats": 4,
+      "written": 53,
+      "sounding": 53,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 68,
+      "beats": 4,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 68,
+      "beats": 4,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "kick",
+      "beat": 68,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 68,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 68.249036,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.384698,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 68.5,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 68.506195,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.672242,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 68.757024,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.408733,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "snare",
+      "beat": 69,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "snare"
+    },
+    {
+      "track": "thunder",
+      "beat": 69,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 69.004611,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.664268,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 69.255845,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.414424,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 69.493509,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.708945,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "kick",
+      "beat": 69.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 69.5,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 69.749476,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.395495,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 69.75,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 69.997475,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 70,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "bolt",
+      "beat": 70,
+      "beats": 0.5,
+      "written": 79,
+      "sounding": 79,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bolt-s"
+    },
+    {
+      "track": "hat",
+      "beat": 70.247656,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.39017,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "kick",
+      "beat": 70.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 70.5,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 70.506508,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.717604,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 70.748512,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.419042,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 70.992728,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.677313,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "snare",
+      "beat": 71,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "snare"
+    },
+    {
+      "track": "thunder",
+      "beat": 71,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "bolt",
+      "beat": 71,
+      "beats": 0.5,
+      "written": 77,
+      "sounding": 77,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bolt-s"
+    },
+    {
+      "track": "hat",
+      "beat": 71.25419,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.385959,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "ohat",
+      "beat": 71.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ohat"
+    },
+    {
+      "track": "thunder",
+      "beat": 71.5,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 71.502198,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.66446,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "snare",
+      "beat": 71.75,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "snare"
+    },
+    {
+      "track": "thunder",
+      "beat": 71.75,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 71.750984,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.712886,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 71.994551,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.704039,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "fog",
+      "beat": 72,
+      "beats": 4,
+      "written": 50,
+      "sounding": 50,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 72,
+      "beats": 4,
+      "written": 55,
+      "sounding": 55,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 72,
+      "beats": 4,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "kick",
+      "beat": 72,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 72,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "bolt",
+      "beat": 72,
+      "beats": 1.5,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bolt-s"
+    },
+    {
+      "track": "hat",
+      "beat": 72.253428,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.405155,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 72.5,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 72.503893,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.692514,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 72.754216,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.381563,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "snare",
+      "beat": 73,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "snare"
+    },
+    {
+      "track": "thunder",
+      "beat": 73,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 73.000192,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.722233,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 73.25718,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.403537,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 73.494601,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.689251,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "kick",
+      "beat": 73.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 73.5,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "thunder",
+      "beat": 73.75,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 73.75692,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.397019,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 73.995956,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.973586,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 74,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 74.242628,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.416855,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "kick",
+      "beat": 74.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 74.5,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 74.502388,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.684596,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 74.751401,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.395402,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 74.996596,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.703182,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "snare",
+      "beat": 75,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "snare"
+    },
+    {
+      "track": "thunder",
+      "beat": 75,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 75.243549,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.380659,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "ohat",
+      "beat": 75.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ohat"
+    },
+    {
+      "track": "thunder",
+      "beat": 75.5,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 75.502071,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.702016,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 75.745509,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.681491,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "snare",
+      "beat": 75.75,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "snare"
+    },
+    {
+      "track": "thunder",
+      "beat": 75.75,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "fog",
+      "beat": 76,
+      "beats": 4,
+      "written": 42,
+      "sounding": 42,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 76,
+      "beats": 4,
+      "written": 50,
+      "sounding": 50,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 76,
+      "beats": 4,
+      "written": 54,
+      "sounding": 54,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "fog",
+      "beat": 76,
+      "beats": 4,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-s"
+    },
+    {
+      "track": "kick",
+      "beat": 76,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 76,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "bolt",
+      "beat": 76,
+      "beats": 0.5,
+      "written": 78,
+      "sounding": 78,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bolt-s"
+    },
+    {
+      "track": "hat",
+      "beat": 76.003218,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.723374,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 76.250201,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.423158,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 76.497885,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.682933,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 76.5,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 76.744708,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.408793,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "snare",
+      "beat": 77,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "snare"
+    },
+    {
+      "track": "thunder",
+      "beat": 77,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "bolt",
+      "beat": 77,
+      "beats": 1.5,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "bolt-s"
+    },
+    {
+      "track": "hat",
+      "beat": 77.003026,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.704391,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 77.254632,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.420023,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "kick",
+      "beat": 77.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 77.5,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 77.502947,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.683553,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 77.747205,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.419033,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 77.75,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 77.995293,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "thunder",
+      "beat": 78,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 78.251375,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.39472,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "kick",
+      "beat": 78.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "kick"
+    },
+    {
+      "track": "thunder",
+      "beat": 78.5,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 78.501076,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.674737,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 78.756464,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.380795,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 78.999363,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.717767,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "snare",
+      "beat": 79,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "snare"
+    },
+    {
+      "track": "thunder",
+      "beat": 79,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 79.255738,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.393652,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "ohat",
+      "beat": 79.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ohat"
+    },
+    {
+      "track": "thunder",
+      "beat": 79.5,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 79.501223,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.734262,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "hat",
+      "beat": 79.746382,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.671932,
+      "pan": 0,
+      "pattern": "hat-pour"
+    },
+    {
+      "track": "snare",
+      "beat": 79.75,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "snare"
+    },
+    {
+      "track": "thunder",
+      "beat": 79.75,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-s"
+    },
+    {
+      "track": "hat",
+      "beat": 79.99319,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.73331,
+      "pan": 0,
+      "pattern": "hat-drizzle"
+    },
+    {
+      "track": "fog",
+      "beat": 80,
+      "beats": 8,
+      "written": 52,
+      "sounding": 52,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-c"
+    },
+    {
+      "track": "fog",
+      "beat": 80,
+      "beats": 8,
+      "written": 55,
+      "sounding": 55,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-c"
+    },
+    {
+      "track": "fog",
+      "beat": 80,
+      "beats": 8,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-c"
+    },
+    {
+      "track": "fog",
+      "beat": 80,
+      "beats": 8,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-c"
+    },
+    {
+      "track": "fog",
+      "beat": 80,
+      "beats": 8,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-c"
+    },
+    {
+      "track": "thunder",
+      "beat": 80,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-c"
+    },
+    {
+      "track": "hat",
+      "beat": 81.002505,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.378789,
+      "pan": 0,
+      "pattern": "hat-drizzle"
+    },
+    {
+      "track": "hat",
+      "beat": 81.993393,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.734763,
+      "pan": 0,
+      "pattern": "hat-drizzle"
+    },
+    {
+      "track": "hat",
+      "beat": 82.749295,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.380586,
+      "pan": 0,
+      "pattern": "hat-drizzle"
+    },
+    {
+      "track": "hat",
+      "beat": 83.49589,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.389559,
+      "pan": 0,
+      "pattern": "hat-drizzle"
+    },
+    {
+      "track": "thunder",
+      "beat": 84,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-c"
+    },
+    {
+      "track": "hat",
+      "beat": 84.000228,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.674208,
+      "pan": 0,
+      "pattern": "hat-drizzle"
+    },
+    {
+      "track": "hat",
+      "beat": 85.005587,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.388257,
+      "pan": 0,
+      "pattern": "hat-drizzle"
+    },
+    {
+      "track": "hat",
+      "beat": 85.993817,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.715018,
+      "pan": 0,
+      "pattern": "hat-drizzle"
+    },
+    {
+      "track": "hat",
+      "beat": 86.749614,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.386185,
+      "pan": 0,
+      "pattern": "hat-drizzle"
+    },
+    {
+      "track": "hat",
+      "beat": 87.495266,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.41419,
+      "pan": 0,
+      "pattern": "hat-drizzle"
+    },
+    {
+      "track": "hat",
+      "beat": 87.996538,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.731789,
+      "pan": 0,
+      "pattern": "hat-drizzle"
+    },
+    {
+      "track": "fog",
+      "beat": 88,
+      "beats": 8,
+      "written": 52,
+      "sounding": 52,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-c"
+    },
+    {
+      "track": "fog",
+      "beat": 88,
+      "beats": 8,
+      "written": 55,
+      "sounding": 55,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-c"
+    },
+    {
+      "track": "fog",
+      "beat": 88,
+      "beats": 8,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-c"
+    },
+    {
+      "track": "fog",
+      "beat": 88,
+      "beats": 8,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-c"
+    },
+    {
+      "track": "thunder",
+      "beat": 88,
+      "beats": 0.2375,
+      "written": 36,
+      "sounding": 36,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-c"
+    },
+    {
+      "track": "hat",
+      "beat": 88.997807,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.393558,
+      "pan": 0,
+      "pattern": "hat-drizzle"
+    },
+    {
+      "track": "hat",
+      "beat": 90.003368,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.737401,
+      "pan": 0,
+      "pattern": "hat-drizzle"
+    },
+    {
+      "track": "hat",
+      "beat": 90.755943,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.409016,
+      "pan": 0,
+      "pattern": "hat-drizzle"
+    },
+    {
+      "track": "hat",
+      "beat": 91.501365,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.417302,
+      "pan": 0,
+      "pattern": "hat-drizzle"
+    },
+    {
+      "track": "hat",
+      "beat": 91.999463,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.70542,
+      "pan": 0,
+      "pattern": "hat-drizzle"
+    },
+    {
+      "track": "thunder",
+      "beat": 92,
+      "beats": 0.2375,
+      "written": 36,
+      "sounding": 36,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "thunder-c"
+    },
+    {
+      "track": "hat",
+      "beat": 93.004154,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.391923,
+      "pan": 0,
+      "pattern": "hat-drizzle"
+    },
+    {
+      "track": "hat",
+      "beat": 94.000228,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.65863,
+      "pan": 0,
+      "pattern": "hat-drizzle"
+    },
+    {
+      "track": "hat",
+      "beat": 94.748711,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.396096,
+      "pan": 0,
+      "pattern": "hat-drizzle"
+    },
+    {
+      "track": "hat",
+      "beat": 95.494174,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.412774,
+      "pan": 0,
+      "pattern": "hat-drizzle"
+    }
+  ]
+}

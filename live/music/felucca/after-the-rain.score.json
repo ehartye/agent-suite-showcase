@@ -1,0 +1,3076 @@
+{
+  "schema": "beeps/score@1",
+  "song": "after-the-rain",
+  "title": "After the Rain",
+  "bpm": 84,
+  "meter": 4,
+  "loop": true,
+  "seed": 37,
+  "lengthBeats": 128,
+  "key": {
+    "tonic": "B",
+    "mode": "minor",
+    "confidence": 0.82
+  },
+  "sections": [
+    {
+      "name": "drizzle",
+      "beat": 0,
+      "endBeat": 32,
+      "bars": 8
+    },
+    {
+      "name": "clearing",
+      "beat": 32,
+      "endBeat": 64,
+      "bars": 8
+    },
+    {
+      "name": "rainbow",
+      "beat": 64,
+      "endBeat": 96,
+      "bars": 8
+    },
+    {
+      "name": "eaves",
+      "beat": 96,
+      "endBeat": 128,
+      "bars": 8
+    }
+  ],
+  "harmony": [
+    {
+      "beat": 0,
+      "beats": 8,
+      "chord": "Gmaj9",
+      "root": 7,
+      "tones": [
+        2,
+        6,
+        7,
+        9,
+        11
+      ],
+      "bass": null,
+      "track": "fog"
+    },
+    {
+      "beat": 8,
+      "beats": 8,
+      "chord": "Em9",
+      "root": 4,
+      "tones": [
+        2,
+        4,
+        6,
+        7,
+        11
+      ],
+      "bass": null,
+      "track": "fog"
+    },
+    {
+      "beat": 16,
+      "beats": 8,
+      "chord": "Cmaj7",
+      "root": 0,
+      "tones": [
+        0,
+        4,
+        7,
+        11
+      ],
+      "bass": null,
+      "track": "fog"
+    },
+    {
+      "beat": 24,
+      "beats": 8,
+      "chord": "D6",
+      "root": 2,
+      "tones": [
+        2,
+        6,
+        9,
+        11
+      ],
+      "bass": null,
+      "track": "fog"
+    },
+    {
+      "beat": 32,
+      "beats": 8,
+      "chord": "Gmaj9",
+      "root": 7,
+      "tones": [
+        2,
+        6,
+        7,
+        9,
+        11
+      ],
+      "bass": null,
+      "track": "fog"
+    },
+    {
+      "beat": 40,
+      "beats": 8,
+      "chord": "Em9",
+      "root": 4,
+      "tones": [
+        2,
+        4,
+        6,
+        7,
+        11
+      ],
+      "bass": null,
+      "track": "fog"
+    },
+    {
+      "beat": 48,
+      "beats": 8,
+      "chord": "Cmaj7",
+      "root": 0,
+      "tones": [
+        0,
+        4,
+        7,
+        11
+      ],
+      "bass": null,
+      "track": "fog"
+    },
+    {
+      "beat": 56,
+      "beats": 8,
+      "chord": "D6",
+      "root": 2,
+      "tones": [
+        2,
+        6,
+        9,
+        11
+      ],
+      "bass": null,
+      "track": "fog"
+    },
+    {
+      "beat": 64,
+      "beats": 8,
+      "chord": "Am9",
+      "root": 9,
+      "tones": [
+        0,
+        4,
+        7,
+        9,
+        11
+      ],
+      "bass": null,
+      "track": "fog"
+    },
+    {
+      "beat": 72,
+      "beats": 8,
+      "chord": "Cmaj7",
+      "root": 0,
+      "tones": [
+        0,
+        4,
+        7,
+        11
+      ],
+      "bass": null,
+      "track": "fog"
+    },
+    {
+      "beat": 80,
+      "beats": 8,
+      "chord": "Gmaj7/B",
+      "root": 7,
+      "tones": [
+        2,
+        6,
+        7,
+        11
+      ],
+      "bass": 11,
+      "track": "fog"
+    },
+    {
+      "beat": 88,
+      "beats": 4,
+      "chord": "Dsus4",
+      "root": 2,
+      "tones": [
+        2,
+        7,
+        9
+      ],
+      "bass": null,
+      "track": "fog"
+    },
+    {
+      "beat": 92,
+      "beats": 4,
+      "chord": "D",
+      "root": 2,
+      "tones": [
+        2,
+        6,
+        9
+      ],
+      "bass": null,
+      "track": "fog"
+    },
+    {
+      "beat": 96,
+      "beats": 8,
+      "chord": "Gmaj9",
+      "root": 7,
+      "tones": [
+        2,
+        6,
+        7,
+        9,
+        11
+      ],
+      "bass": null,
+      "track": "fog"
+    },
+    {
+      "beat": 104,
+      "beats": 8,
+      "chord": "Em9",
+      "root": 4,
+      "tones": [
+        2,
+        4,
+        6,
+        7,
+        11
+      ],
+      "bass": null,
+      "track": "fog"
+    },
+    {
+      "beat": 112,
+      "beats": 8,
+      "chord": "Cmaj7",
+      "root": 0,
+      "tones": [
+        0,
+        4,
+        7,
+        11
+      ],
+      "bass": null,
+      "track": "fog"
+    },
+    {
+      "beat": 120,
+      "beats": 8,
+      "chord": "D6",
+      "root": 2,
+      "tones": [
+        2,
+        6,
+        9,
+        11
+      ],
+      "bass": null,
+      "track": "fog"
+    }
+  ],
+  "tracks": {
+    "fog": {
+      "instrument": "warm-pad",
+      "pitched": true,
+      "gainDb": -12,
+      "pan": 0,
+      "cutoff": null,
+      "sends": {
+        "reverb": -6
+      },
+      "notes": 74,
+      "range": [
+        47,
+        71
+      ]
+    },
+    "drip": {
+      "instrument": "shaker",
+      "pitched": false,
+      "gainDb": -21,
+      "pan": 0,
+      "cutoff": null,
+      "sends": {},
+      "notes": 108,
+      "range": null
+    },
+    "rim": {
+      "instrument": "rim",
+      "pitched": true,
+      "gainDb": -19,
+      "pan": 0,
+      "cutoff": null,
+      "sends": {},
+      "notes": 8,
+      "range": null
+    },
+    "ground": {
+      "instrument": "sub-bass",
+      "pitched": true,
+      "gainDb": -13,
+      "pan": 0,
+      "cutoff": null,
+      "sends": {},
+      "notes": 56,
+      "range": [
+        36,
+        47
+      ]
+    },
+    "glint": {
+      "instrument": "glass-bell",
+      "pitched": true,
+      "gainDb": -15,
+      "pan": 0,
+      "cutoff": null,
+      "sends": {
+        "reverb": -5,
+        "delay": -9
+      },
+      "notes": 24,
+      "range": [
+        67,
+        81
+      ]
+    }
+  },
+  "mix": {
+    "fog": [
+      {
+        "beat": 0,
+        "endBeat": 0,
+        "cutoff": 1400,
+        "ramp": false
+      },
+      {
+        "beat": 32,
+        "endBeat": 64,
+        "cutoff": 5000,
+        "ramp": true
+      },
+      {
+        "beat": 96,
+        "endBeat": 128,
+        "cutoff": 1400,
+        "ramp": true
+      }
+    ]
+  },
+  "events": [
+    {
+      "track": "fog",
+      "beat": 0,
+      "beats": 8,
+      "written": 55,
+      "sounding": 55,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 0,
+      "beats": 8,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 0,
+      "beats": 8,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 0,
+      "beats": 8,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 0,
+      "beats": 8,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "drip",
+      "beat": 0,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.761357,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 0.749601,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.435009,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 1.496392,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.669241,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 2.498017,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.378006,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 2.995992,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.715756,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 4.496733,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.408058,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 5.004437,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.648452,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 6.497291,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.70775,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 7.253429,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.439332,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 7.992822,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.737917,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "fog",
+      "beat": 8,
+      "beats": 8,
+      "written": 52,
+      "sounding": 52,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 8,
+      "beats": 8,
+      "written": 55,
+      "sounding": 55,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 8,
+      "beats": 8,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 8,
+      "beats": 8,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 8,
+      "beats": 8,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "drip",
+      "beat": 8.754832,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.364942,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 9.494719,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.720685,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 10.506318,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.37387,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 11.007778,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.744104,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 12.493307,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.405621,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 12.995468,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.644413,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 14.50406,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.653315,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 15.244672,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.435958,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 15.997561,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.763813,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "fog",
+      "beat": 16,
+      "beats": 8,
+      "written": 52,
+      "sounding": 52,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 16,
+      "beats": 8,
+      "written": 55,
+      "sounding": 55,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 16,
+      "beats": 8,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 16,
+      "beats": 8,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "drip",
+      "beat": 16.744008,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.407698,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 17.507745,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.6907,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 18.499681,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.388574,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 19.001267,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.76578,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 20.491894,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.409487,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 21.003946,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.638426,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 22.500095,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.639329,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 23.24513,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.399026,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 23.996056,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.684242,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "fog",
+      "beat": 24,
+      "beats": 8,
+      "written": 50,
+      "sounding": 50,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 24,
+      "beats": 8,
+      "written": 54,
+      "sounding": 54,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 24,
+      "beats": 8,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 24,
+      "beats": 8,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "drip",
+      "beat": 24.757864,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.427607,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 25.493403,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.724089,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 26.497516,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.40358,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 26.99848,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.693163,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 28.503608,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.384758,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 29.000099,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.637405,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 30.502406,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.645834,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 31.253083,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.414347,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 31.997931,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.705247,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "fog",
+      "beat": 32,
+      "beats": 8,
+      "written": 55,
+      "sounding": 55,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 32,
+      "beats": 8,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 32,
+      "beats": 8,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 32,
+      "beats": 8,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 32,
+      "beats": 8,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "ground",
+      "beat": 32,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-a"
+    },
+    {
+      "track": "glint",
+      "beat": 32,
+      "beats": 2,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "glint-a"
+    },
+    {
+      "track": "drip",
+      "beat": 32.753628,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.420411,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 33.5013,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.752337,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "ground",
+      "beat": 34,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-a"
+    },
+    {
+      "track": "glint",
+      "beat": 34,
+      "beats": 2,
+      "written": 78,
+      "sounding": 78,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "glint-a"
+    },
+    {
+      "track": "drip",
+      "beat": 34.500977,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.406557,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 35.000787,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.724812,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "ground",
+      "beat": 36,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-a"
+    },
+    {
+      "track": "glint",
+      "beat": 36,
+      "beats": 4,
+      "written": 81,
+      "sounding": 81,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "glint-a"
+    },
+    {
+      "track": "drip",
+      "beat": 36.50837,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.401586,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 36.995935,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.721989,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "ground",
+      "beat": 38,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-a"
+    },
+    {
+      "track": "drip",
+      "beat": 38.507271,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.634329,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 39.253288,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.422137,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 39.998092,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.738138,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "fog",
+      "beat": 40,
+      "beats": 8,
+      "written": 52,
+      "sounding": 52,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 40,
+      "beats": 8,
+      "written": 55,
+      "sounding": 55,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 40,
+      "beats": 8,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 40,
+      "beats": 8,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 40,
+      "beats": 8,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "ground",
+      "beat": 40,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-a"
+    },
+    {
+      "track": "glint",
+      "beat": 40,
+      "beats": 2,
+      "written": 79,
+      "sounding": 79,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "glint-a"
+    },
+    {
+      "track": "drip",
+      "beat": 40.754284,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.421568,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 41.496707,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.718821,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "ground",
+      "beat": 42,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-a"
+    },
+    {
+      "track": "glint",
+      "beat": 42,
+      "beats": 2,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "glint-a"
+    },
+    {
+      "track": "drip",
+      "beat": 42.505915,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.42508,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 42.998924,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.756319,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "ground",
+      "beat": 44,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-a"
+    },
+    {
+      "track": "glint",
+      "beat": 44,
+      "beats": 4,
+      "written": 71,
+      "sounding": 71,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "glint-a"
+    },
+    {
+      "track": "drip",
+      "beat": 44.501908,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.384819,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 44.993687,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.663296,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "ground",
+      "beat": 46,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-a"
+    },
+    {
+      "track": "drip",
+      "beat": 46.502479,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.671108,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 47.247666,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.403929,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "fog",
+      "beat": 48,
+      "beats": 8,
+      "written": 52,
+      "sounding": 52,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 48,
+      "beats": 8,
+      "written": 55,
+      "sounding": 55,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 48,
+      "beats": 8,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 48,
+      "beats": 8,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "ground",
+      "beat": 48,
+      "beats": 0.2375,
+      "written": 36,
+      "sounding": 36,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-a"
+    },
+    {
+      "track": "glint",
+      "beat": 48,
+      "beats": 2,
+      "written": 72,
+      "sounding": 72,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "glint-a"
+    },
+    {
+      "track": "drip",
+      "beat": 48.002532,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.631106,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 48.753062,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.417102,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 49.504562,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.742708,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "ground",
+      "beat": 50,
+      "beats": 0.2375,
+      "written": 36,
+      "sounding": 36,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-a"
+    },
+    {
+      "track": "glint",
+      "beat": 50,
+      "beats": 2,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "glint-a"
+    },
+    {
+      "track": "drip",
+      "beat": 50.500749,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.403956,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 50.999385,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.684399,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "ground",
+      "beat": 52,
+      "beats": 0.2375,
+      "written": 36,
+      "sounding": 36,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-a"
+    },
+    {
+      "track": "glint",
+      "beat": 52,
+      "beats": 3,
+      "written": 79,
+      "sounding": 79,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "glint-a"
+    },
+    {
+      "track": "drip",
+      "beat": 52.492354,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.36051,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 52.996079,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.708596,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "ground",
+      "beat": 54,
+      "beats": 0.2375,
+      "written": 36,
+      "sounding": 36,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-a"
+    },
+    {
+      "track": "drip",
+      "beat": 54.500081,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.735041,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "glint",
+      "beat": 55,
+      "beats": 1,
+      "written": 78,
+      "sounding": 78,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "glint-a"
+    },
+    {
+      "track": "drip",
+      "beat": 55.258292,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.371188,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 55.9976,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.711165,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "fog",
+      "beat": 56,
+      "beats": 8,
+      "written": 50,
+      "sounding": 50,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 56,
+      "beats": 8,
+      "written": 54,
+      "sounding": 54,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 56,
+      "beats": 8,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 56,
+      "beats": 8,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "ground",
+      "beat": 56,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-a"
+    },
+    {
+      "track": "glint",
+      "beat": 56,
+      "beats": 4,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "glint-a"
+    },
+    {
+      "track": "drip",
+      "beat": 56.745817,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.405826,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 57.496945,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.699261,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "ground",
+      "beat": 58,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-a"
+    },
+    {
+      "track": "drip",
+      "beat": 58.505611,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.433003,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 59.007855,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.73049,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "ground",
+      "beat": 60,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-a"
+    },
+    {
+      "track": "glint",
+      "beat": 60,
+      "beats": 4,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "glint-a"
+    },
+    {
+      "track": "drip",
+      "beat": 60.500375,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.405558,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 61.008325,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.674711,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "ground",
+      "beat": 62,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-a"
+    },
+    {
+      "track": "drip",
+      "beat": 62.503309,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.664036,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 63.254441,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.3935,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "fog",
+      "beat": 64,
+      "beats": 8,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-b"
+    },
+    {
+      "track": "fog",
+      "beat": 64,
+      "beats": 8,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-b"
+    },
+    {
+      "track": "fog",
+      "beat": 64,
+      "beats": 8,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-b"
+    },
+    {
+      "track": "fog",
+      "beat": 64,
+      "beats": 8,
+      "written": 67,
+      "sounding": 67,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-b"
+    },
+    {
+      "track": "fog",
+      "beat": 64,
+      "beats": 8,
+      "written": 71,
+      "sounding": 71,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-b"
+    },
+    {
+      "track": "ground",
+      "beat": 64,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-b"
+    },
+    {
+      "track": "glint",
+      "beat": 64,
+      "beats": 3,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "glint-b"
+    },
+    {
+      "track": "rim",
+      "beat": 65.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "rim"
+    },
+    {
+      "track": "ground",
+      "beat": 66,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-b"
+    },
+    {
+      "track": "ground",
+      "beat": 67,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-b"
+    },
+    {
+      "track": "glint",
+      "beat": 67,
+      "beats": 1,
+      "written": 72,
+      "sounding": 72,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "glint-b"
+    },
+    {
+      "track": "ground",
+      "beat": 68,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-b"
+    },
+    {
+      "track": "glint",
+      "beat": 68,
+      "beats": 4,
+      "written": 71,
+      "sounding": 71,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "glint-b"
+    },
+    {
+      "track": "ground",
+      "beat": 70,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-b"
+    },
+    {
+      "track": "rim",
+      "beat": 70.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "rim"
+    },
+    {
+      "track": "ground",
+      "beat": 71,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-b"
+    },
+    {
+      "track": "fog",
+      "beat": 72,
+      "beats": 8,
+      "written": 55,
+      "sounding": 55,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-b"
+    },
+    {
+      "track": "fog",
+      "beat": 72,
+      "beats": 8,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-b"
+    },
+    {
+      "track": "fog",
+      "beat": 72,
+      "beats": 8,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-b"
+    },
+    {
+      "track": "fog",
+      "beat": 72,
+      "beats": 8,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-b"
+    },
+    {
+      "track": "ground",
+      "beat": 72,
+      "beats": 0.2375,
+      "written": 36,
+      "sounding": 36,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-b"
+    },
+    {
+      "track": "glint",
+      "beat": 72,
+      "beats": 2,
+      "written": 79,
+      "sounding": 79,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "glint-b"
+    },
+    {
+      "track": "rim",
+      "beat": 73.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "rim"
+    },
+    {
+      "track": "ground",
+      "beat": 74,
+      "beats": 0.2375,
+      "written": 36,
+      "sounding": 36,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-b"
+    },
+    {
+      "track": "glint",
+      "beat": 74,
+      "beats": 2,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "glint-b"
+    },
+    {
+      "track": "ground",
+      "beat": 75,
+      "beats": 0.2375,
+      "written": 36,
+      "sounding": 36,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-b"
+    },
+    {
+      "track": "ground",
+      "beat": 76,
+      "beats": 0.2375,
+      "written": 36,
+      "sounding": 36,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-b"
+    },
+    {
+      "track": "glint",
+      "beat": 76,
+      "beats": 4,
+      "written": 72,
+      "sounding": 72,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "glint-b"
+    },
+    {
+      "track": "ground",
+      "beat": 78,
+      "beats": 0.2375,
+      "written": 36,
+      "sounding": 36,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-b"
+    },
+    {
+      "track": "rim",
+      "beat": 78.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "rim"
+    },
+    {
+      "track": "ground",
+      "beat": 79,
+      "beats": 0.2375,
+      "written": 36,
+      "sounding": 36,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-b"
+    },
+    {
+      "track": "fog",
+      "beat": 80,
+      "beats": 8,
+      "written": 47,
+      "sounding": 47,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-b"
+    },
+    {
+      "track": "fog",
+      "beat": 80,
+      "beats": 8,
+      "written": 54,
+      "sounding": 54,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-b"
+    },
+    {
+      "track": "fog",
+      "beat": 80,
+      "beats": 8,
+      "written": 55,
+      "sounding": 55,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-b"
+    },
+    {
+      "track": "fog",
+      "beat": 80,
+      "beats": 8,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-b"
+    },
+    {
+      "track": "fog",
+      "beat": 80,
+      "beats": 8,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-b"
+    },
+    {
+      "track": "ground",
+      "beat": 80,
+      "beats": 0.2375,
+      "written": 47,
+      "sounding": 47,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-b"
+    },
+    {
+      "track": "glint",
+      "beat": 80,
+      "beats": 2,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "glint-b"
+    },
+    {
+      "track": "rim",
+      "beat": 81.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "rim"
+    },
+    {
+      "track": "ground",
+      "beat": 82,
+      "beats": 0.2375,
+      "written": 47,
+      "sounding": 47,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-b"
+    },
+    {
+      "track": "glint",
+      "beat": 82,
+      "beats": 2,
+      "written": 71,
+      "sounding": 71,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "glint-b"
+    },
+    {
+      "track": "ground",
+      "beat": 83,
+      "beats": 0.2375,
+      "written": 47,
+      "sounding": 47,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-b"
+    },
+    {
+      "track": "ground",
+      "beat": 84,
+      "beats": 0.2375,
+      "written": 47,
+      "sounding": 47,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-b"
+    },
+    {
+      "track": "glint",
+      "beat": 84,
+      "beats": 4,
+      "written": 67,
+      "sounding": 67,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "glint-b"
+    },
+    {
+      "track": "ground",
+      "beat": 86,
+      "beats": 0.2375,
+      "written": 47,
+      "sounding": 47,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-b"
+    },
+    {
+      "track": "rim",
+      "beat": 86.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "rim"
+    },
+    {
+      "track": "ground",
+      "beat": 87,
+      "beats": 0.2375,
+      "written": 47,
+      "sounding": 47,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-b"
+    },
+    {
+      "track": "fog",
+      "beat": 88,
+      "beats": 4,
+      "written": 55,
+      "sounding": 55,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-b"
+    },
+    {
+      "track": "fog",
+      "beat": 88,
+      "beats": 4,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-b"
+    },
+    {
+      "track": "fog",
+      "beat": 88,
+      "beats": 4,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-b"
+    },
+    {
+      "track": "ground",
+      "beat": 88,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-b"
+    },
+    {
+      "track": "glint",
+      "beat": 88,
+      "beats": 2,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "glint-b"
+    },
+    {
+      "track": "rim",
+      "beat": 89.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "rim"
+    },
+    {
+      "track": "ground",
+      "beat": 90,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-b"
+    },
+    {
+      "track": "glint",
+      "beat": 90,
+      "beats": 2,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "glint-b"
+    },
+    {
+      "track": "ground",
+      "beat": 91,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-b"
+    },
+    {
+      "track": "fog",
+      "beat": 92,
+      "beats": 4,
+      "written": 54,
+      "sounding": 54,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-b"
+    },
+    {
+      "track": "fog",
+      "beat": 92,
+      "beats": 4,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-b"
+    },
+    {
+      "track": "fog",
+      "beat": 92,
+      "beats": 4,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-b"
+    },
+    {
+      "track": "ground",
+      "beat": 92,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-b"
+    },
+    {
+      "track": "glint",
+      "beat": 92,
+      "beats": 4,
+      "written": 78,
+      "sounding": 78,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "glint-b"
+    },
+    {
+      "track": "ground",
+      "beat": 94,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-b"
+    },
+    {
+      "track": "rim",
+      "beat": 94.5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "rim"
+    },
+    {
+      "track": "ground",
+      "beat": 95,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-b"
+    },
+    {
+      "track": "fog",
+      "beat": 96,
+      "beats": 8,
+      "written": 55,
+      "sounding": 55,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 96,
+      "beats": 8,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 96,
+      "beats": 8,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 96,
+      "beats": 8,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 96,
+      "beats": 8,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "ground",
+      "beat": 96,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-a"
+    },
+    {
+      "track": "drip",
+      "beat": 96.002417,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.721469,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 96.745826,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.417215,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 97.491762,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.739934,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "ground",
+      "beat": 98,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-a"
+    },
+    {
+      "track": "drip",
+      "beat": 98.495851,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.398505,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 99.001733,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.636211,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "ground",
+      "beat": 100,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-a"
+    },
+    {
+      "track": "drip",
+      "beat": 100.501697,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.402296,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 101.00485,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.754101,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "ground",
+      "beat": 102,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-a"
+    },
+    {
+      "track": "drip",
+      "beat": 102.500104,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.710957,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 103.258299,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.39469,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 103.997092,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.641024,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "fog",
+      "beat": 104,
+      "beats": 8,
+      "written": 52,
+      "sounding": 52,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 104,
+      "beats": 8,
+      "written": 55,
+      "sounding": 55,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 104,
+      "beats": 8,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 104,
+      "beats": 8,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 104,
+      "beats": 8,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "ground",
+      "beat": 104,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-a"
+    },
+    {
+      "track": "drip",
+      "beat": 104.749731,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.401472,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 105.507573,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.76772,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "ground",
+      "beat": 106,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-a"
+    },
+    {
+      "track": "drip",
+      "beat": 106.494137,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.423231,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 106.997174,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.66929,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "ground",
+      "beat": 108,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-a"
+    },
+    {
+      "track": "drip",
+      "beat": 108.503345,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.365272,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 109.00243,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.71552,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "ground",
+      "beat": 110,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-a"
+    },
+    {
+      "track": "drip",
+      "beat": 110.498865,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.755644,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 111.255789,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.360549,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "fog",
+      "beat": 112,
+      "beats": 8,
+      "written": 52,
+      "sounding": 52,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 112,
+      "beats": 8,
+      "written": 55,
+      "sounding": 55,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 112,
+      "beats": 8,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 112,
+      "beats": 8,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "ground",
+      "beat": 112,
+      "beats": 0.2375,
+      "written": 36,
+      "sounding": 36,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-a"
+    },
+    {
+      "track": "drip",
+      "beat": 112.006455,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.633275,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 112.751887,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.433508,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 113.493076,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.676419,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "ground",
+      "beat": 114,
+      "beats": 0.2375,
+      "written": 36,
+      "sounding": 36,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-a"
+    },
+    {
+      "track": "drip",
+      "beat": 114.49417,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.407652,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 115.006921,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.643641,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "ground",
+      "beat": 116,
+      "beats": 0.2375,
+      "written": 36,
+      "sounding": 36,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-a"
+    },
+    {
+      "track": "drip",
+      "beat": 116.502409,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.427551,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 117.006756,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.727878,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "ground",
+      "beat": 118,
+      "beats": 0.2375,
+      "written": 36,
+      "sounding": 36,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-a"
+    },
+    {
+      "track": "drip",
+      "beat": 118.503872,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.763494,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 119.24877,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.393149,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 119.998146,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.744961,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "fog",
+      "beat": 120,
+      "beats": 8,
+      "written": 50,
+      "sounding": 50,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 120,
+      "beats": 8,
+      "written": 54,
+      "sounding": 54,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 120,
+      "beats": 8,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "fog",
+      "beat": 120,
+      "beats": 8,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "fog-a"
+    },
+    {
+      "track": "ground",
+      "beat": 120,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-a"
+    },
+    {
+      "track": "drip",
+      "beat": 120.75323,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.425363,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 121.50443,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.674606,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "ground",
+      "beat": 122,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-a"
+    },
+    {
+      "track": "drip",
+      "beat": 122.495707,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.420439,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 123.007036,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.654471,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "ground",
+      "beat": 124,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-a"
+    },
+    {
+      "track": "drip",
+      "beat": 124.50384,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.426562,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 124.998199,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.750026,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "ground",
+      "beat": 126,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "ground-a"
+    },
+    {
+      "track": "drip",
+      "beat": 126.499875,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.658047,
+      "pan": 0,
+      "pattern": "drip"
+    },
+    {
+      "track": "drip",
+      "beat": 127.242958,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.423147,
+      "pan": 0,
+      "pattern": "drip"
+    }
+  ]
+}

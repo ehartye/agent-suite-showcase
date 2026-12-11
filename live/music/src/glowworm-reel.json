@@ -1,0 +1,292 @@
+{
+  "schema": "beeps/song@1",
+  "loop": true,
+  "name": "glowworm-reel",
+  "title": "Glowworm Reel",
+  "description": "Night Garden, track 2: a light reel in D mixolydian, in three, for a garden that dances.",
+  "bpm": 104,
+  "meter": 3,
+  "seed": 59,
+  "progressions": {
+    "r": [
+      [
+        "D",
+        6
+      ],
+      [
+        "C",
+        3
+      ],
+      [
+        "G/B",
+        3
+      ],
+      [
+        "D",
+        6
+      ],
+      [
+        "Em7",
+        3
+      ],
+      [
+        "Asus4",
+        3
+      ]
+    ],
+    "s": [
+      [
+        "G",
+        6
+      ],
+      [
+        "D/F#",
+        6
+      ],
+      [
+        "Em7",
+        6
+      ],
+      [
+        "C",
+        3
+      ],
+      [
+        "D",
+        3
+      ]
+    ]
+  },
+  "tracks": {
+    "bed": {
+      "instrument": "warm-pad",
+      "gainDb": -14,
+      "sends": {
+        "reverb": -6
+      }
+    },
+    "root": {
+      "instrument": "upright-bass",
+      "gainDb": -12
+    },
+    "breeze": {
+      "instrument": "pluck",
+      "gainDb": -15,
+      "sends": {
+        "reverb": -9
+      }
+    },
+    "dew": {
+      "instrument": "mallet",
+      "gainDb": -14,
+      "sends": {
+        "reverb": -8,
+        "delay": -12
+      }
+    }
+  },
+  "patterns": {
+    "bed-s": {
+      "bars": 8,
+      "chords": {
+        "progression": "s",
+        "octave": 3,
+        "voicing": "lead"
+      }
+    },
+    "root-r": {
+      "bars": 8,
+      "bass": {
+        "progression": "r",
+        "octave": 2,
+        "rhythm": "x...x.x.....",
+        "tones": [
+          0,
+          2
+        ]
+      }
+    },
+    "root-s": {
+      "bars": 8,
+      "bass": {
+        "progression": "s",
+        "octave": 2,
+        "rhythm": "x.......x...",
+        "tones": [
+          0,
+          2
+        ]
+      }
+    },
+    "breeze-r": {
+      "bars": 8,
+      "arp": {
+        "progression": "r",
+        "rate": 2,
+        "shape": "updown",
+        "octaves": 1,
+        "octave": 4
+      }
+    },
+    "breeze-s": {
+      "bars": 8,
+      "arp": {
+        "progression": "s",
+        "rate": 2,
+        "shape": "up",
+        "octaves": 2,
+        "octave": 4
+      }
+    },
+    "dew-r": {
+      "bars": 8,
+      "notes": [
+        [
+          0,
+          "A5",
+          1
+        ],
+        [
+          1,
+          "F#5",
+          1
+        ],
+        [
+          2,
+          "D5",
+          1
+        ],
+        [
+          3,
+          "E5",
+          1.5
+        ],
+        [
+          4.5,
+          "D5",
+          0.5
+        ],
+        [
+          5,
+          "C5",
+          1
+        ],
+        [
+          6,
+          "B4",
+          1
+        ],
+        [
+          7,
+          "D5",
+          1
+        ],
+        [
+          8,
+          "G5",
+          1
+        ],
+        [
+          9,
+          "F#5",
+          2
+        ],
+        [
+          11,
+          "A5",
+          1
+        ],
+        [
+          12,
+          "A5",
+          1
+        ],
+        [
+          13,
+          "F#5",
+          1
+        ],
+        [
+          14,
+          "D5",
+          1
+        ],
+        [
+          15,
+          "E5",
+          2
+        ],
+        [
+          17,
+          "F#5",
+          1
+        ],
+        [
+          18,
+          "G5",
+          1
+        ],
+        [
+          19,
+          "E5",
+          1
+        ],
+        [
+          20,
+          "B4",
+          1
+        ],
+        [
+          21,
+          "A4",
+          3
+        ]
+      ]
+    }
+  },
+  "sections": {
+    "hush": {
+      "bars": 8,
+      "play": {
+        "breeze": "breeze-r",
+        "root": "root-r"
+      }
+    },
+    "reel": {
+      "bars": 8,
+      "play": {
+        "breeze": "breeze-r",
+        "root": "root-r",
+        "dew": "dew-r"
+      }
+    },
+    "turn": {
+      "bars": 8,
+      "play": {
+        "breeze": "breeze-s",
+        "root": "root-s",
+        "bed": "bed-s"
+      }
+    },
+    "hush-out": {
+      "bars": 8,
+      "play": {
+        "breeze": "breeze-r",
+        "root": "root-r",
+        "dew": "dew-r"
+      },
+      "mix": {
+        "dew": {
+          "gainDb": -19
+        }
+      },
+      "ramp": true
+    }
+  },
+  "form": [
+    "hush",
+    "reel",
+    "turn",
+    "hush-out"
+  ]
+}
