@@ -1,0 +1,43 @@
+{
+  "plugins": {
+    "felucca": {
+      "repo": "ehartye/agent-felucca",
+      "tag": "v0.4.0",
+      "sha": "93e75b5e6588a20d6ef74b3f8c8522e031402e1c",
+      "license": "MIT",
+      "files": {
+        "LICENSE": "dee916ff1d71fe05c45526a662eb2d457a00c4f075434175edac6b3e1a3ca885",
+        "runtime/browser/felucca-live-worklet.js": "4550601c824d86929b127dda83d089d86e723128aebe100b64f0fcb85147932a",
+        "runtime/browser/felucca-live.d.ts": "677a3d9cc439a454a2d00137fd684ad0c3f0b7f6d4c0e9fddc66a28492a30f61",
+        "runtime/browser/felucca-live.js": "78a92765d20f0d5b9e8c1a17d8f8c3f17c43849291c25fe304830f2edaa24d85",
+        "runtime/wasm/felucca.wasm": "87465634aaf8967165f3d0904bdf2e48c424af962fbb5173cfaacfa7e3f3df4e"
+      }
+    },
+    "vizard": {
+      "repo": "ehartye/agent-vizard",
+      "tag": "v0.3.0",
+      "sha": "be1cd4f558d2456099f725b836613e061e16d11a",
+      "license": "MPL-2.0",
+      "files": {
+        "LICENSE": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
+        "NOTICE.md": "4eeeb0a9daed50833e37657c2e058624146d2e2a0469d91b0f88723b83174803",
+        "src/browser/name-tables.js": "2240adc4084ac0fcfd8d8b02f49a81bcc4b10998b09674a98b9cb435c63a7dc6",
+        "src/browser/vizard-source.js": "2b2fe3df4288d3119897e776f28e14652b64112181217ca1659449b95bfc9d53",
+        "vendor/vizardfm/bbs/src/io.js": "7b490850b7dc8ae651dfe77da0e7c2d92e8e0e1866843716896dccae07016a1d",
+        "vendor/vizardfm/bbs/src/protocol.js": "db94c3cf64d4c0bd8bdc652a95451a8f758421b814998babc3d6c33ca5ca193f",
+        "vendor/vizardfm/bbs/src/renderer.js": "0510b871828f8fce6004338ecabc23e789524b88250ab26c0a5e29b8fe41d88a",
+        "vendor/vizardfm/bbs/src/scenes/atari.js": "595f6997db34e6562027c0be8c90eb85a34f94afb2916f68c5e83daffc8e39dc",
+        "vendor/vizardfm/bbs/src/scenes/dx7.js": "0c528b911c23428c324a7d0647c0333f124a88b3a5985526757db72ec817bb51",
+        "vendor/vizardfm/bbs/src/scenes/eyesy.js": "d98d4af8ee25725066ddd8bbb632099a130247c78d14120d2c177d7c982e748f",
+        "vendor/vizardfm/bbs/src/scenes/horizon.js": "a5e4e2f8c4d0cf37dadc6f3554a67b8b0aedc6b94e82b4e68a4438c9f2f03c7b",
+        "vendor/vizardfm/bbs/src/scenes/logo.js": "5f8ea5fc6182064f199b099fac412173a49d556a9f93994ccd365e40db202c62",
+        "vendor/vizardfm/bbs/src/scenes/lzx.js": "58085e3fa882b223314be7c806e304647af0e18ea1198bd5f79a78e8a9ee15f6",
+        "vendor/vizardfm/bbs/src/scenes/scope.js": "949f13d7cfb7cc348f8688a248598a32f92ada25962ac011d0cf4eb984d5e395",
+        "vendor/vizardfm/bbs/src/scenes/talking_head.js": "2084512a7844639ccb3601d2cfd2e133b096ebed4a0032d3aab953149432b9cc",
+        "vendor/vizardfm/bbs/src/scenes/zenith.js": "27303c8e4d985f470eb356b02dbfdcf1ab94f64e7947190492a9f8e6072383b3",
+        "vendor/vizardfm/LICENSE": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
+        "vendor/vizardfm/UPSTREAM.json": "08564ed4ba86e59291e873c8642e9626fb965aabc770c91fa8d8af1ba4cccbcb"
+      }
+    }
+  }
+}

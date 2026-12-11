@@ -1,0 +1,20 @@
+{
+  "name": "agent-suite-showcase-live",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "plugins": "node scripts/fetch-plugins.mjs",
+    "plugins:update": "node scripts/fetch-plugins.mjs --update",
+    "dev": "npm run plugins && vite",
+    "build": "npm run plugins && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "phaser": "4.2.1"
+  },
+  "devDependencies": {
+    "vite": "8.4.2"
+  }
+}

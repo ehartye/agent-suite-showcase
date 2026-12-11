@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "frameCount": 16,
+  "dimensions": {
+    "width": 192,
+    "height": 32
+  },
+  "tags": [
+    "idle",
+    "sing"
+  ],
+  "errors": [],
+  "warnings": [],
+  "artifacts": {
+    "atlas": "lantern.atlas.json",
+    "image": "lantern.png",
+    "contactSheet": "contact.png"
+  },
+  "contactSheet": {
+    "tiles": 8,
+    "frames": 16
+  }
+}

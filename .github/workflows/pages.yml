@@ -26,6 +26,18 @@ jobs:
             test -s "site/$f" || { echo "missing site/$f"; exit 1; }
           done
           echo "all media present"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: live/package-lock.json
+      - name: Build the live pieces (fetches and hash-verifies the pinned plugin code)
+        working-directory: live
+        run: |
+          npm ci
+          npm run build
+      - name: Serve them under /live/
+        run: cp -r live/dist site/live
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

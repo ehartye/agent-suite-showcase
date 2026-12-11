@@ -1,0 +1,5 @@
+renders/
+cache/
+delivery/
+*.guard.sqlite
+*.guard.sqlite-journal
