@@ -29,8 +29,6 @@ jobs:
         run: |
           npm ci
           npm run build
-      - name: Keep serving the old videos while the plugin sites still embed them
-        run: cp -r site/media live/dist/media
       - uses: actions/upload-pages-artifact@v3
         with:
           path: live/dist

@@ -48,8 +48,7 @@ live/
   public/scores, public/posters    compiled live-scores and native-resolution posters
   plugins.json, plugins.lock.json  pinned plugin browser code (see below)
   scripts/check.mjs                browser checks for every piece
-site/media/                        the earlier music videos, served until the plugin sites stop embedding them
-audio/, scenes/, scripts/          sources for those videos
+audio/, scenes/, scripts/          sources of the earlier six music videos (rendered with agent-vizard; no longer published)
 ```
 
 ## Plugin code is pinned
