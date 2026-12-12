@@ -44,23 +44,31 @@ const WORLDS = ['nebula', 'giant', 'binary'];
 const ROLES = ['drift', 'pulse', 'core', 'beacon'];
 // Keys 1 to 4: the planets from the sun outward.
 const ORDER = ['core', 'pulse', 'beacon', 'drift'];
-const SUN = { x: 160, y: 86 };
-const TILT = 0.42;
+const SUN = { x: 160, y: 90 };
+const TILT = 0.57;
+const MOON_TILT = 0.42;
 // Orbits: semi-axes (px), period (s), start phase; mass (GM, px^3/s^2); moons [radius px, period s].
+// The periods are a 2:3 resonant chain (20, 30, 45, 67.5 s), so the whole pattern repeats every 540 s and each
+// neighbouring pair always meets at the same place. The phases put every such meeting on the long axis, where the
+// lanes are widest (a differs by at least the two discs' radii plus 2 px), keep no three planets within 30 degrees
+// for the first two minutes, and keep all four spread over at least 150 degrees from 5 s to 70 s. The inner orbit
+// clears the red giant's corona (b = 43.9 px), and the binary companion's orbit stays well inside it.
+// orbit-checks.mjs --only layout sweeps all of this in the page.
 const ORBITS = {
-  core: { a: 46, b: 46 * TILT, period: 20, phase: 0.3, gm: 9000, moons: [[14, 5]] },
-  pulse: { a: 74, b: 74 * TILT, period: 32, phase: 2.3, gm: 9000, moons: [[17, 6.5]] },
-  beacon: { a: 102, b: 102 * TILT, period: 48, phase: 4.2, gm: 7000, moons: [[12, 4.5], [17, 7]] },
-  drift: { a: 132, b: 132 * TILT, period: 74, phase: 5.5, gm: 14000, moons: [[20, 8], [26, 11.5]] },
+  core: { a: 77, b: 77 * TILT, period: 20, phase: 2.9671, gm: 9000, moons: [[13, 5]] },
+  pulse: { a: 97, b: 97 * TILT, period: 30, phase: 3.0252, gm: 9000, moons: [[15, 6.5]] },
+  beacon: { a: 114, b: 114 * TILT, period: 45, phase: 2.0168, gm: 7000, moons: [[11, 4.5], [15, 7]] },
+  drift: { a: 135, b: 135 * TILT, period: 67.5, phase: 1.3445, gm: 14000, moons: [[16, 8], [20, 11.5]] },
 };
 const SUN_GM = 220000;
 const SUN_R = [11, 21, 14]; // the sun disc's radius per world (a comet that falls in burns up)
-const COMPANION = { a: 30, b: 11, period: 14 };
+// The binary pair: the companion carries 15% of the mass, so the primary circles the barycentre 0.18 as far out.
+const COMPANION = { a: 30, b: 11, period: 14, mass: 0.15, bary: 0.18 };
 const COMET_CAP = 6;
 const COMET_LIGHTS = 4;
 const COMET_LIFE = 8;
 const PASS_R = 22;
-const ANIM_GAP = 0.09; // the shortest gap between restarts of a planet's reaction animation (Escape Velocity's kit)
+const KEY_GAP = 0.07; // keys fling at most one comet per 70 ms (each runs the aim simulation); faster repeats are dropped
 // The visitor's voices per world, one hand part per planet (ROLES order): [engine, preset, gainDb].
 const VOICES = [
   [['fm6', 'GLASS BELL', -11], ['phase', 'BELL', -12], ['fm6', 'TUBULAR', -12], ['fm6', 'GLASS BELL', -12]],
@@ -118,7 +126,10 @@ class Planet {
     this.reactions++;
     this.env = Math.max(this.env, 0.5 + 0.5 * (vel / 127));
     this.litUntil = now + 0.5;
-    if (now - this.lastAnim < (this.scene.reduced ? 0.3 : ANIM_GAP)) return;
+    // The animation restarts at most once per eighth note (and never before its 0.19 s run ends), so a fast part
+    // (Escape Velocity's kit plays sixteenths) pulses on the eighths instead of flickering; every note still counts.
+    const bpm = this.scene.band?.score?.bpm ?? 120;
+    if (now - this.lastAnim < Math.max(this.scene.reduced ? 0.4 : 0.2, 30 / bpm)) return;
     this.lastAnim = now;
     const s = this.sprite;
     s.anims.chain();
@@ -147,7 +158,7 @@ class Planet {
     this.light.intensity = 0.25 + this.env * 2.4;
     for (const m of this.moons) {
       const th = m.phase + (Math.PI * 2 * T) / m.period;
-      const my = this.y + Math.sin(th) * m.r * TILT;
+      const my = this.y + Math.sin(th) * m.r * MOON_TILT;
       m.sprite.setPosition(Math.round(this.x + Math.cos(th) * m.r), Math.round(my)).setDepth(this.sprite.depth + (Math.sin(th) > 0 ? 0.0005 : -0.0005));
       if (m.lit && now > this.litUntil) {
         m.lit = false;
@@ -165,11 +176,14 @@ class OrbitSong extends Piece {
   }
 
   build() {
-    this.addViz(glsl);
+    // Reduced motion compiles the sky without its moving parts (the flare's ring, drift and twinkle).
+    this.addViz(this.reduced ? glsl.replace('#define STILL 0', '#define STILL 1') : glsl);
     this.makeAnims('orbit-sun');
     this.makeAnims('orbit-planets');
     this.makeAnims('orbit-bits');
-    this.orbitT = 0;
+    // Reduced motion holds the orbits at the pattern's most open moment (16 s in: whole planet sprites 88 px apart
+    // or more), not at its start.
+    this.orbitT = this.reduced ? 16 : 0;
     this.motion = this.reduced ? 0 : 1;
     this.env = { sun: 0, beacon: 0, drift: 0 };
     this.flare = { x: 0, y: 0, at: -9 };
@@ -177,6 +191,8 @@ class OrbitSong extends Piece {
     this.pending = [];
     this.scheduled = -1;
     this.lastSunFlare = 0;
+    this.lastKeyFling = -1;
+    this.cometSeq = 0;
 
     // The sun is its own light source: unlit sprite, plus a Phaser light that shades every normal-mapped body.
     this.sun = this.add.sprite(SUN.x, SUN.y, 'orbit-sun').setDepth(4);
@@ -217,6 +233,8 @@ class OrbitSong extends Piece {
       const d = this.drag;
       if (!d) return;
       this.drag = null;
+      // A cancelled touch (the system took the gesture) arrives as an up with wasCanceled: it flings nothing.
+      if (p.wasCanceled) return;
       const dx = p.x - d.x, dy = p.y - d.y;
       if (Math.hypot(dx, dy) < 6) this.flingAt(d.x, d.y, this.nearestPlanet(d.x, d.y));
       else this.fling(d.x, d.y, dx * 2.4, dy * 2.4);
@@ -235,6 +253,9 @@ class OrbitSong extends Piece {
     probe.sung = 0;
     probe.effects = [];
     probe.effectCount = 0;
+    // Recent passes: which comet (its fling number) passed which planet, and whether its note was heard.
+    probe.passLog = [];
+    probe.orbit = { tilt: TILT, sun: SUN, companion: COMPANION, orbits: ORBITS, keys: ORDER };
     Object.defineProperty(probe, 'comets', { enumerable: true, get: () => this.comets.length });
     Object.defineProperty(probe, 'planets', {
       enumerable: true,
@@ -296,6 +317,12 @@ class OrbitSong extends Piece {
   onKey(e) {
     const n = Number(e.key);
     const c = this.cursor;
+    const flingKey = (n >= 1 && n <= 4) || e.key === ' ' || e.key === 'Enter';
+    if (flingKey) {
+      const now = performance.now() / 1000;
+      if (now - this.lastKeyFling < KEY_GAP) return e.preventDefault();
+      this.lastKeyFling = now;
+    }
     if (n >= 1 && n <= 4) this.flingPast(this.planetBy[ORDER[n - 1]]);
     else if (e.key === 'ArrowLeft') c.x = Math.max(6, c.x - 8);
     else if (e.key === 'ArrowRight') c.x = Math.min(this.W - 6, c.x + 8);
@@ -314,54 +341,93 @@ class OrbitSong extends Piece {
     return this.planets.reduce((best, p) => (Math.hypot(p.x - x, p.y - y) < Math.hypot(best.x - x, best.y - y) ? p : best));
   }
 
-  /** Key 1 to 4: launch from a point off the planet's outer flank, aimed to slingshot past it. */
+  /** Key 1 to 4: launch from a point off the planet's flank, from the first spot whose simulated comet passes it. */
   flingPast(planet) {
     const out = Math.atan2(planet.y - SUN.y, planet.x - SUN.x);
-    for (const turn of [0.9, -0.9, 1.7, -1.7, 2.5, -2.5]) {
-      const x = planet.x + Math.cos(out + turn) * 70;
-      const y = planet.y + Math.sin(out + turn) * 70;
-      if (x > 10 && x < this.W - 10 && y > 10 && y < this.H - 10 && Math.hypot(x - SUN.x, y - SUN.y) > 40) return this.flingAt(x, y, planet);
+    let tried = 0;
+    for (const dist of [70, 85, 55]) {
+      for (const turn of [0.9, -0.9, 1.7, -1.7, 0, 2.5, -2.5, Math.PI]) {
+        const x = planet.x + Math.cos(out + turn) * dist;
+        const y = planet.y + Math.sin(out + turn) * dist;
+        if (x < 12 || x > this.W - 12 || y < 12 || y > this.H - 12 || Math.hypot(x - SUN.x, y - SUN.y) < 50) continue;
+        if (this.planets.some((o) => o !== planet && Math.hypot(o.x - x, o.y - y) < 24)) continue;
+        const v = this.aim(x, y, planet);
+        if (v) return this.fling(x, y, v[0], v[1]);
+        if (++tried >= 6) break;
+      }
+      if (tried >= 6) break;
     }
     return this.flingAt(planet.x > SUN.x ? 20 : this.W - 20, 20, planet);
   }
 
   /** Fling from (x, y) at a velocity found by simulating the same gravity, so the comet passes `planet` closely. */
   flingAt(x, y, planet) {
-    const [v0x, v0y] = this.aim(x, y, planet);
-    this.fling(x, y, v0x, v0y);
+    const v = this.aim(x, y, planet);
+    if (v) return this.fling(x, y, v[0], v[1]);
+    // No simulated launch passes it from here: throw straight at where it will be.
+    const [tx, ty] = planet.at(this.orbitT + 0.5 * this.motion);
+    const ang = Math.atan2(ty - y, tx - x);
+    return this.fling(x, y, Math.cos(ang) * 120, Math.sin(ang) * 120);
   }
 
+  /** A launch velocity whose simulated comet makes a full pass of `planet` (and survives it), or null. */
   aim(x0, y0, planet) {
-    let best = null;
     const [tx, ty] = planet.at(this.orbitT + 0.5 * this.motion);
     const base = Math.atan2(ty - y0, tx - x0);
+    let best = null;
     for (const speed of [120, 150, 95]) {
       for (let k = 0; k <= 24; k++) {
         const ang = base + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 0.05;
-        let x = x0, y = y0, vx = Math.cos(ang) * speed, vy = Math.sin(ang) * speed;
-        let minD = 1e9, tMin = 0;
-        const h = 1 / 60;
-        for (let s = 1; s <= 100; s++) {
-          const T = this.orbitT + s * h * this.motion;
-          const [ax, ay, dead] = this.gravity(x, y, T);
-          if (dead) break;
-          vx += ax * h;
-          vy += ay * h;
-          x += vx * h;
-          y += vy * h;
-          const [px, py] = planet.at(T);
-          const d = Math.hypot(px - x, py - y);
-          if (d < minD) {
-            minD = d;
-            tMin = s * h;
-          }
-        }
-        const score = Math.abs(minD - 8) + tMin * 3;
-        if (minD < 14 && (!best || score < best.score)) best = { score, vx: Math.cos(ang) * speed, vy: Math.sin(ang) * speed };
+        const vx = Math.cos(ang) * speed, vy = Math.sin(ang) * speed;
+        const r = this.simulatePass(x0, y0, vx, vy, planet);
+        if (!r) continue;
+        const score = Math.abs(r.minD - 9) + r.t * 4;
+        if (!best || score < best.score) best = { score, vx, vy };
+        if (r.minD >= 5 && r.minD <= 13 && r.t < 0.9) break;
       }
       if (best) break;
     }
-    return best ? [best.vx, best.vy] : [Math.cos(base) * 120, Math.sin(base) * 120];
+    return best ? [best.vx, best.vy] : null;
+  }
+
+  /**
+   * The live physics and pass rule (moveComets, watchPass) run ahead for 2 s: when a comet launched so would sing at
+   * `planet` (inside PASS_R, then receding), with how close it came, or null if it never does, leaves the stage
+   * first, or falls into a sun before or within 0.1 s after the pass.
+   */
+  simulatePass(x, y, vx, vy, planet) {
+    const h = 1 / 120;
+    let inside = false, minD = 1e9, sangAt = -1;
+    for (let s = 1; s <= 240; s++) {
+      const T = this.orbitT + s * h * this.motion;
+      const [ax, ay, dead] = this.gravity(x, y, T);
+      if (dead) return null;
+      vx += ax * h;
+      vy += ay * h;
+      const sp = Math.hypot(vx, vy);
+      if (sp > 420) {
+        vx *= 420 / sp;
+        vy *= 420 / sp;
+      }
+      x += vx * h;
+      y += vy * h;
+      if (x < -30 || x > this.W + 30 || y < -30 || y > this.H + 30) return null;
+      if (sangAt > 0) {
+        if (s - sangAt >= 12) return { t: sangAt * h, minD };
+        continue;
+      }
+      const [px, py] = planet.at(T);
+      const d = Math.hypot(px - x, py - y);
+      if (!inside) {
+        if (d < PASS_R) {
+          inside = true;
+          minD = d;
+        }
+      } else if (d > PASS_R + 4) return null;
+      else if (d < minD) minD = d;
+      else if (d > minD + 0.5) sangAt = s;
+    }
+    return null;
   }
 
   /** Acceleration at (x, y) from the sun (or the binary pair) and the planets at orbital time T; dead = fell into a sun. */
@@ -377,9 +443,9 @@ class OrbitSong extends Piece {
     };
     if (this.world === 2) {
       const [cx, cy] = this.companionAt(T);
-      const px = SUN.x - (cx - SUN.x) * 0.25, py = SUN.y - (cy - SUN.y) * 0.25;
-      if (pull(px, py, SUN_GM * 0.8, 9) < SUN_R[2] ** 2 * 0.6) dead = true;
-      if (pull(cx, cy, SUN_GM * 0.2, 6) < 25) dead = true;
+      const px = SUN.x - (cx - SUN.x) * COMPANION.bary, py = SUN.y - (cy - SUN.y) * COMPANION.bary;
+      if (pull(px, py, SUN_GM * (1 - COMPANION.mass), 9) < SUN_R[2] ** 2 * 0.6) dead = true;
+      if (pull(cx, cy, SUN_GM * COMPANION.mass, 6) < 25) dead = true;
     } else if (pull(SUN.x, SUN.y, SUN_GM, 10) < SUN_R[this.world] ** 2 * 0.6) dead = true;
     for (const p of this.planets) {
       const [px, py] = p.at(T);
@@ -399,10 +465,11 @@ class OrbitSong extends Piece {
     const speed = Math.hypot(vx, vy);
     const k = speed > 240 ? 240 / speed : speed < 50 && speed > 0 ? 50 / speed : 1;
     if (this.comets.length >= COMET_CAP) this.retire(this.comets[0]);
+    const id = ++this.cometSeq;
     const sprite = this.cometPool.find((s) => !s.visible);
     sprite.setVisible(true).setPosition(x, y).setScale(1).setAlpha(1);
     this.loop(sprite, `comet_fly_${WORLDS[this.world]}`);
-    this.comets.push({ sprite, x, y, vx: vx * k, vy: vy * k, age: 0, glow: 0.6, trailAt: 0, near: new Map() });
+    this.comets.push({ id, sprite, x, y, vx: vx * k, vy: vy * k, age: 0, glow: 0.6, trailAt: 0, near: new Map() });
     this.probe.flung++;
   }
 
@@ -489,7 +556,10 @@ class OrbitSong extends Piece {
     const sling = bend + Math.max(0, (v1 - v0) / v0);
     const steps = sling >= 0.45 ? 3 : sling >= 0.25 ? 2 : sling >= 0.1 ? 1 : 0;
     if (this.queue.length >= 6) this.queue.shift();
-    this.queue.push({ comet: c, planet: p, floor, steps, x: c.x, y: c.y, vel: Math.min(112, 84 + v1 / 10), at: this.audio?.ctx.currentTime ?? 0 });
+    const log = { id: c.id, role: p.role, sung: false };
+    this.probe.passLog.push(log);
+    if (this.probe.passLog.length > 100) this.probe.passLog.shift();
+    this.queue.push({ comet: c, planet: p, log, floor, steps, x: c.x, y: c.y, vel: Math.min(112, 84 + v1 / 10), at: this.audio?.ctx.currentTime ?? 0, wall: performance.now() });
   }
 
   /** Look-ahead: queued passes play on the band's next sixteenths (two per step at most), on the chord sounding then. */
@@ -497,7 +567,10 @@ class OrbitSong extends Piece {
     const { band, audio } = this;
     if (!audio || !this.queue.length && !band?.player) return;
     const now = audio.ctx.currentTime;
-    this.queue = this.queue.filter((q) => now - q.at < 1);
+    // Stale passes are dropped by the audio clock and by the wall clock (a hidden tab suspends the audio clock, and
+    // passes made then must not play as a burst on return).
+    const wall = performance.now();
+    this.queue = this.queue.filter((q) => now - q.at < 1 && wall - q.wall < 1000);
     if (!band?.player || !band.score) {
       for (const q of this.queue.splice(0, 2)) this.sing(q, band?.tones ?? [0, 2, 4, 7, 9], now + 0.02);
       return;
@@ -527,11 +600,12 @@ class OrbitSong extends Piece {
     if (k < 0) return;
     const { q } = this.pending.splice(k, 1)[0];
     this.probe.sung++;
+    q.log.sung = true;
     this.spark(q.x, q.y);
     this.flare = { x: q.x, y: q.y, at: performance.now() / 1000 };
     this.env.sun = 1;
+    // The comet, its spark and the sky light up; the planet's own light stays with its band part.
     if (q.comet) q.comet.glow = 1;
-    q.planet.env = Math.max(q.planet.env, 0.8);
     const now = performance.now() / 1000;
     if (now - this.lastSunFlare > 0.25) {
       this.lastSunFlare = now;
@@ -575,7 +649,7 @@ class OrbitSong extends Piece {
     // The binary pair circles its barycentre; elsewhere the sun sits still.
     const [cx, cy] = this.companionAt(T);
     if (this.world === 2) {
-      const px = SUN.x - (cx - SUN.x) * 0.25, py = SUN.y - (cy - SUN.y) * 0.25;
+      const px = SUN.x - (cx - SUN.x) * COMPANION.bary, py = SUN.y - (cy - SUN.y) * COMPANION.bary;
       this.sun.setPosition(Math.round(px), Math.round(py));
       this.companion.setPosition(Math.round(cx), Math.round(cy)).setDepth(cy >= SUN.y ? 4.5 : 3.5);
       this.sunLight.x = px;

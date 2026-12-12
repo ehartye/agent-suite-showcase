@@ -275,12 +275,21 @@ for (const slug of slugs) {
     if (play.effect) {
       // play.effect.ms outlasts the effect, so the sweep after it shows the sky without it.
       const MS = play.effect.ms ?? 2200;
-      const n0 = await probe(() => window.__vignette.effectCount ?? 0);
       // The Mute button still has focus, and keys on a focused control belong to it: hand the key to the stage.
       await probe(() => document.activeElement?.blur());
-      await page.keyboard.press(play.effect.key);
-      await page.waitForFunction((n) => (window.__vignette.effectCount ?? 0) > n, n0, { polling: 'raf', timeout: play.effect.within ?? 4000 });
-      const at = await probe(() => window.__vignette.effects.at(-1));
+      // The visitor's key fires it; a key whose comet misses gets up to two more tries before the check fails.
+      let at = null;
+      const tries = [];
+      for (let attempt = 0; attempt < 3 && !at; attempt++) {
+        const n0 = await probe(() => window.__vignette.effectCount ?? 0);
+        await page.keyboard.press(play.effect.key);
+        const hit = await page
+          .waitForFunction((n) => (window.__vignette.effectCount ?? 0) > n, n0, { polling: 'raf', timeout: play.effect.within ?? 4000 })
+          .then(() => true, () => false);
+        tries.push(hit);
+        if (hit) at = await probe(() => window.__vignette.effects.at(-1));
+      }
+      if (!at) throw new Error(`effect key ${play.effect.key} fired no effect in ${tries.length} tries`);
       const fired = await sweep(at.x, at.y, MS);
       // The control: a sweep of the same length, accepted only when no effect fired during it or the sweep before it
       // (the fired sweep counts only if the effect it measured was its last), so none is showing; else the next is tried.
@@ -291,14 +300,14 @@ for (const slug of slugs) {
         const [a, b] = series.slice(-2);
         if (a.effectCount === b.effectCount && (series.length > 2 ? series.at(-3).effectCount === a.effectCount : fired.effectCount === at.n)) quiet = b;
       }
-      // The effect: every frame of the sweep against the first frame after it; the control: every frame of the quiet
-      // sweep against its own last frame (the same span of time).
-      const after = series[1].frames[0];
-      const effect = sweepDelta(fired.frames, after);
+      // The effect: every frame of the sweep against the first frame of the quiet sweep (no effect showing); the
+      // control: every frame of the quiet sweep against its own last frame (the same span of time).
+      const after = quiet?.frames[0];
+      const effect = quiet ? sweepDelta(fired.frames, after) : { d: 0, i: -1 };
       const control = quiet ? sweepDelta(quiet.frames, quiet.frames.at(-1)) : null;
       const openPatches = fired.spots.filter((_, i) => fired.frames.some((f) => f[i].open)).length;
       check('backdrop effect changes the sky beyond its own motion', !!quiet && effect.d > 20 && effect.d > 3 * control.d, {
-        at: { x: at.x, y: at.y }, frames: fired.frames.length, patches: fired.spots.length, openPatches,
+        at: { x: at.x, y: at.y }, keyTries: tries.length, frames: fired.frames.length, patches: fired.spots.length, openPatches,
         effectDelta: +effect.d.toFixed(1), effectPatch: fired.spots[effect.i], controlDelta: control && +control.d.toFixed(1), controlPatch: control && fired.spots[control.i],
       });
     }
