@@ -6,16 +6,23 @@ import { felucca } from '../plugins.js';
 
 const SAMPLE_RATE = 48000;
 
+// Start loading felucca's host as soon as a page imports this, so the click only has to create the context.
+const feluccaLib = felucca();
+
 export async function startAudio({ muted = false } = {}) {
-  const lib = await felucca();
+  // Create and resume the context before the first await: Safari and iOS only honour the click's gesture
+  // until the handler yields.
   const ctx = new AudioContext({ sampleRate: SAMPLE_RATE, latencyHint: 'interactive' });
-  if (ctx.state !== 'running') await ctx.resume();
+  const resumed = ctx.resume();
+  const lib = await feluccaLib;
+  await resumed;
 
   const handBus = new GainNode(ctx, { gain: 1 });
   const master = new GainNode(ctx, { gain: 0.78 });
   const limiter = new DynamicsCompressorNode(ctx, { threshold: -4, knee: 0, ratio: 20, attack: 0.002, release: 0.12 });
   const meter = new AnalyserNode(ctx, { fftSize: 2048 });
-  const out = new GainNode(ctx, { gain: muted ? 0 : 1 });
+  let isMuted = !!muted;
+  const out = new GainNode(ctx, { gain: isMuted ? 0 : 1 });
   handBus.connect(master);
   master.connect(limiter).connect(meter).connect(out).connect(ctx.destination);
 
@@ -54,6 +61,8 @@ export async function startAudio({ muted = false } = {}) {
     hand,
     handBus,
     master,
+    /** How many dB the safety limiter is taking off right now (0 when it is idle). */
+    limiting: () => limiter.reduction,
     /** Everything the visitor hears, before the mute (for pictures and checks). */
     meter,
     level: () => level(meter),
@@ -65,8 +74,11 @@ export async function startAudio({ muted = false } = {}) {
     /** One deck after its fader: what of it is in the mix. */
     deckLevel: (i) => level(decks[i].post),
     handLevel: () => level(hand.analyser),
-    get muted() { return out.gain.value === 0; },
-    setMuted(m) { out.gain.setTargetAtTime(m ? 0 : 1, ctx.currentTime, 0.02); },
+    get muted() { return isMuted; },
+    setMuted(m) {
+      isMuted = !!m;
+      out.gain.setTargetAtTime(isMuted ? 0 : 1, ctx.currentTime, 0.02);
+    },
     pause(p) { userPaused = p; return p ? ctx.suspend() : ctx.resume(); },
     pump() { for (const d of decks) d.live.pump(); hand.pump(); },
     async close() {

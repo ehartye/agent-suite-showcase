@@ -55,6 +55,16 @@ export class Piece extends Phaser.Scene {
     this.load.json(`${key}:aseprite`, `${base}.atlas.json`);
   }
 
+  /** Count a visitor action (the checks assert that playing changes something). */
+  acted() {
+    this.probe.actions++;
+  }
+
+  /** Change a felucca part's effect sends without reloading its preset (knobs move while notes ring). */
+  sends(live, part, { chorus = 0, delay = 0, reverb = 0 }) {
+    live.send([this.audio.lib.sendCommand(-1, part, chorus, delay, reverb)]);
+  }
+
   /** Loop an animation, showing its first frame during any start delay (not frame 0 of the whole sheet). */
   loop(sprite, key, delay = 0) {
     sprite.setFrame(this.anims.get(key).frames[0].frame.name);
@@ -123,6 +133,7 @@ export async function boot(cfg, PieceClass) {
     world: 0,
     section: null,
     notes: { band: 0, hand: 0 },
+    actions: 0,
     frames: [],
   });
   window.addEventListener('error', (e) => probe.errors.push(String(e.message)));
@@ -205,7 +216,7 @@ export async function boot(cfg, PieceClass) {
     mute() {
       if (!audio) return;
       audio.setMuted(!audio.muted);
-      setTimeout(() => hud.muted(audio.muted), 60);
+      hud.muted(audio.muted);
     },
   });
 
@@ -218,7 +229,7 @@ export async function boot(cfg, PieceClass) {
       hud.world(piece.world);
     } else if (k === 'm') {
       audio.setMuted(!audio.muted);
-      setTimeout(() => hud.muted(audio.muted), 60);
+      hud.muted(audio.muted);
     } else {
       // Keys on a focused control belong to that control.
       if (e.target instanceof Element && e.target.closest('button, a, input, select')) return;

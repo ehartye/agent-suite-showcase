@@ -35,6 +35,36 @@ jobs:
         with:
           path: live/dist
 
+  check:
+    # Every piece in three engines, muted: see live/scripts/check.mjs.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: live/package-lock.json
+      - name: Build
+        working-directory: live
+        run: |
+          npm ci
+          npm run build
+      - name: Install ${{ matrix.browser }}
+        working-directory: live
+        run: npx playwright-core install --with-deps ${{ matrix.browser }}
+      - name: Check every piece in ${{ matrix.browser }}
+        working-directory: live
+        run: |
+          npx vite preview --port 4173 --strictPort &
+          npx --yes wait-on@8 -t 30000 http://localhost:4173/agent-suite-showcase/
+          npm run check -- http://localhost:4173/agent-suite-showcase --browser ${{ matrix.browser }}
+
   deploy:
     if: github.event_name != 'pull_request'
     needs: build

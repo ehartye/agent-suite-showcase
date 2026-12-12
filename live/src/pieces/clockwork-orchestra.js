@@ -83,6 +83,7 @@ class ClockworkOrchestra extends Piece {
   }
 
   toggle(c, r) {
+    this.acted();
     const k = `${c}:${r}`;
     if (this.pins.has(k)) this.pins.delete(k);
     else {
@@ -132,7 +133,10 @@ class ClockworkOrchestra extends Piece {
   }
 
   setKnob(id) {
-    if (id === 'echo' && this.audio) this.applyVoices();
+    if (id !== 'echo' || !this.audio) return;
+    const echo = this.knobs.echo;
+    this.sends(this.audio.hand, 0, { reverb: 0.35, delay: echo * 0.6 });
+    this.audio.hand.fx({ delayMs: 300 + echo * 200, feedback: 0.15 + echo * 0.45, size: 0.55, damp: 0.5 });
   }
 
   onKey(e) {

@@ -149,6 +149,7 @@ class WeatherEngine extends Piece {
   /** The visitor's lightning: a chime chord from the band's harmony, register by altitude, and a low rumble. */
   strike(x) {
     if (!this.audio) return;
+    this.acted();
     const t = this.audio.ctx.currentTime + 0.01;
     const floor = 60 + Math.round(this.altitude * 18);
     for (let k = 0; k < 3; k++) this.audio.hand.note(1, this.band.degree(k, floor), 96 - k * 10, 2.2, t + k * 0.045);

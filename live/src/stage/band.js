@@ -74,9 +74,13 @@ export class Band {
       old.bus.gain.cancelScheduledValues(now);
       old.bus.gain.setValueAtTime(old.bus.gain.value, now);
       old.bus.gain.linearRampToValueAtTime(0, now + FADE_OUT);
+      // The fading player stays on its deck until it is stopped, so a quick second switch (or stop()) reaches it.
       const player = old.player;
-      old.stopTimer = setTimeout(() => player?.stop(), FADE_OUT * 1000 + 40);
-      old.player = null;
+      old.stopTimer = setTimeout(() => {
+        if (old.player !== player) return;
+        player?.stop();
+        old.player = null;
+      }, FADE_OUT * 1000 + 40);
     }
     this.active = next;
     this.player = deck.player;

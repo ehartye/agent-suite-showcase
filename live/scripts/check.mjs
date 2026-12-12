@@ -4,7 +4,7 @@
 // felucca; a track switch goes quiet, then sounds different; a world switch changes the picture; frame time holds.
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { chromium, firefox } from 'playwright-core';
+import { chromium, firefox, webkit } from 'playwright-core';
 
 const args = process.argv.slice(2);
 const opt = (name, dflt) => {
@@ -21,7 +21,14 @@ const slugs = slugsArg.length ? slugsArg : ['lantern-choir', 'weather-engine', '
 if (!base) throw new Error('usage: check.mjs <base-url> [slug...]');
 if (shots) mkdirSync(shots, { recursive: true });
 
-const browser = await { chromium, firefox }[browserName].launch({ args: browserName === 'chromium' ? ['--autoplay-policy=no-user-gesture-required'] : [] });
+// The browser itself is muted too, so the Mute-button check never reaches a speaker.
+const browser = await { chromium, firefox, webkit }[browserName].launch(
+  browserName === 'chromium'
+    ? { args: ['--autoplay-policy=no-user-gesture-required', '--mute-audio'] }
+    : browserName === 'firefox'
+      ? { firefoxUserPrefs: { 'media.volume_scale': '0.0' } }
+      : {},
+);
 let failed = 0;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -77,6 +84,7 @@ for (const slug of slugs) {
 
     const play = await probe(() => window.__vignette.piece.cfg.check);
     const handBefore = await probe(() => window.__vignette.notes.hand);
+    const actionsBefore = await probe(() => window.__vignette.actions);
     let handPeak = 0;
     for (const step of play.actions) {
       if (step.key) await page.keyboard.press(step.key);
@@ -100,7 +108,10 @@ for (const slug of slugs) {
     await sleep(play.settle ?? 600);
     handPeak = Math.max(handPeak, (await probe(() => window.__vignette.handLevel()))?.peak ?? 0);
     const handAfter = await probe(() => window.__vignette.notes.hand);
-    check('visitor plays the second felucca', handAfter > handBefore && handPeak > 0.001, { notes: handAfter - handBefore, handPeak });
+    const actionsAfter = await probe(() => window.__vignette.actions);
+    check('visitor actions land and play the second felucca', actionsAfter > actionsBefore && handAfter > handBefore && handPeak > 0.001, {
+      actions: actionsAfter - actionsBefore, notes: handAfter - handBefore, handPeak,
+    });
 
     const before = await spectrum();
     const trackBefore = await probe(() => window.__vignette.track);
@@ -143,6 +154,35 @@ for (const slug of slugs) {
       await sleep(50);
     }
     check('master stays under full scale', peak < 0.99, { peak: +peak.toFixed(3) });
+    // Mute toggles both ways (the page started muted).
+    const pressed = [];
+    for (let k = 0; k < 2; k++) {
+      await page.click('.mute');
+      pressed.push(await page.getAttribute('.mute', 'aria-pressed'));
+    }
+    check('Mute toggles both ways', pressed[0] === 'false' && pressed[1] === 'true', pressed);
+
+    // A hidden tab pauses the audio clock and a visible one resumes it.
+    const setHidden = (h) =>
+      probe((hidden) => {
+        Object.defineProperty(document, 'hidden', { configurable: true, get: () => hidden });
+        document.dispatchEvent(new Event('visibilitychange'));
+      }, h);
+    await setHidden(true);
+    await sleep(400);
+    const hiddenState = await probe(() => window.__vignette.piece.audio.ctx.state);
+    await setHidden(false);
+    await sleep(1200);
+    const shownState = await probe(() => window.__vignette.piece.audio.ctx.state);
+    const lvl3 = await probe(() => window.__vignette.level());
+    check('hidden tab pauses, visible resumes', hiddenState === 'suspended' && shownState === 'running' && lvl3.peak < 0.99, { hiddenState, shownState, peak: +lvl3.peak.toFixed(3) });
+
+    // Two switches in quick succession must not leave a player behind.
+    await page.keyboard.press('t');
+    await sleep(60);
+    await page.keyboard.press('t');
+    await sleep(1500);
+
     // Stop the band outright: every note it started must release (a hung note would hold the level up).
     await probe(() => window.__vignette.piece.band.stop());
     await sleep(3000);

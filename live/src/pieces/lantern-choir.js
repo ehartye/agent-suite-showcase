@@ -155,7 +155,13 @@ class LanternChoir extends Piece {
   }
 
   setKnob(id) {
-    if ((id === 'mist' || id === 'echo') && this.audio) this.applyVoices();
+    if ((id === 'mist' || id === 'echo') && this.audio) this.applySends();
+  }
+
+  applySends() {
+    const { mist, echo } = this.knobs;
+    for (const [part] of VOICES[this.world]) this.sends(this.audio.hand, part, { reverb: 0.25 + mist * 0.6, delay: echo * 0.7, chorus: 0.2 });
+    this.audio.hand.fx({ delayMs: 380 + echo * 240, feedback: 0.15 + echo * 0.5, size: 0.6 + mist * 0.35, damp: 0.4 });
   }
 
   onKey(e) {
@@ -169,6 +175,7 @@ class LanternChoir extends Piece {
   /** A spirit sings: its height picks the pitch, the band's chord picks the note; neighbours harmonize. */
   sing(i) {
     if (!this.audio) return;
+    this.acted();
     const s = this.spirits[i];
     const t = this.audio.ctx.currentTime + 0.01;
     const wanted = Math.round(86 - ((s.y - 20) / 110) * 26);

@@ -106,6 +106,7 @@ class NightGarden extends Piece {
   }
 
   plantOrPull(x) {
+    this.acted();
     const near = this.plants.findIndex((p) => Math.abs(p.x - x) < 9);
     if (near >= 0) return this.pull(near);
     if (this.plants.length >= MAX_PLANTS) return;
@@ -156,7 +157,10 @@ class NightGarden extends Piece {
   }
 
   setKnob(id) {
-    if (id === 'echo' && this.audio) this.applyVoices();
+    if (id !== 'echo' || !this.audio) return;
+    const echo = this.knobs.echo;
+    for (let part = 0; part < 4; part++) this.sends(this.audio.hand, part, { reverb: 0.45, delay: echo * 0.6, chorus: part === 3 ? 0.4 : 0.1 });
+    this.audio.hand.fx({ delayMs: 360 + echo * 260, feedback: 0.2 + echo * 0.45, size: 0.8, damp: 0.45 });
   }
 
   onKey(e) {
