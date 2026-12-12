@@ -1,7 +1,9 @@
 // Checks each live piece in a real browser, muted (the page measures its master before the mute):
 //   node scripts/check.mjs <base-url> [slug...] [--browser chromium|firefox] [--shots <dir>]
 // For each piece: no errors and a compiled shader; sound after Begin; the visitor's action plays the second
-// felucca; a track switch goes quiet, then sounds different; a world switch changes the picture; frame time holds.
+// felucca; a track switch goes quiet, then sounds different; a world switch changes the picture; frame time holds;
+// the scene's lights stay within its maxLights; and, for a piece whose cfg.check names an effect, the vizard
+// backdrop visibly changes when the visitor fires it (compared with the sky's own motion over the same interval).
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium, firefox, webkit } from 'playwright-core';
@@ -18,7 +20,7 @@ const browserName = opt('--browser', 'chromium');
 const shots = opt('--shots', null);
 const headed = args.includes('--headed') && args.splice(args.indexOf('--headed'), 1).length > 0;
 const [base, ...slugsArg] = args;
-const slugs = slugsArg.length ? slugsArg : ['lantern-choir', 'weather-engine', 'clockwork-orchestra', 'night-garden'];
+const slugs = slugsArg.length ? slugsArg : ['lantern-choir', 'weather-engine', 'clockwork-orchestra', 'night-garden', 'orbit-song'];
 if (!base) throw new Error('usage: check.mjs <base-url> [slug...]');
 if (shots) mkdirSync(shots, { recursive: true });
 
@@ -72,6 +74,74 @@ for (const slug of slugs) {
       return pts;
     });
   const pixelDistance = (a, b) => a.reduce((s, p, i) => s + Math.hypot(p[0] - b[i][0], p[1] - b[i][1], p[2] - b[i][2]), 0) / a.length;
+  // Every light the scene holds (Phaser culls lights beyond render.maxLights silently, so count them all, lit or not).
+  const lightPeak = { count: 0, max: null, cfg: null };
+  const countLights = async () => {
+    const l = await probe(() => {
+      const p = window.__vignette.piece;
+      return { count: p.lights.getLightCount(), max: p.lights.maxLights, cfg: p.cfg.maxLights ?? 10 };
+    });
+    lightPeak.count = Math.max(lightPeak.count, l.count);
+    lightPeak.max = l.max;
+    lightPeak.cfg = l.cfg;
+  };
+  // Sweeps the open sky around a point for `ms`: whole-stage snapshots about every 80 ms, each giving the mean RGB of
+  // small patches on rings 16 to 76 px out and whether a visible sprite covers each one (probe.occupied), so only
+  // open sky is compared. A short effect is caught wherever it reaches while it runs.
+  const sweep = (cx, cy, ms) =>
+    probe(
+      async ({ cx, cy, ms }) => {
+        const v = window.__vignette;
+        const { W, H } = v.piece;
+        const P = 6;
+        const spots = [];
+        for (let d = 16; d <= 76; d += 6) {
+          for (let k = 0; k < 16; k++) {
+            const x = Math.round(cx + Math.cos((k * Math.PI) / 8) * d - P / 2);
+            const y = Math.round(cy + Math.sin((k * Math.PI) / 8) * d - P / 2);
+            if (x >= 0 && y >= 0 && x + P <= W && y + P <= H) spots.push([x, y]);
+          }
+        }
+        const shot = () =>
+          new Promise((resolve) =>
+            window.__game.renderer.snapshotArea(0, 0, W, H, (img) => {
+              const c = document.createElement('canvas');
+              c.width = W;
+              c.height = H;
+              const g = c.getContext('2d');
+              g.drawImage(img, 0, 0);
+              const data = g.getImageData(0, 0, W, H).data;
+              resolve(
+                spots.map(([x, y]) => {
+                  const m = [0, 0, 0];
+                  for (let j = y; j < y + P; j++) for (let i = x; i < x + P; i++) for (let ch = 0; ch < 3; ch++) m[ch] += data[(j * W + i) * 4 + ch];
+                  return { rgb: m.map((t) => t / (P * P)), open: !(v.occupied?.(x - 1, y - 1, P + 2, P + 2) ?? false) };
+                }),
+              );
+            }),
+          );
+        const frames = [];
+        const t0 = performance.now();
+        while (performance.now() - t0 < ms) {
+          frames.push(await shot());
+          await new Promise((r) => setTimeout(r, 80));
+        }
+        return { spots, frames, effectCount: v.effectCount ?? 0 };
+      },
+      { cx, cy, ms },
+    );
+  // The largest change of any open patch across a sweep, measured against a reference frame.
+  const sweepDelta = (frames, ref) => {
+    let best = { d: 0, i: -1 };
+    for (const f of frames) {
+      f.forEach((p, i) => {
+        if (!p.open || !ref[i].open) return;
+        const d = Math.hypot(p.rgb[0] - ref[i].rgb[0], p.rgb[1] - ref[i].rgb[1], p.rgb[2] - ref[i].rgb[2]);
+        if (d > best.d) best = { d, i };
+      });
+    }
+    return best;
+  };
 
   try {
     await page.goto(`${base.replace(/\/$/, '')}/${slug}/?mute`);
@@ -80,6 +150,7 @@ for (const slug of slugs) {
     });
     const pre = await probe(() => ({ errors: window.__vignette.errors, glsl: window.__vignette.glslError }));
     check('loads without errors, shader compiles', pre.errors.length === 0 && !pre.glsl, pre);
+    await countLights();
 
     await page.click('.begin');
     await page.waitForFunction(() => window.__vignette.started || window.__vignette.errors.length, null, { timeout: 30000 });
@@ -114,6 +185,7 @@ for (const slug of slugs) {
     handPeak = Math.max(handPeak, (await probe(() => window.__vignette.handLevel()))?.peak ?? 0);
     const handAfter = await probe(() => window.__vignette.notes.hand);
     const actionsAfter = await probe(() => window.__vignette.actions);
+    await countLights();
     check('visitor actions land and play the second felucca', actionsAfter > actionsBefore && handAfter > handBefore && handPeak > 0.001, {
       actions: actionsAfter - actionsBefore, notes: handAfter - handBefore, handPeak,
     });
@@ -144,6 +216,8 @@ for (const slug of slugs) {
     if (shots) await page.screenshot({ path: join(shots, `${slug}-world1.png`) });
     const dist = pixelDistance(pic1, pic2);
     check('world switch changes the picture', dist > 12, { meanRgbDistance: +dist.toFixed(1) });
+    await countLights();
+    check('lights stay within the configured maxLights', lightPeak.count <= lightPeak.cfg && lightPeak.max === lightPeak.cfg, lightPeak);
 
     const knob = await page.locator('.knob input').first();
     await knob.focus();
@@ -189,6 +263,39 @@ for (const slug of slugs) {
     }
     const lvl3 = await probe(() => window.__vignette.level());
     check('hidden tab pauses, visible resumes', hiddenState === 'suspended' && shownState === 'running' && lvl3.peak < 0.99, { hiddenState, shownState, resumedBy, peak: +lvl3.peak.toFixed(3) });
+
+    // The backdrop effect, fired through the visitor's own path (a key), must change open sky near where it fires
+    // by clearly more than the sky's own motion (stars, nebula, music-driven glow) over the same interval.
+    if (play.effect) {
+      // play.effect.ms outlasts the effect, so the sweep after it shows the sky without it.
+      const MS = play.effect.ms ?? 2200;
+      const n0 = await probe(() => window.__vignette.effectCount ?? 0);
+      // The Mute button still has focus, and keys on a focused control belong to it: hand the key to the stage.
+      await probe(() => document.activeElement?.blur());
+      await page.keyboard.press(play.effect.key);
+      await page.waitForFunction((n) => (window.__vignette.effectCount ?? 0) > n, n0, { polling: 'raf', timeout: play.effect.within ?? 4000 });
+      const at = await probe(() => window.__vignette.effects.at(-1));
+      const fired = await sweep(at.x, at.y, MS);
+      // The control: a sweep of the same length, accepted only when no effect fired during it or the sweep before it
+      // (so none is showing); otherwise the next sweep is tried.
+      const series = [fired];
+      let quiet = null;
+      for (let attempt = 0; attempt < 8 && !quiet; attempt++) {
+        series.push(await sweep(at.x, at.y, MS));
+        const [a, b] = series.slice(-2);
+        if (a.effectCount === b.effectCount && (series.length > 2 ? series.at(-3).effectCount === a.effectCount : true)) quiet = b;
+      }
+      // The effect: every frame of the sweep against the first frame after it; the control: every frame of the quiet
+      // sweep against its own last frame (the same span of time).
+      const after = series[1].frames[0];
+      const effect = sweepDelta(fired.frames, after);
+      const control = quiet ? sweepDelta(quiet.frames, quiet.frames.at(-1)) : null;
+      const openPatches = fired.spots.filter((_, i) => fired.frames.some((f) => f[i].open)).length;
+      check('backdrop effect changes the sky beyond its own motion', !!quiet && effect.d > 20 && effect.d > 3 * control.d, {
+        at: { x: at.x, y: at.y }, frames: fired.frames.length, patches: fired.spots.length, openPatches,
+        effectDelta: +effect.d.toFixed(1), effectPatch: fired.spots[effect.i], controlDelta: control && +control.d.toFixed(1), controlPatch: control && fired.spots[control.i],
+      });
+    }
 
     // Two switches in quick succession must not leave a player behind.
     await page.keyboard.press('t');
