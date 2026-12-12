@@ -34,13 +34,13 @@
       },
       {
         "path": "generate.mjs",
-        "sha256": "0a2e76e6584b1a767137387fedd8a492176c5996bb7db7943d3a3340bb6e2db9"
+        "sha256": "4b85c9f3a94e2158f1b32763859f96a7d933938a6662b2cdc211523e99fc097c"
       }
     ]
   },
   "generatorInput": {
     "bytes": 75858,
-    "sha256": "2b01f488ae9bcf9d357983bdfab625462cc3ae35d4782c4538152eeaf0fb7688",
+    "sha256": "d4f424a3a76f3343093355d6963cc8416253601b6f5a83459af82592833d22f4",
     "stderr": {
       "text": "",
       "totalBytes": 0,
@@ -60,8 +60,8 @@
   },
   "integrity": {
     "orbit-bits.png": {
-      "bytes": 6033,
-      "sha256": "10c578b8167ba255e44c026615c77b8c82a6729954fcfcc72ac7cbeef55520c6"
+      "bytes": 5670,
+      "sha256": "a710945598cfe466270d896cdbca63a0734c9204a1bb2b447e0be3e5cd28039b"
     },
     "orbit-bits.atlas.json": {
       "bytes": 66663,
@@ -69,15 +69,15 @@
     },
     "orbit-bits.project.json": {
       "bytes": 217846,
-      "sha256": "a271f392d785341ebfd828056be7055127104243a1e698734b125a8b5c9d00e7"
+      "sha256": "182ebecd9420ea0da238206d649e4e16bbf3cf6a9e79936b75cfd78e1bc82cc6"
     },
     "contact.png": {
-      "bytes": 152789,
-      "sha256": "2c34ad3056c1831bf5d747424a9051979c936fb26fdd7fa8e7fd03018ab9f799"
+      "bytes": 152669,
+      "sha256": "493fa367d040c3a8cd842d7ceedb85d8a8e531d84466314b9cafccb05ecd53bf"
     },
     "preview.html": {
-      "bytes": 47991,
-      "sha256": "fada58f15a8b28ad8a0b5b4423fac4e79ada22d05739c1cdc5bc33b834d5cb86"
+      "bytes": 47507,
+      "sha256": "9b11457873cb4775902b1528b8422dfe120daf54c0d7bc4748ae937fd30e657b"
     },
     "verification.json": {
       "bytes": 2287,
@@ -85,11 +85,11 @@
     },
     "operations.json": {
       "bytes": 128767,
-      "sha256": "99c4a74b6a058e08f0cac0923fb663e663ec07537610d7e5495cfa6ff7a26be5"
+      "sha256": "7bf89cb169a7407eb672b8cb9bd58def5055e419d7800ae69a2fc7663fd715cd"
     },
     "orbit-bits.normal.png": {
-      "bytes": 2103,
-      "sha256": "9c9ed18517738309526f0ca0aec296fdbb05af0d567f94de4c8f92dedba9c949"
+      "bytes": 2041,
+      "sha256": "2e10ccf36bf62308091d8e02865466d590517ad208861aef2a484ce930597b54"
     },
     "orbit-bits.normal.atlas.json": {
       "bytes": 66736,

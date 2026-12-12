@@ -1,4 +1,4 @@
-// Orbit Song's small bits, 16x16 cells, every body centred on (8, 8) except the comet (head at (12, 8)).
+// Orbit Song's small bits, 16x16 cells, every body centred on (8, 8) except the comet (head at (11, 8)).
 // Per world (nebula, giant, binary):
 //   moon_<role>_dim_<world> (1 frame) and moon_<role>_lit_<world> (3 frames, glow ring peaks first, then settles)
 //   for the four planet roles (drift, pulse, core, beacon), coloured like their planet;
@@ -69,12 +69,11 @@ function disc(p, name, cx, cy, r, c) {
 function over(p, sphere, type, name, c, params) {
   const [cx, cy, r] = sphere;
   let xs, ys;
+  // overlays here are filled circles and rects only
   if (type === 'circle') { xs = [params.cx - params.r, params.cx + params.r]; ys = [params.cy - params.r, params.cy + params.r]; }
-  else if (type === 'rect') { xs = [params.x, params.x + params.w - 1]; ys = [params.y, params.y + params.h - 1]; }
-  else { const pts = params.points; xs = pts.map((q) => q[0]); ys = pts.map((q) => q[1]); }
+  else { xs = [params.x, params.x + params.w - 1]; ys = [params.y, params.y + params.h - 1]; }
   const normal = sphereGrid(cx, cy, r, Math.min(...xs) - 1, Math.min(...ys) - 1, Math.max(...xs) + 1, Math.max(...ys) + 1, SIZE);
-  const fill = type === 'polyline' ? {} : { filled: true };
-  p.ops.push({ command: 'draw', type, cell: p.cell, name: `${name}_${p.n++}`, color: c, ...params, ...fill, surface: { normal } });
+  p.ops.push({ command: 'draw', type, cell: p.cell, name: `${name}_${p.n++}`, color: c, ...params, filled: true, surface: { normal } });
 }
 
 // ---- moons ----
@@ -86,13 +85,10 @@ function moonBody(p, ramp, lit) {
   over(p, s, 'circle', 'moon_face', lit ? ramp[3] : ramp[2], lit ? { cx: 8, cy: 8, r: 2 } : { cx: 8, cy: 8, r: 2, pattern: 'checker', color2: '#00000000' });
   over(p, s, 'rect', 'moon_spot', lit ? ramp[4] : ramp[2], { x: 7, y: 8, w: 2, h: 1 });
 }
-function moonDim(p, ramp) {
-  moonBody(p, ramp, false);
-}
 function moonLit(p, ramp, k) {
   // k = 0 peak (bright ring far out), 1 ring closing in, 2 steady lit glow
   if (k === 0) {
-    p.circ('halo', 8, 8, 7, ramp[3], { pattern: 'sparse' });
+    p.circ('halo', 8, 8, 6, ramp[3], { pattern: 'sparse' });
     p.ring('ring', 8, 8, 6, ramp[4]);
     p.circ('halo_in', 8, 8, 5, ramp[3], { pattern: 'checker' });
   } else if (k === 1) {
@@ -105,17 +101,18 @@ function moonLit(p, ramp, k) {
   if (k === 0) over(p, [8, 8, 3], 'rect', 'moon_flash', ramp[4], { x: 7, y: 7, w: 2, h: 2 });
 }
 
-// ---- comet: head at (12, 8), tail to the left ----
+// ---- comet: head at (11, 8), tail to the left; everything stays inside x 1..14, y 1..14 (1 px clear border,
+// so rotating the sprite never samples a neighbouring frame) ----
 function comet(p, c, k) {
   const wob = [0, 1, 0, -1][k], len = [0, 1, 2, 1][k];
-  p.poly('tail_out', [[11, 5], [Math.max(0, 1 - len), 7 + wob], [Math.max(0, 1 - len), 9 + wob], [11, 11]], c.tail, { pattern: 'checker' });
-  p.poly('tail_in', [[11, 6], [4 - len, 8 + wob], [11, 10]], c.tailLit);
-  p.pline('tail_core', [[11, 8], [7, 8], [5 - len, 8 + (wob > 0 ? 1 : 0)]], c.mid);
+  p.poly('tail_out', [[10, 5], [3 - len, 7 + wob], [3 - len, 9 + wob], [10, 11]], c.tail, { pattern: 'checker' });
+  p.poly('tail_in', [[10, 6], [5 - len, 8 + wob], [10, 10]], c.tailLit);
+  p.pline('tail_core', [[10, 8], [7, 8], [6 - len, 8 + (wob > 0 ? 1 : 0)]], c.mid);
   const sp = [[2 + k, 6 + wob], [5 - k, 10 - wob], [1 + (k % 2) * 3, 8 + wob]];
   for (const [x, y] of sp) p.px('spark', x, y, c.mid);
-  p.circ('coma', 12, 8, 3, c.tailLit, { pattern: 'sparse' });
-  disc(p, 'head', 12, 8, 2, c.mid);
-  over(p, [12, 8, 2], 'rect', 'head_hot', c.head, { x: 12, y: 7, w: 2, h: 2 });
+  p.circ('coma', 11, 8, 3, c.tailLit, { pattern: 'sparse' });
+  disc(p, 'head', 11, 8, 2, c.mid);
+  over(p, [11, 8, 2], 'rect', 'head_hot', c.head, { x: 11, y: 7, w: 2, h: 2 });
 }
 function trail(p, c, k) {
   if (k === 0) {
@@ -138,9 +135,9 @@ function spark(p, c, k) {
     p.px('core', 8, 8, c.sparkHot);
     dirs8.forEach(([dx, dy], i) => { const a = i % 2 ? 2 : 3, b = i % 2 ? 4 : 6; p.line('ray', 8 + dx * a, 8 + dy * a, 8 + dx * b, 8 + dy * b, i % 2 ? c.spark : c.sparkHot); });
   } else if (k === 2) {
-    dirs8.forEach(([dx, dy], i) => { const a = i % 2 ? 4 : 5, b = i % 2 ? 5 : 7; p.line('ray', 8 + dx * a, 8 + dy * a, 8 + dx * b, 8 + dy * b, c.spark); });
+    dirs8.forEach(([dx, dy], i) => { const a = 4, b = i % 2 ? 5 : 6; p.line('ray', 8 + dx * a, 8 + dy * a, 8 + dx * b, 8 + dy * b, c.spark); });
   } else {
-    dirs8.forEach(([dx, dy], i) => { const r = i % 2 ? 5 : 7; p.px('ember', R(8 + dx * r), R(8 + dy * r), i % 2 ? c.tail : c.spark); });
+    dirs8.forEach(([dx, dy], i) => { const r = i % 2 ? 5 : 6; p.px('ember', R(8 + dx * r), R(8 + dy * r), i % 2 ? c.tail : c.spark); });
   }
 }
 
@@ -153,7 +150,7 @@ WORLDS.forEach((w, wi) => {
   const pal = PAL[w];
   let i = wi * PER_WORLD;
   for (const role of ROLES) {
-    moonDim(at(i), pal[role]);
+    moonBody(at(i), pal[role], false);
     tags.push([`moon_${role}_dim_${w}`, [i], 1]);
     i += 1;
     for (let k = 0; k < 3; k++) moonLit(at(i + k), pal[role], k);

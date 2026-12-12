@@ -74,14 +74,13 @@ function bbox(type, q) {
   if (type === 'circle') return [q.cx - q.r, q.cy - q.r, q.cx + q.r, q.cy + q.r];
   if (type === 'ellipse') return [q.cx - q.rx, q.cy - q.ry, q.cx + q.rx, q.cy + q.ry];
   if (type === 'rect') return [q.x, q.y, q.x + q.w - 1, q.y + q.h - 1];
-  if (type === 'line') return [Math.min(q.x1, q.x2), Math.min(q.y1, q.y2), Math.max(q.x1, q.x2), Math.max(q.y1, q.y2)];
   const xs = q.points.map((v) => v[0]), ys = q.points.map((v) => v[1]);
   return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
 }
 /** Paint over a sphere [cx, cy, r] and keep its normals. o: { pattern } dithers against what is underneath. */
 function over(p, sphere, type, name, c, params, o) {
   const [x0, y0, x1, y1] = bbox(type, params);
-  const fill = type === 'polyline' || type === 'line' ? {} : { filled: true };
+  const fill = type === 'polyline' ? {} : { filled: true };
   const pat = o?.pattern ? { pattern: o.pattern, color2: '#00000000' } : {};
   push(p, type, name, c, { ...params, ...fill, ...pat }, { normal: sphereGrid(sphere[0], sphere[1], sphere[2], x0 - 1, y0 - 1, x1 + 1, y1 + 1) });
 }
@@ -172,7 +171,7 @@ const CRATERS = [[-5, -2, 2], [2, -6, 1], [3, 1, 2], [-2, 6, 1], [6, 5, 1], [-6,
 const CRACKS = [[[-7, -1], [-3, 0], [0, -3], [3, -6]], [[0, -3], [2, 1], [6, 2]], [[2, 1], [1, 4], [-2, 8]], [[-3, 0], [-5, 4]]];
 function core(p, ramp, hot, f, pulse) {
   const k = pulse ? [1, 1, 0][f] : 0, swell = pulse && f === 0 ? 1.1 : 1;
-  if (pulse) rimFlash(p, 10, pulse && f === 0 ? hot : ramp[3], f);
+  if (pulse) rimFlash(p, 10, f === 0 ? hot : ramp[3], f);
   const pts = ROCK.map(([x, y]) => [R(C + x * swell), R(C + y * swell)]);
   const c = (i) => ramp[Math.min(4, i + k)];
   dome(p, 'polygon', 'rock', c(1), { points: pts }, 10);
