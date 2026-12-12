@@ -1,0 +1,72 @@
+{
+  "schema": "beeps/song@1",
+  "loop": true,
+  "name": "escape-velocity",
+  "title": "Escape Velocity",
+  "description": "Orbit Song, track 2: a driving four-on-the-floor climb out of orbit in A minor. Saw pad, drum kit, eighth-note bass and a saw lead.",
+  "bpm": 128,
+  "meter": 4,
+  "seed": 73,
+  "progressions": {
+    "a": [["Am7", 4], ["Fmaj7", 4], ["C", 4], ["G", 4]],
+    "b": [["Dm7", 4], ["Fmaj7", 4], ["Am7", 4], ["Esus4", 2], ["E", 2]]
+  },
+  "tracks": {
+    "drift": { "instrument": "supersaw", "gainDb": -15, "sends": { "reverb": -7 } },
+    "kick": { "instrument": "punch-kick", "gainDb": -11 },
+    "snare": { "instrument": "snare", "gainDb": -15 },
+    "clap": { "instrument": "clap", "gainDb": -17 },
+    "hat": { "instrument": "hat", "gainDb": -20, "humanize": 0.2 },
+    "ohat": { "instrument": "open-hat", "gainDb": -21 },
+    "core": { "instrument": "pulse-bass", "gainDb": -14, "cutoff": 1200 },
+    "beacon": { "instrument": "trance-lead", "gainDb": -15, "sends": { "reverb": -9, "delay": -11 } }
+  },
+  "patterns": {
+    "drift-a": { "bars": 4, "chords": { "progression": "a", "octave": 3, "voicing": "lead" } },
+    "drift-b": { "bars": 4, "chords": { "progression": "b", "octave": 3, "voicing": "lead" } },
+    "kick": { "bars": 1, "steps": "X...x...x...x..." },
+    "snare": { "bars": 1, "steps": "....X.......X..." },
+    "clap": { "bars": 1, "steps": "....x.......x..." },
+    "hat-off": { "bars": 1, "steps": "..x...x...x...x." },
+    "hat-run": { "bars": 1, "steps": "xoxoxoxoxoxoxoxo" },
+    "ohat": { "bars": 1, "steps": "..x...x...x...x." },
+    "core-a": { "bars": 4, "bass": { "progression": "a", "octave": 2, "rhythm": "x.x.x.x.x.x.x.x." } },
+    "core-b": { "bars": 4, "bass": { "progression": "b", "octave": 2, "rhythm": "x.x.xxx.x.x.xxx." } },
+    "beacon-call": {
+      "bars": 8,
+      "notes": [[0, "A4", 0.5], [0.5, "C5", 0.5], [1, "E5", 1], [2, "A5", 2], [8, "G5", 0.5], [8.5, "E5", 0.5], [9, "C5", 1], [10, "E5", 2], [16, "A4", 0.5], [16.5, "C5", 0.5], [17, "E5", 1], [18, "A5", 2], [28, "G5", 0.5], [28.5, "B5", 0.5], [29, "D6", 1], [30, "B5", 2]]
+    },
+    "beacon-a": {
+      "bars": 8,
+      "notes": [[0, "E5", 0.5], [0.5, "A5", 0.5], [1, "C6", 0.5], [1.5, "A5", 0.5], [2, "E5", 1], [3, "G5", 1], [4, "F5", 0.5], [4.5, "A5", 0.5], [5, "C6", 1], [6, "A5", 1], [7, "F5", 1], [8, "E5", 0.5], [8.5, "G5", 0.5], [9, "C6", 1], [10, "G5", 1], [11, "E5", 1], [12, "D5", 1], [13, "G5", 1], [14, "B5", 2], [16, "C6", 1], [17, "B5", 0.5], [17.5, "A5", 0.5], [18, "E5", 2], [20, "F5", 1], [21, "A5", 1], [22, "C6", 2], [24, "E6", 1], [25, "D6", 0.5], [25.5, "C6", 0.5], [26, "G5", 2], [28, "B5", 1], [29, "D6", 1], [30, "G5", 2]]
+    },
+    "beacon-b": {
+      "bars": 8,
+      "notes": [[0, "D6", 1], [1, "C6", 0.5], [1.5, "A5", 0.5], [2, "F5", 1], [3, "A5", 1], [4, "C6", 1.5], [5.5, "A5", 0.5], [6, "F5", 2], [8, "E5", 0.5], [8.5, "A5", 0.5], [9, "C6", 1], [10, "E6", 2], [12, "B5", 1], [13, "A5", 1], [14, "G#5", 2], [16, "F5", 0.5], [16.5, "A5", 0.5], [17, "D6", 1], [18, "C6", 1], [19, "A5", 1], [20, "F6", 1], [21, "E6", 0.5], [21.5, "C6", 0.5], [22, "A5", 2], [24, "C6", 1], [25, "B5", 1], [26, "A5", 2], [28, "B5", 2], [30, "G#5", 2]]
+    }
+  },
+  "sections": {
+    "ignition": {
+      "bars": 8,
+      "play": { "drift": "drift-a", "kick": "kick", "hat": "hat-off", "core": "core-a", "beacon": "beacon-call" },
+      "mix": { "drift": { "cutoff": 1500 } }
+    },
+    "climb": {
+      "bars": 8,
+      "play": { "drift": "drift-a", "kick": "kick", "snare": "snare", "hat": "hat-run", "core": "core-a", "beacon": "beacon-a" },
+      "mix": { "drift": { "cutoff": 5000 } },
+      "ramp": true
+    },
+    "burn": {
+      "bars": 8,
+      "play": { "drift": "drift-b", "kick": "kick", "snare": "snare", "clap": "clap", "hat": "hat-run", "ohat": "ohat", "core": "core-b", "beacon": "beacon-b" }
+    },
+    "coast": {
+      "bars": 8,
+      "play": { "drift": "drift-a", "kick": "kick", "hat": "hat-off", "core": "core-a", "beacon": "beacon-call" },
+      "mix": { "drift": { "cutoff": 1500 } },
+      "ramp": true
+    }
+  },
+  "form": ["ignition", "climb", "burn", "coast"]
+}

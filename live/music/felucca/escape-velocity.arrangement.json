@@ -1,0 +1,72 @@
+{
+  "schema": "felucca/arrangement@1",
+  "name": "Escape Velocity",
+  "score": "./escape-velocity.score.json",
+  "fx": {
+    "delaySync": "3/16",
+    "delayFeedback": 30,
+    "reverbSize": 65,
+    "reverbDamp": 45
+  },
+  "parts": {
+    "drift": {
+      "tracks": [
+        "drift"
+      ],
+      "engine": "ANALOG",
+      "preset": "STRINGS",
+      "gainDb": -7,
+      "sends": {
+        "chorus": 25,
+        "reverb": 30
+      }
+    },
+    "pulse": {
+      "tracks": [
+        {
+          "track": "kick",
+          "note": "kick"
+        },
+        {
+          "track": "snare",
+          "note": "snare"
+        },
+        {
+          "track": "clap",
+          "note": "clap"
+        },
+        {
+          "track": "hat",
+          "note": "chh"
+        },
+        {
+          "track": "ohat",
+          "note": "ohh"
+        }
+      ],
+      "engine": "DRUM",
+      "preset": "ELECTRO",
+      "gainDb": -10
+    },
+    "core": {
+      "tracks": [
+        "core"
+      ],
+      "engine": "ANALOG",
+      "preset": "SQR BASS",
+      "gainDb": -8
+    },
+    "beacon": {
+      "tracks": [
+        "beacon"
+      ],
+      "engine": "ANALOG",
+      "preset": "SAW LEAD",
+      "gainDb": -11,
+      "sends": {
+        "delay": 20,
+        "reverb": 20
+      }
+    }
+  }
+}

@@ -1,0 +1,3121 @@
+{
+  "schema": "beeps/score@1",
+  "song": "cold-orbit",
+  "title": "Cold Orbit",
+  "bpm": 66,
+  "meter": 4,
+  "loop": true,
+  "seed": 71,
+  "lengthBeats": 128,
+  "key": {
+    "tonic": "A",
+    "mode": "major",
+    "confidence": 0.83
+  },
+  "sections": [
+    {
+      "name": "launch",
+      "beat": 0,
+      "endBeat": 32,
+      "bars": 8
+    },
+    {
+      "name": "orbit",
+      "beat": 32,
+      "endBeat": 64,
+      "bars": 8
+    },
+    {
+      "name": "far-side",
+      "beat": 64,
+      "endBeat": 96,
+      "bars": 8
+    },
+    {
+      "name": "return",
+      "beat": 96,
+      "endBeat": 128,
+      "bars": 8
+    }
+  ],
+  "harmony": [
+    {
+      "beat": 0,
+      "beats": 8,
+      "chord": "F#m9",
+      "root": 6,
+      "tones": [
+        1,
+        4,
+        6,
+        8,
+        9
+      ],
+      "bass": null,
+      "track": "drift"
+    },
+    {
+      "beat": 8,
+      "beats": 8,
+      "chord": "Dmaj7",
+      "root": 2,
+      "tones": [
+        1,
+        2,
+        6,
+        9
+      ],
+      "bass": null,
+      "track": "drift"
+    },
+    {
+      "beat": 16,
+      "beats": 8,
+      "chord": "Bm9",
+      "root": 11,
+      "tones": [
+        1,
+        2,
+        6,
+        9,
+        11
+      ],
+      "bass": null,
+      "track": "drift"
+    },
+    {
+      "beat": 24,
+      "beats": 8,
+      "chord": "C#m7",
+      "root": 1,
+      "tones": [
+        1,
+        4,
+        8,
+        11
+      ],
+      "bass": null,
+      "track": "drift"
+    },
+    {
+      "beat": 32,
+      "beats": 8,
+      "chord": "F#m9",
+      "root": 6,
+      "tones": [
+        1,
+        4,
+        6,
+        8,
+        9
+      ],
+      "bass": null,
+      "track": "drift"
+    },
+    {
+      "beat": 40,
+      "beats": 8,
+      "chord": "Dmaj7",
+      "root": 2,
+      "tones": [
+        1,
+        2,
+        6,
+        9
+      ],
+      "bass": null,
+      "track": "drift"
+    },
+    {
+      "beat": 48,
+      "beats": 8,
+      "chord": "Bm9",
+      "root": 11,
+      "tones": [
+        1,
+        2,
+        6,
+        9,
+        11
+      ],
+      "bass": null,
+      "track": "drift"
+    },
+    {
+      "beat": 56,
+      "beats": 8,
+      "chord": "C#m7",
+      "root": 1,
+      "tones": [
+        1,
+        4,
+        8,
+        11
+      ],
+      "bass": null,
+      "track": "drift"
+    },
+    {
+      "beat": 64,
+      "beats": 8,
+      "chord": "Dmaj9",
+      "root": 2,
+      "tones": [
+        1,
+        2,
+        4,
+        6,
+        9
+      ],
+      "bass": null,
+      "track": "drift"
+    },
+    {
+      "beat": 72,
+      "beats": 8,
+      "chord": "Amaj7/C#",
+      "root": 9,
+      "tones": [
+        1,
+        4,
+        8,
+        9
+      ],
+      "bass": 1,
+      "track": "drift"
+    },
+    {
+      "beat": 80,
+      "beats": 8,
+      "chord": "Bm7",
+      "root": 11,
+      "tones": [
+        2,
+        6,
+        9,
+        11
+      ],
+      "bass": null,
+      "track": "drift"
+    },
+    {
+      "beat": 88,
+      "beats": 4,
+      "chord": "Esus4",
+      "root": 4,
+      "tones": [
+        4,
+        9,
+        11
+      ],
+      "bass": null,
+      "track": "drift"
+    },
+    {
+      "beat": 92,
+      "beats": 4,
+      "chord": "E",
+      "root": 4,
+      "tones": [
+        4,
+        8,
+        11
+      ],
+      "bass": null,
+      "track": "drift"
+    },
+    {
+      "beat": 96,
+      "beats": 8,
+      "chord": "F#m9",
+      "root": 6,
+      "tones": [
+        1,
+        4,
+        6,
+        8,
+        9
+      ],
+      "bass": null,
+      "track": "drift"
+    },
+    {
+      "beat": 104,
+      "beats": 8,
+      "chord": "Dmaj7",
+      "root": 2,
+      "tones": [
+        1,
+        2,
+        6,
+        9
+      ],
+      "bass": null,
+      "track": "drift"
+    },
+    {
+      "beat": 112,
+      "beats": 8,
+      "chord": "Bm9",
+      "root": 11,
+      "tones": [
+        1,
+        2,
+        6,
+        9,
+        11
+      ],
+      "bass": null,
+      "track": "drift"
+    },
+    {
+      "beat": 120,
+      "beats": 8,
+      "chord": "C#m7",
+      "root": 1,
+      "tones": [
+        1,
+        4,
+        8,
+        11
+      ],
+      "bass": null,
+      "track": "drift"
+    }
+  ],
+  "tracks": {
+    "drift": {
+      "instrument": "glass-pad",
+      "pitched": true,
+      "gainDb": -13,
+      "pan": 0,
+      "cutoff": null,
+      "sends": {
+        "reverb": -5
+      },
+      "notes": 74,
+      "range": [
+        37,
+        68
+      ]
+    },
+    "pulse": {
+      "instrument": "mallet",
+      "pitched": true,
+      "gainDb": -15,
+      "pan": -0.2,
+      "cutoff": null,
+      "sends": {
+        "reverb": -9
+      },
+      "notes": 104,
+      "range": [
+        59,
+        80
+      ]
+    },
+    "core": {
+      "instrument": "sub-bass",
+      "pitched": true,
+      "gainDb": -13,
+      "pan": 0,
+      "cutoff": null,
+      "sends": {},
+      "notes": 56,
+      "range": [
+        37,
+        47
+      ]
+    },
+    "beacon": {
+      "instrument": "glass-bell",
+      "pitched": true,
+      "gainDb": -16,
+      "pan": 0.2,
+      "cutoff": null,
+      "sends": {
+        "reverb": -4,
+        "delay": -9
+      },
+      "notes": 41,
+      "range": [
+        73,
+        85
+      ]
+    }
+  },
+  "mix": {
+    "drift": [
+      {
+        "beat": 0,
+        "endBeat": 0,
+        "cutoff": 1400,
+        "ramp": false
+      },
+      {
+        "beat": 32,
+        "endBeat": 64,
+        "cutoff": 4000,
+        "ramp": true
+      },
+      {
+        "beat": 96,
+        "endBeat": 128,
+        "cutoff": 1400,
+        "ramp": true
+      }
+    ]
+  },
+  "events": [
+    {
+      "track": "drift",
+      "beat": 0,
+      "beats": 8,
+      "written": 54,
+      "sounding": 54,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 0,
+      "beats": 8,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 0,
+      "beats": 8,
+      "written": 61,
+      "sounding": 61,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 0,
+      "beats": 8,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 0,
+      "beats": 8,
+      "written": 68,
+      "sounding": 68,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "pulse",
+      "beat": 0,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 0.700336,
+      "pan": 0,
+      "pattern": "pulse-sparse"
+    },
+    {
+      "track": "core",
+      "beat": 0,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-o"
+    },
+    {
+      "track": "beacon",
+      "beat": 0,
+      "beats": 3,
+      "written": 73,
+      "sounding": 73,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "beacon-ping"
+    },
+    {
+      "track": "pulse",
+      "beat": 1.997287,
+      "beats": 0.45,
+      "written": 80,
+      "sounding": 80,
+      "vel": 0.702178,
+      "pan": 0,
+      "pattern": "pulse-sparse"
+    },
+    {
+      "track": "pulse",
+      "beat": 3.999388,
+      "beats": 0.45,
+      "written": 76,
+      "sounding": 76,
+      "vel": 0.698058,
+      "pan": 0,
+      "pattern": "pulse-sparse"
+    },
+    {
+      "track": "core",
+      "beat": 4,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-o"
+    },
+    {
+      "track": "pulse",
+      "beat": 5.99845,
+      "beats": 0.45,
+      "written": 73,
+      "sounding": 73,
+      "vel": 0.661175,
+      "pan": 0,
+      "pattern": "pulse-sparse"
+    },
+    {
+      "track": "beacon",
+      "beat": 6,
+      "beats": 2,
+      "written": 78,
+      "sounding": 78,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "beacon-ping"
+    },
+    {
+      "track": "drift",
+      "beat": 8,
+      "beats": 8,
+      "written": 54,
+      "sounding": 54,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 8,
+      "beats": 8,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 8,
+      "beats": 8,
+      "written": 61,
+      "sounding": 61,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 8,
+      "beats": 8,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "core",
+      "beat": 8,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-o"
+    },
+    {
+      "track": "beacon",
+      "beat": 8,
+      "beats": 3,
+      "written": 81,
+      "sounding": 81,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "beacon-ping"
+    },
+    {
+      "track": "pulse",
+      "beat": 8.000598,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 0.718083,
+      "pan": 0,
+      "pattern": "pulse-sparse"
+    },
+    {
+      "track": "pulse",
+      "beat": 10.001695,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 0.705629,
+      "pan": 0,
+      "pattern": "pulse-sparse"
+    },
+    {
+      "track": "core",
+      "beat": 12,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-o"
+    },
+    {
+      "track": "pulse",
+      "beat": 12.001817,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 0.737568,
+      "pan": 0,
+      "pattern": "pulse-sparse"
+    },
+    {
+      "track": "beacon",
+      "beat": 14,
+      "beats": 2,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "beacon-ping"
+    },
+    {
+      "track": "pulse",
+      "beat": 14.00204,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 0.70964,
+      "pan": 0,
+      "pattern": "pulse-sparse"
+    },
+    {
+      "track": "pulse",
+      "beat": 15.998944,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 0.730462,
+      "pan": 0,
+      "pattern": "pulse-sparse"
+    },
+    {
+      "track": "drift",
+      "beat": 16,
+      "beats": 8,
+      "written": 47,
+      "sounding": 47,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 16,
+      "beats": 8,
+      "written": 50,
+      "sounding": 50,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 16,
+      "beats": 8,
+      "written": 54,
+      "sounding": 54,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 16,
+      "beats": 8,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 16,
+      "beats": 8,
+      "written": 61,
+      "sounding": 61,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "core",
+      "beat": 16,
+      "beats": 0.2375,
+      "written": 47,
+      "sounding": 47,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-o"
+    },
+    {
+      "track": "beacon",
+      "beat": 16,
+      "beats": 3,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "beacon-ping"
+    },
+    {
+      "track": "pulse",
+      "beat": 17.9977,
+      "beats": 0.45,
+      "written": 73,
+      "sounding": 73,
+      "vel": 0.666516,
+      "pan": 0,
+      "pattern": "pulse-sparse"
+    },
+    {
+      "track": "pulse",
+      "beat": 19.99626,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 0.666248,
+      "pan": 0,
+      "pattern": "pulse-sparse"
+    },
+    {
+      "track": "core",
+      "beat": 20,
+      "beats": 0.2375,
+      "written": 47,
+      "sounding": 47,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-o"
+    },
+    {
+      "track": "pulse",
+      "beat": 21.99618,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 0.711952,
+      "pan": 0,
+      "pattern": "pulse-sparse"
+    },
+    {
+      "track": "beacon",
+      "beat": 22,
+      "beats": 2,
+      "written": 78,
+      "sounding": 78,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "beacon-ping"
+    },
+    {
+      "track": "drift",
+      "beat": 24,
+      "beats": 8,
+      "written": 47,
+      "sounding": 47,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 24,
+      "beats": 8,
+      "written": 49,
+      "sounding": 49,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 24,
+      "beats": 8,
+      "written": 52,
+      "sounding": 52,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 24,
+      "beats": 8,
+      "written": 56,
+      "sounding": 56,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "core",
+      "beat": 24,
+      "beats": 0.2375,
+      "written": 37,
+      "sounding": 37,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-o"
+    },
+    {
+      "track": "beacon",
+      "beat": 24,
+      "beats": 3,
+      "written": 80,
+      "sounding": 80,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "beacon-ping"
+    },
+    {
+      "track": "pulse",
+      "beat": 24.000739,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 0.70689,
+      "pan": 0,
+      "pattern": "pulse-sparse"
+    },
+    {
+      "track": "pulse",
+      "beat": 25.997408,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 0.670868,
+      "pan": 0,
+      "pattern": "pulse-sparse"
+    },
+    {
+      "track": "core",
+      "beat": 28,
+      "beats": 0.2375,
+      "written": 37,
+      "sounding": 37,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-o"
+    },
+    {
+      "track": "beacon",
+      "beat": 28,
+      "beats": 4,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "beacon-ping"
+    },
+    {
+      "track": "pulse",
+      "beat": 28.003217,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 0.71128,
+      "pan": 0,
+      "pattern": "pulse-sparse"
+    },
+    {
+      "track": "pulse",
+      "beat": 29.997327,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 0.694471,
+      "pan": 0,
+      "pattern": "pulse-sparse"
+    },
+    {
+      "track": "drift",
+      "beat": 32,
+      "beats": 8,
+      "written": 54,
+      "sounding": 54,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 32,
+      "beats": 8,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 32,
+      "beats": 8,
+      "written": 61,
+      "sounding": 61,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 32,
+      "beats": 8,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 32,
+      "beats": 8,
+      "written": 68,
+      "sounding": 68,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "core",
+      "beat": 32,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-pulse"
+    },
+    {
+      "track": "beacon",
+      "beat": 32,
+      "beats": 2,
+      "written": 78,
+      "sounding": 78,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "beacon-o"
+    },
+    {
+      "track": "pulse",
+      "beat": 32.001039,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 0.683521,
+      "pan": 0,
+      "pattern": "pulse-o"
+    },
+    {
+      "track": "pulse",
+      "beat": 32.996167,
+      "beats": 0.45,
+      "written": 73,
+      "sounding": 73,
+      "vel": 0.691865,
+      "pan": 0,
+      "pattern": "pulse-o"
+    },
+    {
+      "track": "pulse",
+      "beat": 33.998105,
+      "beats": 0.45,
+      "written": 80,
+      "sounding": 80,
+      "vel": 0.695229,
+      "pan": 0,
+      "pattern": "pulse-o"
+    },
+    {
+      "track": "core",
+      "beat": 34,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-pulse"
+    },
+    {
+      "track": "beacon",
+      "beat": 34,
+      "beats": 2,
+      "written": 81,
+      "sounding": 81,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "beacon-o"
+    },
+    {
+      "track": "pulse",
+      "beat": 35.002254,
+      "beats": 0.45,
+      "written": 73,
+      "sounding": 73,
+      "vel": 0.708716,
+      "pan": 0,
+      "pattern": "pulse-o"
+    },
+    {
+      "track": "pulse",
+      "beat": 35.998677,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 0.741187,
+      "pan": 0,
+      "pattern": "pulse-o"
+    },
+    {
+      "track": "core",
+      "beat": 36,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-pulse"
+    },
+    {
+      "track": "beacon",
+      "beat": 36,
+      "beats": 1,
+      "written": 80,
+      "sounding": 80,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "beacon-o"
+    },
+    {
+      "track": "beacon",
+      "beat": 37,
+      "beats": 3,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "beacon-o"
+    },
+    {
+      "track": "pulse",
+      "beat": 37.003443,
+      "beats": 0.45,
+      "written": 73,
+      "sounding": 73,
+      "vel": 0.70866,
+      "pan": 0,
+      "pattern": "pulse-o"
+    },
+    {
+      "track": "pulse",
+      "beat": 37.998674,
+      "beats": 0.45,
+      "written": 80,
+      "sounding": 80,
+      "vel": 0.661132,
+      "pan": 0,
+      "pattern": "pulse-o"
+    },
+    {
+      "track": "core",
+      "beat": 38,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-pulse"
+    },
+    {
+      "track": "pulse",
+      "beat": 38.997358,
+      "beats": 0.45,
+      "written": 73,
+      "sounding": 73,
+      "vel": 0.667778,
+      "pan": 0,
+      "pattern": "pulse-o"
+    },
+    {
+      "track": "drift",
+      "beat": 40,
+      "beats": 8,
+      "written": 54,
+      "sounding": 54,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 40,
+      "beats": 8,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 40,
+      "beats": 8,
+      "written": 61,
+      "sounding": 61,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 40,
+      "beats": 8,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "core",
+      "beat": 40,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-pulse"
+    },
+    {
+      "track": "beacon",
+      "beat": 40,
+      "beats": 2,
+      "written": 78,
+      "sounding": 78,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "beacon-o"
+    },
+    {
+      "track": "pulse",
+      "beat": 40.001542,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 0.71948,
+      "pan": 0,
+      "pattern": "pulse-o"
+    },
+    {
+      "track": "pulse",
+      "beat": 41.003756,
+      "beats": 0.45,
+      "written": 73,
+      "sounding": 73,
+      "vel": 0.686121,
+      "pan": 0,
+      "pattern": "pulse-o"
+    },
+    {
+      "track": "pulse",
+      "beat": 41.997336,
+      "beats": 0.45,
+      "written": 73,
+      "sounding": 73,
+      "vel": 0.726824,
+      "pan": 0,
+      "pattern": "pulse-o"
+    },
+    {
+      "track": "core",
+      "beat": 42,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-pulse"
+    },
+    {
+      "track": "beacon",
+      "beat": 42,
+      "beats": 2,
+      "written": 85,
+      "sounding": 85,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "beacon-o"
+    },
+    {
+      "track": "pulse",
+      "beat": 42.997476,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 0.703109,
+      "pan": 0,
+      "pattern": "pulse-o"
+    },
+    {
+      "track": "core",
+      "beat": 44,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-pulse"
+    },
+    {
+      "track": "beacon",
+      "beat": 44,
+      "beats": 4,
+      "written": 81,
+      "sounding": 81,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "beacon-o"
+    },
+    {
+      "track": "pulse",
+      "beat": 44.002621,
+      "beats": 0.45,
+      "written": 73,
+      "sounding": 73,
+      "vel": 0.737508,
+      "pan": 0,
+      "pattern": "pulse-o"
+    },
+    {
+      "track": "pulse",
+      "beat": 45.001924,
+      "beats": 0.45,
+      "written": 73,
+      "sounding": 73,
+      "vel": 0.711255,
+      "pan": 0,
+      "pattern": "pulse-o"
+    },
+    {
+      "track": "pulse",
+      "beat": 45.998302,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 0.718199,
+      "pan": 0,
+      "pattern": "pulse-o"
+    },
+    {
+      "track": "core",
+      "beat": 46,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-pulse"
+    },
+    {
+      "track": "pulse",
+      "beat": 46.998882,
+      "beats": 0.45,
+      "written": 73,
+      "sounding": 73,
+      "vel": 0.722257,
+      "pan": 0,
+      "pattern": "pulse-o"
+    },
+    {
+      "track": "drift",
+      "beat": 48,
+      "beats": 8,
+      "written": 47,
+      "sounding": 47,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 48,
+      "beats": 8,
+      "written": 50,
+      "sounding": 50,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 48,
+      "beats": 8,
+      "written": 54,
+      "sounding": 54,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 48,
+      "beats": 8,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 48,
+      "beats": 8,
+      "written": 61,
+      "sounding": 61,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "core",
+      "beat": 48,
+      "beats": 0.2375,
+      "written": 47,
+      "sounding": 47,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-pulse"
+    },
+    {
+      "track": "beacon",
+      "beat": 48,
+      "beats": 2,
+      "written": 83,
+      "sounding": 83,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "beacon-o"
+    },
+    {
+      "track": "pulse",
+      "beat": 48.001214,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 0.71588,
+      "pan": 0,
+      "pattern": "pulse-o"
+    },
+    {
+      "track": "pulse",
+      "beat": 49.000469,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 0.661113,
+      "pan": 0,
+      "pattern": "pulse-o"
+    },
+    {
+      "track": "pulse",
+      "beat": 49.996504,
+      "beats": 0.45,
+      "written": 73,
+      "sounding": 73,
+      "vel": 0.720186,
+      "pan": 0,
+      "pattern": "pulse-o"
+    },
+    {
+      "track": "core",
+      "beat": 50,
+      "beats": 0.2375,
+      "written": 47,
+      "sounding": 47,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-pulse"
+    },
+    {
+      "track": "beacon",
+      "beat": 50,
+      "beats": 1,
+      "written": 81,
+      "sounding": 81,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "beacon-o"
+    },
+    {
+      "track": "beacon",
+      "beat": 51,
+      "beats": 1,
+      "written": 78,
+      "sounding": 78,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "beacon-o"
+    },
+    {
+      "track": "pulse",
+      "beat": 51.000911,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 0.678009,
+      "pan": 0,
+      "pattern": "pulse-o"
+    },
+    {
+      "track": "pulse",
+      "beat": 51.997251,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 0.698897,
+      "pan": 0,
+      "pattern": "pulse-o"
+    },
+    {
+      "track": "core",
+      "beat": 52,
+      "beats": 0.2375,
+      "written": 47,
+      "sounding": 47,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-pulse"
+    },
+    {
+      "track": "beacon",
+      "beat": 52,
+      "beats": 4,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "beacon-o"
+    },
+    {
+      "track": "pulse",
+      "beat": 53.002118,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 0.711571,
+      "pan": 0,
+      "pattern": "pulse-o"
+    },
+    {
+      "track": "pulse",
+      "beat": 53.996807,
+      "beats": 0.45,
+      "written": 73,
+      "sounding": 73,
+      "vel": 0.721005,
+      "pan": 0,
+      "pattern": "pulse-o"
+    },
+    {
+      "track": "core",
+      "beat": 54,
+      "beats": 0.2375,
+      "written": 47,
+      "sounding": 47,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-pulse"
+    },
+    {
+      "track": "pulse",
+      "beat": 55.003426,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 0.674751,
+      "pan": 0,
+      "pattern": "pulse-o"
+    },
+    {
+      "track": "pulse",
+      "beat": 55.99757,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 0.693683,
+      "pan": 0,
+      "pattern": "pulse-o"
+    },
+    {
+      "track": "drift",
+      "beat": 56,
+      "beats": 8,
+      "written": 47,
+      "sounding": 47,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 56,
+      "beats": 8,
+      "written": 49,
+      "sounding": 49,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 56,
+      "beats": 8,
+      "written": 52,
+      "sounding": 52,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 56,
+      "beats": 8,
+      "written": 56,
+      "sounding": 56,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "core",
+      "beat": 56,
+      "beats": 0.2375,
+      "written": 37,
+      "sounding": 37,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-pulse"
+    },
+    {
+      "track": "beacon",
+      "beat": 56,
+      "beats": 2,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "beacon-o"
+    },
+    {
+      "track": "pulse",
+      "beat": 57.000826,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 0.666813,
+      "pan": 0,
+      "pattern": "pulse-o"
+    },
+    {
+      "track": "pulse",
+      "beat": 57.99796,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 0.688652,
+      "pan": 0,
+      "pattern": "pulse-o"
+    },
+    {
+      "track": "core",
+      "beat": 58,
+      "beats": 0.2375,
+      "written": 37,
+      "sounding": 37,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-pulse"
+    },
+    {
+      "track": "beacon",
+      "beat": 58,
+      "beats": 2,
+      "written": 80,
+      "sounding": 80,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "beacon-o"
+    },
+    {
+      "track": "pulse",
+      "beat": 58.998774,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 0.704732,
+      "pan": 0,
+      "pattern": "pulse-o"
+    },
+    {
+      "track": "pulse",
+      "beat": 59.997268,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 0.736419,
+      "pan": 0,
+      "pattern": "pulse-o"
+    },
+    {
+      "track": "core",
+      "beat": 60,
+      "beats": 0.2375,
+      "written": 37,
+      "sounding": 37,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-pulse"
+    },
+    {
+      "track": "beacon",
+      "beat": 60,
+      "beats": 4,
+      "written": 73,
+      "sounding": 73,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "beacon-o"
+    },
+    {
+      "track": "pulse",
+      "beat": 61.003041,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 0.687129,
+      "pan": 0,
+      "pattern": "pulse-o"
+    },
+    {
+      "track": "core",
+      "beat": 62,
+      "beats": 0.2375,
+      "written": 37,
+      "sounding": 37,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-pulse"
+    },
+    {
+      "track": "pulse",
+      "beat": 62.001578,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 0.686399,
+      "pan": 0,
+      "pattern": "pulse-o"
+    },
+    {
+      "track": "pulse",
+      "beat": 62.996775,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 0.72559,
+      "pan": 0,
+      "pattern": "pulse-o"
+    },
+    {
+      "track": "drift",
+      "beat": 64,
+      "beats": 8,
+      "written": 50,
+      "sounding": 50,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-f"
+    },
+    {
+      "track": "drift",
+      "beat": 64,
+      "beats": 8,
+      "written": 54,
+      "sounding": 54,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-f"
+    },
+    {
+      "track": "drift",
+      "beat": 64,
+      "beats": 8,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-f"
+    },
+    {
+      "track": "drift",
+      "beat": 64,
+      "beats": 8,
+      "written": 61,
+      "sounding": 61,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-f"
+    },
+    {
+      "track": "drift",
+      "beat": 64,
+      "beats": 8,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-f"
+    },
+    {
+      "track": "core",
+      "beat": 64,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-f"
+    },
+    {
+      "track": "beacon",
+      "beat": 64,
+      "beats": 3,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "beacon-f"
+    },
+    {
+      "track": "pulse",
+      "beat": 64.000819,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 0.678301,
+      "pan": 0,
+      "pattern": "pulse-f"
+    },
+    {
+      "track": "pulse",
+      "beat": 65.002236,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 0.694613,
+      "pan": 0,
+      "pattern": "pulse-f"
+    },
+    {
+      "track": "core",
+      "beat": 66,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-f"
+    },
+    {
+      "track": "pulse",
+      "beat": 66.003682,
+      "beats": 0.45,
+      "written": 76,
+      "sounding": 76,
+      "vel": 0.687133,
+      "pan": 0,
+      "pattern": "pulse-f"
+    },
+    {
+      "track": "core",
+      "beat": 67,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-f"
+    },
+    {
+      "track": "beacon",
+      "beat": 67,
+      "beats": 1,
+      "written": 78,
+      "sounding": 78,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "beacon-f"
+    },
+    {
+      "track": "pulse",
+      "beat": 67.003737,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 0.696707,
+      "pan": 0,
+      "pattern": "pulse-f"
+    },
+    {
+      "track": "pulse",
+      "beat": 67.497591,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 0.739643,
+      "pan": 0,
+      "pattern": "pulse-f"
+    },
+    {
+      "track": "core",
+      "beat": 68,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-f"
+    },
+    {
+      "track": "beacon",
+      "beat": 68,
+      "beats": 4,
+      "written": 81,
+      "sounding": 81,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "beacon-f"
+    },
+    {
+      "track": "pulse",
+      "beat": 68.000653,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 0.73365,
+      "pan": 0,
+      "pattern": "pulse-f"
+    },
+    {
+      "track": "pulse",
+      "beat": 69.00219,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 0.66625,
+      "pan": 0,
+      "pattern": "pulse-f"
+    },
+    {
+      "track": "pulse",
+      "beat": 69.999526,
+      "beats": 0.45,
+      "written": 76,
+      "sounding": 76,
+      "vel": 0.681047,
+      "pan": 0,
+      "pattern": "pulse-f"
+    },
+    {
+      "track": "core",
+      "beat": 70,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-f"
+    },
+    {
+      "track": "core",
+      "beat": 71,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-f"
+    },
+    {
+      "track": "pulse",
+      "beat": 71.000481,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 0.700347,
+      "pan": 0,
+      "pattern": "pulse-f"
+    },
+    {
+      "track": "pulse",
+      "beat": 71.49981,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 0.671172,
+      "pan": 0,
+      "pattern": "pulse-f"
+    },
+    {
+      "track": "pulse",
+      "beat": 71.997331,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 0.740535,
+      "pan": 0,
+      "pattern": "pulse-f"
+    },
+    {
+      "track": "drift",
+      "beat": 72,
+      "beats": 8,
+      "written": 37,
+      "sounding": 37,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-f"
+    },
+    {
+      "track": "drift",
+      "beat": 72,
+      "beats": 8,
+      "written": 52,
+      "sounding": 52,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-f"
+    },
+    {
+      "track": "drift",
+      "beat": 72,
+      "beats": 8,
+      "written": 56,
+      "sounding": 56,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-f"
+    },
+    {
+      "track": "drift",
+      "beat": 72,
+      "beats": 8,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-f"
+    },
+    {
+      "track": "drift",
+      "beat": 72,
+      "beats": 8,
+      "written": 61,
+      "sounding": 61,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-f"
+    },
+    {
+      "track": "core",
+      "beat": 72,
+      "beats": 0.2375,
+      "written": 37,
+      "sounding": 37,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-f"
+    },
+    {
+      "track": "beacon",
+      "beat": 72,
+      "beats": 2,
+      "written": 80,
+      "sounding": 80,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "beacon-f"
+    },
+    {
+      "track": "pulse",
+      "beat": 72.997387,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 0.669283,
+      "pan": 0,
+      "pattern": "pulse-f"
+    },
+    {
+      "track": "pulse",
+      "beat": 73.998554,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 0.732436,
+      "pan": 0,
+      "pattern": "pulse-f"
+    },
+    {
+      "track": "core",
+      "beat": 74,
+      "beats": 0.2375,
+      "written": 37,
+      "sounding": 37,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-f"
+    },
+    {
+      "track": "beacon",
+      "beat": 74,
+      "beats": 2,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "beacon-f"
+    },
+    {
+      "track": "core",
+      "beat": 75,
+      "beats": 0.2375,
+      "written": 37,
+      "sounding": 37,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-f"
+    },
+    {
+      "track": "pulse",
+      "beat": 75.002094,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 0.739682,
+      "pan": 0,
+      "pattern": "pulse-f"
+    },
+    {
+      "track": "pulse",
+      "beat": 75.499093,
+      "beats": 0.45,
+      "written": 68,
+      "sounding": 68,
+      "vel": 0.736412,
+      "pan": 0,
+      "pattern": "pulse-f"
+    },
+    {
+      "track": "core",
+      "beat": 76,
+      "beats": 0.2375,
+      "written": 37,
+      "sounding": 37,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-f"
+    },
+    {
+      "track": "beacon",
+      "beat": 76,
+      "beats": 4,
+      "written": 73,
+      "sounding": 73,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "beacon-f"
+    },
+    {
+      "track": "pulse",
+      "beat": 76.00099,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 0.693478,
+      "pan": 0,
+      "pattern": "pulse-f"
+    },
+    {
+      "track": "pulse",
+      "beat": 76.996676,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 0.699562,
+      "pan": 0,
+      "pattern": "pulse-f"
+    },
+    {
+      "track": "pulse",
+      "beat": 77.9972,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 0.714437,
+      "pan": 0,
+      "pattern": "pulse-f"
+    },
+    {
+      "track": "core",
+      "beat": 78,
+      "beats": 0.2375,
+      "written": 37,
+      "sounding": 37,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-f"
+    },
+    {
+      "track": "core",
+      "beat": 79,
+      "beats": 0.2375,
+      "written": 37,
+      "sounding": 37,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-f"
+    },
+    {
+      "track": "pulse",
+      "beat": 79.003764,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 0.660144,
+      "pan": 0,
+      "pattern": "pulse-f"
+    },
+    {
+      "track": "pulse",
+      "beat": 79.500263,
+      "beats": 0.45,
+      "written": 73,
+      "sounding": 73,
+      "vel": 0.734486,
+      "pan": 0,
+      "pattern": "pulse-f"
+    },
+    {
+      "track": "drift",
+      "beat": 80,
+      "beats": 8,
+      "written": 54,
+      "sounding": 54,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-f"
+    },
+    {
+      "track": "drift",
+      "beat": 80,
+      "beats": 8,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-f"
+    },
+    {
+      "track": "drift",
+      "beat": 80,
+      "beats": 8,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-f"
+    },
+    {
+      "track": "drift",
+      "beat": 80,
+      "beats": 8,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-f"
+    },
+    {
+      "track": "core",
+      "beat": 80,
+      "beats": 0.2375,
+      "written": 47,
+      "sounding": 47,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-f"
+    },
+    {
+      "track": "beacon",
+      "beat": 80,
+      "beats": 2,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "beacon-f"
+    },
+    {
+      "track": "pulse",
+      "beat": 80.001657,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 0.69333,
+      "pan": 0,
+      "pattern": "pulse-f"
+    },
+    {
+      "track": "pulse",
+      "beat": 80.997737,
+      "beats": 0.45,
+      "written": 71,
+      "sounding": 71,
+      "vel": 0.684871,
+      "pan": 0,
+      "pattern": "pulse-f"
+    },
+    {
+      "track": "core",
+      "beat": 82,
+      "beats": 0.2375,
+      "written": 47,
+      "sounding": 47,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-f"
+    },
+    {
+      "track": "beacon",
+      "beat": 82,
+      "beats": 2,
+      "written": 78,
+      "sounding": 78,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "beacon-f"
+    },
+    {
+      "track": "pulse",
+      "beat": 82.001361,
+      "beats": 0.45,
+      "written": 71,
+      "sounding": 71,
+      "vel": 0.670302,
+      "pan": 0,
+      "pattern": "pulse-f"
+    },
+    {
+      "track": "pulse",
+      "beat": 82.996281,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 0.73896,
+      "pan": 0,
+      "pattern": "pulse-f"
+    },
+    {
+      "track": "core",
+      "beat": 83,
+      "beats": 0.2375,
+      "written": 47,
+      "sounding": 47,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-f"
+    },
+    {
+      "track": "pulse",
+      "beat": 83.501664,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 0.696259,
+      "pan": 0,
+      "pattern": "pulse-f"
+    },
+    {
+      "track": "pulse",
+      "beat": 83.996056,
+      "beats": 0.45,
+      "written": 71,
+      "sounding": 71,
+      "vel": 0.722946,
+      "pan": 0,
+      "pattern": "pulse-f"
+    },
+    {
+      "track": "core",
+      "beat": 84,
+      "beats": 0.2375,
+      "written": 47,
+      "sounding": 47,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-f"
+    },
+    {
+      "track": "beacon",
+      "beat": 84,
+      "beats": 4,
+      "written": 83,
+      "sounding": 83,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "beacon-f"
+    },
+    {
+      "track": "pulse",
+      "beat": 85.003759,
+      "beats": 0.45,
+      "written": 71,
+      "sounding": 71,
+      "vel": 0.709366,
+      "pan": 0,
+      "pattern": "pulse-f"
+    },
+    {
+      "track": "core",
+      "beat": 86,
+      "beats": 0.2375,
+      "written": 47,
+      "sounding": 47,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-f"
+    },
+    {
+      "track": "pulse",
+      "beat": 86.003912,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 0.706698,
+      "pan": 0,
+      "pattern": "pulse-f"
+    },
+    {
+      "track": "pulse",
+      "beat": 86.999331,
+      "beats": 0.45,
+      "written": 71,
+      "sounding": 71,
+      "vel": 0.737291,
+      "pan": 0,
+      "pattern": "pulse-f"
+    },
+    {
+      "track": "core",
+      "beat": 87,
+      "beats": 0.2375,
+      "written": 47,
+      "sounding": 47,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-f"
+    },
+    {
+      "track": "pulse",
+      "beat": 87.498314,
+      "beats": 0.45,
+      "written": 74,
+      "sounding": 74,
+      "vel": 0.7241,
+      "pan": 0,
+      "pattern": "pulse-f"
+    },
+    {
+      "track": "drift",
+      "beat": 88,
+      "beats": 4,
+      "written": 52,
+      "sounding": 52,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-f"
+    },
+    {
+      "track": "drift",
+      "beat": 88,
+      "beats": 4,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-f"
+    },
+    {
+      "track": "drift",
+      "beat": 88,
+      "beats": 4,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-f"
+    },
+    {
+      "track": "core",
+      "beat": 88,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-f"
+    },
+    {
+      "track": "beacon",
+      "beat": 88,
+      "beats": 4,
+      "written": 81,
+      "sounding": 81,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "beacon-f"
+    },
+    {
+      "track": "pulse",
+      "beat": 88.002583,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 0.686446,
+      "pan": 0,
+      "pattern": "pulse-f"
+    },
+    {
+      "track": "pulse",
+      "beat": 88.999229,
+      "beats": 0.45,
+      "written": 71,
+      "sounding": 71,
+      "vel": 0.739027,
+      "pan": 0,
+      "pattern": "pulse-f"
+    },
+    {
+      "track": "pulse",
+      "beat": 89.999347,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 0.713449,
+      "pan": 0,
+      "pattern": "pulse-f"
+    },
+    {
+      "track": "core",
+      "beat": 90,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-f"
+    },
+    {
+      "track": "pulse",
+      "beat": 90.999578,
+      "beats": 0.45,
+      "written": 71,
+      "sounding": 71,
+      "vel": 0.701362,
+      "pan": 0,
+      "pattern": "pulse-f"
+    },
+    {
+      "track": "core",
+      "beat": 91,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-f"
+    },
+    {
+      "track": "pulse",
+      "beat": 91.498425,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 0.719426,
+      "pan": 0,
+      "pattern": "pulse-f"
+    },
+    {
+      "track": "drift",
+      "beat": 92,
+      "beats": 4,
+      "written": 52,
+      "sounding": 52,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-f"
+    },
+    {
+      "track": "drift",
+      "beat": 92,
+      "beats": 4,
+      "written": 56,
+      "sounding": 56,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-f"
+    },
+    {
+      "track": "drift",
+      "beat": 92,
+      "beats": 4,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-f"
+    },
+    {
+      "track": "core",
+      "beat": 92,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-f"
+    },
+    {
+      "track": "beacon",
+      "beat": 92,
+      "beats": 4,
+      "written": 80,
+      "sounding": 80,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "beacon-f"
+    },
+    {
+      "track": "pulse",
+      "beat": 92.003253,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 0.67152,
+      "pan": 0,
+      "pattern": "pulse-f"
+    },
+    {
+      "track": "pulse",
+      "beat": 93.001926,
+      "beats": 0.45,
+      "written": 71,
+      "sounding": 71,
+      "vel": 0.692505,
+      "pan": 0,
+      "pattern": "pulse-f"
+    },
+    {
+      "track": "core",
+      "beat": 94,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-f"
+    },
+    {
+      "track": "pulse",
+      "beat": 94.001614,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 0.674525,
+      "pan": 0,
+      "pattern": "pulse-f"
+    },
+    {
+      "track": "core",
+      "beat": 95,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-f"
+    },
+    {
+      "track": "pulse",
+      "beat": 95.003755,
+      "beats": 0.45,
+      "written": 71,
+      "sounding": 71,
+      "vel": 0.676955,
+      "pan": 0,
+      "pattern": "pulse-f"
+    },
+    {
+      "track": "pulse",
+      "beat": 95.501992,
+      "beats": 0.45,
+      "written": 68,
+      "sounding": 68,
+      "vel": 0.723453,
+      "pan": 0,
+      "pattern": "pulse-f"
+    },
+    {
+      "track": "pulse",
+      "beat": 95.997062,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 0.714315,
+      "pan": 0,
+      "pattern": "pulse-sparse"
+    },
+    {
+      "track": "drift",
+      "beat": 96,
+      "beats": 8,
+      "written": 54,
+      "sounding": 54,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 96,
+      "beats": 8,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 96,
+      "beats": 8,
+      "written": 61,
+      "sounding": 61,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 96,
+      "beats": 8,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 96,
+      "beats": 8,
+      "written": 68,
+      "sounding": 68,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "core",
+      "beat": 96,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-o"
+    },
+    {
+      "track": "beacon",
+      "beat": 96,
+      "beats": 3,
+      "written": 73,
+      "sounding": 73,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "beacon-ping"
+    },
+    {
+      "track": "pulse",
+      "beat": 98.002682,
+      "beats": 0.45,
+      "written": 80,
+      "sounding": 80,
+      "vel": 0.691598,
+      "pan": 0,
+      "pattern": "pulse-sparse"
+    },
+    {
+      "track": "core",
+      "beat": 100,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-o"
+    },
+    {
+      "track": "pulse",
+      "beat": 100.001671,
+      "beats": 0.45,
+      "written": 76,
+      "sounding": 76,
+      "vel": 0.711003,
+      "pan": 0,
+      "pattern": "pulse-sparse"
+    },
+    {
+      "track": "pulse",
+      "beat": 101.996835,
+      "beats": 0.45,
+      "written": 73,
+      "sounding": 73,
+      "vel": 0.741119,
+      "pan": 0,
+      "pattern": "pulse-sparse"
+    },
+    {
+      "track": "beacon",
+      "beat": 102,
+      "beats": 2,
+      "written": 78,
+      "sounding": 78,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "beacon-ping"
+    },
+    {
+      "track": "drift",
+      "beat": 104,
+      "beats": 8,
+      "written": 54,
+      "sounding": 54,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 104,
+      "beats": 8,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 104,
+      "beats": 8,
+      "written": 61,
+      "sounding": 61,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 104,
+      "beats": 8,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "core",
+      "beat": 104,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-o"
+    },
+    {
+      "track": "beacon",
+      "beat": 104,
+      "beats": 3,
+      "written": 81,
+      "sounding": 81,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "beacon-ping"
+    },
+    {
+      "track": "pulse",
+      "beat": 104.001456,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 0.737666,
+      "pan": 0,
+      "pattern": "pulse-sparse"
+    },
+    {
+      "track": "pulse",
+      "beat": 106.001808,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 0.70822,
+      "pan": 0,
+      "pattern": "pulse-sparse"
+    },
+    {
+      "track": "core",
+      "beat": 108,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-o"
+    },
+    {
+      "track": "pulse",
+      "beat": 108.00108,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 0.676674,
+      "pan": 0,
+      "pattern": "pulse-sparse"
+    },
+    {
+      "track": "pulse",
+      "beat": 109.997378,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 0.713764,
+      "pan": 0,
+      "pattern": "pulse-sparse"
+    },
+    {
+      "track": "beacon",
+      "beat": 110,
+      "beats": 2,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "beacon-ping"
+    },
+    {
+      "track": "pulse",
+      "beat": 111.998718,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 0.69795,
+      "pan": 0,
+      "pattern": "pulse-sparse"
+    },
+    {
+      "track": "drift",
+      "beat": 112,
+      "beats": 8,
+      "written": 47,
+      "sounding": 47,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 112,
+      "beats": 8,
+      "written": 50,
+      "sounding": 50,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 112,
+      "beats": 8,
+      "written": 54,
+      "sounding": 54,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 112,
+      "beats": 8,
+      "written": 57,
+      "sounding": 57,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 112,
+      "beats": 8,
+      "written": 61,
+      "sounding": 61,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "core",
+      "beat": 112,
+      "beats": 0.2375,
+      "written": 47,
+      "sounding": 47,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-o"
+    },
+    {
+      "track": "beacon",
+      "beat": 112,
+      "beats": 3,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "beacon-ping"
+    },
+    {
+      "track": "pulse",
+      "beat": 114.001368,
+      "beats": 0.45,
+      "written": 73,
+      "sounding": 73,
+      "vel": 0.735279,
+      "pan": 0,
+      "pattern": "pulse-sparse"
+    },
+    {
+      "track": "core",
+      "beat": 116,
+      "beats": 0.2375,
+      "written": 47,
+      "sounding": 47,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-o"
+    },
+    {
+      "track": "pulse",
+      "beat": 116.000306,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 0.676619,
+      "pan": 0,
+      "pattern": "pulse-sparse"
+    },
+    {
+      "track": "pulse",
+      "beat": 117.999189,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 0.712403,
+      "pan": 0,
+      "pattern": "pulse-sparse"
+    },
+    {
+      "track": "beacon",
+      "beat": 118,
+      "beats": 2,
+      "written": 78,
+      "sounding": 78,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "beacon-ping"
+    },
+    {
+      "track": "drift",
+      "beat": 120,
+      "beats": 8,
+      "written": 47,
+      "sounding": 47,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 120,
+      "beats": 8,
+      "written": 49,
+      "sounding": 49,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 120,
+      "beats": 8,
+      "written": 52,
+      "sounding": 52,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "drift",
+      "beat": 120,
+      "beats": 8,
+      "written": 56,
+      "sounding": 56,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "drift-o"
+    },
+    {
+      "track": "core",
+      "beat": 120,
+      "beats": 0.2375,
+      "written": 37,
+      "sounding": 37,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-o"
+    },
+    {
+      "track": "beacon",
+      "beat": 120,
+      "beats": 3,
+      "written": 80,
+      "sounding": 80,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "beacon-ping"
+    },
+    {
+      "track": "pulse",
+      "beat": 120.003198,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 0.687078,
+      "pan": 0,
+      "pattern": "pulse-sparse"
+    },
+    {
+      "track": "pulse",
+      "beat": 122.003921,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 0.734745,
+      "pan": 0,
+      "pattern": "pulse-sparse"
+    },
+    {
+      "track": "core",
+      "beat": 124,
+      "beats": 0.2375,
+      "written": 37,
+      "sounding": 37,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "core-o"
+    },
+    {
+      "track": "beacon",
+      "beat": 124,
+      "beats": 4,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "beacon-ping"
+    },
+    {
+      "track": "pulse",
+      "beat": 124.002676,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 0.719308,
+      "pan": 0,
+      "pattern": "pulse-sparse"
+    },
+    {
+      "track": "pulse",
+      "beat": 125.998692,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 0.710149,
+      "pan": 0,
+      "pattern": "pulse-sparse"
+    }
+  ]
+}
