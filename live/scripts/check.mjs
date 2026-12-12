@@ -26,7 +26,8 @@ const browser = await { chromium, firefox, webkit }[browserName].launch(
   browserName === 'chromium'
     ? { args: ['--autoplay-policy=no-user-gesture-required', '--mute-audio'] }
     : browserName === 'firefox'
-      ? { firefoxUserPrefs: { 'media.volume_scale': '0.0' } }
+      ? // CI runners have no GPU: let headless Firefox use software WebGL.
+        { firefoxUserPrefs: { 'media.volume_scale': '0.0', 'webgl.force-enabled': true, 'webgl.disable-fail-if-major-performance-caveat': true } }
       : {},
 );
 let failed = 0;
@@ -72,7 +73,9 @@ for (const slug of slugs) {
 
   try {
     await page.goto(`${base.replace(/\/$/, '')}/${slug}/?mute`);
-    await page.waitForFunction(() => window.__vignette?.ready, null, { timeout: 30000 });
+    await page.waitForFunction(() => window.__vignette?.ready, null, { timeout: 30000 }).catch(async (err) => {
+      throw new Error(`${err.message} (page errors: ${JSON.stringify(consoleErrors)}; probe: ${JSON.stringify(await probe(() => window.__vignette?.errors ?? null))})`);
+    });
     const pre = await probe(() => ({ errors: window.__vignette.errors, glsl: window.__vignette.glslError }));
     check('loads without errors, shader compiles', pre.errors.length === 0 && !pre.glsl, pre);
 
