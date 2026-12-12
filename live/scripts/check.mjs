@@ -16,20 +16,22 @@ const opt = (name, dflt) => {
 };
 const browserName = opt('--browser', 'chromium');
 const shots = opt('--shots', null);
+const headed = args.includes('--headed') && args.splice(args.indexOf('--headed'), 1).length > 0;
 const [base, ...slugsArg] = args;
 const slugs = slugsArg.length ? slugsArg : ['lantern-choir', 'weather-engine', 'clockwork-orchestra', 'night-garden'];
 if (!base) throw new Error('usage: check.mjs <base-url> [slug...]');
 if (shots) mkdirSync(shots, { recursive: true });
 
 // The browser itself is muted too, so the Mute-button check never reaches a speaker.
-const browser = await { chromium, firefox, webkit }[browserName].launch(
-  browserName === 'chromium'
+const browser = await { chromium, firefox, webkit }[browserName].launch({
+  headless: !headed,
+  ...(browserName === 'chromium'
     ? { args: ['--autoplay-policy=no-user-gesture-required', '--mute-audio'] }
     : browserName === 'firefox'
       ? // CI runners have no GPU: let headless Firefox use software WebGL.
         { firefoxUserPrefs: { 'media.volume_scale': '0.0', 'webgl.force-enabled': true, 'webgl.disable-fail-if-major-performance-caveat': true } }
-      : {},
-);
+      : {}),
+});
 let failed = 0;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 

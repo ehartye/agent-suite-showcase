@@ -139,6 +139,14 @@ export async function boot(cfg, PieceClass) {
   window.addEventListener('error', (e) => probe.errors.push(String(e.message)));
   window.addEventListener('unhandledrejection', (e) => probe.errors.push(String(e.reason?.message ?? e.reason)));
 
+  // The pieces need WebGL (Phaser's lights and vizard's shaders); say so instead of failing silently.
+  if (!document.createElement('canvas').getContext('webgl')) {
+    const hud = createHud(cfg, { start() {}, track() {}, world() {}, knob() {}, mute() {} });
+    hud.failed('This piece needs WebGL, which this browser has turned off or does not support.');
+    document.querySelector('.begin')?.setAttribute('disabled', '');
+    probe.errors.push('WebGL unavailable');
+    return { probe };
+  }
   const vizardLib = await vizard();
   const piece = new PieceClass(cfg);
   piece.probe = probe;

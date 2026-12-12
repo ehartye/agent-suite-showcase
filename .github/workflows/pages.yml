@@ -63,7 +63,12 @@ jobs:
         run: |
           npx vite preview --port 4173 --strictPort &
           npx --yes wait-on@8 -t 30000 http://localhost:4173/agent-suite-showcase/
-          npm run check -- http://localhost:4173/agent-suite-showcase --browser ${{ matrix.browser }}
+          # Headless Firefox on a GPU-less runner has no WebGL; headed under xvfb it gets Mesa's software GL.
+          if [ "${{ matrix.browser }}" = firefox ]; then
+            xvfb-run -a npm run check -- http://localhost:4173/agent-suite-showcase --browser firefox --headed
+          else
+            npm run check -- http://localhost:4173/agent-suite-showcase --browser ${{ matrix.browser }}
+          fi
 
   deploy:
     if: github.event_name != 'pull_request'
