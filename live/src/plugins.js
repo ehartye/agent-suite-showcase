@@ -3,3 +3,4 @@ const vendor = (path) => new URL(`${import.meta.env.BASE_URL}vendor/${path}`, lo
 export const felucca = () => import(/* @vite-ignore */ vendor('felucca/runtime/browser/felucca-live.js'));
 export const vizard = () => import(/* @vite-ignore */ vendor('vizard/src/browser/vizard-source.js'));
 export const art = (path) => `${import.meta.env.BASE_URL}art/${path}`;
+export const scoreUrl = (file) => `${import.meta.env.BASE_URL}scores/${file}`;

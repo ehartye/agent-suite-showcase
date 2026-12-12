@@ -1,0 +1,4048 @@
+{
+  "schema": "beeps/score@1",
+  "song": "porcelain-waltz",
+  "title": "Porcelain Waltz",
+  "bpm": 96,
+  "meter": 3,
+  "loop": true,
+  "seed": 43,
+  "lengthBeats": 96,
+  "key": {
+    "tonic": "A",
+    "mode": "minor",
+    "confidence": 0.74
+  },
+  "sections": [
+    {
+      "name": "music-box",
+      "beat": 0,
+      "endBeat": 24,
+      "bars": 8
+    },
+    {
+      "name": "dance",
+      "beat": 24,
+      "endBeat": 48,
+      "bars": 8
+    },
+    {
+      "name": "turn",
+      "beat": 48,
+      "endBeat": 72,
+      "bars": 8
+    },
+    {
+      "name": "last-turn",
+      "beat": 72,
+      "endBeat": 96,
+      "bars": 8
+    }
+  ],
+  "harmony": [
+    {
+      "beat": 0,
+      "beats": 3,
+      "chord": "Am",
+      "root": 9,
+      "tones": [
+        0,
+        4,
+        9
+      ],
+      "bass": null,
+      "track": "keys"
+    },
+    {
+      "beat": 3,
+      "beats": 3,
+      "chord": "E7/G#",
+      "root": 4,
+      "tones": [
+        2,
+        4,
+        8,
+        11
+      ],
+      "bass": 8,
+      "track": "keys"
+    },
+    {
+      "beat": 6,
+      "beats": 3,
+      "chord": "Am/G",
+      "root": 9,
+      "tones": [
+        0,
+        4,
+        9
+      ],
+      "bass": 7,
+      "track": "keys"
+    },
+    {
+      "beat": 9,
+      "beats": 3,
+      "chord": "D/F#",
+      "root": 2,
+      "tones": [
+        2,
+        6,
+        9
+      ],
+      "bass": 6,
+      "track": "keys"
+    },
+    {
+      "beat": 12,
+      "beats": 3,
+      "chord": "F",
+      "root": 5,
+      "tones": [
+        0,
+        5,
+        9
+      ],
+      "bass": null,
+      "track": "keys"
+    },
+    {
+      "beat": 15,
+      "beats": 3,
+      "chord": "C/E",
+      "root": 0,
+      "tones": [
+        0,
+        4,
+        7
+      ],
+      "bass": 4,
+      "track": "keys"
+    },
+    {
+      "beat": 18,
+      "beats": 3,
+      "chord": "Dm7",
+      "root": 2,
+      "tones": [
+        0,
+        2,
+        5,
+        9
+      ],
+      "bass": null,
+      "track": "keys"
+    },
+    {
+      "beat": 21,
+      "beats": 3,
+      "chord": "E7",
+      "root": 4,
+      "tones": [
+        2,
+        4,
+        8,
+        11
+      ],
+      "bass": null,
+      "track": "keys"
+    },
+    {
+      "beat": 24,
+      "beats": 3,
+      "chord": "Am",
+      "root": 9,
+      "tones": [
+        0,
+        4,
+        9
+      ],
+      "bass": null,
+      "track": "bass"
+    },
+    {
+      "beat": 27,
+      "beats": 3,
+      "chord": "E7/G#",
+      "root": 4,
+      "tones": [
+        2,
+        4,
+        8,
+        11
+      ],
+      "bass": 8,
+      "track": "bass"
+    },
+    {
+      "beat": 30,
+      "beats": 3,
+      "chord": "Am/G",
+      "root": 9,
+      "tones": [
+        0,
+        4,
+        9
+      ],
+      "bass": 7,
+      "track": "bass"
+    },
+    {
+      "beat": 33,
+      "beats": 3,
+      "chord": "D/F#",
+      "root": 2,
+      "tones": [
+        2,
+        6,
+        9
+      ],
+      "bass": 6,
+      "track": "bass"
+    },
+    {
+      "beat": 36,
+      "beats": 3,
+      "chord": "F",
+      "root": 5,
+      "tones": [
+        0,
+        5,
+        9
+      ],
+      "bass": null,
+      "track": "bass"
+    },
+    {
+      "beat": 39,
+      "beats": 3,
+      "chord": "C/E",
+      "root": 0,
+      "tones": [
+        0,
+        4,
+        7
+      ],
+      "bass": 4,
+      "track": "bass"
+    },
+    {
+      "beat": 42,
+      "beats": 3,
+      "chord": "Dm7",
+      "root": 2,
+      "tones": [
+        0,
+        2,
+        5,
+        9
+      ],
+      "bass": null,
+      "track": "bass"
+    },
+    {
+      "beat": 45,
+      "beats": 3,
+      "chord": "E7",
+      "root": 4,
+      "tones": [
+        2,
+        4,
+        8,
+        11
+      ],
+      "bass": null,
+      "track": "bass"
+    },
+    {
+      "beat": 48,
+      "beats": 3,
+      "chord": "C",
+      "root": 0,
+      "tones": [
+        0,
+        4,
+        7
+      ],
+      "bass": null,
+      "track": "bass"
+    },
+    {
+      "beat": 51,
+      "beats": 3,
+      "chord": "G/B",
+      "root": 7,
+      "tones": [
+        2,
+        7,
+        11
+      ],
+      "bass": 11,
+      "track": "bass"
+    },
+    {
+      "beat": 54,
+      "beats": 3,
+      "chord": "Am",
+      "root": 9,
+      "tones": [
+        0,
+        4,
+        9
+      ],
+      "bass": null,
+      "track": "bass"
+    },
+    {
+      "beat": 57,
+      "beats": 3,
+      "chord": "Em/G",
+      "root": 4,
+      "tones": [
+        4,
+        7,
+        11
+      ],
+      "bass": 7,
+      "track": "bass"
+    },
+    {
+      "beat": 60,
+      "beats": 3,
+      "chord": "F",
+      "root": 5,
+      "tones": [
+        0,
+        5,
+        9
+      ],
+      "bass": null,
+      "track": "bass"
+    },
+    {
+      "beat": 63,
+      "beats": 3,
+      "chord": "C/E",
+      "root": 0,
+      "tones": [
+        0,
+        4,
+        7
+      ],
+      "bass": 4,
+      "track": "bass"
+    },
+    {
+      "beat": 66,
+      "beats": 3,
+      "chord": "Dm7",
+      "root": 2,
+      "tones": [
+        0,
+        2,
+        5,
+        9
+      ],
+      "bass": null,
+      "track": "bass"
+    },
+    {
+      "beat": 69,
+      "beats": 3,
+      "chord": "G7",
+      "root": 7,
+      "tones": [
+        2,
+        5,
+        7,
+        11
+      ],
+      "bass": null,
+      "track": "bass"
+    },
+    {
+      "beat": 72,
+      "beats": 3,
+      "chord": "Am",
+      "root": 9,
+      "tones": [
+        0,
+        4,
+        9
+      ],
+      "bass": null,
+      "track": "bass"
+    },
+    {
+      "beat": 75,
+      "beats": 3,
+      "chord": "E7/G#",
+      "root": 4,
+      "tones": [
+        2,
+        4,
+        8,
+        11
+      ],
+      "bass": 8,
+      "track": "bass"
+    },
+    {
+      "beat": 78,
+      "beats": 3,
+      "chord": "Am/G",
+      "root": 9,
+      "tones": [
+        0,
+        4,
+        9
+      ],
+      "bass": 7,
+      "track": "bass"
+    },
+    {
+      "beat": 81,
+      "beats": 3,
+      "chord": "D/F#",
+      "root": 2,
+      "tones": [
+        2,
+        6,
+        9
+      ],
+      "bass": 6,
+      "track": "bass"
+    },
+    {
+      "beat": 84,
+      "beats": 3,
+      "chord": "F",
+      "root": 5,
+      "tones": [
+        0,
+        5,
+        9
+      ],
+      "bass": null,
+      "track": "bass"
+    },
+    {
+      "beat": 87,
+      "beats": 3,
+      "chord": "C/E",
+      "root": 0,
+      "tones": [
+        0,
+        4,
+        7
+      ],
+      "bass": 4,
+      "track": "bass"
+    },
+    {
+      "beat": 90,
+      "beats": 3,
+      "chord": "Dm7",
+      "root": 2,
+      "tones": [
+        0,
+        2,
+        5,
+        9
+      ],
+      "bass": null,
+      "track": "bass"
+    },
+    {
+      "beat": 93,
+      "beats": 3,
+      "chord": "E7",
+      "root": 4,
+      "tones": [
+        2,
+        4,
+        8,
+        11
+      ],
+      "bass": null,
+      "track": "bass"
+    }
+  ],
+  "tracks": {
+    "rim": {
+      "instrument": "rim",
+      "pitched": true,
+      "gainDb": -18,
+      "pan": 0,
+      "cutoff": null,
+      "sends": {},
+      "notes": 16,
+      "range": null
+    },
+    "tick": {
+      "instrument": "hat",
+      "pitched": false,
+      "gainDb": -23,
+      "pan": 0,
+      "cutoff": null,
+      "sends": {},
+      "notes": 64,
+      "range": null
+    },
+    "bass": {
+      "instrument": "upright-bass",
+      "pitched": true,
+      "gainDb": -12,
+      "pan": 0,
+      "cutoff": null,
+      "sends": {},
+      "notes": 32,
+      "range": [
+        36,
+        52
+      ]
+    },
+    "keys": {
+      "instrument": "glass-bell",
+      "pitched": true,
+      "gainDb": -14,
+      "pan": 0,
+      "cutoff": null,
+      "sends": {
+        "reverb": -8
+      },
+      "notes": 192,
+      "range": [
+        59,
+        88
+      ]
+    },
+    "horn": {
+      "instrument": "soft-lead",
+      "pitched": true,
+      "gainDb": -12,
+      "pan": 0,
+      "cutoff": null,
+      "sends": {
+        "reverb": -7,
+        "delay": -14
+      },
+      "notes": 46,
+      "range": [
+        67,
+        81
+      ]
+    }
+  },
+  "mix": {
+    "horn": [
+      {
+        "beat": 72,
+        "endBeat": 96,
+        "gainDb": -16,
+        "ramp": true
+      }
+    ]
+  },
+  "events": [
+    {
+      "track": "keys",
+      "beat": 0,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 0.5,
+      "beats": 0.45,
+      "written": 72,
+      "sounding": 72,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 1,
+      "beats": 0.45,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 1,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 1.5,
+      "beats": 0.45,
+      "written": 81,
+      "sounding": 81,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 2,
+      "beats": 0.45,
+      "written": 84,
+      "sounding": 84,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 2,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 2.5,
+      "beats": 0.45,
+      "written": 88,
+      "sounding": 88,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 3,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 3.5,
+      "beats": 0.45,
+      "written": 68,
+      "sounding": 68,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 4,
+      "beats": 0.45,
+      "written": 71,
+      "sounding": 71,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 4,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 4.5,
+      "beats": 0.45,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 5,
+      "beats": 0.45,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 5,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 5.5,
+      "beats": 0.45,
+      "written": 80,
+      "sounding": 80,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 6,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 6.5,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 7,
+      "beats": 0.45,
+      "written": 72,
+      "sounding": 72,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 7,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 7.5,
+      "beats": 0.45,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 8,
+      "beats": 0.45,
+      "written": 81,
+      "sounding": 81,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 8,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 8.5,
+      "beats": 0.45,
+      "written": 84,
+      "sounding": 84,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 9,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 9.5,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 10,
+      "beats": 0.45,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 10,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 10.5,
+      "beats": 0.45,
+      "written": 78,
+      "sounding": 78,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 11,
+      "beats": 0.45,
+      "written": 81,
+      "sounding": 81,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 11,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 11.5,
+      "beats": 0.45,
+      "written": 86,
+      "sounding": 86,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 12,
+      "beats": 0.45,
+      "written": 65,
+      "sounding": 65,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 12.5,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 13,
+      "beats": 0.45,
+      "written": 72,
+      "sounding": 72,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 13,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 13.5,
+      "beats": 0.45,
+      "written": 77,
+      "sounding": 77,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 14,
+      "beats": 0.45,
+      "written": 81,
+      "sounding": 81,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 14,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 14.5,
+      "beats": 0.45,
+      "written": 84,
+      "sounding": 84,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 15,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 15.5,
+      "beats": 0.45,
+      "written": 67,
+      "sounding": 67,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 16,
+      "beats": 0.45,
+      "written": 72,
+      "sounding": 72,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 16,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 16.5,
+      "beats": 0.45,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 17,
+      "beats": 0.45,
+      "written": 79,
+      "sounding": 79,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 17,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 17.5,
+      "beats": 0.45,
+      "written": 84,
+      "sounding": 84,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 18,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 18.5,
+      "beats": 0.45,
+      "written": 65,
+      "sounding": 65,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 19,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 19,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 19.5,
+      "beats": 0.45,
+      "written": 72,
+      "sounding": 72,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 20,
+      "beats": 0.45,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 20,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 20.5,
+      "beats": 0.45,
+      "written": 77,
+      "sounding": 77,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 21,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 21.5,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 22,
+      "beats": 0.45,
+      "written": 68,
+      "sounding": 68,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 22,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 22.5,
+      "beats": 0.45,
+      "written": 71,
+      "sounding": 71,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 23,
+      "beats": 0.45,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 23,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 23.5,
+      "beats": 0.45,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 24,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "rim",
+      "beat": 24,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "rim"
+    },
+    {
+      "track": "bass",
+      "beat": 24,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-w"
+    },
+    {
+      "track": "horn",
+      "beat": 24,
+      "beats": 2,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-w"
+    },
+    {
+      "track": "keys",
+      "beat": 24.5,
+      "beats": 0.45,
+      "written": 72,
+      "sounding": 72,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 25,
+      "beats": 0.45,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 25,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 25.5,
+      "beats": 0.45,
+      "written": 81,
+      "sounding": 81,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 26,
+      "beats": 0.45,
+      "written": 84,
+      "sounding": 84,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 26,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "horn",
+      "beat": 26,
+      "beats": 1,
+      "written": 81,
+      "sounding": 81,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-w"
+    },
+    {
+      "track": "keys",
+      "beat": 26.5,
+      "beats": 0.45,
+      "written": 88,
+      "sounding": 88,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 27,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "rim",
+      "beat": 27,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "rim"
+    },
+    {
+      "track": "bass",
+      "beat": 27,
+      "beats": 0.2375,
+      "written": 44,
+      "sounding": 44,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-w"
+    },
+    {
+      "track": "horn",
+      "beat": 27,
+      "beats": 2,
+      "written": 80,
+      "sounding": 80,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-w"
+    },
+    {
+      "track": "keys",
+      "beat": 27.5,
+      "beats": 0.45,
+      "written": 68,
+      "sounding": 68,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 28,
+      "beats": 0.45,
+      "written": 71,
+      "sounding": 71,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 28,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 28.5,
+      "beats": 0.45,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 29,
+      "beats": 0.45,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 29,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "horn",
+      "beat": 29,
+      "beats": 1,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-w"
+    },
+    {
+      "track": "keys",
+      "beat": 29.5,
+      "beats": 0.45,
+      "written": 80,
+      "sounding": 80,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 30,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "rim",
+      "beat": 30,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "rim"
+    },
+    {
+      "track": "bass",
+      "beat": 30,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-w"
+    },
+    {
+      "track": "horn",
+      "beat": 30,
+      "beats": 2,
+      "written": 79,
+      "sounding": 79,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-w"
+    },
+    {
+      "track": "keys",
+      "beat": 30.5,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 31,
+      "beats": 0.45,
+      "written": 72,
+      "sounding": 72,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 31,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 31.5,
+      "beats": 0.45,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 32,
+      "beats": 0.45,
+      "written": 81,
+      "sounding": 81,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 32,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "horn",
+      "beat": 32,
+      "beats": 1,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-w"
+    },
+    {
+      "track": "keys",
+      "beat": 32.5,
+      "beats": 0.45,
+      "written": 84,
+      "sounding": 84,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 33,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "rim",
+      "beat": 33,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "rim"
+    },
+    {
+      "track": "bass",
+      "beat": 33,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-w"
+    },
+    {
+      "track": "horn",
+      "beat": 33,
+      "beats": 2,
+      "written": 78,
+      "sounding": 78,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-w"
+    },
+    {
+      "track": "keys",
+      "beat": 33.5,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 34,
+      "beats": 0.45,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 34,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 34.5,
+      "beats": 0.45,
+      "written": 78,
+      "sounding": 78,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 35,
+      "beats": 0.45,
+      "written": 81,
+      "sounding": 81,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 35,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "horn",
+      "beat": 35,
+      "beats": 1,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-w"
+    },
+    {
+      "track": "keys",
+      "beat": 35.5,
+      "beats": 0.45,
+      "written": 86,
+      "sounding": 86,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 36,
+      "beats": 0.45,
+      "written": 65,
+      "sounding": 65,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "rim",
+      "beat": 36,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "rim"
+    },
+    {
+      "track": "bass",
+      "beat": 36,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-w"
+    },
+    {
+      "track": "horn",
+      "beat": 36,
+      "beats": 2,
+      "written": 77,
+      "sounding": 77,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-w"
+    },
+    {
+      "track": "keys",
+      "beat": 36.5,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 37,
+      "beats": 0.45,
+      "written": 72,
+      "sounding": 72,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 37,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 37.5,
+      "beats": 0.45,
+      "written": 77,
+      "sounding": 77,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 38,
+      "beats": 0.45,
+      "written": 81,
+      "sounding": 81,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 38,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "horn",
+      "beat": 38,
+      "beats": 1,
+      "written": 81,
+      "sounding": 81,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-w"
+    },
+    {
+      "track": "keys",
+      "beat": 38.5,
+      "beats": 0.45,
+      "written": 84,
+      "sounding": 84,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 39,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "rim",
+      "beat": 39,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "rim"
+    },
+    {
+      "track": "bass",
+      "beat": 39,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-w"
+    },
+    {
+      "track": "horn",
+      "beat": 39,
+      "beats": 2,
+      "written": 79,
+      "sounding": 79,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-w"
+    },
+    {
+      "track": "keys",
+      "beat": 39.5,
+      "beats": 0.45,
+      "written": 67,
+      "sounding": 67,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 40,
+      "beats": 0.45,
+      "written": 72,
+      "sounding": 72,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 40,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 40.5,
+      "beats": 0.45,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 41,
+      "beats": 0.45,
+      "written": 79,
+      "sounding": 79,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 41,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "horn",
+      "beat": 41,
+      "beats": 1,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-w"
+    },
+    {
+      "track": "keys",
+      "beat": 41.5,
+      "beats": 0.45,
+      "written": 84,
+      "sounding": 84,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 42,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "rim",
+      "beat": 42,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "rim"
+    },
+    {
+      "track": "bass",
+      "beat": 42,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-w"
+    },
+    {
+      "track": "horn",
+      "beat": 42,
+      "beats": 1.5,
+      "written": 77,
+      "sounding": 77,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-w"
+    },
+    {
+      "track": "keys",
+      "beat": 42.5,
+      "beats": 0.45,
+      "written": 65,
+      "sounding": 65,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 43,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 43,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 43.5,
+      "beats": 0.45,
+      "written": 72,
+      "sounding": 72,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "horn",
+      "beat": 43.5,
+      "beats": 0.5,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-w"
+    },
+    {
+      "track": "keys",
+      "beat": 44,
+      "beats": 0.45,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 44,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "horn",
+      "beat": 44,
+      "beats": 1,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-w"
+    },
+    {
+      "track": "keys",
+      "beat": 44.5,
+      "beats": 0.45,
+      "written": 77,
+      "sounding": 77,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 45,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "rim",
+      "beat": 45,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "rim"
+    },
+    {
+      "track": "bass",
+      "beat": 45,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-w"
+    },
+    {
+      "track": "horn",
+      "beat": 45,
+      "beats": 3,
+      "written": 71,
+      "sounding": 71,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-w"
+    },
+    {
+      "track": "keys",
+      "beat": 45.5,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 46,
+      "beats": 0.45,
+      "written": 68,
+      "sounding": 68,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 46,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 46.5,
+      "beats": 0.45,
+      "written": 71,
+      "sounding": 71,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 47,
+      "beats": 0.45,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 47,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 47.5,
+      "beats": 0.45,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 48,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "rim",
+      "beat": 48,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "rim"
+    },
+    {
+      "track": "bass",
+      "beat": 48,
+      "beats": 0.2375,
+      "written": 36,
+      "sounding": 36,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-p"
+    },
+    {
+      "track": "horn",
+      "beat": 48,
+      "beats": 2,
+      "written": 79,
+      "sounding": 79,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-p"
+    },
+    {
+      "track": "keys",
+      "beat": 48.5,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "keys",
+      "beat": 49,
+      "beats": 0.45,
+      "written": 67,
+      "sounding": 67,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "tick",
+      "beat": 49,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 49.5,
+      "beats": 0.45,
+      "written": 72,
+      "sounding": 72,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "keys",
+      "beat": 50,
+      "beats": 0.45,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "tick",
+      "beat": 50,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "bass",
+      "beat": 50,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-p"
+    },
+    {
+      "track": "horn",
+      "beat": 50,
+      "beats": 1,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-p"
+    },
+    {
+      "track": "keys",
+      "beat": 50.5,
+      "beats": 0.45,
+      "written": 79,
+      "sounding": 79,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "keys",
+      "beat": 51,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "rim",
+      "beat": 51,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "rim"
+    },
+    {
+      "track": "bass",
+      "beat": 51,
+      "beats": 0.2375,
+      "written": 47,
+      "sounding": 47,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-p"
+    },
+    {
+      "track": "horn",
+      "beat": 51,
+      "beats": 2,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-p"
+    },
+    {
+      "track": "keys",
+      "beat": 51.5,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "keys",
+      "beat": 52,
+      "beats": 0.45,
+      "written": 67,
+      "sounding": 67,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "tick",
+      "beat": 52,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 52.5,
+      "beats": 0.45,
+      "written": 71,
+      "sounding": 71,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "keys",
+      "beat": 53,
+      "beats": 0.45,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "tick",
+      "beat": 53,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "bass",
+      "beat": 53,
+      "beats": 0.2375,
+      "written": 50,
+      "sounding": 50,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-p"
+    },
+    {
+      "track": "horn",
+      "beat": 53,
+      "beats": 1,
+      "written": 71,
+      "sounding": 71,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-p"
+    },
+    {
+      "track": "keys",
+      "beat": 53.5,
+      "beats": 0.45,
+      "written": 79,
+      "sounding": 79,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "keys",
+      "beat": 54,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "rim",
+      "beat": 54,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "rim"
+    },
+    {
+      "track": "bass",
+      "beat": 54,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-p"
+    },
+    {
+      "track": "horn",
+      "beat": 54,
+      "beats": 2,
+      "written": 72,
+      "sounding": 72,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-p"
+    },
+    {
+      "track": "keys",
+      "beat": 54.5,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "keys",
+      "beat": 55,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "tick",
+      "beat": 55,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 55.5,
+      "beats": 0.45,
+      "written": 72,
+      "sounding": 72,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "keys",
+      "beat": 56,
+      "beats": 0.45,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "tick",
+      "beat": 56,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "bass",
+      "beat": 56,
+      "beats": 0.2375,
+      "written": 52,
+      "sounding": 52,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-p"
+    },
+    {
+      "track": "horn",
+      "beat": 56,
+      "beats": 1,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-p"
+    },
+    {
+      "track": "keys",
+      "beat": 56.5,
+      "beats": 0.45,
+      "written": 81,
+      "sounding": 81,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "keys",
+      "beat": 57,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "rim",
+      "beat": 57,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "rim"
+    },
+    {
+      "track": "bass",
+      "beat": 57,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-p"
+    },
+    {
+      "track": "horn",
+      "beat": 57,
+      "beats": 3,
+      "written": 71,
+      "sounding": 71,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-p"
+    },
+    {
+      "track": "keys",
+      "beat": 57.5,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "keys",
+      "beat": 58,
+      "beats": 0.45,
+      "written": 67,
+      "sounding": 67,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "tick",
+      "beat": 58,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 58.5,
+      "beats": 0.45,
+      "written": 71,
+      "sounding": 71,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "keys",
+      "beat": 59,
+      "beats": 0.45,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "tick",
+      "beat": 59,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "bass",
+      "beat": 59,
+      "beats": 0.2375,
+      "written": 47,
+      "sounding": 47,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-p"
+    },
+    {
+      "track": "keys",
+      "beat": 59.5,
+      "beats": 0.45,
+      "written": 79,
+      "sounding": 79,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "keys",
+      "beat": 60,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "rim",
+      "beat": 60,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "rim"
+    },
+    {
+      "track": "bass",
+      "beat": 60,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-p"
+    },
+    {
+      "track": "horn",
+      "beat": 60,
+      "beats": 2,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-p"
+    },
+    {
+      "track": "keys",
+      "beat": 60.5,
+      "beats": 0.45,
+      "written": 65,
+      "sounding": 65,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "keys",
+      "beat": 61,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "tick",
+      "beat": 61,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 61.5,
+      "beats": 0.45,
+      "written": 72,
+      "sounding": 72,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "keys",
+      "beat": 62,
+      "beats": 0.45,
+      "written": 77,
+      "sounding": 77,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "tick",
+      "beat": 62,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "bass",
+      "beat": 62,
+      "beats": 0.2375,
+      "written": 48,
+      "sounding": 48,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-p"
+    },
+    {
+      "track": "horn",
+      "beat": 62,
+      "beats": 1,
+      "written": 72,
+      "sounding": 72,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-p"
+    },
+    {
+      "track": "keys",
+      "beat": 62.5,
+      "beats": 0.45,
+      "written": 81,
+      "sounding": 81,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "keys",
+      "beat": 63,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "rim",
+      "beat": 63,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "rim"
+    },
+    {
+      "track": "bass",
+      "beat": 63,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-p"
+    },
+    {
+      "track": "horn",
+      "beat": 63,
+      "beats": 2,
+      "written": 67,
+      "sounding": 67,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-p"
+    },
+    {
+      "track": "keys",
+      "beat": 63.5,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "keys",
+      "beat": 64,
+      "beats": 0.45,
+      "written": 67,
+      "sounding": 67,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "tick",
+      "beat": 64,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 64.5,
+      "beats": 0.45,
+      "written": 72,
+      "sounding": 72,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "keys",
+      "beat": 65,
+      "beats": 0.45,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "tick",
+      "beat": 65,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "bass",
+      "beat": 65,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-p"
+    },
+    {
+      "track": "horn",
+      "beat": 65,
+      "beats": 1,
+      "written": 72,
+      "sounding": 72,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-p"
+    },
+    {
+      "track": "keys",
+      "beat": 65.5,
+      "beats": 0.45,
+      "written": 79,
+      "sounding": 79,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "keys",
+      "beat": 66,
+      "beats": 0.45,
+      "written": 60,
+      "sounding": 60,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "rim",
+      "beat": 66,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "rim"
+    },
+    {
+      "track": "bass",
+      "beat": 66,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-p"
+    },
+    {
+      "track": "horn",
+      "beat": 66,
+      "beats": 2,
+      "written": 77,
+      "sounding": 77,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-p"
+    },
+    {
+      "track": "keys",
+      "beat": 66.5,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "keys",
+      "beat": 67,
+      "beats": 0.45,
+      "written": 65,
+      "sounding": 65,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "tick",
+      "beat": 67,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 67.5,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "keys",
+      "beat": 68,
+      "beats": 0.45,
+      "written": 72,
+      "sounding": 72,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "tick",
+      "beat": 68,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "bass",
+      "beat": 68,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-p"
+    },
+    {
+      "track": "horn",
+      "beat": 68,
+      "beats": 1,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-p"
+    },
+    {
+      "track": "keys",
+      "beat": 68.5,
+      "beats": 0.45,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "keys",
+      "beat": 69,
+      "beats": 0.45,
+      "written": 59,
+      "sounding": 59,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "rim",
+      "beat": 69,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "rim"
+    },
+    {
+      "track": "bass",
+      "beat": 69,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-p"
+    },
+    {
+      "track": "horn",
+      "beat": 69,
+      "beats": 3,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-p"
+    },
+    {
+      "track": "keys",
+      "beat": 69.5,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "keys",
+      "beat": 70,
+      "beats": 0.45,
+      "written": 65,
+      "sounding": 65,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "tick",
+      "beat": 70,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 70.5,
+      "beats": 0.45,
+      "written": 67,
+      "sounding": 67,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "keys",
+      "beat": 71,
+      "beats": 0.45,
+      "written": 71,
+      "sounding": 71,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "tick",
+      "beat": 71,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "bass",
+      "beat": 71,
+      "beats": 0.2375,
+      "written": 50,
+      "sounding": 50,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-p"
+    },
+    {
+      "track": "keys",
+      "beat": 71.5,
+      "beats": 0.45,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-p"
+    },
+    {
+      "track": "keys",
+      "beat": 72,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "bass",
+      "beat": 72,
+      "beats": 0.2375,
+      "written": 45,
+      "sounding": 45,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-w"
+    },
+    {
+      "track": "horn",
+      "beat": 72,
+      "beats": 2,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-w"
+    },
+    {
+      "track": "keys",
+      "beat": 72.5,
+      "beats": 0.45,
+      "written": 72,
+      "sounding": 72,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 73,
+      "beats": 0.45,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 73,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 73.5,
+      "beats": 0.45,
+      "written": 81,
+      "sounding": 81,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 74,
+      "beats": 0.45,
+      "written": 84,
+      "sounding": 84,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 74,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "horn",
+      "beat": 74,
+      "beats": 1,
+      "written": 81,
+      "sounding": 81,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-w"
+    },
+    {
+      "track": "keys",
+      "beat": 74.5,
+      "beats": 0.45,
+      "written": 88,
+      "sounding": 88,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 75,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "bass",
+      "beat": 75,
+      "beats": 0.2375,
+      "written": 44,
+      "sounding": 44,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-w"
+    },
+    {
+      "track": "horn",
+      "beat": 75,
+      "beats": 2,
+      "written": 80,
+      "sounding": 80,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-w"
+    },
+    {
+      "track": "keys",
+      "beat": 75.5,
+      "beats": 0.45,
+      "written": 68,
+      "sounding": 68,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 76,
+      "beats": 0.45,
+      "written": 71,
+      "sounding": 71,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 76,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 76.5,
+      "beats": 0.45,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 77,
+      "beats": 0.45,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 77,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "horn",
+      "beat": 77,
+      "beats": 1,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-w"
+    },
+    {
+      "track": "keys",
+      "beat": 77.5,
+      "beats": 0.45,
+      "written": 80,
+      "sounding": 80,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 78,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "bass",
+      "beat": 78,
+      "beats": 0.2375,
+      "written": 43,
+      "sounding": 43,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-w"
+    },
+    {
+      "track": "horn",
+      "beat": 78,
+      "beats": 2,
+      "written": 79,
+      "sounding": 79,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-w"
+    },
+    {
+      "track": "keys",
+      "beat": 78.5,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 79,
+      "beats": 0.45,
+      "written": 72,
+      "sounding": 72,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 79,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 79.5,
+      "beats": 0.45,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 80,
+      "beats": 0.45,
+      "written": 81,
+      "sounding": 81,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 80,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "horn",
+      "beat": 80,
+      "beats": 1,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-w"
+    },
+    {
+      "track": "keys",
+      "beat": 80.5,
+      "beats": 0.45,
+      "written": 84,
+      "sounding": 84,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 81,
+      "beats": 0.45,
+      "written": 66,
+      "sounding": 66,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "bass",
+      "beat": 81,
+      "beats": 0.2375,
+      "written": 42,
+      "sounding": 42,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-w"
+    },
+    {
+      "track": "horn",
+      "beat": 81,
+      "beats": 2,
+      "written": 78,
+      "sounding": 78,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-w"
+    },
+    {
+      "track": "keys",
+      "beat": 81.5,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 82,
+      "beats": 0.45,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 82,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 82.5,
+      "beats": 0.45,
+      "written": 78,
+      "sounding": 78,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 83,
+      "beats": 0.45,
+      "written": 81,
+      "sounding": 81,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 83,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "horn",
+      "beat": 83,
+      "beats": 1,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-w"
+    },
+    {
+      "track": "keys",
+      "beat": 83.5,
+      "beats": 0.45,
+      "written": 86,
+      "sounding": 86,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 84,
+      "beats": 0.45,
+      "written": 65,
+      "sounding": 65,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "bass",
+      "beat": 84,
+      "beats": 0.2375,
+      "written": 41,
+      "sounding": 41,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-w"
+    },
+    {
+      "track": "horn",
+      "beat": 84,
+      "beats": 2,
+      "written": 77,
+      "sounding": 77,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-w"
+    },
+    {
+      "track": "keys",
+      "beat": 84.5,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 85,
+      "beats": 0.45,
+      "written": 72,
+      "sounding": 72,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 85,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 85.5,
+      "beats": 0.45,
+      "written": 77,
+      "sounding": 77,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 86,
+      "beats": 0.45,
+      "written": 81,
+      "sounding": 81,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 86,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "horn",
+      "beat": 86,
+      "beats": 1,
+      "written": 81,
+      "sounding": 81,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-w"
+    },
+    {
+      "track": "keys",
+      "beat": 86.5,
+      "beats": 0.45,
+      "written": 84,
+      "sounding": 84,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 87,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "bass",
+      "beat": 87,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-w"
+    },
+    {
+      "track": "horn",
+      "beat": 87,
+      "beats": 2,
+      "written": 79,
+      "sounding": 79,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-w"
+    },
+    {
+      "track": "keys",
+      "beat": 87.5,
+      "beats": 0.45,
+      "written": 67,
+      "sounding": 67,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 88,
+      "beats": 0.45,
+      "written": 72,
+      "sounding": 72,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 88,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 88.5,
+      "beats": 0.45,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 89,
+      "beats": 0.45,
+      "written": 79,
+      "sounding": 79,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 89,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "horn",
+      "beat": 89,
+      "beats": 1,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-w"
+    },
+    {
+      "track": "keys",
+      "beat": 89.5,
+      "beats": 0.45,
+      "written": 84,
+      "sounding": 84,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 90,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "bass",
+      "beat": 90,
+      "beats": 0.2375,
+      "written": 38,
+      "sounding": 38,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-w"
+    },
+    {
+      "track": "horn",
+      "beat": 90,
+      "beats": 1.5,
+      "written": 77,
+      "sounding": 77,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-w"
+    },
+    {
+      "track": "keys",
+      "beat": 90.5,
+      "beats": 0.45,
+      "written": 65,
+      "sounding": 65,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 91,
+      "beats": 0.45,
+      "written": 69,
+      "sounding": 69,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 91,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 91.5,
+      "beats": 0.45,
+      "written": 72,
+      "sounding": 72,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "horn",
+      "beat": 91.5,
+      "beats": 0.5,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-w"
+    },
+    {
+      "track": "keys",
+      "beat": 92,
+      "beats": 0.45,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 92,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "horn",
+      "beat": 92,
+      "beats": 1,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-w"
+    },
+    {
+      "track": "keys",
+      "beat": 92.5,
+      "beats": 0.45,
+      "written": 77,
+      "sounding": 77,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 93,
+      "beats": 0.45,
+      "written": 62,
+      "sounding": 62,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "bass",
+      "beat": 93,
+      "beats": 0.2375,
+      "written": 40,
+      "sounding": 40,
+      "vel": 0.7,
+      "pan": 0,
+      "pattern": "bass-w"
+    },
+    {
+      "track": "horn",
+      "beat": 93,
+      "beats": 3,
+      "written": 71,
+      "sounding": 71,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "horn-w"
+    },
+    {
+      "track": "keys",
+      "beat": 93.5,
+      "beats": 0.45,
+      "written": 64,
+      "sounding": 64,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 94,
+      "beats": 0.45,
+      "written": 68,
+      "sounding": 68,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 94,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 94.5,
+      "beats": 0.45,
+      "written": 71,
+      "sounding": 71,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "keys",
+      "beat": 95,
+      "beats": 0.45,
+      "written": 74,
+      "sounding": 74,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    },
+    {
+      "track": "tick",
+      "beat": 95,
+      "beats": null,
+      "written": null,
+      "sounding": null,
+      "vel": 0.4,
+      "pan": 0,
+      "pattern": "tick"
+    },
+    {
+      "track": "keys",
+      "beat": 95.5,
+      "beats": 0.45,
+      "written": 76,
+      "sounding": 76,
+      "vel": 1,
+      "pan": 0,
+      "pattern": "keys-w"
+    }
+  ]
+}

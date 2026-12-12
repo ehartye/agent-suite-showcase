@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "frameCount": 4,
+  "dimensions": {
+    "width": 512,
+    "height": 64
+  },
+  "tags": [
+    "turn"
+  ],
+  "errors": [],
+  "warnings": [],
+  "artifacts": {
+    "atlas": "pindrum.atlas.json",
+    "image": "pindrum.png",
+    "contactSheet": "contact.png"
+  },
+  "contactSheet": {
+    "tiles": 2,
+    "frames": 4
+  }
+}

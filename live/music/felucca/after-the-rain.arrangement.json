@@ -1,0 +1,60 @@
+{
+  "schema": "felucca/arrangement@1",
+  "name": "After the Rain",
+  "score": "./after-the-rain.score.json",
+  "fx": {
+    "delaySync": "3/16",
+    "delayFeedback": 35,
+    "reverbSize": 80,
+    "reverbDamp": 35
+  },
+  "parts": {
+    "fog": {
+      "tracks": [
+        "fog"
+      ],
+      "engine": "FM6",
+      "preset": "WARM PAD",
+      "gainDb": -10,
+      "sends": {
+        "chorus": 20,
+        "reverb": 40
+      }
+    },
+    "rain": {
+      "tracks": [
+        {
+          "track": "drip",
+          "note": "chh"
+        },
+        {
+          "track": "rim",
+          "note": "rim"
+        }
+      ],
+      "engine": "DRUM",
+      "preset": "ANALOG 808",
+      "gainDb": -4
+    },
+    "thunder": {
+      "tracks": [
+        "ground"
+      ],
+      "engine": "ANALOG",
+      "preset": "SUB BASS",
+      "gainDb": -2
+    },
+    "bolt": {
+      "tracks": [
+        "glint"
+      ],
+      "engine": "PHASE",
+      "preset": "BELL",
+      "gainDb": -5,
+      "sends": {
+        "delay": 25,
+        "reverb": 40
+      }
+    }
+  }
+}

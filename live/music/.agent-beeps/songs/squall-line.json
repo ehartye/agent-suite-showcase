@@ -1,0 +1,352 @@
+{
+  "schema": "beeps/song@1",
+  "name": "squall-line",
+  "title": "Squall Line",
+  "description": "Weather Engine, track 1: a storm front in E minor. Hats are the rain, the bass is the thunder, lead stabs are the lightning.",
+  "tags": [],
+  "bpm": 124,
+  "meter": 4,
+  "swing": 0,
+  "loop": true,
+  "seed": 31,
+  "instruments": {},
+  "progressions": {
+    "c": [
+      [
+        "Em9",
+        8
+      ],
+      [
+        "Cmaj7",
+        8
+      ]
+    ],
+    "s": [
+      [
+        "Em7",
+        4
+      ],
+      [
+        "Fmaj7",
+        4
+      ],
+      [
+        "G",
+        4
+      ],
+      [
+        "D/F#",
+        4
+      ]
+    ]
+  },
+  "tracks": {
+    "fog": {
+      "instrument": "string-pad",
+      "gainDb": -12,
+      "pan": 0,
+      "sends": {
+        "reverb": -6
+      },
+      "keytrack": 0,
+      "humanize": 0,
+      "spread": 0
+    },
+    "kick": {
+      "instrument": "kick",
+      "gainDb": -11,
+      "pan": 0,
+      "sends": {},
+      "keytrack": 0,
+      "humanize": 0,
+      "spread": 0
+    },
+    "snare": {
+      "instrument": "snare",
+      "gainDb": -15,
+      "pan": 0,
+      "sends": {},
+      "keytrack": 0,
+      "humanize": 0,
+      "spread": 0
+    },
+    "hat": {
+      "instrument": "hat",
+      "gainDb": -20,
+      "pan": 0,
+      "sends": {},
+      "keytrack": 0,
+      "humanize": 0.3,
+      "spread": 0
+    },
+    "ohat": {
+      "instrument": "open-hat",
+      "gainDb": -21,
+      "pan": 0,
+      "sends": {},
+      "keytrack": 0,
+      "humanize": 0,
+      "spread": 0
+    },
+    "thunder": {
+      "instrument": "acid-bass",
+      "gainDb": -14,
+      "pan": 0,
+      "cutoff": 900,
+      "sends": {},
+      "keytrack": 0,
+      "humanize": 0,
+      "spread": 0
+    },
+    "bolt": {
+      "instrument": "synth-brass",
+      "gainDb": -13,
+      "pan": 0,
+      "sends": {
+        "reverb": -8,
+        "delay": -10
+      },
+      "keytrack": 0,
+      "humanize": 0,
+      "spread": 0
+    }
+  },
+  "patterns": {
+    "fog-c": {
+      "bars": 4,
+      "transpose": 0,
+      "vel": 1,
+      "chords": {
+        "progression": "c",
+        "octave": 3,
+        "voicing": "lead",
+        "slash": true,
+        "strum": 0
+      },
+      "stepsPerBeat": 4
+    },
+    "fog-s": {
+      "bars": 4,
+      "transpose": 0,
+      "vel": 1,
+      "chords": {
+        "progression": "s",
+        "octave": 3,
+        "voicing": "lead",
+        "slash": true,
+        "strum": 0
+      },
+      "stepsPerBeat": 4
+    },
+    "hat-drizzle": {
+      "bars": 1,
+      "transpose": 0,
+      "vel": 1,
+      "steps": "x...o...x..o..o.",
+      "stepsPerBeat": 4
+    },
+    "hat-pour": {
+      "bars": 1,
+      "transpose": 0,
+      "vel": 1,
+      "steps": "xoxoxoxoXoxoxoxx",
+      "stepsPerBeat": 4
+    },
+    "kick": {
+      "bars": 1,
+      "transpose": 0,
+      "vel": 1,
+      "steps": "X.....x...x.....",
+      "stepsPerBeat": 4
+    },
+    "snare": {
+      "bars": 1,
+      "transpose": 0,
+      "vel": 1,
+      "steps": "....X.......X..o",
+      "stepsPerBeat": 4
+    },
+    "ohat": {
+      "bars": 2,
+      "transpose": 0,
+      "vel": 1,
+      "steps": "..............x...............x.",
+      "stepsPerBeat": 4
+    },
+    "thunder-c": {
+      "bars": 4,
+      "transpose": 0,
+      "vel": 1,
+      "bass": {
+        "progression": "c",
+        "octave": 2,
+        "rhythm": "x...............",
+        "tones": [
+          0
+        ]
+      },
+      "stepsPerBeat": 4
+    },
+    "thunder-s": {
+      "bars": 4,
+      "transpose": 0,
+      "vel": 1,
+      "bass": {
+        "progression": "s",
+        "octave": 2,
+        "rhythm": "x.x.x.xxx.x.x.xx",
+        "tones": [
+          0
+        ]
+      },
+      "stepsPerBeat": 4
+    },
+    "bolt-s": {
+      "bars": 8,
+      "transpose": 0,
+      "vel": 1,
+      "notes": [
+        [
+          0,
+          "B4",
+          0.5
+        ],
+        [
+          1.5,
+          "E5",
+          0.25
+        ],
+        [
+          6,
+          "G5",
+          0.5
+        ],
+        [
+          7,
+          "F5",
+          0.75
+        ],
+        [
+          8,
+          "E5",
+          0.25
+        ],
+        [
+          8.5,
+          "B4",
+          0.25
+        ],
+        [
+          14,
+          "D5",
+          1
+        ],
+        [
+          16,
+          "B4",
+          0.5
+        ],
+        [
+          17.5,
+          "E5",
+          0.25
+        ],
+        [
+          22,
+          "G5",
+          0.5
+        ],
+        [
+          23,
+          "F5",
+          0.5
+        ],
+        [
+          24,
+          "E5",
+          1.5
+        ],
+        [
+          28,
+          "F#5",
+          0.5
+        ],
+        [
+          29,
+          "D5",
+          1.5
+        ]
+      ],
+      "stepsPerBeat": 4
+    }
+  },
+  "sections": {
+    "calm": {
+      "bars": 4,
+      "play": {
+        "fog": "fog-c",
+        "hat": "hat-drizzle",
+        "thunder": "thunder-c"
+      },
+      "mix": {
+        "fog": {
+          "cutoff": 1200
+        }
+      },
+      "ramp": false,
+      "mixScope": "song"
+    },
+    "front": {
+      "bars": 8,
+      "play": {
+        "fog": "fog-s",
+        "hat": "hat-pour",
+        "kick": "kick",
+        "thunder": "thunder-s"
+      },
+      "mix": {
+        "fog": {
+          "cutoff": 3500
+        }
+      },
+      "ramp": true,
+      "mixScope": "song"
+    },
+    "storm": {
+      "bars": 8,
+      "play": {
+        "fog": "fog-s",
+        "hat": "hat-pour",
+        "kick": "kick",
+        "snare": "snare",
+        "ohat": "ohat",
+        "thunder": "thunder-s",
+        "bolt": "bolt-s"
+      },
+      "ramp": false,
+      "mixScope": "song"
+    },
+    "passing": {
+      "bars": 4,
+      "play": {
+        "fog": "fog-c",
+        "hat": "hat-drizzle",
+        "thunder": "thunder-c"
+      },
+      "mix": {
+        "fog": {
+          "cutoff": 1200
+        }
+      },
+      "ramp": true,
+      "mixScope": "song"
+    }
+  },
+  "form": [
+    "calm",
+    "front",
+    "storm",
+    "passing"
+  ],
+  "master": {}
+}

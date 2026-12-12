@@ -1,0 +1,312 @@
+{
+  "schema": "beeps/song@1",
+  "loop": true,
+  "name": "after-the-rain",
+  "title": "After the Rain",
+  "description": "Weather Engine, track 2: the storm has passed. Drips on the eaves, a soft ground bass, sun glints on bells, in G major.",
+  "bpm": 84,
+  "meter": 4,
+  "seed": 37,
+  "progressions": {
+    "a": [
+      [
+        "Gmaj9",
+        8
+      ],
+      [
+        "Em9",
+        8
+      ],
+      [
+        "Cmaj7",
+        8
+      ],
+      [
+        "D6",
+        8
+      ]
+    ],
+    "b": [
+      [
+        "Am9",
+        8
+      ],
+      [
+        "Cmaj7",
+        8
+      ],
+      [
+        "Gmaj7/B",
+        8
+      ],
+      [
+        "Dsus4",
+        4
+      ],
+      [
+        "D",
+        4
+      ]
+    ]
+  },
+  "tracks": {
+    "fog": {
+      "instrument": "warm-pad",
+      "gainDb": -12,
+      "sends": {
+        "reverb": -6
+      }
+    },
+    "drip": {
+      "instrument": "shaker",
+      "gainDb": -21,
+      "humanize": 0.5
+    },
+    "rim": {
+      "instrument": "rim",
+      "gainDb": -19
+    },
+    "ground": {
+      "instrument": "sub-bass",
+      "gainDb": -13
+    },
+    "glint": {
+      "instrument": "glass-bell",
+      "gainDb": -15,
+      "sends": {
+        "reverb": -5,
+        "delay": -9
+      }
+    }
+  },
+  "patterns": {
+    "fog-a": {
+      "bars": 8,
+      "chords": {
+        "progression": "a",
+        "octave": 3,
+        "voicing": "lead"
+      }
+    },
+    "fog-b": {
+      "bars": 8,
+      "chords": {
+        "progression": "b",
+        "octave": 3,
+        "voicing": "lead"
+      }
+    },
+    "drip": {
+      "bars": 2,
+      "steps": "x..o..x...o.x... ..o.x.....x..o.."
+    },
+    "rim": {
+      "bars": 2,
+      "steps": "......x.........  ..........x....."
+    },
+    "ground-a": {
+      "bars": 8,
+      "bass": {
+        "progression": "a",
+        "octave": 2,
+        "rhythm": "x.......x......."
+      }
+    },
+    "ground-b": {
+      "bars": 8,
+      "bass": {
+        "progression": "b",
+        "octave": 2,
+        "rhythm": "x.......x...x..."
+      }
+    },
+    "glint-a": {
+      "bars": 8,
+      "notes": [
+        [
+          0,
+          "D5",
+          2
+        ],
+        [
+          2,
+          "F#5",
+          2
+        ],
+        [
+          4,
+          "A5",
+          4
+        ],
+        [
+          8,
+          "G5",
+          2
+        ],
+        [
+          10,
+          "E5",
+          2
+        ],
+        [
+          12,
+          "B4",
+          4
+        ],
+        [
+          16,
+          "C5",
+          2
+        ],
+        [
+          18,
+          "E5",
+          2
+        ],
+        [
+          20,
+          "G5",
+          3
+        ],
+        [
+          23,
+          "F#5",
+          1
+        ],
+        [
+          24,
+          "E5",
+          4
+        ],
+        [
+          28,
+          "D5",
+          4
+        ]
+      ]
+    },
+    "glint-b": {
+      "bars": 8,
+      "notes": [
+        [
+          0,
+          "E5",
+          3
+        ],
+        [
+          3,
+          "C5",
+          1
+        ],
+        [
+          4,
+          "B4",
+          4
+        ],
+        [
+          8,
+          "G5",
+          2
+        ],
+        [
+          10,
+          "E5",
+          2
+        ],
+        [
+          12,
+          "C5",
+          4
+        ],
+        [
+          16,
+          "D5",
+          2
+        ],
+        [
+          18,
+          "B4",
+          2
+        ],
+        [
+          20,
+          "G4",
+          4
+        ],
+        [
+          24,
+          "A4",
+          2
+        ],
+        [
+          26,
+          "D5",
+          2
+        ],
+        [
+          28,
+          "F#5",
+          4
+        ]
+      ]
+    }
+  },
+  "sections": {
+    "drizzle": {
+      "bars": 8,
+      "play": {
+        "fog": "fog-a",
+        "drip": "drip"
+      },
+      "mix": {
+        "fog": {
+          "cutoff": 1400
+        }
+      }
+    },
+    "clearing": {
+      "bars": 8,
+      "play": {
+        "fog": "fog-a",
+        "drip": "drip",
+        "ground": "ground-a",
+        "glint": "glint-a"
+      },
+      "mix": {
+        "fog": {
+          "cutoff": 5000
+        }
+      },
+      "ramp": true
+    },
+    "rainbow": {
+      "bars": 8,
+      "play": {
+        "fog": "fog-b",
+        "rim": "rim",
+        "ground": "ground-b",
+        "glint": "glint-b"
+      }
+    },
+    "eaves": {
+      "bars": 8,
+      "play": {
+        "fog": "fog-a",
+        "drip": "drip",
+        "ground": "ground-a"
+      },
+      "mix": {
+        "fog": {
+          "cutoff": 1400
+        }
+      },
+      "ramp": true
+    }
+  },
+  "form": [
+    "drizzle",
+    "clearing",
+    "rainbow",
+    "eaves"
+  ]
+}

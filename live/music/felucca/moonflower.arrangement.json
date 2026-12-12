@@ -1,0 +1,58 @@
+{
+  "schema": "felucca/arrangement@1",
+  "name": "Moonflower",
+  "score": "./moonflower.score.json",
+  "fx": {
+    "delaySync": "1/4",
+    "delayFeedback": 40,
+    "reverbSize": 88,
+    "reverbDamp": 30
+  },
+  "parts": {
+    "bed": {
+      "tracks": [
+        "bed"
+      ],
+      "engine": "FM6",
+      "preset": "WARM PAD",
+      "gainDb": -10.6,
+      "sends": {
+        "chorus": 30,
+        "reverb": 45
+      }
+    },
+    "root": {
+      "tracks": [
+        "root"
+      ],
+      "engine": "ANALOG",
+      "preset": "SUB BASS",
+      "gainDb": -4.6
+    },
+    "breeze": {
+      "tracks": [
+        "breeze"
+      ],
+      "engine": "PHYS",
+      "preset": "SYMP HARP",
+      "gainDb": -8.6,
+      "pan": -0.2,
+      "sends": {
+        "delay": 20,
+        "reverb": 35
+      }
+    },
+    "dew": {
+      "tracks": [
+        "dew"
+      ],
+      "engine": "FM6",
+      "preset": "GLASS BELL",
+      "gainDb": -8.6,
+      "pan": 0.25,
+      "sends": {
+        "reverb": 50
+      }
+    }
+  }
+}

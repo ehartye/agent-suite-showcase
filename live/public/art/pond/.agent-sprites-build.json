@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "config": "../../../art/pond/sprite-project.json",
+  "files": [
+    "pond.png",
+    "pond.atlas.json",
+    "pond.project.json",
+    "contact.png",
+    "preview.html",
+    "verification.json",
+    "operations.json",
+    "pond.normal.png",
+    "pond.normal.atlas.json",
+    "sprite-manifest.json"
+  ]
+}

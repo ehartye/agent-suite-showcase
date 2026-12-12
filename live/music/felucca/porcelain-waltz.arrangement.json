@@ -1,0 +1,59 @@
+{
+  "schema": "felucca/arrangement@1",
+  "name": "Porcelain Waltz",
+  "score": "./porcelain-waltz.score.json",
+  "fx": {
+    "delaySync": "1/4",
+    "delayFeedback": 25,
+    "reverbSize": 72,
+    "reverbDamp": 40
+  },
+  "parts": {
+    "drum": {
+      "tracks": [
+        {
+          "track": "rim",
+          "note": "rim"
+        },
+        {
+          "track": "tick",
+          "note": "chh"
+        }
+      ],
+      "engine": "DRUM",
+      "preset": "CHIP KIT",
+      "gainDb": -3
+    },
+    "bass": {
+      "tracks": [
+        "bass"
+      ],
+      "engine": "PHYS",
+      "preset": "NYLON GTR",
+      "gainDb": -1
+    },
+    "keys": {
+      "tracks": [
+        "keys"
+      ],
+      "engine": "TRIO",
+      "preset": "RING BELL",
+      "gainDb": -4,
+      "sends": {
+        "reverb": 30
+      }
+    },
+    "horn": {
+      "tracks": [
+        "horn"
+      ],
+      "engine": "WHEEL",
+      "preset": "SOFT FLUTE",
+      "gainDb": -1,
+      "sends": {
+        "delay": 15,
+        "reverb": 30
+      }
+    }
+  }
+}

@@ -1,0 +1,481 @@
+{
+  "schema": "beeps/song@1",
+  "name": "tin-parade",
+  "title": "Tin Parade",
+  "description": "Clockwork Orchestra, track 1: a wind-up march in C major for drum, tuba, music box and horn.",
+  "tags": [],
+  "bpm": 116,
+  "meter": 4,
+  "swing": 0,
+  "loop": true,
+  "seed": 41,
+  "instruments": {},
+  "progressions": {
+    "m": [
+      [
+        "C",
+        4
+      ],
+      [
+        "G/B",
+        4
+      ],
+      [
+        "Am",
+        4
+      ],
+      [
+        "F",
+        4
+      ],
+      [
+        "C/G",
+        4
+      ],
+      [
+        "G7",
+        4
+      ],
+      [
+        "C",
+        8
+      ]
+    ],
+    "t": [
+      [
+        "F",
+        4
+      ],
+      [
+        "C/E",
+        4
+      ],
+      [
+        "Dm7",
+        4
+      ],
+      [
+        "G7",
+        4
+      ],
+      [
+        "F",
+        4
+      ],
+      [
+        "Bb",
+        4
+      ],
+      [
+        "C7",
+        4
+      ],
+      [
+        "F",
+        2
+      ],
+      [
+        "G7",
+        2
+      ]
+    ]
+  },
+  "tracks": {
+    "kick": {
+      "instrument": "kick",
+      "gainDb": -13,
+      "pan": 0,
+      "sends": {},
+      "keytrack": 0,
+      "humanize": 0,
+      "spread": 0
+    },
+    "snare": {
+      "instrument": "snare",
+      "gainDb": -16,
+      "pan": 0,
+      "sends": {},
+      "keytrack": 0,
+      "humanize": 0,
+      "spread": 0
+    },
+    "tick": {
+      "instrument": "hat",
+      "gainDb": -22,
+      "pan": 0,
+      "sends": {},
+      "keytrack": 0,
+      "humanize": 0,
+      "spread": 0
+    },
+    "bass": {
+      "instrument": "pulse-bass",
+      "gainDb": -13,
+      "pan": 0,
+      "sends": {},
+      "keytrack": 0,
+      "humanize": 0,
+      "spread": 0
+    },
+    "keys": {
+      "instrument": "glass-bell",
+      "gainDb": -14,
+      "pan": 0,
+      "sends": {
+        "reverb": -10
+      },
+      "keytrack": 0,
+      "humanize": 0,
+      "spread": 0
+    },
+    "horn": {
+      "instrument": "synth-brass",
+      "gainDb": -12,
+      "pan": 0,
+      "sends": {
+        "reverb": -9
+      },
+      "keytrack": 0,
+      "humanize": 0,
+      "spread": 0
+    }
+  },
+  "patterns": {
+    "kick": {
+      "bars": 1,
+      "transpose": 0,
+      "vel": 1,
+      "steps": "X.......x.......",
+      "stepsPerBeat": 4
+    },
+    "snare": {
+      "bars": 2,
+      "transpose": 0,
+      "vel": 1,
+      "steps": "....x.......x.x.....x.......xxxx",
+      "stepsPerBeat": 4
+    },
+    "tick": {
+      "bars": 1,
+      "transpose": 0,
+      "vel": 1,
+      "steps": "x.x.x.x.x.x.x.x.",
+      "stepsPerBeat": 4
+    },
+    "bass-m": {
+      "bars": 8,
+      "transpose": 0,
+      "vel": 1,
+      "bass": {
+        "progression": "m",
+        "octave": 2,
+        "rhythm": "x...x...x...x...",
+        "tones": [
+          0,
+          2
+        ]
+      },
+      "stepsPerBeat": 4
+    },
+    "bass-t": {
+      "bars": 8,
+      "transpose": 0,
+      "vel": 1,
+      "bass": {
+        "progression": "t",
+        "octave": 2,
+        "rhythm": "x...x...x...x...",
+        "tones": [
+          0,
+          2
+        ]
+      },
+      "stepsPerBeat": 4
+    },
+    "keys-m": {
+      "bars": 8,
+      "transpose": 0,
+      "vel": 1,
+      "arp": {
+        "progression": "m",
+        "rate": 4,
+        "shape": "up",
+        "slash": false,
+        "octaves": 1,
+        "octave": 4
+      },
+      "stepsPerBeat": 4
+    },
+    "keys-t": {
+      "bars": 8,
+      "transpose": 0,
+      "vel": 1,
+      "arp": {
+        "progression": "t",
+        "rate": 4,
+        "shape": "updown",
+        "slash": false,
+        "octaves": 2,
+        "octave": 4
+      },
+      "stepsPerBeat": 4
+    },
+    "horn-m": {
+      "bars": 8,
+      "transpose": 0,
+      "vel": 1,
+      "notes": [
+        [
+          0,
+          "C5",
+          1
+        ],
+        [
+          1,
+          "E5",
+          1
+        ],
+        [
+          2,
+          "G5",
+          1.5
+        ],
+        [
+          3.5,
+          "E5",
+          0.5
+        ],
+        [
+          4,
+          "D5",
+          1
+        ],
+        [
+          5,
+          "B4",
+          1
+        ],
+        [
+          6,
+          "G4",
+          2
+        ],
+        [
+          8,
+          "A4",
+          1
+        ],
+        [
+          9,
+          "C5",
+          1
+        ],
+        [
+          10,
+          "E5",
+          1.5
+        ],
+        [
+          11.5,
+          "C5",
+          0.5
+        ],
+        [
+          12,
+          "F5",
+          2
+        ],
+        [
+          14,
+          "A4",
+          2
+        ],
+        [
+          16,
+          "G4",
+          1
+        ],
+        [
+          17,
+          "C5",
+          1
+        ],
+        [
+          18,
+          "E5",
+          1
+        ],
+        [
+          19,
+          "G5",
+          1
+        ],
+        [
+          20,
+          "F5",
+          1
+        ],
+        [
+          21,
+          "D5",
+          1
+        ],
+        [
+          22,
+          "B4",
+          1
+        ],
+        [
+          23,
+          "D5",
+          1
+        ],
+        [
+          24,
+          "C5",
+          2
+        ],
+        [
+          26,
+          "G4",
+          1
+        ],
+        [
+          27,
+          "B4",
+          1
+        ],
+        [
+          28,
+          "C5",
+          4
+        ]
+      ],
+      "stepsPerBeat": 4
+    },
+    "horn-t": {
+      "bars": 8,
+      "transpose": 0,
+      "vel": 1,
+      "notes": [
+        [
+          0,
+          "A4",
+          4
+        ],
+        [
+          4,
+          "G4",
+          4
+        ],
+        [
+          8,
+          "F4",
+          4
+        ],
+        [
+          12,
+          "G4",
+          2
+        ],
+        [
+          14,
+          "B4",
+          2
+        ],
+        [
+          16,
+          "C5",
+          4
+        ],
+        [
+          20,
+          "D5",
+          4
+        ],
+        [
+          24,
+          "E5",
+          4
+        ],
+        [
+          28,
+          "F5",
+          2
+        ],
+        [
+          30,
+          "D5",
+          2
+        ]
+      ],
+      "stepsPerBeat": 4
+    }
+  },
+  "sections": {
+    "windup": {
+      "bars": 8,
+      "play": {
+        "keys": "keys-m",
+        "tick": "tick"
+      },
+      "ramp": false,
+      "mixScope": "song"
+    },
+    "parade": {
+      "bars": 8,
+      "play": {
+        "keys": "keys-m",
+        "tick": "tick",
+        "kick": "kick",
+        "snare": "snare",
+        "bass": "bass-m",
+        "horn": "horn-m"
+      },
+      "ramp": false,
+      "mixScope": "song"
+    },
+    "trio": {
+      "bars": 8,
+      "play": {
+        "keys": "keys-t",
+        "tick": "tick",
+        "kick": "kick",
+        "bass": "bass-t",
+        "horn": "horn-t"
+      },
+      "mix": {
+        "horn": {
+          "gainDb": -15
+        }
+      },
+      "ramp": false,
+      "mixScope": "song"
+    },
+    "finale": {
+      "bars": 8,
+      "play": {
+        "keys": "keys-m",
+        "tick": "tick",
+        "kick": "kick",
+        "snare": "snare",
+        "bass": "bass-m",
+        "horn": "horn-m"
+      },
+      "mix": {
+        "horn": {
+          "gainDb": -12
+        }
+      },
+      "ramp": false,
+      "mixScope": "song"
+    }
+  },
+  "form": [
+    "windup",
+    "parade",
+    "trio",
+    "finale"
+  ],
+  "master": {}
+}

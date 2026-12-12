@@ -1,0 +1,49 @@
+{
+  "ok": true,
+  "frameCount": 28,
+  "dimensions": {
+    "width": 256,
+    "height": 96
+  },
+  "tags": [
+    "boat",
+    "bunting",
+    "lighthouse",
+    "post",
+    "post_snow",
+    "reeds",
+    "reeds_frost"
+  ],
+  "errors": [],
+  "warnings": [
+    {
+      "code": "empty-frame",
+      "path": "frames[12]",
+      "message": "Frame 12 is fully transparent; confirm this is intentional."
+    },
+    {
+      "code": "empty-frame",
+      "path": "frames[13]",
+      "message": "Frame 13 is fully transparent; confirm this is intentional."
+    },
+    {
+      "code": "empty-frame",
+      "path": "frames[14]",
+      "message": "Frame 14 is fully transparent; confirm this is intentional."
+    },
+    {
+      "code": "empty-frame",
+      "path": "frames[15]",
+      "message": "Frame 15 is fully transparent; confirm this is intentional."
+    }
+  ],
+  "artifacts": {
+    "atlas": "pond.atlas.json",
+    "image": "pond.png",
+    "contactSheet": "contact.png"
+  },
+  "contactSheet": {
+    "tiles": 16,
+    "frames": 28
+  }
+}

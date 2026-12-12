@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "frameCount": 32,
+  "dimensions": {
+    "width": 256,
+    "height": 80
+  },
+  "tags": [
+    "bass_idle",
+    "bass_play",
+    "drum_idle",
+    "drum_play",
+    "horn_idle",
+    "horn_play",
+    "keys_idle",
+    "keys_play"
+  ],
+  "errors": [],
+  "warnings": [],
+  "artifacts": {
+    "atlas": "automatons.atlas.json",
+    "image": "automatons.png",
+    "contactSheet": "contact.png"
+  },
+  "contactSheet": {
+    "tiles": 16,
+    "frames": 32
+  }
+}

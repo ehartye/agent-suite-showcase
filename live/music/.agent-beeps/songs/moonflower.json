@@ -1,0 +1,302 @@
+{
+  "schema": "beeps/song@1",
+  "name": "moonflower",
+  "title": "Moonflower",
+  "description": "Night Garden, track 1: a slow lydian night in Db, with room left for the garden you plant.",
+  "tags": [],
+  "bpm": 64,
+  "meter": 4,
+  "swing": 0,
+  "loop": true,
+  "seed": 53,
+  "instruments": {},
+  "progressions": {
+    "n": [
+      [
+        "Dbmaj9",
+        8
+      ],
+      [
+        "Bbm9",
+        8
+      ],
+      [
+        "Gbmaj7#11",
+        8
+      ],
+      [
+        "Ab6",
+        8
+      ]
+    ],
+    "d": [
+      [
+        "Ebm9",
+        8
+      ],
+      [
+        "Gbmaj7",
+        8
+      ],
+      [
+        "Dbmaj7/F",
+        8
+      ],
+      [
+        "Absus4",
+        4
+      ],
+      [
+        "Ab",
+        4
+      ]
+    ]
+  },
+  "tracks": {
+    "bed": {
+      "instrument": "choir-pad",
+      "gainDb": -12,
+      "pan": 0,
+      "sends": {
+        "reverb": -5
+      },
+      "keytrack": 0,
+      "humanize": 0,
+      "spread": 0
+    },
+    "root": {
+      "instrument": "sub-bass",
+      "gainDb": -14,
+      "pan": 0,
+      "sends": {},
+      "keytrack": 0,
+      "humanize": 0,
+      "spread": 0
+    },
+    "breeze": {
+      "instrument": "soft-pluck",
+      "gainDb": -15,
+      "pan": -0.2,
+      "sends": {
+        "reverb": -7,
+        "delay": -10
+      },
+      "keytrack": 0,
+      "humanize": 0,
+      "spread": 0
+    },
+    "dew": {
+      "instrument": "glass-bell",
+      "gainDb": -17,
+      "pan": 0.25,
+      "sends": {
+        "reverb": -4
+      },
+      "keytrack": 0,
+      "humanize": 0,
+      "spread": 0
+    }
+  },
+  "patterns": {
+    "bed-n": {
+      "bars": 8,
+      "transpose": 0,
+      "vel": 1,
+      "chords": {
+        "progression": "n",
+        "octave": 3,
+        "voicing": "lead",
+        "slash": true,
+        "strum": 0
+      },
+      "stepsPerBeat": 4
+    },
+    "bed-d": {
+      "bars": 8,
+      "transpose": 0,
+      "vel": 1,
+      "chords": {
+        "progression": "d",
+        "octave": 3,
+        "voicing": "lead",
+        "slash": true,
+        "strum": 0
+      },
+      "stepsPerBeat": 4
+    },
+    "root-n": {
+      "bars": 8,
+      "transpose": 0,
+      "vel": 1,
+      "bass": {
+        "progression": "n",
+        "octave": 2,
+        "rhythm": "x...............",
+        "tones": [
+          0
+        ]
+      },
+      "stepsPerBeat": 4
+    },
+    "root-d": {
+      "bars": 8,
+      "transpose": 0,
+      "vel": 1,
+      "bass": {
+        "progression": "d",
+        "octave": 2,
+        "rhythm": "x.......x.......",
+        "tones": [
+          0
+        ]
+      },
+      "stepsPerBeat": 4
+    },
+    "breeze-n": {
+      "bars": 8,
+      "transpose": 0,
+      "vel": 1,
+      "arp": {
+        "progression": "n",
+        "rate": 2,
+        "shape": "up",
+        "slash": false,
+        "octaves": 1,
+        "octave": 4,
+        "rhythm": "x.x.x...x.x....."
+      },
+      "stepsPerBeat": 4
+    },
+    "breeze-d": {
+      "bars": 8,
+      "transpose": 0,
+      "vel": 1,
+      "arp": {
+        "progression": "d",
+        "rate": 2,
+        "shape": "updown",
+        "slash": false,
+        "octaves": 1,
+        "octave": 4,
+        "rhythm": "x.x.x.x.x...x..."
+      },
+      "stepsPerBeat": 4
+    },
+    "dew-d": {
+      "bars": 8,
+      "transpose": 0,
+      "vel": 1,
+      "notes": [
+        [
+          0,
+          "F5",
+          3
+        ],
+        [
+          4,
+          "Ab5",
+          2
+        ],
+        [
+          8,
+          "Gb5",
+          3
+        ],
+        [
+          12,
+          "Db5",
+          4
+        ],
+        [
+          16,
+          "Bb4",
+          3
+        ],
+        [
+          20,
+          "Db5",
+          2
+        ],
+        [
+          22,
+          "Eb5",
+          2
+        ],
+        [
+          24,
+          "Eb5",
+          4
+        ],
+        [
+          28,
+          "C5",
+          4
+        ]
+      ],
+      "stepsPerBeat": 4
+    }
+  },
+  "sections": {
+    "dusk": {
+      "bars": 8,
+      "play": {
+        "bed": "bed-n",
+        "root": "root-n"
+      },
+      "mix": {
+        "bed": {
+          "cutoff": 1600
+        }
+      },
+      "ramp": false,
+      "mixScope": "song"
+    },
+    "bloom": {
+      "bars": 8,
+      "play": {
+        "bed": "bed-n",
+        "root": "root-n",
+        "breeze": "breeze-n"
+      },
+      "mix": {
+        "bed": {
+          "cutoff": 4000
+        }
+      },
+      "ramp": true,
+      "mixScope": "song"
+    },
+    "dew": {
+      "bars": 8,
+      "play": {
+        "bed": "bed-d",
+        "root": "root-d",
+        "breeze": "breeze-d",
+        "dew": "dew-d"
+      },
+      "ramp": false,
+      "mixScope": "song"
+    },
+    "night": {
+      "bars": 8,
+      "play": {
+        "bed": "bed-n",
+        "root": "root-n"
+      },
+      "mix": {
+        "bed": {
+          "cutoff": 1600
+        }
+      },
+      "ramp": true,
+      "mixScope": "song"
+    }
+  },
+  "form": [
+    "dusk",
+    "bloom",
+    "dew",
+    "night"
+  ],
+  "master": {}
+}

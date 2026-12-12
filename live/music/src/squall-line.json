@@ -1,0 +1,270 @@
+{
+  "schema": "beeps/song@1",
+  "loop": true,
+  "name": "squall-line",
+  "title": "Squall Line",
+  "description": "Weather Engine, track 1: a storm front in E minor. Hats are the rain, the bass is the thunder, lead stabs are the lightning.",
+  "bpm": 124,
+  "meter": 4,
+  "seed": 31,
+  "progressions": {
+    "c": [
+      [
+        "Em9",
+        8
+      ],
+      [
+        "Cmaj7",
+        8
+      ]
+    ],
+    "s": [
+      [
+        "Em7",
+        4
+      ],
+      [
+        "Fmaj7",
+        4
+      ],
+      [
+        "G",
+        4
+      ],
+      [
+        "D/F#",
+        4
+      ]
+    ]
+  },
+  "tracks": {
+    "fog": {
+      "instrument": "string-pad",
+      "gainDb": -12,
+      "sends": {
+        "reverb": -6
+      }
+    },
+    "kick": {
+      "instrument": "kick",
+      "gainDb": -11
+    },
+    "snare": {
+      "instrument": "snare",
+      "gainDb": -15
+    },
+    "hat": {
+      "instrument": "hat",
+      "gainDb": -20,
+      "humanize": 0.3
+    },
+    "ohat": {
+      "instrument": "open-hat",
+      "gainDb": -21
+    },
+    "thunder": {
+      "instrument": "acid-bass",
+      "gainDb": -14,
+      "cutoff": 900
+    },
+    "bolt": {
+      "instrument": "synth-brass",
+      "gainDb": -13,
+      "sends": {
+        "reverb": -8,
+        "delay": -10
+      }
+    }
+  },
+  "patterns": {
+    "fog-c": {
+      "bars": 4,
+      "chords": {
+        "progression": "c",
+        "octave": 3,
+        "voicing": "lead"
+      }
+    },
+    "fog-s": {
+      "bars": 4,
+      "chords": {
+        "progression": "s",
+        "octave": 3,
+        "voicing": "lead"
+      }
+    },
+    "hat-drizzle": {
+      "bars": 1,
+      "steps": "x...o...x..o..o."
+    },
+    "hat-pour": {
+      "bars": 1,
+      "steps": "xoxoxoxoXoxoxoxx"
+    },
+    "kick": {
+      "bars": 1,
+      "steps": "X.....x...x....."
+    },
+    "snare": {
+      "bars": 1,
+      "steps": "....X.......X..o"
+    },
+    "ohat": {
+      "bars": 2,
+      "steps": "..............x...............x."
+    },
+    "thunder-c": {
+      "bars": 4,
+      "bass": {
+        "progression": "c",
+        "octave": 2,
+        "rhythm": "x..............."
+      }
+    },
+    "thunder-s": {
+      "bars": 4,
+      "bass": {
+        "progression": "s",
+        "octave": 2,
+        "rhythm": "x.x.x.xxx.x.x.xx"
+      }
+    },
+    "bolt-s": {
+      "bars": 8,
+      "notes": [
+        [
+          0,
+          "B4",
+          0.5
+        ],
+        [
+          1.5,
+          "E5",
+          0.25
+        ],
+        [
+          6,
+          "G5",
+          0.5
+        ],
+        [
+          7,
+          "F5",
+          0.75
+        ],
+        [
+          8,
+          "E5",
+          0.25
+        ],
+        [
+          8.5,
+          "B4",
+          0.25
+        ],
+        [
+          14,
+          "D5",
+          1
+        ],
+        [
+          16,
+          "B4",
+          0.5
+        ],
+        [
+          17.5,
+          "E5",
+          0.25
+        ],
+        [
+          22,
+          "G5",
+          0.5
+        ],
+        [
+          23,
+          "F5",
+          0.5
+        ],
+        [
+          24,
+          "E5",
+          1.5
+        ],
+        [
+          28,
+          "F#5",
+          0.5
+        ],
+        [
+          29,
+          "D5",
+          1.5
+        ]
+      ]
+    }
+  },
+  "sections": {
+    "calm": {
+      "bars": 4,
+      "play": {
+        "fog": "fog-c",
+        "hat": "hat-drizzle",
+        "thunder": "thunder-c"
+      },
+      "mix": {
+        "fog": {
+          "cutoff": 1200
+        }
+      }
+    },
+    "front": {
+      "bars": 8,
+      "play": {
+        "fog": "fog-s",
+        "hat": "hat-pour",
+        "kick": "kick",
+        "thunder": "thunder-s"
+      },
+      "mix": {
+        "fog": {
+          "cutoff": 3500
+        }
+      },
+      "ramp": true
+    },
+    "storm": {
+      "bars": 8,
+      "play": {
+        "fog": "fog-s",
+        "hat": "hat-pour",
+        "kick": "kick",
+        "snare": "snare",
+        "ohat": "ohat",
+        "thunder": "thunder-s",
+        "bolt": "bolt-s"
+      }
+    },
+    "passing": {
+      "bars": 4,
+      "play": {
+        "fog": "fog-c",
+        "hat": "hat-drizzle",
+        "thunder": "thunder-c"
+      },
+      "mix": {
+        "fog": {
+          "cutoff": 1200
+        }
+      },
+      "ramp": true
+    }
+  },
+  "form": [
+    "calm",
+    "front",
+    "storm",
+    "passing"
+  ]
+}

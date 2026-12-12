@@ -1,0 +1,54 @@
+{
+  "ok": true,
+  "frameCount": 68,
+  "dimensions": {
+    "width": 192,
+    "height": 160
+  },
+  "tags": [
+    "bell_grow",
+    "bell_packet",
+    "bell_sway",
+    "cap_grow",
+    "cap_packet",
+    "cap_sway",
+    "lily_grow",
+    "lily_packet",
+    "lily_sway",
+    "vine_grow",
+    "vine_packet",
+    "vine_sway"
+  ],
+  "errors": [],
+  "warnings": [
+    {
+      "code": "empty-frame",
+      "path": "frames[28]",
+      "message": "Frame 28 is fully transparent; confirm this is intentional."
+    },
+    {
+      "code": "empty-frame",
+      "path": "frames[29]",
+      "message": "Frame 29 is fully transparent; confirm this is intentional."
+    },
+    {
+      "code": "empty-frame",
+      "path": "frames[30]",
+      "message": "Frame 30 is fully transparent; confirm this is intentional."
+    },
+    {
+      "code": "empty-frame",
+      "path": "frames[31]",
+      "message": "Frame 31 is fully transparent; confirm this is intentional."
+    }
+  ],
+  "artifacts": {
+    "atlas": "garden.atlas.json",
+    "image": "garden.png",
+    "contactSheet": "contact.png"
+  },
+  "contactSheet": {
+    "tiles": 32,
+    "frames": 68
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "schema": "beeps/song@1",
+  "loop": true,
+  "name": "moonflower",
+  "title": "Moonflower",
+  "description": "Night Garden, track 1: a slow lydian night in Db, with room left for the garden you plant.",
+  "bpm": 64,
+  "meter": 4,
+  "seed": 53,
+  "progressions": {
+    "n": [
+      [
+        "Dbmaj9",
+        8
+      ],
+      [
+        "Bbm9",
+        8
+      ],
+      [
+        "Gbmaj7#11",
+        8
+      ],
+      [
+        "Ab6",
+        8
+      ]
+    ],
+    "d": [
+      [
+        "Ebm9",
+        8
+      ],
+      [
+        "Gbmaj7",
+        8
+      ],
+      [
+        "Dbmaj7/F",
+        8
+      ],
+      [
+        "Absus4",
+        4
+      ],
+      [
+        "Ab",
+        4
+      ]
+    ]
+  },
+  "tracks": {
+    "bed": {
+      "instrument": "choir-pad",
+      "gainDb": -12,
+      "sends": {
+        "reverb": -5
+      }
+    },
+    "root": {
+      "instrument": "sub-bass",
+      "gainDb": -14
+    },
+    "breeze": {
+      "instrument": "soft-pluck",
+      "gainDb": -15,
+      "pan": -0.2,
+      "sends": {
+        "reverb": -7,
+        "delay": -10
+      }
+    },
+    "dew": {
+      "instrument": "glass-bell",
+      "gainDb": -17,
+      "pan": 0.25,
+      "sends": {
+        "reverb": -4
+      }
+    }
+  },
+  "patterns": {
+    "bed-n": {
+      "bars": 8,
+      "chords": {
+        "progression": "n",
+        "octave": 3,
+        "voicing": "lead"
+      }
+    },
+    "bed-d": {
+      "bars": 8,
+      "chords": {
+        "progression": "d",
+        "octave": 3,
+        "voicing": "lead"
+      }
+    },
+    "root-n": {
+      "bars": 8,
+      "bass": {
+        "progression": "n",
+        "octave": 2,
+        "rhythm": "x..............."
+      }
+    },
+    "root-d": {
+      "bars": 8,
+      "bass": {
+        "progression": "d",
+        "octave": 2,
+        "rhythm": "x.......x......."
+      }
+    },
+    "breeze-n": {
+      "bars": 8,
+      "arp": {
+        "progression": "n",
+        "rate": 2,
+        "shape": "up",
+        "octaves": 1,
+        "octave": 4,
+        "rhythm": "x.x.x...x.x....."
+      }
+    },
+    "breeze-d": {
+      "bars": 8,
+      "arp": {
+        "progression": "d",
+        "rate": 2,
+        "shape": "updown",
+        "octaves": 1,
+        "octave": 4,
+        "rhythm": "x.x.x.x.x...x..."
+      }
+    },
+    "dew-d": {
+      "bars": 8,
+      "notes": [
+        [
+          0,
+          "F5",
+          3
+        ],
+        [
+          4,
+          "Ab5",
+          2
+        ],
+        [
+          8,
+          "Gb5",
+          3
+        ],
+        [
+          12,
+          "Db5",
+          4
+        ],
+        [
+          16,
+          "Bb4",
+          3
+        ],
+        [
+          20,
+          "Db5",
+          2
+        ],
+        [
+          22,
+          "Eb5",
+          2
+        ],
+        [
+          24,
+          "Eb5",
+          4
+        ],
+        [
+          28,
+          "C5",
+          4
+        ]
+      ]
+    }
+  },
+  "sections": {
+    "dusk": {
+      "bars": 8,
+      "play": {
+        "bed": "bed-n",
+        "root": "root-n"
+      },
+      "mix": {
+        "bed": {
+          "cutoff": 1600
+        }
+      }
+    },
+    "bloom": {
+      "bars": 8,
+      "play": {
+        "bed": "bed-n",
+        "root": "root-n",
+        "breeze": "breeze-n"
+      },
+      "mix": {
+        "bed": {
+          "cutoff": 4000
+        }
+      },
+      "ramp": true
+    },
+    "dew": {
+      "bars": 8,
+      "play": {
+        "bed": "bed-d",
+        "root": "root-d",
+        "breeze": "breeze-d",
+        "dew": "dew-d"
+      }
+    },
+    "night": {
+      "bars": 8,
+      "play": {
+        "bed": "bed-n",
+        "root": "root-n"
+      },
+      "mix": {
+        "bed": {
+          "cutoff": 1600
+        }
+      },
+      "ramp": true
+    }
+  },
+  "form": [
+    "dusk",
+    "bloom",
+    "dew",
+    "night"
+  ]
+}

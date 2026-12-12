@@ -1,0 +1,39 @@
+{
+  "ok": true,
+  "frameCount": 30,
+  "dimensions": {
+    "width": 256,
+    "height": 96
+  },
+  "tags": [
+    "chimes",
+    "cottage",
+    "cottage_lit",
+    "oak",
+    "pine",
+    "saguaro",
+    "windmill"
+  ],
+  "errors": [],
+  "warnings": [
+    {
+      "code": "empty-frame",
+      "path": "frames[14]",
+      "message": "Frame 14 is fully transparent; confirm this is intentional."
+    },
+    {
+      "code": "empty-frame",
+      "path": "frames[15]",
+      "message": "Frame 15 is fully transparent; confirm this is intentional."
+    }
+  ],
+  "artifacts": {
+    "atlas": "wprops.atlas.json",
+    "image": "wprops.png",
+    "contactSheet": "contact.png"
+  },
+  "contactSheet": {
+    "tiles": 16,
+    "frames": 30
+  }
+}

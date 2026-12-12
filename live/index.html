@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nothing here is a recording · agent-felucca, agent-sprites, agent-vizard and agent-beeps, live</title>
+<meta name="description" content="Four small interactive worlds built live in your browser: songs composed with agent-beeps, synthesized by agent-felucca, drawn by agent-sprites and lit by agent-vizard.">
+<meta property="og:title" content="Nothing here is a recording">
+<meta property="og:description" content="Four small worlds where every note is synthesized as you listen and the light follows the music.">
+<meta property="og:image" content="https://ehartye.github.io/agent-suite-showcase/posters/lantern-choir.png">
+</head>
+<body class="hub">
+<header class="masthead">
+  <canvas id="sky" width="240" height="90" aria-hidden="true"></canvas>
+  <div class="masthead-copy">
+    <p class="eyebrow">agent-felucca · agent-sprites · agent-vizard · agent-beeps</p>
+    <h1>Nothing here is a recording.</h1>
+    <p class="lede">Four small worlds, built in your browser while you watch. Every note is synthesized as you hear it, every sprite is hand-built pixel art, and the light follows the music. Each one plays its own songs and waits for you to join in.</p>
+  </div>
+</header>
+<main>
+  <ul class="pieces">
+    <li style="--accent: #f4a93b; --accent-ink: #1b1206">
+      <a class="card" href="lantern-choir/">
+        <span class="window"><img src="posters/lantern-choir.png" width="320" height="180" alt="Paper lantern spirits floating over a moonlit harbor, ripples spreading on the water."><span class="play">Play</span></span>
+        <h2>Lantern Choir</h2>
+        <p class="do">Tap the lantern spirits to sing over a harbor hymn. The ones floating nearby join in harmony.</p>
+        <p class="meta">3 songs · 3 worlds · harbor, festival, first snow</p>
+        <dl class="made"><dt>felucca</dt><dd>the band, and a choir voice for each lantern</dd><dt>sprites</dt><dd>lantern spirits with faces, reeds, boats, bunting</dd><dt>vizard</dt><dd>sky, aurora and the water's ripple rings</dd></dl>
+      </a>
+    </li>
+    <li style="--accent: #8fd3ff; --accent-ink: #07121c">
+      <a class="card" href="weather-engine/">
+        <span class="window"><img src="posters/weather-engine.png" width="320" height="180" alt="A green valley with a windmill and a cottage under drifting rain clouds."><span class="play">Play</span></span>
+        <h2>Weather Engine</h2>
+        <p class="do">The song is the weather: hats fall as rain, the lead strikes as lightning. You are the wind, and the sky answers when you tap it.</p>
+        <p class="meta">2 songs · 3 worlds · meadow, mesa, alpine</p>
+        <dl class="made"><dt>felucca</dt><dd>the band, plus wind, rain and chimes you blow</dd><dt>sprites</dt><dd>a valley that lightning models, a windmill, a cottage</dd><dt>vizard</dt><dd>clouds, rain, fog and a rainbow when it clears</dd></dl>
+      </a>
+    </li>
+    <li style="--accent: #e8c060; --accent-ink: #1a1204">
+      <a class="card" href="clockwork-orchestra/">
+        <span class="window"><img src="posters/clockwork-orchestra.png" width="320" height="180" alt="Four tin automatons above a brass music-box drum, oscilloscope beams glowing overhead."><span class="play">Play</span></span>
+        <h2>Clockwork Orchestra</h2>
+        <p class="do">Four tin musicians each play one part of the score. Pin your own tune on the music box; it always lands on the chord.</p>
+        <p class="meta">2 songs · 3 worlds · brass, porcelain, midnight</p>
+        <dl class="made"><dt>felucca</dt><dd>one part per musician, and your music box</dd><dt>sprites</dt><dd>tin automatons, a brass pin drum and comb</dd><dt>vizard</dt><dd>one oscilloscope beam per part, from its exact notes</dd></dl>
+      </a>
+    </li>
+    <li style="--accent: #c8f070; --accent-ink: #0c1404">
+      <a class="card" href="night-garden/">
+        <span class="window"><img src="posters/night-garden.png" width="320" height="180" alt="A moonlit garden bed with lilies, bluebells and mushrooms, fireflies glowing among them."><span class="play">Play</span></span>
+        <h2>Night Garden</h2>
+        <p class="do">Plant seeds that grow into voices. Fireflies carry the light to whichever plant is singing.</p>
+        <p class="meta">2 songs · 3 worlds · moon garden, dawn, glow cave</p>
+        <dl class="made"><dt>felucca</dt><dd>a slow band, and a voice for each kind of plant</dd><dt>sprites</dt><dd>plants that grow through their animation tags</dd><dt>vizard</dt><dd>night sky, mist and firefly halos</dd></dl>
+      </a>
+    </li>
+  </ul>
+
+  <section class="how" aria-labelledby="how-title">
+    <h2 id="how-title">How four plugins share each piece</h2>
+    <dl>
+      <div><dt><a href="https://ehartye.github.io/agent-beeps/">agent-beeps</a> writes the songs</dt><dd>Chord progressions, bass lines, arpeggios, sections and mix moves, written as song files and exported as a score for felucca's four parts.</dd></div>
+      <div><dt><a href="https://ehartye.github.io/agent-felucca/">agent-felucca</a> plays them</dt><dd>Its synth engines run in your browser's audio thread. Each piece runs two: one performs the score, the other is your instrument, locked to the chord sounding now.</dd></div>
+      <div><dt><a href="https://ehartye.github.io/agent-sprites/">agent-sprites</a> draws the worlds</dt><dd>Every sprite is built from named shapes with a matching normal map, so the scene's lights model it as they move.</dd></div>
+      <div><dt><a href="https://ehartye.github.io/agent-vizard/">agent-vizard</a> paints the light</dt><dd>A custom shader per piece, rendered live into the scene and driven by exact note events: ripples, lightning, oscilloscope beams, firefly halos.</dd></div>
+    </dl>
+  </section>
+</main>
+<footer class="site-foot">
+  <p>Staged with Phaser 4. Sound needs a current Chrome, Edge, Firefox or Safari. Source, songs and rebuild notes: <a href="https://github.com/ehartye/agent-suite-showcase">github.com/ehartye/agent-suite-showcase</a>.</p>
+  <p>agent-vizard's renderer includes VizardFM code under the MPL-2.0, served unmodified with its licence in <a href="vendor/vizard/LICENSE">vendor/vizard</a>.</p>
+</footer>
+<script type="module" src="/src/hub.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+{
+  "format": "agent-sprites-build-manifest",
+  "version": 1,
+  "name": "pindrum",
+  "source": "generator",
+  "build": {
+    "tool": {
+      "name": "agent-sprites",
+      "version": "0.109.0",
+      "identity": {
+        "version": 1,
+        "source": {
+          "algorithm": "sha256-runtime-source-v1",
+          "scope": "package+lock+scripts+server",
+          "sha256": "9e54e63290e74562da92a1ba0cbe7d79b64189aaafcca8813e6c7fbaf4fc876d"
+        },
+        "node": {
+          "version": "v24.18.0",
+          "modules": "137",
+          "platform": "win32",
+          "arch": "x64"
+        },
+        "dependencies": {
+          "canvas": "3.2.3",
+          "better-sqlite3": "12.11.1",
+          "sharp": "0.35.4"
+        }
+      }
+    },
+    "inputs": [
+      {
+        "path": "sprite-project.json",
+        "sha256": "a4d5b241ff8e7d6e2dbfa61f3741b303b90f6a1e521208cd5677e82183301d4b"
+      },
+      {
+        "path": "generate.mjs",
+        "sha256": "3604f3485e0ca0efa1b57bd290ec182b1455155f86151d6d3e4ac8a155a7dd95"
+      }
+    ]
+  },
+  "generatorInput": {
+    "bytes": 26027,
+    "sha256": "0d41fb1e9edef3fca099f5582cd936017a798335effdf42b92f7a2958b0185a4",
+    "stderr": {
+      "text": "",
+      "totalBytes": 0,
+      "truncated": false
+    }
+  },
+  "files": {
+    "sheet": "pindrum.png",
+    "atlas": "pindrum.atlas.json",
+    "project": "pindrum.project.json",
+    "contactSheet": "contact.png",
+    "preview": "preview.html",
+    "verification": "verification.json",
+    "operations": "operations.json",
+    "normalSheet": "pindrum.normal.png",
+    "normalAtlas": "pindrum.normal.atlas.json"
+  },
+  "integrity": {
+    "pindrum.png": {
+      "bytes": 924,
+      "sha256": "6eb1cf84409d4011887766869cabad7abfbbf4e8d1989c51942e60060ef17a31"
+    },
+    "pindrum.atlas.json": {
+      "bytes": 2120,
+      "sha256": "f8610c0c93ba9289849f45f4cc49cb14d3d5806967883f46413d7f1902481eb9"
+    },
+    "pindrum.project.json": {
+      "bytes": 69786,
+      "sha256": "44a5506f1cfe133c9d822e29205a45bf53cc1aea29666f5d5826b584c2ce615a"
+    },
+    "contact.png": {
+      "bytes": 6951,
+      "sha256": "accc9daa30ead21839144f80bd1eafee52c18664615c91efde07200f9aeee71b"
+    },
+    "preview.html": {
+      "bytes": 9216,
+      "sha256": "33b8f9618cff6283e7d2a275bf89493b6486566c231fd0ab329c85d1ed4331da"
+    },
+    "verification.json": {
+      "bytes": 332,
+      "sha256": "3309d8fa586f1874fd2767899aa501af830fd2016d835a742db773421c90444d"
+    },
+    "operations.json": {
+      "bytes": 39967,
+      "sha256": "b84cb9731598e958bb320756951aa09d4ec4369b68fb27f1efb01c8416d57f13"
+    },
+    "pindrum.normal.png": {
+      "bytes": 1274,
+      "sha256": "397a85fcf6fbf79c2acb50adbd8ba357646a043309224f34d4d5d50719325af6"
+    },
+    "pindrum.normal.atlas.json": {
+      "bytes": 2190,
+      "sha256": "ff29ba7c6bf005573abcefdc4c4b20f84f6d04545f9c22a99f152b50a31d9cb4"
+    },
+    ".agent-sprites-build.json": {
+      "bytes": 339,
+      "sha256": "ea90c0e3c06444f0ab2f9bb2e244cdafcc9cf7d650a6cdad6c5ccc56027d6d43"
+    }
+  }
+}

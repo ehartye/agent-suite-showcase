@@ -1,0 +1,103 @@
+{
+  "format": "agent-sprites-build-manifest",
+  "version": 1,
+  "name": "wprops",
+  "source": "generator",
+  "build": {
+    "tool": {
+      "name": "agent-sprites",
+      "version": "0.109.0",
+      "identity": {
+        "version": 1,
+        "source": {
+          "algorithm": "sha256-runtime-source-v1",
+          "scope": "package+lock+scripts+server",
+          "sha256": "9e54e63290e74562da92a1ba0cbe7d79b64189aaafcca8813e6c7fbaf4fc876d"
+        },
+        "node": {
+          "version": "v24.18.0",
+          "modules": "137",
+          "platform": "win32",
+          "arch": "x64"
+        },
+        "dependencies": {
+          "canvas": "3.2.3",
+          "better-sqlite3": "12.11.1",
+          "sharp": "0.35.4"
+        }
+      }
+    },
+    "inputs": [
+      {
+        "path": "sprite-project.json",
+        "sha256": "a69cd126e39acad6f796f974792cc2f5fe7f7862c49cbe015ea8168423c34647"
+      },
+      {
+        "path": "generate.mjs",
+        "sha256": "5652cdb01100ceccf84c4cfe0ba72f627dcef3ee8b9bf740f35eabc0a1e23f1d"
+      }
+    ]
+  },
+  "generatorInput": {
+    "bytes": 20905,
+    "sha256": "f5fcba1dc14e1c85d8537e1aa241f6fc0e90ea04dc86c5a56700bf154f044c7f",
+    "stderr": {
+      "text": "",
+      "totalBytes": 0,
+      "truncated": false
+    }
+  },
+  "files": {
+    "sheet": "wprops.png",
+    "atlas": "wprops.atlas.json",
+    "project": "wprops.project.json",
+    "contactSheet": "contact.png",
+    "preview": "preview.html",
+    "verification": "verification.json",
+    "operations": "operations.json",
+    "normalSheet": "wprops.normal.png",
+    "normalAtlas": "wprops.normal.atlas.json"
+  },
+  "integrity": {
+    "wprops.png": {
+      "bytes": 2615,
+      "sha256": "9a8647bcd48caa7d5c35c25c5e6332b134727185bd03f142b05b15973bf9131c"
+    },
+    "wprops.atlas.json": {
+      "bytes": 12297,
+      "sha256": "0dd1518de04c67585a9fe62da8921f54195e1cb06b4b7c6541bbcd8a62ca31d8"
+    },
+    "wprops.project.json": {
+      "bytes": 66399,
+      "sha256": "b545f2ecc50ecd980ff68ddb2e8974b1304a774c55c72512122e360d811a6635"
+    },
+    "contact.png": {
+      "bytes": 34013,
+      "sha256": "1617490755841a8fe0a593e0571359b8a9254292428d91b7bb02d923b0dcd7ad"
+    },
+    "preview.html": {
+      "bytes": 16462,
+      "sha256": "e7927b8fd3143e9d5cf3fb6902515138d93744b41a26e79b6ab27b82d5d0f31d"
+    },
+    "verification.json": {
+      "bytes": 723,
+      "sha256": "6f3d0c6f385b30458229150dcc0c32dba08002f943d86ea8acd070a1065a054a"
+    },
+    "operations.json": {
+      "bytes": 36725,
+      "sha256": "6b4cb849420a51066d8a00873aff4542fc715020cca9e4a44c0d25efe900791c"
+    },
+    "wprops.normal.png": {
+      "bytes": 3394,
+      "sha256": "69ec2db62325a55ad8a8cfcfa46cb2580b819d8fcded7dea6f5e3ae956a0134e"
+    },
+    "wprops.normal.atlas.json": {
+      "bytes": 12366,
+      "sha256": "eeddb68430ea5632fda5d6f3273c833aba1f828e46818f85d4bdda5a5745d931"
+    },
+    ".agent-sprites-build.json": {
+      "bytes": 340,
+      "sha256": "26af465beccbd1b374468803088756c2350d7c14dc3d138465ee38b62fa00b21"
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{"version":1,"generator":"generate.mjs","output":"../../public/art/automatons","expectedTags":["drum_idle","drum_play","bass_idle","bass_play","keys_idle","keys_play","horn_idle","horn_play"],"scale":1,"normal":true}

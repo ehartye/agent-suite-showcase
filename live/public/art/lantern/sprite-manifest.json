@@ -34,13 +34,13 @@
       },
       {
         "path": "generate.mjs",
-        "sha256": "4fa41a36a39f64f87743a1b2634caa9d26439769e82531a3c16dc8e84bc32005"
+        "sha256": "9addce534dba6dbba2fb4408be30d893de863005870d051d7b98c1a33e978db9"
       }
     ]
   },
   "generatorInput": {
-    "bytes": 18170,
-    "sha256": "9fa68b8fcbb8035c0255727e13fdaffb22eee838d4d475659da5e5a4f3b3e4b7",
+    "bytes": 21019,
+    "sha256": "8274199802055679f5b973954929f08441bcaed8259793fbe4f8701cd192a790",
     "stderr": {
       "text": "",
       "totalBytes": 0,
@@ -60,36 +60,36 @@
   },
   "integrity": {
     "lantern.png": {
-      "bytes": 969,
-      "sha256": "2bce75bec68dfe96a142e68037bcf26a92e1dce23b316868ec907593f10b2039"
+      "bytes": 1066,
+      "sha256": "65ca18dd6575f48cf743861fb4e7b1a6fa64ac83ccf9ed1df3c58a55c18de0cb"
     },
     "lantern.atlas.json": {
       "bytes": 6597,
       "sha256": "2bd0262efc03f727351bec8fe61db6e0ec51d507cfd713c9a3790f6bb1fe9f7a"
     },
     "lantern.project.json": {
-      "bytes": 50716,
-      "sha256": "dcdaabfab18e914fd71ed3b08f120c64af43d97493eb549ef447a8803ea9dbdc"
+      "bytes": 58269,
+      "sha256": "f471496cb92a87b17eafb5b1da3a9344e3ae08f501150f769b28175ce02bd3b4"
     },
     "contact.png": {
-      "bytes": 17041,
-      "sha256": "2cd5ac436db9d36d99e711fefa5188c0d4adb53f9f97aa5fac9077612f0aebdf"
+      "bytes": 17244,
+      "sha256": "59bf0b576030d93e8a0e7a8023bb8a5f2fdcb58b237a649b1a16581d9b85de18"
     },
     "preview.html": {
-      "bytes": 11455,
-      "sha256": "631fda4bfe104e3213d6ae174161f812b9e728d12374f2fe4ab6a5d3ceb4a0de"
+      "bytes": 11587,
+      "sha256": "1b964b4a1095ac1dcc0f8e95cceeec65339111f2975257c03c7390614ff47cbd"
     },
     "verification.json": {
       "bytes": 346,
       "sha256": "d112d571344232da3001172cccd8c2b77bea4a9de928a02f48e14d403a014d63"
     },
     "operations.json": {
-      "bytes": 28279,
-      "sha256": "78cfd40df3a9022db83481b536c2568c690107cee3d033015827c1b034abd50b"
+      "bytes": 32640,
+      "sha256": "0feebc117e814d7b5800d4a05c2949f0cfe2c18c17512fc194c5d12615d22736"
     },
     "lantern.normal.png": {
-      "bytes": 1041,
-      "sha256": "4cd9e51801ce16e9d4f60929e00692dba7bee8ca6dfe93a64a9cc50e09f04a62"
+      "bytes": 1026,
+      "sha256": "46c48cdfe26532458da891075a35111ad4f4851f2dfd92f37496de6893cce3e8"
     },
     "lantern.normal.atlas.json": {
       "bytes": 6667,

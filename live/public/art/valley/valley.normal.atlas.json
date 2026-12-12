@@ -1,0 +1,182 @@
+{
+  "frames": [
+    {
+      "filename": "0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 72
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 72
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 72
+      },
+      "duration": 125
+    },
+    {
+      "filename": "1",
+      "frame": {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 72
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 72
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 72
+      },
+      "duration": 125
+    },
+    {
+      "filename": "2",
+      "frame": {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 72
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 72
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 72
+      },
+      "duration": 125
+    },
+    {
+      "filename": "3",
+      "frame": {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 72
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 72
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 72
+      },
+      "duration": 1000
+    },
+    {
+      "filename": "4",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 72
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 72
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 72
+      },
+      "duration": 1000
+    },
+    {
+      "filename": "5",
+      "frame": {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 72
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 72
+      },
+      "sourceSize": {
+        "w": 320,
+        "h": 72
+      },
+      "duration": 1000
+    }
+  ],
+  "meta": {
+    "app": "https://github.com/ehartye/agent-sprites",
+    "version": "1.0",
+    "image": "valley.normal.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 960,
+      "h": 72
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "alpine",
+        "from": 3,
+        "to": 3,
+        "direction": "forward"
+      },
+      {
+        "name": "meadow",
+        "from": 4,
+        "to": 4,
+        "direction": "forward"
+      },
+      {
+        "name": "mesa",
+        "from": 5,
+        "to": 5,
+        "direction": "forward"
+      }
+    ],
+    "slices": [],
+    "channel": "normal",
+    "colorImage": "valley.png",
+    "normalEncoding": {
+      "image": "valley.normal.png",
+      "atlas": "valley.normal.atlas.json",
+      "encoding": "RGB=(x,-y,z)*0.5+0.5",
+      "green": "up",
+      "flat": [
+        128,
+        128,
+        255
+      ],
+      "alpha": "matches color"
+    }
+  }
+}

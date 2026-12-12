@@ -13,3 +13,4 @@ live/music/renders/
 live/music/.agent-beeps/renders/
 live/music/.agent-beeps/sessions/
 live/music/.agent-beeps/taste/
+live/art/**/build.json

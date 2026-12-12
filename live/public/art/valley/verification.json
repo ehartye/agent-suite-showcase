@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "frameCount": 6,
+  "dimensions": {
+    "width": 960,
+    "height": 72
+  },
+  "tags": [
+    "alpine",
+    "meadow",
+    "mesa"
+  ],
+  "errors": [],
+  "warnings": [],
+  "artifacts": {
+    "atlas": "valley.atlas.json",
+    "image": "valley.png",
+    "contactSheet": "contact.png"
+  },
+  "contactSheet": {
+    "tiles": 3,
+    "frames": 6
+  }
+}

@@ -3,18 +3,25 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "plugins": "node scripts/fetch-plugins.mjs",
     "plugins:update": "node scripts/fetch-plugins.mjs --update",
     "dev": "npm run plugins && vite",
     "build": "npm run plugins && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check": "node scripts/check.mjs"
   },
   "dependencies": {
     "phaser": "4.2.1"
   },
   "devDependencies": {
+    "@fontsource/atkinson-hyperlegible-next": "5.3.1",
+    "@fontsource/gloock": "5.3.1",
+    "@fontsource/silkscreen": "5.3.1",
+    "playwright-core": "1.62.1",
     "vite": "8.4.2"
   }
 }

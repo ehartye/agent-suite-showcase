@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "config": "../../../art/pindrum/sprite-project.json",
+  "files": [
+    "pindrum.png",
+    "pindrum.atlas.json",
+    "pindrum.project.json",
+    "contact.png",
+    "preview.html",
+    "verification.json",
+    "operations.json",
+    "pindrum.normal.png",
+    "pindrum.normal.atlas.json",
+    "sprite-manifest.json"
+  ]
+}
