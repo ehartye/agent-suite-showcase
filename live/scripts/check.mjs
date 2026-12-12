@@ -178,9 +178,17 @@ for (const slug of slugs) {
     const hiddenState = await probe(() => window.__vignette.piece.audio.ctx.state);
     await setHidden(false);
     await sleep(1200);
-    const shownState = await probe(() => window.__vignette.piece.audio.ctx.state);
+    let shownState = await probe(() => window.__vignette.piece.audio.ctx.state);
+    let resumedBy = 'returning to the tab';
+    if (shownState !== 'running') {
+      // Some browsers need a gesture to resume; the page resumes on the visitor's next key.
+      await page.keyboard.press('Shift');
+      await sleep(600);
+      shownState = await probe(() => window.__vignette.piece.audio.ctx.state);
+      resumedBy = 'the next key';
+    }
     const lvl3 = await probe(() => window.__vignette.level());
-    check('hidden tab pauses, visible resumes', hiddenState === 'suspended' && shownState === 'running' && lvl3.peak < 0.99, { hiddenState, shownState, peak: +lvl3.peak.toFixed(3) });
+    check('hidden tab pauses, visible resumes', hiddenState === 'suspended' && shownState === 'running' && lvl3.peak < 0.99, { hiddenState, shownState, resumedBy, peak: +lvl3.peak.toFixed(3) });
 
     // Two switches in quick succession must not leave a player behind.
     await page.keyboard.press('t');

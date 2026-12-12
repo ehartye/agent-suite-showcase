@@ -48,9 +48,19 @@ export async function startAudio({ muted = false } = {}) {
 
   // A hidden tab throttles timers, so scheduled note-offs could be skipped and drone: pause the clock instead.
   let userPaused = false;
+  // Some browsers refuse a resume without a fresh gesture; then the visitor's next key or tap resumes it.
+  const resumeOnGesture = () => {
+    if (!document.hidden && !userPaused) ctx.resume();
+  };
   const onVisibility = () => {
-    if (document.hidden) ctx.suspend();
-    else if (!userPaused) ctx.resume();
+    if (document.hidden) return ctx.suspend();
+    if (userPaused) return;
+    ctx.resume();
+    setTimeout(() => {
+      if (ctx.state === 'running') return;
+      window.addEventListener('pointerdown', resumeOnGesture, { once: true, capture: true });
+      window.addEventListener('keydown', resumeOnGesture, { once: true, capture: true });
+    }, 300);
   };
   document.addEventListener('visibilitychange', onVisibility);
 
