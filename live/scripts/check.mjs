@@ -87,7 +87,8 @@ for (const slug of slugs) {
   };
   // Sweeps the open sky around a point for `ms`: whole-stage snapshots about every 80 ms, each giving the mean RGB of
   // small patches on rings 16 to 76 px out and whether a visible sprite covers each one (probe.occupied), so only
-  // open sky is compared. A short effect is caught wherever it reaches while it runs.
+  // open sky is compared. A short effect is caught wherever it reaches while it runs. Occupancy is read on the
+  // renderer's postrender event, which Phaser emits in the same postRender() call that reads the snapshot's pixels.
   const sweep = (cx, cy, ms) =>
     probe(
       async ({ cx, cy, ms }) => {
@@ -102,9 +103,14 @@ for (const slug of slugs) {
             if (x >= 0 && y >= 0 && x + P <= W && y + P <= H) spots.push([x, y]);
           }
         }
+        const renderer = window.__game.renderer;
         const shot = () =>
-          new Promise((resolve) =>
-            window.__game.renderer.snapshotArea(0, 0, W, H, (img) => {
+          new Promise((resolve) => {
+            let open = null;
+            renderer.once('postrender', () => {
+              open = spots.map(([x, y]) => !(v.occupied?.(x - 1, y - 1, P + 2, P + 2) ?? false));
+            });
+            renderer.snapshotArea(0, 0, W, H, (img) => {
               const c = document.createElement('canvas');
               c.width = W;
               c.height = H;
@@ -112,14 +118,14 @@ for (const slug of slugs) {
               g.drawImage(img, 0, 0);
               const data = g.getImageData(0, 0, W, H).data;
               resolve(
-                spots.map(([x, y]) => {
+                spots.map(([x, y], k) => {
                   const m = [0, 0, 0];
                   for (let j = y; j < y + P; j++) for (let i = x; i < x + P; i++) for (let ch = 0; ch < 3; ch++) m[ch] += data[(j * W + i) * 4 + ch];
-                  return { rgb: m.map((t) => t / (P * P)), open: !(v.occupied?.(x - 1, y - 1, P + 2, P + 2) ?? false) };
+                  return { rgb: m.map((t) => t / (P * P)), open: open[k] };
                 }),
               );
-            }),
-          );
+            });
+          });
         const frames = [];
         const t0 = performance.now();
         while (performance.now() - t0 < ms) {
@@ -277,13 +283,13 @@ for (const slug of slugs) {
       const at = await probe(() => window.__vignette.effects.at(-1));
       const fired = await sweep(at.x, at.y, MS);
       // The control: a sweep of the same length, accepted only when no effect fired during it or the sweep before it
-      // (so none is showing); otherwise the next sweep is tried.
+      // (the fired sweep counts only if the effect it measured was its last), so none is showing; else the next is tried.
       const series = [fired];
       let quiet = null;
       for (let attempt = 0; attempt < 8 && !quiet; attempt++) {
         series.push(await sweep(at.x, at.y, MS));
         const [a, b] = series.slice(-2);
-        if (a.effectCount === b.effectCount && (series.length > 2 ? series.at(-3).effectCount === a.effectCount : true)) quiet = b;
+        if (a.effectCount === b.effectCount && (series.length > 2 ? series.at(-3).effectCount === a.effectCount : fired.effectCount === at.n)) quiet = b;
       }
       // The effect: every frame of the sweep against the first frame after it; the control: every frame of the quiet
       // sweep against its own last frame (the same span of time).

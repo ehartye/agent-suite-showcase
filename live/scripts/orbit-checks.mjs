@@ -161,7 +161,11 @@ async function r2(track) {
   report(`r2 ${info.name}: each part's heard notes cover its notes in the score's first pass`, roles.every((r) => last.heard[r] >= info.scoreNotes[r]), {
     heard: last.heard, scoreFirstPass: info.scoreNotes, beat: +last.beat.toFixed(1),
   });
-  report(`r2 ${info.name}: all four planets reacted within the first pass`, roles.length === 4 && roles.every((r) => last.planets[r].reactions > 0), last.planets);
+  // Within the first pass: the last sample taken before the score's end.
+  const inPass = samples.filter((x) => x.beat <= info.lengthBeats).at(-1);
+  report(`r2 ${info.name}: all four planets reacted within the first pass`, roles.length === 4 && roles.every((r) => inPass.planets[r].reactions > 0), {
+    beat: +inPass.beat.toFixed(1), ...inPass.planets,
+  });
   const errors = await page.evaluate(() => window.__vignette.errors);
   report(`r2 ${info.name}: no errors`, errors.length === 0 && consoleErrors.length === 0, { errors, console: consoleErrors });
   await context.close();

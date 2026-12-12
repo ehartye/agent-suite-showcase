@@ -91,8 +91,8 @@ void main() {
     float df = length(sp - vec2(u_knob3, u_knob4) * STAGE);
     float fade = 1.0 - age;
     vec3 flareC = world3(vec3(0.55, 0.90, 1.00), vec3(1.00, 0.76, 0.36), vec3(0.96, 0.96, 0.56), w);
-    float flash = exp(-df * df / 450.0) * fade * fade * 0.95;
-    float ring = smoothstep(3.5, 0.0, abs(df - (10.0 + age * 80.0))) * fade * 0.55;
+    float flash = exp(-df * df / 900.0) * fade * fade * 0.9;
+    float ring = smoothstep(6.0, 0.0, abs(df - (10.0 + age * 64.0))) * fade * 0.55;
     col += flareC * (flash + ring);
   }
 
