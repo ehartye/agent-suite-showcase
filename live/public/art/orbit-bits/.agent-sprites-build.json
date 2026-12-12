@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "config": "../../../art/orbit-bits/sprite-project.json",
+  "files": [
+    "orbit-bits.png",
+    "orbit-bits.atlas.json",
+    "orbit-bits.project.json",
+    "contact.png",
+    "preview.html",
+    "verification.json",
+    "operations.json",
+    "orbit-bits.normal.png",
+    "orbit-bits.normal.atlas.json",
+    "sprite-manifest.json"
+  ]
+}

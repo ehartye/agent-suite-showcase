@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "config": "../../../art/orbit-sun/sprite-project.json",
+  "files": [
+    "orbit-sun.png",
+    "orbit-sun.atlas.json",
+    "orbit-sun.project.json",
+    "contact.png",
+    "preview.html",
+    "verification.json",
+    "operations.json",
+    "orbit-sun.normal.png",
+    "orbit-sun.normal.atlas.json",
+    "sprite-manifest.json"
+  ]
+}
