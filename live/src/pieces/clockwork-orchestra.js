@@ -53,7 +53,7 @@ class ClockworkOrchestra extends Piece {
     this.drum.anims.pause();
     this.players = ROLES.map((role, i) => {
       const x = 52 + i * 72;
-      const s = this.add.sprite(x, 112, 'automatons').setOrigin(0.5, 1).setLighting(true).setDepth(3).play({ key: `${role}_idle`, repeat: -1, delay: i * 120 });
+      const s = this.loop(this.add.sprite(x, 112, 'automatons').setOrigin(0.5, 1).setLighting(true).setDepth(3), `${role}_idle`, i * 120);
       const spot = this.lights.addLight(x, 72, 70, 0xfff0d0, 0.5);
       return { role, sprite: s, spot, env: 0 };
     });

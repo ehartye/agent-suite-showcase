@@ -62,7 +62,7 @@ class LanternChoir extends Piece {
 
     const prop = (x, y, anim, world, opts = {}) => {
       const s = this.add.sprite(x, y, 'pond').setOrigin(0.5, opts.originY ?? 1).setLighting(true).setDepth(opts.depth ?? 2);
-      s.play({ key: anim, repeat: -1, delay: opts.delay ?? 0 });
+      this.loop(s, anim, opts.delay ?? 0);
       if (opts.scale) s.setScale(opts.scale);
       s.world = world;
       return s;
@@ -116,12 +116,12 @@ class LanternChoir extends Piece {
       const x = 26 + i * (W - 52) / (SPIRITS - 1) + (rand() - 0.5) * 14;
       const baseY = 30 + ((i * 3) % 5) * 15 + rand() * 6;
       const sprite = this.add.sprite(x, baseY, 'lantern').setOrigin(0.5).setLighting(true).setDepth(4);
-      sprite.play({ key: 'idle', repeat: -1, delay: i * 110 });
+      this.loop(sprite, 'idle', i * 110);
       sprite.setInteractive(new Phaser.Geom.Rectangle(-6, -4, 36, 40), Phaser.Geom.Rectangle.Contains);
       sprite.input.cursor = 'pointer';
       sprite.on('pointerdown', () => this.sing(i));
       const reflection = this.add.sprite(x, 0, 'lantern').setFlipY(true).setScale(1, 0.55).setAlpha(0.12).setDepth(3).setTint(0x8fa8ff);
-      reflection.play({ key: 'idle', repeat: -1, delay: i * 110 });
+      this.loop(reflection, 'idle', i * 110);
       const light = this.lights.addLight(x, baseY, 64, 0xffb060, 0.35);
       return { sprite, reflection, light, x, baseY, y: baseY, phase: rand() * 6.28, vx: (rand() < 0.5 ? -1 : 1) * (2 + rand() * 3), glow: 0, bob: 0 };
     });

@@ -62,11 +62,11 @@ class WeatherEngine extends Piece {
     const onHill = (x, w) => VALLEY_Y + MID[w](x) + 3;
     this.props = [];
     for (let w = 0; w < 3; w++) {
-      const mill = this.add.sprite(236, onHill(236, w), 'wprops').setOrigin(0.5, 1).setLighting(true).setDepth(3).play({ key: 'windmill', repeat: -1 });
-      const cottage = this.add.sprite(78, onHill(78, w), 'wprops').setOrigin(0.5, 1).setLighting(true).setDepth(3).play('cottage_lit');
-      const chimes = this.add.sprite(93, onHill(78, w) - 34, 'wprops').setOrigin(0.5, 0).setScale(0.8).setLighting(true).setDepth(4).play({ key: 'chimes', repeat: -1 });
+      const mill = this.loop(this.add.sprite(236, onHill(236, w), 'wprops').setOrigin(0.5, 1).setLighting(true).setDepth(3), 'windmill');
+      const cottage = this.loop(this.add.sprite(78, onHill(78, w), 'wprops').setOrigin(0.5, 1).setLighting(true).setDepth(3), 'cottage_lit');
+      const chimes = this.loop(this.add.sprite(93, onHill(78, w) - 34, 'wprops').setOrigin(0.5, 0).setScale(0.8).setLighting(true).setDepth(4), 'chimes');
       const trees = [30, 128, 172, 292].map((x, i) =>
-        this.add.sprite(x, onHill(x, w) + (i % 2) * 6, 'wprops').setOrigin(0.5, 1).setLighting(true).setDepth(3 + (i % 2)).play({ key: TREE[w], repeat: -1, delay: i * 170 }),
+        this.loop(this.add.sprite(x, onHill(x, w) + (i % 2) * 6, 'wprops').setOrigin(0.5, 1).setLighting(true).setDepth(3 + (i % 2)), TREE[w], i * 170),
       );
       for (const s of [mill, cottage, chimes, ...trees]) {
         s.world = w;
@@ -161,19 +161,27 @@ class WeatherEngine extends Piece {
     g.clear();
     let px = x, py = 18;
     const ground = VALLEY_Y + MID[this.world](Math.max(0, Math.min(this.W - 1, x))) + 2;
-    g.lineStyle(1, mine ? 0xfff4c0 : 0xe8f0ff, 1);
-    g.beginPath();
-    g.moveTo(px, py);
+    const pts = [[px, py]];
+    const forks = [];
     while (py < ground) {
       px += Phaser.Math.Between(-5, 5);
-      py += Phaser.Math.Between(5, 10);
-      g.lineTo(px, Math.min(py, ground));
-      if (Math.random() < 0.18) {
-        g.lineTo(px + Phaser.Math.Between(-12, 12), py + 8);
-        g.moveTo(px, Math.min(py, ground));
-      }
+      py = Math.min(ground, py + Phaser.Math.Between(5, 10));
+      pts.push([px, py]);
+      if (Math.random() < 0.2) forks.push([px, py, px + Phaser.Math.Between(-14, 14), py + Phaser.Math.Between(6, 12)]);
     }
-    g.strokePath();
+    const stroke = (width, color, alpha) => {
+      g.lineStyle(width, color, alpha);
+      g.beginPath();
+      g.moveTo(pts[0][0], pts[0][1]);
+      for (const [x, y] of pts.slice(1)) g.lineTo(x, y);
+      for (const [x0, y0, x1, y1] of forks) {
+        g.moveTo(x0, y0);
+        g.lineTo(x1, y1);
+      }
+      g.strokePath();
+    };
+    stroke(4, mine ? 0xffd870 : 0x9fb8ff, 0.35);
+    stroke(2, mine ? 0xfff8e0 : 0xf4f8ff, 1);
     g.setAlpha(1);
     this.boltAge = 0;
     this.env.flash = 1;

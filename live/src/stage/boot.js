@@ -8,7 +8,7 @@ import '@fontsource/atkinson-hyperlegible-next/700.css';
 import './stage.css';
 import { vizard } from '../plugins.js';
 import { startAudio } from './audio.js';
-import { Band } from './band.js';
+import { Band, loadScore } from './band.js';
 import { createHud } from './hud.js';
 
 const params = new URLSearchParams(location.search);
@@ -55,6 +55,12 @@ export class Piece extends Phaser.Scene {
     this.load.json(`${key}:aseprite`, `${base}.atlas.json`);
   }
 
+  /** Loop an animation, showing its first frame during any start delay (not frame 0 of the whole sheet). */
+  loop(sprite, key, delay = 0) {
+    sprite.setFrame(this.anims.get(key).frames[0].frame.name);
+    return sprite.play({ key, repeat: -1, delay });
+  }
+
   makeAnims(key) {
     this.cache.json.add(key, this.cache.json.get(`${key}:aseprite`));
     return this.anims.createFromAseprite(key);
@@ -63,10 +69,14 @@ export class Piece extends Phaser.Scene {
   attach(audio, band) {
     this.audio = audio;
     this.band = band;
-    audio.band.onNote((n) => {
-      this.probe.notes.band++;
-      const role = band.score?.parts.find((p) => p.part === n.part)?.name ?? `part${n.part}`;
-      this.onBandNote?.({ ...n, role });
+    // Only the deck on stage drives pictures; a deck fading out is already gone from the mix.
+    band.decks.forEach((deck, i) => {
+      deck.live.onNote((n) => {
+        if (band.active !== i) return;
+        this.probe.notes.band++;
+        const role = deck.score?.parts.find((p) => p.part === n.part)?.name ?? `part${n.part}`;
+        this.onBandNote?.({ ...n, role });
+      });
     });
     audio.hand.onNote((n) => {
       this.probe.notes.hand++;
@@ -162,6 +172,8 @@ export async function boot(cfg, PieceClass) {
           onTrack: (i, score) => piece.onTrack?.(i, score),
         });
         piece.attach(audio, band);
+        // Fetch every song now, so a track switch never waits on the network.
+        await Promise.all(cfg.tracks.map((t) => loadScore(t.file)));
         hud.started();
         hud.muted(audio.muted);
         hud.world(piece.world);
@@ -219,6 +231,7 @@ export async function boot(cfg, PieceClass) {
   probe.level = () => audio?.level() ?? null;
   probe.bandLevel = () => audio?.bandLevel() ?? null;
   probe.handLevel = () => audio?.handLevel() ?? null;
+  probe.deckLevel = (i) => audio?.deckLevel(i) ?? null;
   probe.frameStats = () => {
     const f = [...probe.frames].sort((a, b) => a - b);
     return f.length ? { n: f.length, p50: f[f.length >> 1], p95: f[Math.floor(f.length * 0.95)], max: f[f.length - 1] } : null;

@@ -19,28 +19,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check that every video and poster the page names exists
-        run: |
-          set -e
-          for f in $(grep -oE 'media/[a-z]+\.(mp4|jpg)' site/index.html | sort -u); do
-            test -s "site/$f" || { echo "missing site/$f"; exit 1; }
-          done
-          echo "all media present"
       - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
           cache-dependency-path: live/package-lock.json
-      - name: Build the live pieces (fetches and hash-verifies the pinned plugin code)
+      - name: Build the site (fetches and hash-verifies the pinned plugin code)
         working-directory: live
         run: |
           npm ci
           npm run build
-      - name: Serve them under /live/
-        run: cp -r live/dist site/live
+      - name: Keep serving the old videos while the plugin sites still embed them
+        run: cp -r site/media live/dist/media
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: live/dist
 
   deploy:
     if: github.event_name != 'pull_request'

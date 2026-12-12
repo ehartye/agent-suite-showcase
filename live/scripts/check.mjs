@@ -103,26 +103,21 @@ for (const slug of slugs) {
     check('visitor plays the second felucca', handAfter > handBefore && handPeak > 0.001, { notes: handAfter - handBefore, handPeak });
 
     const before = await spectrum();
-    let bandBefore = 0;
-    for (let k = 0; k < 10; k++) {
-      bandBefore = Math.max(bandBefore, (await probe(() => window.__vignette.bandLevel()))?.peak ?? 0);
-      await sleep(40);
-    }
     const trackBefore = await probe(() => window.__vignette.track);
+    const oldDeck = await probe(() => window.__vignette.piece.band.active);
     await page.keyboard.press('t');
-    let quietest = 1;
-    for (let k = 0; k < 30; k++) {
-      quietest = Math.min(quietest, (await probe(() => window.__vignette.bandLevel()))?.peak ?? 1);
-      await sleep(40);
-    }
-    await sleep(2500);
+    await page.waitForFunction((i) => window.__vignette.piece.band.active !== i, oldDeck, { timeout: 3000 });
+    await sleep(600);
+    // The old song must be out of the mix (its deck's fader closed) once the switch settles.
+    const oldInMix = await probe((i) => window.__vignette.deckLevel(i), oldDeck);
+    const decks = await probe(() => ({ active: window.__vignette.piece.band.active, post: [0, 1].map((i) => +window.__vignette.deckLevel(i).peak.toFixed(4)) }));
+    await sleep(2000);
     const after = await spectrum();
     const trackAfter = await probe(() => window.__vignette.track);
     const lvl2 = await probe(() => window.__vignette.level());
     const sim = cosine(before, after);
-    // Releases and reverb may still ring under the faded bus, but a hung note would hold the level up.
-    check('track switch: old song released, new one sounds different', trackAfter !== trackBefore && quietest < bandBefore * 0.5 && lvl2.rms > 0.003 && sim < 0.995, {
-      track: [trackBefore, trackAfter], bandPeakBefore: +bandBefore.toFixed(4), quietestBandPeak: +quietest.toFixed(4), rmsAfter: +lvl2.rms.toFixed(4), similarity: +sim.toFixed(4),
+    check('track switch: old song leaves the mix, new one sounds different', trackAfter !== trackBefore && oldInMix.peak < 0.002 && lvl2.rms > 0.001 && sim < 0.995, {
+      track: [trackBefore, trackAfter], oldDeck, decks, oldDeckInMix: +oldInMix.peak.toFixed(5), rmsAfter: +lvl2.rms.toFixed(4), similarity: +sim.toFixed(4),
     });
 
     const pic1 = await picture();

@@ -1,5 +1,6 @@
-// The band: box 1 performs felucca live-scores (beeps songs arranged for felucca's four parts) and switches
-// between them cleanly. The visitor's notes lock to the harmony span sounding now.
+// The band: box 1 performs felucca live-scores (beeps songs arranged for felucca's four parts). Two decks take
+// turns: a new song starts on the idle deck while the old one fades out, then its notes are released unheard.
+// The visitor's notes lock to the harmony span sounding now.
 import { scoreUrl } from '../plugins.js';
 
 const cache = new Map();
@@ -16,15 +17,18 @@ export function loadScore(file) {
   return cache.get(file);
 }
 
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const FADE_OUT = 0.3;
 
 export class Band {
   constructor(audio, { onSection, onTrack } = {}) {
     this.audio = audio;
+    this.decks = audio.decks.map((d) => ({ ...d, player: null, score: null, stopTimer: null }));
+    this.active = -1;
     this.player = null;
     this.score = null;
     this.track = -1;
     this.section = null;
+    this.startSec = 0;
     this.onSection = onSection;
     this.onTrack = onTrack;
     this.switching = Promise.resolve();
@@ -35,42 +39,51 @@ export class Band {
     return Object.fromEntries((this.score?.parts ?? []).map((p) => [p.name, p.part]));
   }
 
-  /** Play a track: fade the old one out, release its notes, wait for its tails, then start the new one. */
   play(index, file) {
     this.switching = this.switching.then(() => this.#play(index, file));
     return this.switching;
   }
 
   async #play(index, file) {
-    const { ctx, band, bandBus } = this.audio;
+    const { ctx, lib } = this.audio;
     const score = await loadScore(file);
-    if (this.player) {
-      const t = ctx.currentTime;
-      bandBus.gain.cancelScheduledValues(t);
-      bandBus.gain.setValueAtTime(bandBus.gain.value, t);
-      bandBus.gain.linearRampToValueAtTime(0, t + 0.14);
-      await sleep(160);
-      this.player.stop();
-      this.player = null;
-      band.flush();
-      // Releases ring inside the worklet even with the bus closed: let them die before the new setup.
-      for (let i = 0; i < 30 && this.audio.bandLevel().peak > 0.002; i++) await sleep(25);
-    }
-    this.score = score;
-    this.track = index;
-    this.section = null;
-    const at = ctx.currentTime + 0.12;
-    this.startSec = at;
-    bandBus.gain.cancelScheduledValues(ctx.currentTime);
-    bandBus.gain.setValueAtTime(1, at);
-    this.player = this.audio.lib.playScore(band, score, {
+    const next = this.active < 0 ? 0 : 1 - this.active;
+    const deck = this.decks[next];
+    const old = this.decks[this.active];
+    // The idle deck may still be releasing an earlier song: silence it before it takes the stage.
+    clearTimeout(deck.stopTimer);
+    deck.player?.stop();
+    deck.live.flush();
+    const now = ctx.currentTime;
+    const at = now + 0.08;
+    deck.bus.gain.cancelScheduledValues(now);
+    deck.bus.gain.setValueAtTime(0, now);
+    deck.bus.gain.setValueAtTime(0, at);
+    deck.bus.gain.linearRampToValueAtTime(1, at + 0.03);
+    deck.score = score;
+    deck.player = lib.playScore(deck.live, score, {
       loop: true,
       atSec: at,
       onSection: (s) => {
+        if (this.decks[this.active] !== deck) return;
         this.section = s.name;
         this.onSection?.(s);
       },
     });
+    if (old) {
+      old.bus.gain.cancelScheduledValues(now);
+      old.bus.gain.setValueAtTime(old.bus.gain.value, now);
+      old.bus.gain.linearRampToValueAtTime(0, now + FADE_OUT);
+      const player = old.player;
+      old.stopTimer = setTimeout(() => player?.stop(), FADE_OUT * 1000 + 40);
+      old.player = null;
+    }
+    this.active = next;
+    this.player = deck.player;
+    this.score = score;
+    this.track = index;
+    this.section = null;
+    this.startSec = at;
     this.onTrack?.(index, score);
   }
 
@@ -121,8 +134,13 @@ export class Band {
     return out[i];
   }
 
+  /** Stop both decks: every note the band started is released. */
   stop() {
-    this.player?.stop();
+    for (const d of this.decks) {
+      clearTimeout(d.stopTimer);
+      d.player?.stop();
+      d.player = null;
+    }
     this.player = null;
   }
 }

@@ -1,5 +1,6 @@
-// One AudioContext, two feluccas. The band (box 1) performs a beeps-composed score; the hand (box 2) is the
-// visitor's instrument. Both sum into one master with headroom and a safety limiter. Mute happens after the meter,
+// One AudioContext and its feluccas. The band (box 1) performs a beeps-composed score on one of two decks, so a new
+// song can start on the idle deck while the old one fades out and releases unheard (felucca's notes-off lets
+// releases and reverb ring); the hand (box 2) is the visitor's instrument. Both sum into one master with headroom and a safety limiter. Mute happens after the meter,
 // so a muted page still measures what it would play.
 import { felucca } from '../plugins.js';
 
@@ -10,17 +11,22 @@ export async function startAudio({ muted = false } = {}) {
   const ctx = new AudioContext({ sampleRate: SAMPLE_RATE, latencyHint: 'interactive' });
   if (ctx.state !== 'running') await ctx.resume();
 
-  const bandBus = new GainNode(ctx, { gain: 1 });
   const handBus = new GainNode(ctx, { gain: 1 });
   const master = new GainNode(ctx, { gain: 0.78 });
   const limiter = new DynamicsCompressorNode(ctx, { threshold: -4, knee: 0, ratio: 20, attack: 0.002, release: 0.12 });
   const meter = new AnalyserNode(ctx, { fftSize: 2048 });
   const out = new GainNode(ctx, { gain: muted ? 0 : 1 });
-  bandBus.connect(master);
   handBus.connect(master);
   master.connect(limiter).connect(meter).connect(out).connect(ctx.destination);
 
-  const band = await lib.startFelucca({ context: ctx, destination: bandBus });
+  const decks = [];
+  for (let i = 0; i < 2; i++) {
+    const bus = new GainNode(ctx, { gain: 0 });
+    const post = new AnalyserNode(ctx, { fftSize: 2048 });
+    bus.connect(master);
+    bus.connect(post);
+    decks.push({ live: await lib.startFelucca({ context: ctx, destination: bus }), bus, post });
+  }
   const hand = await lib.startFelucca({ context: ctx, destination: handBus });
 
   const bufs = new Map();
@@ -44,24 +50,28 @@ export async function startAudio({ muted = false } = {}) {
   return {
     lib,
     ctx,
-    band,
+    decks,
     hand,
-    bandBus,
     handBus,
     master,
     /** Everything the visitor hears, before the mute (for pictures and checks). */
     meter,
     level: () => level(meter),
-    /** The band before its bus fader: what is still ringing inside box 1. */
-    bandLevel: () => level(band.analyser),
+    /** The band before its faders: everything still ringing in either deck. */
+    bandLevel: () => {
+      const [a, b] = decks.map((d) => level(d.live.analyser));
+      return { rms: Math.max(a.rms, b.rms), peak: Math.max(a.peak, b.peak) };
+    },
+    /** One deck after its fader: what of it is in the mix. */
+    deckLevel: (i) => level(decks[i].post),
     handLevel: () => level(hand.analyser),
     get muted() { return out.gain.value === 0; },
     setMuted(m) { out.gain.setTargetAtTime(m ? 0 : 1, ctx.currentTime, 0.02); },
     pause(p) { userPaused = p; return p ? ctx.suspend() : ctx.resume(); },
-    pump() { band.pump(); hand.pump(); },
+    pump() { for (const d of decks) d.live.pump(); hand.pump(); },
     async close() {
       document.removeEventListener('visibilitychange', onVisibility);
-      await band.close();
+      for (const d of decks) await d.live.close();
       await hand.close();
       await ctx.close();
     },
