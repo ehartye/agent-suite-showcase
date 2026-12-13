@@ -60,8 +60,8 @@ jobs:
         run: npx playwright-core install --with-deps ${{ matrix.browser }}
       - name: Check every piece and /play/ page in ${{ matrix.browser }}
         working-directory: live
-        # The runners have no GPU: play-check allows software WebGL here only, and labels the run "software"
-        # (its frame-time gate is then reported, not enforced). Locally it fails on a software renderer.
+        # The runners have no GPU: play-check allows a software or masked WebGL renderer here only, and labels the
+        # run with the class (its frame-time gate is then reported, not enforced). Locally it fails on either.
         env:
           PLAY_ALLOW_SOFTWARE: '1'
         run: |
