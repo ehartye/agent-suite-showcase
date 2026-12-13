@@ -158,11 +158,11 @@ const aim = (page, T) =>
       }),
     T,
   );
-/** Restart from the end screen with a real click on "Play again"; wait for the new round. Returns the heard audio
- * time just before the click (a round's song must start after it). */
+/** Restart from the end screen with a real click on "Play again"; wait for the new round. Returns the raw
+ * AudioContext time read just before the click, with the page's heard time (a round's song must start after them). */
 async function restart(page) {
   const n = (await snap(page)).round;
-  const before = await page.evaluate(() => window.__game.test.heardNow());
+  const before = await page.evaluate(() => ({ ctx: window.__ctx.currentTime, heard: window.__game.test.heardNow() }));
   await page.click('.end-panel .restart');
   await page.waitForFunction((n) => window.__game.snapshot().round > n && window.__game.snapshot().state === 'playing', n, { timeout: 20000 });
   return before;
@@ -247,9 +247,9 @@ async function verifyRound(page, p, label) {
     }
   }
   check(`${label}: targets are the score's beats at the heard song start (score file + felucca notes, not the judge)`,
-    heard.length >= 6 && unmatched.length === 0 && (p.after == null || p.start > p.after) && s.round === p.round && s.result.targets === p.beats.length && bad.length === 0 && s.result.judgements.length > 0, {
+    heard.length >= 6 && unmatched.length === 0 && (p.after == null || p.start > p.after.ctx) && s.round === p.round && s.result.targets === p.beats.length && bad.length === 0 && s.result.judgements.length > 0, {
       start: +p.start.toFixed(6), heard: heard.length, unmatched: unmatched.slice(0, 3), judged: s.result.judgements.length, targets: [s.result.targets, p.beats.length],
-      maxErrUs: +(maxErr * 1e6).toFixed(2), onHeardNotes: `${atNotes}/${beatsWithNotes}`, lateNotes: late.length, maxLateMs: late.length ? +((Math.max(...late) / sc.sampleRate) * 1000).toFixed(3) : 0, startAfterRestart: p.after == null ? 'first round' : p.start > p.after, bad: bad.slice(0, 4),
+      maxErrUs: +(maxErr * 1e6).toFixed(2), onHeardNotes: `${atNotes}/${beatsWithNotes}`, lateNotes: late.length, maxLateMs: late.length ? +((Math.max(...late) / sc.sampleRate) * 1000).toFixed(3) : 0, startAfterRestart: p.after == null ? 'first round' : p.start > p.after.ctx, beforeClick: p.after, bad: bad.slice(0, 4),
     });
 }
 const FRAME_MS = (sc) => 1000 / sc.sampleRate;
