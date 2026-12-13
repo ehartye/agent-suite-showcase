@@ -1,0 +1,90 @@
+{
+  "ok": true,
+  "frameCount": 169,
+  "dimensions": {
+    "width": 128,
+    "height": 176
+  },
+  "tags": [
+    "comet_fly_binary",
+    "comet_fly_giant",
+    "comet_fly_nebula",
+    "moon_beacon_dim_binary",
+    "moon_beacon_dim_giant",
+    "moon_beacon_dim_nebula",
+    "moon_beacon_lit_binary",
+    "moon_beacon_lit_giant",
+    "moon_beacon_lit_nebula",
+    "moon_core_dim_binary",
+    "moon_core_dim_giant",
+    "moon_core_dim_nebula",
+    "moon_core_lit_binary",
+    "moon_core_lit_giant",
+    "moon_core_lit_nebula",
+    "moon_drift_dim_binary",
+    "moon_drift_dim_giant",
+    "moon_drift_dim_nebula",
+    "moon_drift_lit_binary",
+    "moon_drift_lit_giant",
+    "moon_drift_lit_nebula",
+    "moon_pulse_dim_binary",
+    "moon_pulse_dim_giant",
+    "moon_pulse_dim_nebula",
+    "moon_pulse_lit_binary",
+    "moon_pulse_lit_giant",
+    "moon_pulse_lit_nebula",
+    "spark_burst_binary",
+    "spark_burst_giant",
+    "spark_burst_nebula",
+    "trail_fade_binary",
+    "trail_fade_giant",
+    "trail_fade_nebula"
+  ],
+  "errors": [],
+  "warnings": [
+    {
+      "code": "empty-frame",
+      "path": "frames[81]",
+      "message": "Frame 81 is fully transparent; confirm this is intentional."
+    },
+    {
+      "code": "empty-frame",
+      "path": "frames[82]",
+      "message": "Frame 82 is fully transparent; confirm this is intentional."
+    },
+    {
+      "code": "empty-frame",
+      "path": "frames[83]",
+      "message": "Frame 83 is fully transparent; confirm this is intentional."
+    },
+    {
+      "code": "empty-frame",
+      "path": "frames[84]",
+      "message": "Frame 84 is fully transparent; confirm this is intentional."
+    },
+    {
+      "code": "empty-frame",
+      "path": "frames[85]",
+      "message": "Frame 85 is fully transparent; confirm this is intentional."
+    },
+    {
+      "code": "empty-frame",
+      "path": "frames[86]",
+      "message": "Frame 86 is fully transparent; confirm this is intentional."
+    },
+    {
+      "code": "empty-frame",
+      "path": "frames[87]",
+      "message": "Frame 87 is fully transparent; confirm this is intentional."
+    }
+  ],
+  "artifacts": {
+    "atlas": "orbit-bits.atlas.json",
+    "image": "orbit-bits.png",
+    "contactSheet": "contact.png"
+  },
+  "contactSheet": {
+    "tiles": 88,
+    "frames": 169
+  }
+}

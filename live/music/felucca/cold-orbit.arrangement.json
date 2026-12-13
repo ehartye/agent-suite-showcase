@@ -1,0 +1,59 @@
+{
+  "schema": "felucca/arrangement@1",
+  "name": "Cold Orbit",
+  "score": "./cold-orbit.score.json",
+  "fx": {
+    "delaySync": "1/4",
+    "delayFeedback": 40,
+    "reverbSize": 88,
+    "reverbDamp": 30
+  },
+  "parts": {
+    "drift": {
+      "tracks": [
+        "drift"
+      ],
+      "engine": "FM6",
+      "preset": "WARM PAD",
+      "gainDb": -11.5,
+      "sends": {
+        "chorus": 30,
+        "reverb": 45
+      }
+    },
+    "pulse": {
+      "tracks": [
+        "pulse"
+      ],
+      "engine": "FM6",
+      "preset": "E.PIANO",
+      "gainDb": -6,
+      "pan": -0.2,
+      "sends": {
+        "delay": 15,
+        "reverb": 25
+      }
+    },
+    "core": {
+      "tracks": [
+        "core"
+      ],
+      "engine": "ANALOG",
+      "preset": "SUB BASS",
+      "gainDb": -2.5
+    },
+    "beacon": {
+      "tracks": [
+        "beacon"
+      ],
+      "engine": "FM6",
+      "preset": "GLASS BELL",
+      "gainDb": -5,
+      "pan": 0.2,
+      "sends": {
+        "delay": 25,
+        "reverb": 45
+      }
+    }
+  }
+}

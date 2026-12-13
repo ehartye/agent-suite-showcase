@@ -1,0 +1,103 @@
+{
+  "format": "agent-sprites-build-manifest",
+  "version": 1,
+  "name": "orbit-planets",
+  "source": "generator",
+  "build": {
+    "tool": {
+      "name": "agent-sprites",
+      "version": "0.109.0",
+      "identity": {
+        "version": 1,
+        "source": {
+          "algorithm": "sha256-runtime-source-v1",
+          "scope": "package+lock+scripts+server",
+          "sha256": "9e54e63290e74562da92a1ba0cbe7d79b64189aaafcca8813e6c7fbaf4fc876d"
+        },
+        "node": {
+          "version": "v24.18.0",
+          "modules": "137",
+          "platform": "win32",
+          "arch": "x64"
+        },
+        "dependencies": {
+          "canvas": "3.2.3",
+          "better-sqlite3": "12.11.1",
+          "sharp": "0.35.4"
+        }
+      }
+    },
+    "inputs": [
+      {
+        "path": "sprite-project.json",
+        "sha256": "d671941905bcb0786a71d326eab5db57267eb1ce95cce19d335da2eb3de2aca8"
+      },
+      {
+        "path": "generate.mjs",
+        "sha256": "19e85b060447b7ac594ce244e37f99bb446d11c582f8f3fba91684c57fcbd46a"
+      }
+    ]
+  },
+  "generatorInput": {
+    "bytes": 219956,
+    "sha256": "34eb1fff146ba3916ae80a2afbcd085b62391ce6bd802ead30103d6fd27414de",
+    "stderr": {
+      "text": "",
+      "totalBytes": 0,
+      "truncated": false
+    }
+  },
+  "files": {
+    "sheet": "orbit-planets.png",
+    "atlas": "orbit-planets.atlas.json",
+    "project": "orbit-planets.project.json",
+    "contactSheet": "contact.png",
+    "preview": "preview.html",
+    "verification": "verification.json",
+    "operations": "operations.json",
+    "normalSheet": "orbit-planets.normal.png",
+    "normalAtlas": "orbit-planets.normal.atlas.json"
+  },
+  "integrity": {
+    "orbit-planets.png": {
+      "bytes": 15426,
+      "sha256": "8a16c6275fec1a409389f7aea40f06c1e22256f266e9ee6a508af235e0297163"
+    },
+    "orbit-planets.atlas.json": {
+      "bytes": 48987,
+      "sha256": "380b542dc71d5d2b859763a92b50a4dd69eed9be699d857fc858703f1b7e4231"
+    },
+    "orbit-planets.project.json": {
+      "bytes": 744418,
+      "sha256": "e6f4d8c0780ccf353d5db1663dc75753b6d85d309b3843f6b2768d94fe36d8b6"
+    },
+    "contact.png": {
+      "bytes": 130841,
+      "sha256": "ed81ebfc7ba4be924a85c2d5404abfe55f4aec03be3fa3c1ed6fc43483e0c57b"
+    },
+    "preview.html": {
+      "bytes": 51743,
+      "sha256": "6268c059b73442f12b2af1ffc7329b9064a5e95da0bf5995b1ea101f610d88ec"
+    },
+    "verification.json": {
+      "bytes": 1540,
+      "sha256": "6a50a0ef88ed09753c1b09d58de5823a3c1b1508621ebb32df14cc829f9a0d7e"
+    },
+    "operations.json": {
+      "bytes": 443340,
+      "sha256": "d9e3dbcc5b553878fd174913d87cd0782616082d64960ff5357aba210254682a"
+    },
+    "orbit-planets.normal.png": {
+      "bytes": 19788,
+      "sha256": "bc2396d911083057114918af167f12735ca4c2def927a9ed938dba24b26d27fd"
+    },
+    "orbit-planets.normal.atlas.json": {
+      "bytes": 49063,
+      "sha256": "8afb4776703a59056e51a52867b523c134b28e232bbaa08b7d6cc3435354e1f2"
+    },
+    ".agent-sprites-build.json": {
+      "bytes": 375,
+      "sha256": "fa2ff4796fe2d81ec33341a93a323dd7a468bd99ae98fd3292a2cea6109acd4f"
+    }
+  }
+}

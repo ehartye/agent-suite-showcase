@@ -1,0 +1,66 @@
+{
+  "schema": "beeps/song@1",
+  "loop": true,
+  "name": "cold-orbit",
+  "title": "Cold Orbit",
+  "description": "Orbit Song, track 1: a slow drift through a cold orbit in F# minor. A pad bed, a soft keyed pulse, a sub bass and slow bell calls.",
+  "bpm": 66,
+  "meter": 4,
+  "seed": 71,
+  "progressions": {
+    "o": [["F#m9", 8], ["Dmaj7", 8], ["Bm9", 8], ["C#m7", 8]],
+    "f": [["Dmaj9", 8], ["Amaj7/C#", 8], ["Bm7", 8], ["Esus4", 4], ["E", 4]]
+  },
+  "tracks": {
+    "drift": { "instrument": "glass-pad", "gainDb": -13, "sends": { "reverb": -5 } },
+    "pulse": { "instrument": "mallet", "gainDb": -15, "pan": -0.2, "humanize": 0.3, "sends": { "reverb": -9 } },
+    "core": { "instrument": "sub-bass", "gainDb": -13 },
+    "beacon": { "instrument": "glass-bell", "gainDb": -16, "pan": 0.2, "sends": { "reverb": -4, "delay": -9 } }
+  },
+  "patterns": {
+    "drift-o": { "bars": 8, "chords": { "progression": "o", "octave": 3, "voicing": "lead" } },
+    "drift-f": { "bars": 8, "chords": { "progression": "f", "octave": 3, "voicing": "lead" } },
+    "pulse-sparse": { "bars": 8, "arp": { "progression": "o", "rate": 2, "shape": "up", "octaves": 1, "octave": 4, "rhythm": "x...x..." } },
+    "pulse-o": { "bars": 8, "arp": { "progression": "o", "rate": 2, "shape": "updown", "octaves": 1, "octave": 4, "rhythm": "x.x.x.x." } },
+    "pulse-f": { "bars": 8, "arp": { "progression": "f", "rate": 2, "shape": "updown", "octaves": 1, "octave": 4, "rhythm": "x.x.x.xx" } },
+    "core-o": { "bars": 8, "bass": { "progression": "o", "octave": 2, "rhythm": "x..............." } },
+    "core-pulse": { "bars": 8, "bass": { "progression": "o", "octave": 2, "rhythm": "x.......x......." } },
+    "core-f": { "bars": 8, "bass": { "progression": "f", "octave": 2, "rhythm": "x.......x...x..." } },
+    "beacon-ping": {
+      "bars": 8,
+      "notes": [[0, "C#5", 3], [6, "F#5", 2], [8, "A5", 3], [14, "E5", 2], [16, "D5", 3], [22, "F#5", 2], [24, "G#5", 3], [28, "E5", 4]]
+    },
+    "beacon-o": {
+      "bars": 8,
+      "notes": [[0, "F#5", 2], [2, "A5", 2], [4, "G#5", 1], [5, "E5", 3], [8, "F#5", 2], [10, "C#6", 2], [12, "A5", 4], [16, "B5", 2], [18, "A5", 1], [19, "F#5", 1], [20, "D5", 4], [24, "E5", 2], [26, "G#5", 2], [28, "C#5", 4]]
+    },
+    "beacon-f": {
+      "bars": 8,
+      "notes": [[0, "E5", 3], [3, "F#5", 1], [4, "A5", 4], [8, "G#5", 2], [10, "E5", 2], [12, "C#5", 4], [16, "D5", 2], [18, "F#5", 2], [20, "B5", 4], [24, "A5", 4], [28, "G#5", 4]]
+    }
+  },
+  "sections": {
+    "launch": {
+      "bars": 8,
+      "play": { "drift": "drift-o", "pulse": "pulse-sparse", "core": "core-o", "beacon": "beacon-ping" },
+      "mix": { "drift": { "cutoff": 1400 } }
+    },
+    "orbit": {
+      "bars": 8,
+      "play": { "drift": "drift-o", "pulse": "pulse-o", "core": "core-pulse", "beacon": "beacon-o" },
+      "mix": { "drift": { "cutoff": 4000 } },
+      "ramp": true
+    },
+    "far-side": {
+      "bars": 8,
+      "play": { "drift": "drift-f", "pulse": "pulse-f", "core": "core-f", "beacon": "beacon-f" }
+    },
+    "return": {
+      "bars": 8,
+      "play": { "drift": "drift-o", "pulse": "pulse-sparse", "core": "core-o", "beacon": "beacon-ping" },
+      "mix": { "drift": { "cutoff": 1400 } },
+      "ramp": true
+    }
+  },
+  "form": ["launch", "orbit", "far-side", "return"]
+}

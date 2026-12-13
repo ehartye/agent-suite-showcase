@@ -1,4 +1,4 @@
-/* Shared by the hub and the four pieces. Each page sets --accent (and may set --sky) on <body>. */
+/* Shared by the hub and the five pieces. Each page sets --accent (and may set --sky) on <body>. */
 :root {
   --night: #12142b;
   --night-deep: #090a17;

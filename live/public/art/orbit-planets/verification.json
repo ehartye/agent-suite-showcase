@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "frameCount": 124,
+  "dimensions": {
+    "width": 256,
+    "height": 256
+  },
+  "tags": [
+    "beacon_idle_binary",
+    "beacon_idle_giant",
+    "beacon_idle_nebula",
+    "beacon_pulse_binary",
+    "beacon_pulse_giant",
+    "beacon_pulse_nebula",
+    "core_idle_binary",
+    "core_idle_giant",
+    "core_idle_nebula",
+    "core_pulse_binary",
+    "core_pulse_giant",
+    "core_pulse_nebula",
+    "drift_idle_binary",
+    "drift_idle_giant",
+    "drift_idle_nebula",
+    "drift_pulse_binary",
+    "drift_pulse_giant",
+    "drift_pulse_nebula",
+    "pulse_idle_binary",
+    "pulse_idle_giant",
+    "pulse_idle_nebula",
+    "pulse_pulse_binary",
+    "pulse_pulse_giant",
+    "pulse_pulse_nebula"
+  ],
+  "errors": [],
+  "warnings": [
+    {
+      "code": "empty-frame",
+      "path": "frames[60]",
+      "message": "Frame 60 is fully transparent; confirm this is intentional."
+    },
+    {
+      "code": "empty-frame",
+      "path": "frames[61]",
+      "message": "Frame 61 is fully transparent; confirm this is intentional."
+    },
+    {
+      "code": "empty-frame",
+      "path": "frames[62]",
+      "message": "Frame 62 is fully transparent; confirm this is intentional."
+    },
+    {
+      "code": "empty-frame",
+      "path": "frames[63]",
+      "message": "Frame 63 is fully transparent; confirm this is intentional."
+    }
+  ],
+  "artifacts": {
+    "atlas": "orbit-planets.atlas.json",
+    "image": "orbit-planets.png",
+    "contactSheet": "contact.png"
+  },
+  "contactSheet": {
+    "tiles": 64,
+    "frames": 124
+  }
+}

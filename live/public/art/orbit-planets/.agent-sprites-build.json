@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "config": "../../../art/orbit-planets/sprite-project.json",
+  "files": [
+    "orbit-planets.png",
+    "orbit-planets.atlas.json",
+    "orbit-planets.project.json",
+    "contact.png",
+    "preview.html",
+    "verification.json",
+    "operations.json",
+    "orbit-planets.normal.png",
+    "orbit-planets.normal.atlas.json",
+    "sprite-manifest.json"
+  ]
+}
