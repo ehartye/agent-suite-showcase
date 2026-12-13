@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "name": "jetpack-courier-planet",
+  "parts": [
+    {
+      "name": "planet",
+      "geometry": {
+        "type": "sphere",
+        "size": [
+          4,
+          3.7,
+          4
+        ],
+        "segments": 28
+      },
+      "color": "#d98a4e",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "material": {
+        "metalness": 0.05,
+        "roughness": 0.78,
+        "name": "GasGiant"
+      },
+      "pattern": {
+        "type": "stripes",
+        "color": "#7d4428",
+        "size": 0.42,
+        "axis": "y"
+      }
+    },
+    {
+      "name": "planet_ring",
+      "geometry": {
+        "type": "lathe",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 48,
+        "profile": [
+          [
+            2.45,
+            -0.02
+          ],
+          [
+            3.85,
+            -0.02
+          ],
+          [
+            3.85,
+            0.02
+          ],
+          [
+            2.45,
+            0.02
+          ],
+          [
+            2.45,
+            -0.02
+          ]
+        ],
+        "profileUnits": "metres"
+      },
+      "color": "#e6c89c",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0.18938673405953635,
+        0.023253766982335337,
+        -0.11963026031541106,
+        0.9743102832774889
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "material": {
+        "metalness": 0.1,
+        "roughness": 0.55,
+        "opacity": 0.72,
+        "doubleSided": true,
+        "name": "PlanetRing"
+      }
+    },
+    {
+      "name": "orbital_marker_0",
+      "geometry": {
+        "type": "sphere",
+        "size": [
+          0.42,
+          0.42,
+          0.42
+        ],
+        "segments": 14
+      },
+      "color": "#9fb4c7",
+      "position": [
+        -3.4,
+        1.3,
+        0.6
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "material": {
+        "metalness": 0.15,
+        "roughness": 0.85,
+        "name": "Moonlet"
+      }
+    },
+    {
+      "name": "orbital_marker_1",
+      "geometry": {
+        "type": "sphere",
+        "size": [
+          0.26,
+          0.26,
+          0.26
+        ],
+        "segments": 14
+      },
+      "color": "#ffd280",
+      "position": [
+        3.2,
+        -1.1,
+        -0.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "material": {
+        "metalness": 0.2,
+        "roughness": 0.3,
+        "emissive": "#ffaa40",
+        "emissiveStrength": 3.5,
+        "name": "OrbitalBeacon"
+      }
+    }
+  ],
+  "bones": [],
+  "clips": [],
+  "shells": []
+}

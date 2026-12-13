@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "name": "marble-chime-board",
+  "operations": "ops.json",
+  "output": "../../live/public/models/marble-chime-board"
+}

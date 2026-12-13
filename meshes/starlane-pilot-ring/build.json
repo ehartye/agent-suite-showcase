@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "name": "starlane-pilot-ring",
+  "operations": "ops.json",
+  "output": "../../live/public/models/starlane-pilot-ring",
+  "refine": {
+    "subdivide": 1,
+    "only": [
+      "ring_frame",
+      "accent_frame"
+    ]
+  }
+}

@@ -28,19 +28,21 @@ jobs:
         working-directory: live
         run: |
           npm ci
+          npm test
           npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: live/dist
 
   check:
-    # Every piece in three engines, muted: see live/scripts/check.mjs.
+    # Every piece and every /play/ page in three engines, muted: see live/scripts/check.mjs and play-check.mjs.
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         browser: [chromium, firefox, webkit]
+        shard: [phaser-beat, games-a, games-b]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -48,19 +50,32 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: live/package-lock.json
-      - name: Build
+      - name: Build and unit-test the rhythm core
         working-directory: live
         run: |
           npm ci
+          npm test
           npm run build
       - name: Install ${{ matrix.browser }}
         working-directory: live
         run: npx playwright-core install --with-deps ${{ matrix.browser }}
-      - name: Check every piece in ${{ matrix.browser }}
+      - name: Check ${{ matrix.shard }} in ${{ matrix.browser }}
         working-directory: live
+        # The runners have no GPU: play-check allows a software or masked WebGL renderer here only, and labels the
+        # run with the class (its frame-time gate is then reported, not enforced). Locally it fails on either.
+        env:
+          PLAY_ALLOW_SOFTWARE: '1'
         run: |
           npx vite preview --port 4173 --strictPort &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
           npx --yes wait-on@8 -t 30000 http://localhost:4173/agent-suite-showcase/
+          rc=0
+          case "${{ matrix.shard }}" in
+            phaser-beat) RUN_PHASER=1; PLAY_SLUGS="beat-check" ;;
+            games-a)     RUN_PHASER=0; PLAY_SLUGS="lighthouse-keeper bell-foundry marble-chime-run" ;;
+            games-b)     RUN_PHASER=0; PLAY_SLUGS="kite-updraft jetpack-courier starlane-pilot" ;;
+          esac
           # Headless Firefox on a GPU-less runner has no WebGL; headed under xvfb it gets Mesa's software GL.
           # It also needs an audio device to start an AudioContext: a PulseAudio null sink.
           if [ "${{ matrix.browser }}" = firefox ]; then
@@ -68,10 +83,21 @@ jobs:
             pulseaudio --start --exit-idle-time=-1
             pactl load-module module-null-sink sink_name=null
             pactl set-default-sink null
-            xvfb-run -a npm run check -- http://localhost:4173/agent-suite-showcase --browser firefox --headed
+            if [ "$RUN_PHASER" = 1 ]; then
+              xvfb-run -a npm run check -- http://localhost:4173/agent-suite-showcase --browser firefox --headed || rc=1
+            fi
+            for slug in $PLAY_SLUGS; do
+              xvfb-run -a npm run play-check -- http://localhost:4173/agent-suite-showcase "$slug" --browser firefox --headed || rc=1
+            done
           else
-            npm run check -- http://localhost:4173/agent-suite-showcase --browser ${{ matrix.browser }}
+            if [ "$RUN_PHASER" = 1 ]; then
+              npm run check -- http://localhost:4173/agent-suite-showcase --browser ${{ matrix.browser }} || rc=1
+            fi
+            for slug in $PLAY_SLUGS; do
+              npm run play-check -- http://localhost:4173/agent-suite-showcase "$slug" --browser ${{ matrix.browser }} || rc=1
+            done
           fi
+          exit $rc
 
   deploy:
     if: github.event_name != 'pull_request'

@@ -1,0 +1,460 @@
+{
+  "version": 1,
+  "name": "lighthouse-ship",
+  "parts": [
+    {
+      "name": "hull",
+      "geometry": {
+        "type": "prism",
+        "size": [
+          1,
+          0.72,
+          1
+        ],
+        "segments": 12,
+        "outline": [
+          [
+            0,
+            1.768
+          ],
+          [
+            0.44999999999999996,
+            0.816
+          ],
+          [
+            0.625,
+            -0.272
+          ],
+          [
+            0.5375,
+            -1.564
+          ],
+          [
+            -0.5375,
+            -1.564
+          ],
+          [
+            -0.625,
+            -0.272
+          ],
+          [
+            -0.44999999999999996,
+            0.816
+          ]
+        ],
+        "outlineUnits": "metres",
+        "axis": "y",
+        "bevel": 0.06
+      },
+      "color": "#2b3b4e",
+      "position": [
+        0,
+        -0.14,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "material": {
+        "metalness": 0.2,
+        "roughness": 0.5,
+        "name": "ShipHull"
+      }
+    },
+    {
+      "name": "deck",
+      "geometry": {
+        "type": "prism",
+        "size": [
+          1,
+          0.08,
+          1
+        ],
+        "segments": 12,
+        "outline": [
+          [
+            0,
+            1.5558400000000001
+          ],
+          [
+            0.38699999999999996,
+            0.7180799999999999
+          ],
+          [
+            0.5375,
+            -0.23936000000000002
+          ],
+          [
+            0.46225,
+            -1.37632
+          ],
+          [
+            -0.46225,
+            -1.37632
+          ],
+          [
+            -0.5375,
+            -0.23936000000000002
+          ],
+          [
+            -0.38699999999999996,
+            0.7180799999999999
+          ]
+        ],
+        "outlineUnits": "metres",
+        "axis": "y"
+      },
+      "color": "#8f6a45",
+      "position": [
+        0,
+        0.7,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "hull",
+      "material": {
+        "metalness": 0,
+        "roughness": 0.8,
+        "name": "ShipDeck"
+      }
+    },
+    {
+      "name": "cabin",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.84,
+          0.62,
+          1.15
+        ],
+        "segments": 12
+      },
+      "color": "#e6dfd2",
+      "position": [
+        0,
+        0.88,
+        -0.32
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "material": {
+        "metalness": 0,
+        "roughness": 0.55,
+        "name": "ShipCabin"
+      }
+    },
+    {
+      "name": "cabin_roof",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.94,
+          0.09,
+          1.25
+        ],
+        "segments": 12
+      },
+      "color": "#9b3028",
+      "position": [
+        0,
+        0.35,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "cabin",
+      "material": {
+        "metalness": 0,
+        "roughness": 0.5,
+        "name": "CabinRoof"
+      }
+    },
+    {
+      "name": "funnel",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.24,
+          0.45,
+          0.24
+        ],
+        "segments": 16
+      },
+      "color": "#c94132",
+      "position": [
+        0,
+        0.58,
+        -0.22
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "cabin",
+      "material": {
+        "metalness": 0.3,
+        "roughness": 0.45,
+        "name": "Funnel"
+      }
+    },
+    {
+      "name": "mast",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.1,
+          2.3,
+          0.1
+        ],
+        "segments": 12
+      },
+      "color": "#5a4330",
+      "position": [
+        0,
+        1.77,
+        0.58
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "material": {
+        "metalness": 0,
+        "roughness": 0.75,
+        "name": "ShipWood"
+      }
+    },
+    {
+      "name": "yardarm",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.06,
+          1.05,
+          0.06
+        ],
+        "segments": 10
+      },
+      "color": "#5a4330",
+      "position": [
+        0,
+        0.506,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0.7071067811865475,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "mast",
+      "material": {
+        "metalness": 0,
+        "roughness": 0.75,
+        "name": "ShipWood"
+      }
+    },
+    {
+      "name": "running_light",
+      "geometry": {
+        "type": "group",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 12
+      },
+      "color": "#64b9c4",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null
+    },
+    {
+      "name": "light_mast",
+      "geometry": {
+        "type": "sphere",
+        "size": [
+          0.18,
+          0.18,
+          0.18
+        ],
+        "segments": 12
+      },
+      "color": "#fff0b8",
+      "position": [
+        0,
+        2.98,
+        0.58
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "running_light",
+      "material": {
+        "metalness": 0,
+        "roughness": 0.2,
+        "emissive": "#ffd26a",
+        "emissiveStrength": 5.5,
+        "name": "MastLight"
+      }
+    },
+    {
+      "name": "light_port",
+      "geometry": {
+        "type": "sphere",
+        "size": [
+          0.13,
+          0.13,
+          0.13
+        ],
+        "segments": 10
+      },
+      "color": "#ff5252",
+      "position": [
+        -0.46,
+        1.08,
+        0.22
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "running_light",
+      "material": {
+        "metalness": 0,
+        "roughness": 0.2,
+        "emissive": "#ff3b3b",
+        "emissiveStrength": 4.5,
+        "name": "PortLight"
+      }
+    },
+    {
+      "name": "light_starboard",
+      "geometry": {
+        "type": "sphere",
+        "size": [
+          0.13,
+          0.13,
+          0.13
+        ],
+        "segments": 10
+      },
+      "color": "#4cff88",
+      "position": [
+        0.46,
+        1.08,
+        0.22
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "running_light",
+      "material": {
+        "metalness": 0,
+        "roughness": 0.2,
+        "emissive": "#35ff7a",
+        "emissiveStrength": 4.5,
+        "name": "StarboardLight"
+      }
+    }
+  ],
+  "bones": [],
+  "clips": [],
+  "shells": []
+}

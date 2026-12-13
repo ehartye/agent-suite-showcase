@@ -39,12 +39,16 @@ export class Band {
     return Object.fromEntries((this.score?.parts ?? []).map((p) => [p.name, p.part]));
   }
 
-  play(index, file) {
-    this.switching = this.switching.then(() => this.#play(index, file));
+  /**
+   * Start a song on the idle deck. `loop` (default true, as every piece plays) false plays the score once: a round
+   * of a /play/ game ends with the song. The player's timer runs until stop(), so a round calls stop() at its end.
+   */
+  play(index, file, { loop = true } = {}) {
+    this.switching = this.switching.then(() => this.#play(index, file, loop));
     return this.switching;
   }
 
-  async #play(index, file) {
+  async #play(index, file, loop = true) {
     const { ctx, lib } = this.audio;
     const score = await loadScore(file);
     const next = this.active < 0 ? 0 : 1 - this.active;
@@ -62,7 +66,7 @@ export class Band {
     deck.bus.gain.linearRampToValueAtTime(1, at + 0.03);
     deck.score = score;
     deck.player = lib.playScore(deck.live, score, {
-      loop: true,
+      loop,
       atSec: at,
       onSection: (s) => {
         if (this.decks[this.active] !== deck) return;

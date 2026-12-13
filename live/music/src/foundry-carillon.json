@@ -1,0 +1,100 @@
+{
+  "schema": "beeps/song@1",
+  "name": "foundry-carillon",
+  "title": "Foundry Carillon",
+  "description": "Bell Foundry: a clockwork bronze carillon in G minor with clear 4-beat call-and-response phrasing.",
+  "bpm": 104,
+  "meter": 4,
+  "loop": true,
+  "seed": 202,
+  "progressions": {
+    "a": [["Gm7", 4], ["Eb", 4], ["Cm7", 4], ["D7", 4]],
+    "b": [["Eb", 4], ["F", 4], ["Gm7", 4], ["Dm7", 4]],
+    "c": [["Cm7", 4], ["D7", 4], ["Gm7", 4], ["F", 4]]
+  },
+  "tracks": {
+    "kick": { "instrument": "kick", "gainDb": -11 },
+    "rim": { "instrument": "rim", "gainDb": -16, "pan": 0.15 },
+    "hat": { "instrument": "hat", "gainDb": -21, "pan": -0.2 },
+    "bass": { "instrument": "pulse-bass", "gainDb": -13, "cutoff": 1200 },
+    "chimes": { "instrument": "e-piano", "gainDb": -11, "sends": { "reverb": -8 } },
+    "bell": { "instrument": "soft-lead", "gainDb": -12, "pan": -0.1, "sends": { "reverb": -7, "delay": -12 } }
+  },
+  "patterns": {
+    "kick-clock": { "bars": 1, "steps": "X...x...X...x..." },
+    "rim-tick": { "bars": 1, "steps": "....X.......X..." },
+    "hat-gear": { "bars": 1, "steps": "x.x.x.x.x.x.x.x." },
+    "bass-a": { "bars": 4, "bass": { "progression": "a", "octave": 2, "rhythm": "x...x...x...x..." } },
+    "bass-b": { "bars": 4, "bass": { "progression": "b", "octave": 2, "rhythm": "x..xx...x..xx..." } },
+    "bass-c": { "bars": 4, "bass": { "progression": "c", "octave": 2, "rhythm": "x...x...x...x..." } },
+    "chimes-a": { "bars": 4, "chords": { "progression": "a", "octave": 3, "voicing": "close", "rhythm": "x...x...x...x..." } },
+    "chimes-b": { "bars": 4, "chords": { "progression": "b", "octave": 3, "voicing": "close", "rhythm": "x.x.x.x.x.x.x.x." } },
+    "chimes-c": { "bars": 4, "chords": { "progression": "c", "octave": 3, "voicing": "close", "rhythm": "x.......x......." } },
+    "bell-intro": {
+      "bars": 4,
+      "notes": [
+        [0, "G4", 1], [1, "Bb4", 1], [2, "D5", 2],
+        [4, "Eb5", 1], [5, "D5", 1], [6, "Bb4", 2],
+        [8, "C5", 1], [9, "G4", 1], [10, "Eb5", 2],
+        [12, "D5", 2], [14, "F#4", 2]
+      ]
+    },
+    "bell-a": {
+      "bars": 8,
+      "notes": [
+        [0, "G5", 1], [1, "D5", 1], [2, "Bb4", 1], [3, "D5", 1],
+        [4, "Eb5", 1], [5, "Bb4", 1], [6, "G4", 2],
+        [8, "C5", 1], [9, "Eb5", 1], [10, "G5", 1], [11, "Eb5", 1],
+        [12, "D5", 2], [14, "A4", 2],
+        [16, "Bb4", 1], [17, "D5", 1], [18, "G5", 1], [19, "F5", 1],
+        [20, "Eb5", 1], [21, "D5", 1], [22, "Bb4", 2],
+        [24, "C5", 1], [25, "D5", 1], [26, "Eb5", 1], [27, "C5", 1],
+        [28, "D5", 2], [30, "F#5", 2]
+      ]
+    },
+    "bell-b": {
+      "bars": 8,
+      "notes": [
+        [0, "Eb5", 1], [1, "G5", 1], [2, "Bb5", 2],
+        [4, "F5", 1], [5, "A5", 1], [6, "C6", 2],
+        [8, "Bb5", 1], [9, "G5", 1], [10, "D5", 2],
+        [12, "A5", 1], [13, "F5", 1], [14, "D5", 2],
+        [16, "G5", 1], [17, "Eb5", 1], [18, "Bb4", 2],
+        [20, "A4", 1], [21, "C5", 1], [22, "F5", 2],
+        [24, "G5", 1], [25, "F5", 1], [26, "D5", 2],
+        [28, "D5", 2], [30, "A4", 2]
+      ]
+    }
+  },
+  "sections": {
+    "strike": {
+      "bars": 4,
+      "play": { "kick": "kick-clock", "rim": "rim-tick", "bass": "bass-a", "chimes": "chimes-a", "bell": "bell-intro" },
+      "mix": { "chimes": { "cutoff": 1800 } }
+    },
+    "forge": {
+      "bars": 12,
+      "play": { "kick": "kick-clock", "rim": "rim-tick", "hat": "hat-gear", "bass": "bass-a", "chimes": "chimes-a", "bell": "bell-a" },
+      "mix": { "chimes": { "cutoff": 4200 } },
+      "ramp": { "bars": 2, "at": "start" }
+    },
+    "peal": {
+      "bars": 16,
+      "play": { "kick": "kick-clock", "rim": "rim-tick", "hat": "hat-gear", "bass": "bass-b", "chimes": "chimes-b", "bell": "bell-b" },
+      "mix": { "chimes": { "cutoff": 6000 } }
+    },
+    "temper": {
+      "bars": 8,
+      "play": { "kick": "kick-clock", "hat": "hat-gear", "bass": "bass-c", "chimes": "chimes-c", "bell": "bell-intro" },
+      "mix": { "chimes": { "cutoff": 2000 } },
+      "ramp": true
+    },
+    "toll": {
+      "bars": 8,
+      "play": { "kick": "kick-clock", "rim": "rim-tick", "bass": "bass-a", "chimes": "chimes-a", "bell": "bell-a" },
+      "mix": { "chimes": { "cutoff": 1800 } },
+      "ramp": true
+    }
+  },
+  "form": ["strike", "forge", "peal", "temper", "toll"]
+}

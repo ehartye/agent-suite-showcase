@@ -1,0 +1,835 @@
+{
+  "version": 1,
+  "name": "kite-updraft-world",
+  "parts": [
+    {
+      "name": "hills",
+      "geometry": {
+        "type": "group",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 12
+      },
+      "color": "#64b9c4",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null
+    },
+    {
+      "name": "hill_meadow",
+      "geometry": {
+        "type": "lathe",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 16,
+        "profile": [
+          [
+            0,
+            -0.5
+          ],
+          [
+            22,
+            -0.5
+          ],
+          [
+            20.240000000000002,
+            0.1
+          ],
+          [
+            12.100000000000001,
+            0.288
+          ],
+          [
+            3.96,
+            0.4
+          ],
+          [
+            0,
+            0.4
+          ]
+        ],
+        "profileUnits": "metres"
+      },
+      "color": "#4d7a42",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "hills",
+      "material": {
+        "metalness": 0,
+        "roughness": 0.85,
+        "name": "Meadow"
+      }
+    },
+    {
+      "name": "hill_west",
+      "geometry": {
+        "type": "lathe",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 16,
+        "profile": [
+          [
+            0,
+            -0.5
+          ],
+          [
+            9.5,
+            -0.5
+          ],
+          [
+            8.74,
+            1.2
+          ],
+          [
+            5.2250000000000005,
+            3.456
+          ],
+          [
+            1.71,
+            4.8
+          ],
+          [
+            0,
+            4.8
+          ]
+        ],
+        "profileUnits": "metres"
+      },
+      "color": "#3f6b3a",
+      "position": [
+        -11.5,
+        0,
+        -10.5
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "hills",
+      "material": {
+        "metalness": 0,
+        "roughness": 0.85,
+        "name": "RidgeGreen"
+      }
+    },
+    {
+      "name": "hill_center",
+      "geometry": {
+        "type": "lathe",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 16,
+        "profile": [
+          [
+            0,
+            -0.5
+          ],
+          [
+            12,
+            -0.5
+          ],
+          [
+            11.040000000000001,
+            1.55
+          ],
+          [
+            6.6000000000000005,
+            4.4639999999999995
+          ],
+          [
+            2.16,
+            6.2
+          ],
+          [
+            0,
+            6.2
+          ]
+        ],
+        "profileUnits": "metres"
+      },
+      "color": "#345c34",
+      "position": [
+        0.5,
+        0,
+        -14
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "hills",
+      "material": {
+        "metalness": 0,
+        "roughness": 0.85,
+        "name": "RidgeDeep"
+      }
+    },
+    {
+      "name": "hill_east",
+      "geometry": {
+        "type": "lathe",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 16,
+        "profile": [
+          [
+            0,
+            -0.5
+          ],
+          [
+            9,
+            -0.5
+          ],
+          [
+            8.280000000000001,
+            1.1
+          ],
+          [
+            4.95,
+            3.168
+          ],
+          [
+            1.6199999999999999,
+            4.4
+          ],
+          [
+            0,
+            4.4
+          ]
+        ],
+        "profileUnits": "metres"
+      },
+      "color": "#3f6b3a",
+      "position": [
+        12,
+        0,
+        -10
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "hills",
+      "material": {
+        "metalness": 0,
+        "roughness": 0.85,
+        "name": "RidgeGreen"
+      }
+    },
+    {
+      "name": "tower_0",
+      "geometry": {
+        "type": "group",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 12
+      },
+      "color": "#64b9c4",
+      "position": [
+        -5.1,
+        0,
+        -4
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null
+    },
+    {
+      "name": "tower_0_base",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.75,
+          0.35,
+          0.75
+        ],
+        "segments": 12
+      },
+      "color": "#6b6760",
+      "position": [
+        0,
+        0.175,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "tower_0",
+      "material": {
+        "metalness": 0,
+        "roughness": 0.9,
+        "name": "TowerStone"
+      }
+    },
+    {
+      "name": "tower_0_pole",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.12,
+          4.2,
+          0.12
+        ],
+        "segments": 12
+      },
+      "color": "#d8dde2",
+      "position": [
+        0,
+        2.3000000000000003,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "tower_0",
+      "material": {
+        "metalness": 0.75,
+        "roughness": 0.35,
+        "name": "TowerSteel"
+      }
+    },
+    {
+      "name": "tower_0_sock",
+      "geometry": {
+        "type": "cone",
+        "size": [
+          0.42,
+          1.35,
+          0.42
+        ],
+        "segments": 12
+      },
+      "color": "#ff6b4a",
+      "position": [
+        0.68,
+        4.25,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.7071067811865475,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "tower_0",
+      "material": {
+        "metalness": 0,
+        "roughness": 0.55,
+        "emissive": "#ff6b4a",
+        "emissiveStrength": 0.6,
+        "name": "WindSock0"
+      }
+    },
+    {
+      "name": "tower_1",
+      "geometry": {
+        "type": "group",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 12
+      },
+      "color": "#64b9c4",
+      "position": [
+        -1.7,
+        0,
+        -4
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null
+    },
+    {
+      "name": "tower_1_base",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.75,
+          0.35,
+          0.75
+        ],
+        "segments": 12
+      },
+      "color": "#6b6760",
+      "position": [
+        0,
+        0.175,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "tower_1",
+      "material": {
+        "metalness": 0,
+        "roughness": 0.9,
+        "name": "TowerStone"
+      }
+    },
+    {
+      "name": "tower_1_pole",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.12,
+          4.2,
+          0.12
+        ],
+        "segments": 12
+      },
+      "color": "#d8dde2",
+      "position": [
+        0,
+        2.3000000000000003,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "tower_1",
+      "material": {
+        "metalness": 0.75,
+        "roughness": 0.35,
+        "name": "TowerSteel"
+      }
+    },
+    {
+      "name": "tower_1_sock",
+      "geometry": {
+        "type": "cone",
+        "size": [
+          0.42,
+          1.35,
+          0.42
+        ],
+        "segments": 12
+      },
+      "color": "#ffd24c",
+      "position": [
+        0.68,
+        4.25,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.7071067811865475,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "tower_1",
+      "material": {
+        "metalness": 0,
+        "roughness": 0.55,
+        "emissive": "#ffd24c",
+        "emissiveStrength": 0.6,
+        "name": "WindSock1"
+      }
+    },
+    {
+      "name": "tower_2",
+      "geometry": {
+        "type": "group",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 12
+      },
+      "color": "#64b9c4",
+      "position": [
+        1.7,
+        0,
+        -4
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null
+    },
+    {
+      "name": "tower_2_base",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.75,
+          0.35,
+          0.75
+        ],
+        "segments": 12
+      },
+      "color": "#6b6760",
+      "position": [
+        0,
+        0.175,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "tower_2",
+      "material": {
+        "metalness": 0,
+        "roughness": 0.9,
+        "name": "TowerStone"
+      }
+    },
+    {
+      "name": "tower_2_pole",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.12,
+          4.2,
+          0.12
+        ],
+        "segments": 12
+      },
+      "color": "#d8dde2",
+      "position": [
+        0,
+        2.3000000000000003,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "tower_2",
+      "material": {
+        "metalness": 0.75,
+        "roughness": 0.35,
+        "name": "TowerSteel"
+      }
+    },
+    {
+      "name": "tower_2_sock",
+      "geometry": {
+        "type": "cone",
+        "size": [
+          0.42,
+          1.35,
+          0.42
+        ],
+        "segments": 12
+      },
+      "color": "#4ad8ff",
+      "position": [
+        0.68,
+        4.25,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.7071067811865475,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "tower_2",
+      "material": {
+        "metalness": 0,
+        "roughness": 0.55,
+        "emissive": "#4ad8ff",
+        "emissiveStrength": 0.6,
+        "name": "WindSock2"
+      }
+    },
+    {
+      "name": "tower_3",
+      "geometry": {
+        "type": "group",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 12
+      },
+      "color": "#64b9c4",
+      "position": [
+        5.1,
+        0,
+        -4
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null
+    },
+    {
+      "name": "tower_3_base",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.75,
+          0.35,
+          0.75
+        ],
+        "segments": 12
+      },
+      "color": "#6b6760",
+      "position": [
+        0,
+        0.175,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "tower_3",
+      "material": {
+        "metalness": 0,
+        "roughness": 0.9,
+        "name": "TowerStone"
+      }
+    },
+    {
+      "name": "tower_3_pole",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.12,
+          4.2,
+          0.12
+        ],
+        "segments": 12
+      },
+      "color": "#d8dde2",
+      "position": [
+        0,
+        2.3000000000000003,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "tower_3",
+      "material": {
+        "metalness": 0.75,
+        "roughness": 0.35,
+        "name": "TowerSteel"
+      }
+    },
+    {
+      "name": "tower_3_sock",
+      "geometry": {
+        "type": "cone",
+        "size": [
+          0.42,
+          1.35,
+          0.42
+        ],
+        "segments": 12
+      },
+      "color": "#a875ff",
+      "position": [
+        0.68,
+        4.25,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.7071067811865475,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "tower_3",
+      "material": {
+        "metalness": 0,
+        "roughness": 0.55,
+        "emissive": "#a875ff",
+        "emissiveStrength": 0.6,
+        "name": "WindSock3"
+      }
+    }
+  ],
+  "bones": [],
+  "clips": [],
+  "shells": []
+}

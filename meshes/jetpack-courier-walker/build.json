@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "name": "jetpack-courier-walker",
+  "operations": "ops.json",
+  "output": "../../live/public/models/jetpack-courier-walker",
+  "refine": {
+    "subdivide": 1,
+    "only": [
+      "suit_torso",
+      "helmet_shell",
+      "helmet_visor"
+    ]
+  }
+}

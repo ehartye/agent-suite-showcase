@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "name": "lighthouse",
+  "operations": "ops.json",
+  "output": "../../live/public/models/lighthouse"
+}

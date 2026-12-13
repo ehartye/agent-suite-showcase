@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "name": "jetpack-courier-planet",
+  "operations": "ops.json",
+  "output": "../../live/public/models/jetpack-courier-planet",
+  "refine": {
+    "subdivide": 1,
+    "only": [
+      "planet"
+    ]
+  },
+  "verify": {
+    "allowDetached": [
+      "planet",
+      "planet_ring",
+      "orbital_marker_0",
+      "orbital_marker_1"
+    ]
+  }
+}

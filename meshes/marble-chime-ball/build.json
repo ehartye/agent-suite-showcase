@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "name": "marble-chime-ball",
+  "operations": "ops.json",
+  "output": "../../live/public/models/marble-chime-ball",
+  "refine": {
+    "subdivide": 1,
+    "only": [
+      "marble_core",
+      "marble_shell"
+    ]
+  }
+}

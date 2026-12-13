@@ -1,0 +1,1205 @@
+{
+  "version": 1,
+  "name": "starlane-pilot-ship",
+  "parts": [
+    {
+      "name": "fuselage",
+      "geometry": {
+        "type": "lathe",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 20,
+        "profile": [
+          [
+            0,
+            -1.1
+          ],
+          [
+            0.26,
+            -1.05
+          ],
+          [
+            0.36,
+            -0.55
+          ],
+          [
+            0.38,
+            0.15
+          ],
+          [
+            0.24,
+            0.85
+          ],
+          [
+            0.1,
+            1.35
+          ],
+          [
+            0,
+            1.52
+          ]
+        ],
+        "profileUnits": "metres"
+      },
+      "color": "#e8eef5",
+      "position": [
+        0,
+        0.45,
+        0
+      ],
+      "rotation": [
+        0.7071067811865475,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "binding": {
+        "type": "rigid",
+        "bone": "ship_body"
+      },
+      "material": {
+        "metalness": 0.45,
+        "roughness": 0.28,
+        "name": "HullWhite"
+      }
+    },
+    {
+      "name": "wings",
+      "geometry": {
+        "type": "box",
+        "size": [
+          2.65,
+          0.08,
+          0.72
+        ],
+        "segments": 12
+      },
+      "color": "#2558b8",
+      "position": [
+        0,
+        0.41000000000000003,
+        -0.22
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "binding": {
+        "type": "rigid",
+        "bone": "ship_body"
+      },
+      "material": {
+        "metalness": 0.55,
+        "roughness": 0.32,
+        "name": "HullCobalt"
+      }
+    },
+    {
+      "name": "wingtip_l",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.07,
+          0.34,
+          0.56
+        ],
+        "segments": 12
+      },
+      "color": "#e8eef5",
+      "position": [
+        -1.32,
+        0.53,
+        -0.26
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "binding": {
+        "type": "rigid",
+        "bone": "ship_body"
+      },
+      "material": {
+        "metalness": 0.45,
+        "roughness": 0.28,
+        "name": "HullWhite"
+      }
+    },
+    {
+      "name": "wingtip_r",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.07,
+          0.34,
+          0.56
+        ],
+        "segments": 12
+      },
+      "color": "#e8eef5",
+      "position": [
+        1.32,
+        0.53,
+        -0.26
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "binding": {
+        "type": "rigid",
+        "bone": "ship_body"
+      },
+      "material": {
+        "metalness": 0.45,
+        "roughness": 0.28,
+        "name": "HullWhite"
+      }
+    },
+    {
+      "name": "tail_fin",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.06,
+          0.44,
+          0.58
+        ],
+        "segments": 12
+      },
+      "color": "#2558b8",
+      "position": [
+        0,
+        0.79,
+        -0.78
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "binding": {
+        "type": "rigid",
+        "bone": "ship_body"
+      },
+      "material": {
+        "metalness": 0.55,
+        "roughness": 0.32,
+        "name": "HullCobalt"
+      }
+    },
+    {
+      "name": "engines",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.44,
+          0.24,
+          0.34
+        ],
+        "segments": 18
+      },
+      "color": "#ff965a",
+      "position": [
+        0,
+        0.45,
+        -1.12
+      ],
+      "rotation": [
+        0.7071067811865475,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "binding": {
+        "type": "rigid",
+        "bone": "ship_body"
+      },
+      "material": {
+        "metalness": 0,
+        "roughness": 0.15,
+        "emissive": "#ff6a2e",
+        "emissiveStrength": 7.5,
+        "name": "EngineGlow"
+      }
+    },
+    {
+      "name": "flight_yoke",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.24,
+          0.05,
+          0.05
+        ],
+        "segments": 12
+      },
+      "color": "#2b3038",
+      "position": [
+        0,
+        0.67,
+        0.34
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "binding": {
+        "type": "rigid",
+        "bone": "ship_body"
+      },
+      "material": {
+        "metalness": 0.78,
+        "roughness": 0.4,
+        "name": "DarkAlloy"
+      }
+    },
+    {
+      "name": "canopy",
+      "geometry": {
+        "type": "sphere",
+        "size": [
+          0.62,
+          0.48,
+          1.18
+        ],
+        "segments": 20
+      },
+      "color": "#c8ecff",
+      "position": [
+        0,
+        0.73,
+        0.12
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "binding": {
+        "type": "rigid",
+        "bone": "ship_body"
+      },
+      "material": {
+        "metalness": 0.05,
+        "roughness": 0.06,
+        "opacity": 0.24,
+        "ior": 1.5,
+        "doubleSided": true,
+        "name": "CanopyGlass"
+      }
+    },
+    {
+      "name": "pilot_torso",
+      "geometry": {
+        "type": "capsule",
+        "size": [
+          0.22,
+          0.28,
+          0.18
+        ],
+        "segments": 14
+      },
+      "color": "#e05a2b",
+      "position": [
+        0,
+        0.65,
+        0.05
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "binding": {
+        "type": "rigid",
+        "bone": "pilot_spine"
+      },
+      "material": {
+        "metalness": 0.1,
+        "roughness": 0.55,
+        "name": "PilotSuit"
+      }
+    },
+    {
+      "name": "pilot_helmet",
+      "geometry": {
+        "type": "sphere",
+        "size": [
+          0.2,
+          0.2,
+          0.2
+        ],
+        "segments": 16
+      },
+      "color": "#f2f6fa",
+      "position": [
+        0,
+        0.89,
+        0.05
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "binding": {
+        "type": "rigid",
+        "bone": "pilot_head"
+      },
+      "material": {
+        "metalness": 0.35,
+        "roughness": 0.22,
+        "name": "PilotHelmet"
+      }
+    },
+    {
+      "name": "pilot_visor",
+      "geometry": {
+        "type": "sphere",
+        "size": [
+          0.16,
+          0.1,
+          0.14
+        ],
+        "segments": 14
+      },
+      "color": "#182436",
+      "position": [
+        0,
+        0.89,
+        0.11
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "binding": {
+        "type": "rigid",
+        "bone": "pilot_head"
+      },
+      "material": {
+        "metalness": 0.9,
+        "roughness": 0.08,
+        "name": "PilotVisor"
+      }
+    },
+    {
+      "name": "pilot_arm_mesh_l",
+      "geometry": {
+        "type": "capsule",
+        "size": [
+          0.07,
+          0.26,
+          0.07
+        ],
+        "segments": 12
+      },
+      "color": "#e05a2b",
+      "position": [
+        -0.12000000000000001,
+        0.69,
+        0.21000000000000002
+      ],
+      "rotation": [
+        0.6293203910498374,
+        0,
+        0,
+        0.7771459614569709
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "binding": {
+        "type": "rigid",
+        "bone": "pilot_arm_l"
+      },
+      "material": {
+        "metalness": 0.1,
+        "roughness": 0.55,
+        "name": "PilotSuit"
+      }
+    },
+    {
+      "name": "pilot_arm_mesh_r",
+      "geometry": {
+        "type": "capsule",
+        "size": [
+          0.07,
+          0.26,
+          0.07
+        ],
+        "segments": 12
+      },
+      "color": "#e05a2b",
+      "position": [
+        0.12000000000000001,
+        0.69,
+        0.21000000000000002
+      ],
+      "rotation": [
+        0.6293203910498374,
+        0,
+        0,
+        0.7771459614569709
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "binding": {
+        "type": "rigid",
+        "bone": "pilot_arm_r"
+      },
+      "material": {
+        "metalness": 0.1,
+        "roughness": 0.55,
+        "name": "PilotSuit"
+      }
+    }
+  ],
+  "bones": [
+    {
+      "name": "root",
+      "parent": null,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pose": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "ship_body",
+      "parent": "root",
+      "position": [
+        0,
+        0.45,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pose": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "pilot_spine",
+      "parent": "ship_body",
+      "position": [
+        0,
+        0.06,
+        0.05
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pose": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "pilot_head",
+      "parent": "pilot_spine",
+      "position": [
+        0,
+        0.28,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pose": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "pilot_arm_l",
+      "parent": "pilot_spine",
+      "position": [
+        -0.14,
+        0.2,
+        0.02
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pose": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "pilot_arm_r",
+      "parent": "pilot_spine",
+      "position": [
+        0.14,
+        0.2,
+        0.02
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pose": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "clips": [
+    {
+      "name": "fly_idle",
+      "duration": 2,
+      "tracks": [
+        {
+          "bone": "ship_body",
+          "property": "position",
+          "keys": [
+            {
+              "time": 0,
+              "value": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 1,
+              "value": [
+                0,
+                0.05,
+                0
+              ]
+            },
+            {
+              "time": 2,
+              "value": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "bone": "ship_body",
+          "property": "rotation",
+          "keys": [
+            {
+              "time": 0,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "time": 0.5,
+              "value": [
+                0,
+                0,
+                0.034899,
+                0.999391
+              ]
+            },
+            {
+              "time": 1.5,
+              "value": [
+                0,
+                0,
+                -0.034899,
+                0.999391
+              ]
+            },
+            {
+              "time": 2,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "bone": "pilot_head",
+          "property": "rotation",
+          "keys": [
+            {
+              "time": 0,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "time": 0.6,
+              "value": [
+                0,
+                0.121869,
+                0,
+                0.992546
+              ]
+            },
+            {
+              "time": 1.4,
+              "value": [
+                0,
+                -0.121869,
+                0,
+                0.992546
+              ]
+            },
+            {
+              "time": 2,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "bone": "pilot_arm_l",
+          "property": "rotation",
+          "keys": [
+            {
+              "time": 0,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "time": 1,
+              "value": [
+                0.052336,
+                0,
+                0,
+                0.99863
+              ]
+            },
+            {
+              "time": 2,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "bone": "pilot_arm_r",
+          "property": "rotation",
+          "keys": [
+            {
+              "time": 0,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "time": 1,
+              "value": [
+                -0.052336,
+                0,
+                0,
+                0.99863
+              ]
+            },
+            {
+              "time": 2,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bank_turn",
+      "duration": 1,
+      "tracks": [
+        {
+          "bone": "ship_body",
+          "property": "rotation",
+          "keys": [
+            {
+              "time": 0,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "time": 0.35,
+              "value": [
+                0,
+                0,
+                -0.325568,
+                0.945519
+              ]
+            },
+            {
+              "time": 0.7,
+              "value": [
+                0,
+                0,
+                0.325568,
+                0.945519
+              ]
+            },
+            {
+              "time": 1,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "bone": "pilot_spine",
+          "property": "rotation",
+          "keys": [
+            {
+              "time": 0,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "time": 0.35,
+              "value": [
+                0,
+                0,
+                -0.139173,
+                0.990268
+              ]
+            },
+            {
+              "time": 0.7,
+              "value": [
+                0,
+                0,
+                0.139173,
+                0.990268
+              ]
+            },
+            {
+              "time": 1,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "bone": "pilot_head",
+          "property": "rotation",
+          "keys": [
+            {
+              "time": 0,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "time": 0.35,
+              "value": [
+                0,
+                -0.190809,
+                0,
+                0.981627
+              ]
+            },
+            {
+              "time": 0.7,
+              "value": [
+                0,
+                0.190809,
+                0,
+                0.981627
+              ]
+            },
+            {
+              "time": 1,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "bone": "pilot_arm_l",
+          "property": "rotation",
+          "keys": [
+            {
+              "time": 0,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "time": 0.35,
+              "value": [
+                -0.156434,
+                0,
+                0,
+                0.987688
+              ]
+            },
+            {
+              "time": 0.7,
+              "value": [
+                0.156434,
+                0,
+                0,
+                0.987688
+              ]
+            },
+            {
+              "time": 1,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "bone": "pilot_arm_r",
+          "property": "rotation",
+          "keys": [
+            {
+              "time": 0,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "time": 0.35,
+              "value": [
+                0.156434,
+                0,
+                0,
+                0.987688
+              ]
+            },
+            {
+              "time": 0.7,
+              "value": [
+                -0.156434,
+                0,
+                0,
+                0.987688
+              ]
+            },
+            {
+              "time": 1,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "barrel_roll",
+      "duration": 1.2,
+      "tracks": [
+        {
+          "bone": "ship_body",
+          "property": "rotation",
+          "keys": [
+            {
+              "time": 0,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "time": 0.3,
+              "value": [
+                0,
+                0,
+                0.707107,
+                0.707107
+              ]
+            },
+            {
+              "time": 0.6,
+              "value": [
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "time": 0.9,
+              "value": [
+                0,
+                0,
+                0.707107,
+                -0.707107
+              ]
+            },
+            {
+              "time": 1.2,
+              "value": [
+                0,
+                0,
+                0,
+                -1
+              ]
+            }
+          ]
+        },
+        {
+          "bone": "pilot_spine",
+          "property": "rotation",
+          "keys": [
+            {
+              "time": 0,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "time": 0.6,
+              "value": [
+                0.156434,
+                0,
+                0,
+                0.987688
+              ]
+            },
+            {
+              "time": 1.2,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "bone": "pilot_head",
+          "property": "rotation",
+          "keys": [
+            {
+              "time": 0,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "time": 0.6,
+              "value": [
+                -0.104528,
+                0,
+                0,
+                0.994522
+              ]
+            },
+            {
+              "time": 1.2,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "shells": []
+}

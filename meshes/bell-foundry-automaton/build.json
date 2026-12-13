@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "name": "bell-foundry-automaton",
+  "operations": "ops.json",
+  "output": "../../live/public/models/bell-foundry-automaton",
+  "refine": {
+    "subdivide": 1,
+    "only": [
+      "torso_shell",
+      "head_dome"
+    ]
+  }
+}

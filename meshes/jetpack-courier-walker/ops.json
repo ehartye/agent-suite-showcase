@@ -1,0 +1,1681 @@
+[
+  {
+    "op": "bone.add",
+    "bone": {
+      "name": "root",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "op": "bone.add",
+    "bone": {
+      "name": "hips",
+      "parent": "root",
+      "position": [
+        0,
+        0.88,
+        0
+      ]
+    }
+  },
+  {
+    "op": "bone.add",
+    "bone": {
+      "name": "spine",
+      "parent": "hips",
+      "position": [
+        0,
+        0.2,
+        0
+      ]
+    }
+  },
+  {
+    "op": "bone.add",
+    "bone": {
+      "name": "head",
+      "parent": "spine",
+      "position": [
+        0,
+        0.48,
+        0
+      ]
+    }
+  },
+  {
+    "op": "bone.add",
+    "bone": {
+      "name": "arm_l",
+      "parent": "spine",
+      "position": [
+        -0.3,
+        0.38,
+        0
+      ]
+    }
+  },
+  {
+    "op": "bone.add",
+    "bone": {
+      "name": "arm_r",
+      "parent": "spine",
+      "position": [
+        0.3,
+        0.38,
+        0
+      ]
+    }
+  },
+  {
+    "op": "bone.add",
+    "bone": {
+      "name": "thigh_l",
+      "parent": "hips",
+      "position": [
+        -0.14,
+        -0.06,
+        0
+      ]
+    }
+  },
+  {
+    "op": "bone.add",
+    "bone": {
+      "name": "shin_l",
+      "parent": "thigh_l",
+      "position": [
+        0,
+        -0.38,
+        0
+      ]
+    }
+  },
+  {
+    "op": "bone.add",
+    "bone": {
+      "name": "thigh_r",
+      "parent": "hips",
+      "position": [
+        0.14,
+        -0.06,
+        0
+      ]
+    }
+  },
+  {
+    "op": "bone.add",
+    "bone": {
+      "name": "shin_r",
+      "parent": "thigh_r",
+      "position": [
+        0,
+        -0.38,
+        0
+      ]
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "suit_hips",
+      "anchor": "hips",
+      "geometry": {
+        "type": "sphere",
+        "size": [
+          0.4,
+          0.28,
+          0.32
+        ],
+        "segments": 18
+      },
+      "color": "#e8edf2",
+      "position": [
+        0,
+        0.02,
+        0
+      ],
+      "material": {
+        "name": "SuitWhite",
+        "metalness": 0.08,
+        "roughness": 0.42
+      }
+    }
+  },
+  {
+    "op": "bind",
+    "name": "suit_hips",
+    "binding": {
+      "type": "rigid",
+      "bone": "hips"
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "suit_torso",
+      "anchor": "spine",
+      "geometry": {
+        "type": "capsule",
+        "size": [
+          0.44,
+          0.5,
+          0.36
+        ],
+        "segments": 20
+      },
+      "color": "#f0f4f8",
+      "position": [
+        0,
+        0.22,
+        0
+      ],
+      "material": {
+        "name": "SuitWhite",
+        "metalness": 0.08,
+        "roughness": 0.42
+      }
+    }
+  },
+  {
+    "op": "bind",
+    "name": "suit_torso",
+    "binding": {
+      "type": "rigid",
+      "bone": "spine"
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "chest_pack",
+      "anchor": "spine",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.22,
+          0.16,
+          0.08
+        ]
+      },
+      "color": "#e86a2c",
+      "position": [
+        0,
+        0.26,
+        0.19
+      ],
+      "material": {
+        "name": "SuitOrange",
+        "metalness": 0.12,
+        "roughness": 0.38
+      }
+    }
+  },
+  {
+    "op": "bind",
+    "name": "chest_pack",
+    "binding": {
+      "type": "rigid",
+      "bone": "spine"
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "jetpack_body",
+      "anchor": "spine",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.36,
+          0.42,
+          0.2
+        ]
+      },
+      "color": "#c8d2dc",
+      "position": [
+        0,
+        0.24,
+        -0.24
+      ],
+      "material": {
+        "name": "JetpackMetal",
+        "metalness": 0.72,
+        "roughness": 0.32
+      }
+    }
+  },
+  {
+    "op": "bind",
+    "name": "jetpack_body",
+    "binding": {
+      "type": "rigid",
+      "bone": "spine"
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "nozzle_l",
+      "anchor": "spine",
+      "geometry": {
+        "type": "cone",
+        "size": [
+          0.13,
+          0.16,
+          0.13
+        ],
+        "segments": 16
+      },
+      "color": "#424952",
+      "position": [
+        -0.11,
+        -0.02,
+        -0.25
+      ],
+      "material": {
+        "name": "JetpackMetal",
+        "metalness": 0.72,
+        "roughness": 0.32
+      }
+    }
+  },
+  {
+    "op": "bind",
+    "name": "nozzle_l",
+    "binding": {
+      "type": "rigid",
+      "bone": "spine"
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "nozzle_r",
+      "anchor": "spine",
+      "geometry": {
+        "type": "cone",
+        "size": [
+          0.13,
+          0.16,
+          0.13
+        ],
+        "segments": 16
+      },
+      "color": "#424952",
+      "position": [
+        0.11,
+        -0.02,
+        -0.25
+      ],
+      "material": {
+        "name": "JetpackMetal",
+        "metalness": 0.72,
+        "roughness": 0.32
+      }
+    }
+  },
+  {
+    "op": "bind",
+    "name": "nozzle_r",
+    "binding": {
+      "type": "rigid",
+      "bone": "spine"
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "plume_l",
+      "anchor": "spine",
+      "geometry": {
+        "type": "cone",
+        "size": [
+          0.11,
+          0.34,
+          0.11
+        ],
+        "segments": 14
+      },
+      "color": "#80ecff",
+      "position": [
+        -0.11,
+        -0.25,
+        -0.25
+      ],
+      "rotationEuler": [
+        180,
+        0,
+        0
+      ],
+      "material": {
+        "name": "ThrusterPlume",
+        "metalness": 0,
+        "roughness": 0.15,
+        "emissive": "#38d9ff",
+        "emissiveStrength": 7,
+        "opacity": 0.82,
+        "doubleSided": true
+      }
+    }
+  },
+  {
+    "op": "bind",
+    "name": "plume_l",
+    "binding": {
+      "type": "rigid",
+      "bone": "spine"
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "plume_r",
+      "anchor": "spine",
+      "geometry": {
+        "type": "cone",
+        "size": [
+          0.11,
+          0.34,
+          0.11
+        ],
+        "segments": 14
+      },
+      "color": "#80ecff",
+      "position": [
+        0.11,
+        -0.25,
+        -0.25
+      ],
+      "rotationEuler": [
+        180,
+        0,
+        0
+      ],
+      "material": {
+        "name": "ThrusterPlume",
+        "metalness": 0,
+        "roughness": 0.15,
+        "emissive": "#38d9ff",
+        "emissiveStrength": 7,
+        "opacity": 0.82,
+        "doubleSided": true
+      }
+    }
+  },
+  {
+    "op": "bind",
+    "name": "plume_r",
+    "binding": {
+      "type": "rigid",
+      "bone": "spine"
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "helmet_shell",
+      "anchor": "head",
+      "geometry": {
+        "type": "sphere",
+        "size": [
+          0.34,
+          0.34,
+          0.34
+        ],
+        "segments": 20
+      },
+      "color": "#f2f6fa",
+      "position": [
+        0,
+        0.17,
+        0
+      ],
+      "material": {
+        "name": "SuitWhite",
+        "metalness": 0.08,
+        "roughness": 0.42
+      }
+    }
+  },
+  {
+    "op": "bind",
+    "name": "helmet_shell",
+    "binding": {
+      "type": "rigid",
+      "bone": "head"
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "helmet_visor",
+      "anchor": "head",
+      "geometry": {
+        "type": "sphere",
+        "size": [
+          0.28,
+          0.22,
+          0.24
+        ],
+        "segments": 20
+      },
+      "color": "#f5b83d",
+      "position": [
+        0,
+        0.17,
+        0.08
+      ],
+      "material": {
+        "name": "VisorGold",
+        "metalness": 0.85,
+        "roughness": 0.08,
+        "opacity": 0.78,
+        "ior": 1.5,
+        "doubleSided": true
+      }
+    }
+  },
+  {
+    "op": "bind",
+    "name": "helmet_visor",
+    "binding": {
+      "type": "rigid",
+      "bone": "head"
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "suit_arm_l",
+      "anchor": "arm_l",
+      "geometry": {
+        "type": "capsule",
+        "size": [
+          0.14,
+          0.48,
+          0.14
+        ],
+        "segments": 16
+      },
+      "color": "#e8edf2",
+      "position": [
+        0,
+        -0.22,
+        0
+      ],
+      "material": {
+        "name": "SuitWhite",
+        "metalness": 0.08,
+        "roughness": 0.42
+      }
+    }
+  },
+  {
+    "op": "bind",
+    "name": "suit_arm_l",
+    "binding": {
+      "type": "rigid",
+      "bone": "arm_l"
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "glove_l",
+      "anchor": "arm_l",
+      "geometry": {
+        "type": "sphere",
+        "size": [
+          0.12,
+          0.12,
+          0.14
+        ],
+        "segments": 12
+      },
+      "color": "#e86a2c",
+      "position": [
+        0,
+        -0.46,
+        0.02
+      ],
+      "material": {
+        "name": "SuitOrange",
+        "metalness": 0.12,
+        "roughness": 0.38
+      }
+    }
+  },
+  {
+    "op": "bind",
+    "name": "glove_l",
+    "binding": {
+      "type": "rigid",
+      "bone": "arm_l"
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "suit_arm_r",
+      "anchor": "arm_r",
+      "geometry": {
+        "type": "capsule",
+        "size": [
+          0.14,
+          0.48,
+          0.14
+        ],
+        "segments": 16
+      },
+      "color": "#e8edf2",
+      "position": [
+        0,
+        -0.22,
+        0
+      ],
+      "material": {
+        "name": "SuitWhite",
+        "metalness": 0.08,
+        "roughness": 0.42
+      }
+    }
+  },
+  {
+    "op": "bind",
+    "name": "suit_arm_r",
+    "binding": {
+      "type": "rigid",
+      "bone": "arm_r"
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "glove_r",
+      "anchor": "arm_r",
+      "geometry": {
+        "type": "sphere",
+        "size": [
+          0.12,
+          0.12,
+          0.14
+        ],
+        "segments": 12
+      },
+      "color": "#e86a2c",
+      "position": [
+        0,
+        -0.46,
+        0.02
+      ],
+      "material": {
+        "name": "SuitOrange",
+        "metalness": 0.12,
+        "roughness": 0.38
+      }
+    }
+  },
+  {
+    "op": "bind",
+    "name": "glove_r",
+    "binding": {
+      "type": "rigid",
+      "bone": "arm_r"
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "suit_thigh_l",
+      "anchor": "thigh_l",
+      "geometry": {
+        "type": "capsule",
+        "size": [
+          0.17,
+          0.4,
+          0.17
+        ],
+        "segments": 16
+      },
+      "color": "#e8edf2",
+      "position": [
+        0,
+        -0.19,
+        0
+      ],
+      "material": {
+        "name": "SuitWhite",
+        "metalness": 0.08,
+        "roughness": 0.42
+      }
+    }
+  },
+  {
+    "op": "bind",
+    "name": "suit_thigh_l",
+    "binding": {
+      "type": "rigid",
+      "bone": "thigh_l"
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "suit_shin_l",
+      "anchor": "shin_l",
+      "geometry": {
+        "type": "capsule",
+        "size": [
+          0.15,
+          0.38,
+          0.15
+        ],
+        "segments": 16
+      },
+      "color": "#464d56",
+      "position": [
+        0,
+        -0.18,
+        0
+      ],
+      "material": {
+        "name": "SuitJoint",
+        "metalness": 0.25,
+        "roughness": 0.62
+      }
+    }
+  },
+  {
+    "op": "bind",
+    "name": "suit_shin_l",
+    "binding": {
+      "type": "rigid",
+      "bone": "shin_l"
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "boot_l",
+      "anchor": "shin_l",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.16,
+          0.12,
+          0.26
+        ]
+      },
+      "color": "#e86a2c",
+      "position": [
+        0,
+        -0.38,
+        0.05
+      ],
+      "material": {
+        "name": "SuitOrange",
+        "metalness": 0.12,
+        "roughness": 0.38
+      }
+    }
+  },
+  {
+    "op": "bind",
+    "name": "boot_l",
+    "binding": {
+      "type": "rigid",
+      "bone": "shin_l"
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "suit_thigh_r",
+      "anchor": "thigh_r",
+      "geometry": {
+        "type": "capsule",
+        "size": [
+          0.17,
+          0.4,
+          0.17
+        ],
+        "segments": 16
+      },
+      "color": "#e8edf2",
+      "position": [
+        0,
+        -0.19,
+        0
+      ],
+      "material": {
+        "name": "SuitWhite",
+        "metalness": 0.08,
+        "roughness": 0.42
+      }
+    }
+  },
+  {
+    "op": "bind",
+    "name": "suit_thigh_r",
+    "binding": {
+      "type": "rigid",
+      "bone": "thigh_r"
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "suit_shin_r",
+      "anchor": "shin_r",
+      "geometry": {
+        "type": "capsule",
+        "size": [
+          0.15,
+          0.38,
+          0.15
+        ],
+        "segments": 16
+      },
+      "color": "#464d56",
+      "position": [
+        0,
+        -0.18,
+        0
+      ],
+      "material": {
+        "name": "SuitJoint",
+        "metalness": 0.25,
+        "roughness": 0.62
+      }
+    }
+  },
+  {
+    "op": "bind",
+    "name": "suit_shin_r",
+    "binding": {
+      "type": "rigid",
+      "bone": "shin_r"
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "boot_r",
+      "anchor": "shin_r",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.16,
+          0.12,
+          0.26
+        ]
+      },
+      "color": "#e86a2c",
+      "position": [
+        0,
+        -0.38,
+        0.05
+      ],
+      "material": {
+        "name": "SuitOrange",
+        "metalness": 0.12,
+        "roughness": 0.38
+      }
+    }
+  },
+  {
+    "op": "bind",
+    "name": "boot_r",
+    "binding": {
+      "type": "rigid",
+      "bone": "shin_r"
+    }
+  },
+  {
+    "op": "clip.set",
+    "clip": {
+      "name": "float_idle",
+      "duration": 2.4,
+      "tracks": [
+        {
+          "bone": "hips",
+          "property": "position",
+          "keys": [
+            {
+              "time": 0,
+              "value": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 1.2,
+              "value": [
+                0,
+                0.09,
+                0
+              ]
+            },
+            {
+              "time": 2.4,
+              "value": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "bone": "spine",
+          "property": "rotation",
+          "keys": [
+            {
+              "time": 0,
+              "value": [
+                0.034899,
+                0,
+                0,
+                0.999391
+              ]
+            },
+            {
+              "time": 1.2,
+              "value": [
+                -0.034899,
+                0,
+                0,
+                0.999391
+              ]
+            },
+            {
+              "time": 2.4,
+              "value": [
+                0.034899,
+                0,
+                0,
+                0.999391
+              ]
+            }
+          ]
+        },
+        {
+          "bone": "arm_l",
+          "property": "rotation",
+          "keys": [
+            {
+              "time": 0,
+              "value": [
+                0,
+                0,
+                -0.156434,
+                0.987688
+              ]
+            },
+            {
+              "time": 1.2,
+              "value": [
+                0,
+                0,
+                -0.258819,
+                0.965926
+              ]
+            },
+            {
+              "time": 2.4,
+              "value": [
+                0,
+                0,
+                -0.156434,
+                0.987688
+              ]
+            }
+          ]
+        },
+        {
+          "bone": "arm_r",
+          "property": "rotation",
+          "keys": [
+            {
+              "time": 0,
+              "value": [
+                0,
+                0,
+                0.156434,
+                0.987688
+              ]
+            },
+            {
+              "time": 1.2,
+              "value": [
+                0,
+                0,
+                0.258819,
+                0.965926
+              ]
+            },
+            {
+              "time": 2.4,
+              "value": [
+                0,
+                0,
+                0.156434,
+                0.987688
+              ]
+            }
+          ]
+        },
+        {
+          "bone": "thigh_l",
+          "property": "rotation",
+          "keys": [
+            {
+              "time": 0,
+              "value": [
+                -0.087156,
+                0,
+                0,
+                0.996195
+              ]
+            },
+            {
+              "time": 1.2,
+              "value": [
+                -0.190809,
+                0,
+                0,
+                0.981627
+              ]
+            },
+            {
+              "time": 2.4,
+              "value": [
+                -0.087156,
+                0,
+                0,
+                0.996195
+              ]
+            }
+          ]
+        },
+        {
+          "bone": "shin_l",
+          "property": "rotation",
+          "keys": [
+            {
+              "time": 0,
+              "value": [
+                0.139173,
+                0,
+                0,
+                0.990268
+              ]
+            },
+            {
+              "time": 1.2,
+              "value": [
+                0.241922,
+                0,
+                0,
+                0.970296
+              ]
+            },
+            {
+              "time": 2.4,
+              "value": [
+                0.139173,
+                0,
+                0,
+                0.990268
+              ]
+            }
+          ]
+        },
+        {
+          "bone": "thigh_r",
+          "property": "rotation",
+          "keys": [
+            {
+              "time": 0,
+              "value": [
+                -0.156434,
+                0,
+                0,
+                0.987688
+              ]
+            },
+            {
+              "time": 1.2,
+              "value": [
+                -0.069756,
+                0,
+                0,
+                0.997564
+              ]
+            },
+            {
+              "time": 2.4,
+              "value": [
+                -0.156434,
+                0,
+                0,
+                0.987688
+              ]
+            }
+          ]
+        },
+        {
+          "bone": "shin_r",
+          "property": "rotation",
+          "keys": [
+            {
+              "time": 0,
+              "value": [
+                0.207912,
+                0,
+                0,
+                0.978148
+              ]
+            },
+            {
+              "time": 1.2,
+              "value": [
+                0.121869,
+                0,
+                0,
+                0.992546
+              ]
+            },
+            {
+              "time": 2.4,
+              "value": [
+                0.207912,
+                0,
+                0,
+                0.978148
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "op": "clip.set",
+    "clip": {
+      "name": "thrust_hop",
+      "duration": 0.8,
+      "tracks": [
+        {
+          "bone": "hips",
+          "property": "position",
+          "keys": [
+            {
+              "time": 0,
+              "value": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.35,
+              "value": [
+                0,
+                0.24,
+                0
+              ]
+            },
+            {
+              "time": 0.8,
+              "value": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "bone": "spine",
+          "property": "rotation",
+          "keys": [
+            {
+              "time": 0,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "time": 0.35,
+              "value": [
+                0.156434,
+                0,
+                0,
+                0.987688
+              ]
+            },
+            {
+              "time": 0.8,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "bone": "head",
+          "property": "rotation",
+          "keys": [
+            {
+              "time": 0,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "time": 0.35,
+              "value": [
+                -0.121869,
+                0,
+                0,
+                0.992546
+              ]
+            },
+            {
+              "time": 0.8,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "bone": "arm_l",
+          "property": "rotation",
+          "keys": [
+            {
+              "time": 0,
+              "value": [
+                0,
+                0,
+                -0.130526,
+                0.991445
+              ]
+            },
+            {
+              "time": 0.35,
+              "value": [
+                0.21644,
+                0,
+                0,
+                0.976296
+              ]
+            },
+            {
+              "time": 0.8,
+              "value": [
+                0,
+                0,
+                -0.130526,
+                0.991445
+              ]
+            }
+          ]
+        },
+        {
+          "bone": "arm_r",
+          "property": "rotation",
+          "keys": [
+            {
+              "time": 0,
+              "value": [
+                0,
+                0,
+                0.130526,
+                0.991445
+              ]
+            },
+            {
+              "time": 0.35,
+              "value": [
+                0.21644,
+                0,
+                0,
+                0.976296
+              ]
+            },
+            {
+              "time": 0.8,
+              "value": [
+                0,
+                0,
+                0.130526,
+                0.991445
+              ]
+            }
+          ]
+        },
+        {
+          "bone": "thigh_l",
+          "property": "rotation",
+          "keys": [
+            {
+              "time": 0,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "time": 0.35,
+              "value": [
+                -0.382683,
+                0,
+                0,
+                0.92388
+              ]
+            },
+            {
+              "time": 0.8,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "bone": "shin_l",
+          "property": "rotation",
+          "keys": [
+            {
+              "time": 0,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "time": 0.35,
+              "value": [
+                0.5373,
+                0,
+                0,
+                0.843391
+              ]
+            },
+            {
+              "time": 0.8,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "bone": "thigh_r",
+          "property": "rotation",
+          "keys": [
+            {
+              "time": 0,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "time": 0.35,
+              "value": [
+                -0.300706,
+                0,
+                0,
+                0.953717
+              ]
+            },
+            {
+              "time": 0.8,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "bone": "shin_r",
+          "property": "rotation",
+          "keys": [
+            {
+              "time": 0,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "time": 0.35,
+              "value": [
+                0.461749,
+                0,
+                0,
+                0.887011
+              ]
+            },
+            {
+              "time": 0.8,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "op": "clip.set",
+    "clip": {
+      "name": "land_brace",
+      "duration": 0.7,
+      "tracks": [
+        {
+          "bone": "hips",
+          "property": "position",
+          "keys": [
+            {
+              "time": 0,
+              "value": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.25,
+              "value": [
+                0,
+                -0.18,
+                0
+              ]
+            },
+            {
+              "time": 0.7,
+              "value": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "bone": "spine",
+          "property": "rotation",
+          "keys": [
+            {
+              "time": 0,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "time": 0.25,
+              "value": [
+                0.190809,
+                0,
+                0,
+                0.981627
+              ]
+            },
+            {
+              "time": 0.7,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "bone": "arm_l",
+          "property": "rotation",
+          "keys": [
+            {
+              "time": 0,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "time": 0.25,
+              "value": [
+                0,
+                0,
+                -0.461749,
+                0.887011
+              ]
+            },
+            {
+              "time": 0.7,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "bone": "arm_r",
+          "property": "rotation",
+          "keys": [
+            {
+              "time": 0,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "time": 0.25,
+              "value": [
+                0,
+                0,
+                0.461749,
+                0.887011
+              ]
+            },
+            {
+              "time": 0.7,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "bone": "thigh_l",
+          "property": "rotation",
+          "keys": [
+            {
+              "time": 0,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "time": 0.25,
+              "value": [
+                -0.438371,
+                0,
+                0,
+                0.898794
+              ]
+            },
+            {
+              "time": 0.7,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "bone": "shin_l",
+          "property": "rotation",
+          "keys": [
+            {
+              "time": 0,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "time": 0.25,
+              "value": [
+                0.587785,
+                0,
+                0,
+                0.809017
+              ]
+            },
+            {
+              "time": 0.7,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "bone": "thigh_r",
+          "property": "rotation",
+          "keys": [
+            {
+              "time": 0,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "time": 0.25,
+              "value": [
+                -0.438371,
+                0,
+                0,
+                0.898794
+              ]
+            },
+            {
+              "time": 0.7,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "bone": "shin_r",
+          "property": "rotation",
+          "keys": [
+            {
+              "time": 0,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "time": 0.25,
+              "value": [
+                0.587785,
+                0,
+                0,
+                0.809017
+              ]
+            },
+            {
+              "time": 0.7,
+              "value": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

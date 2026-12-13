@@ -1,0 +1,690 @@
+{
+  "schema": "beeps/song@1",
+  "name": "starlane-run",
+  "title": "Starlane Run",
+  "description": "Starlane Pilot: a driving starfighter arpeggio sprint in A minor with strong accented downbeats.",
+  "tags": [],
+  "bpm": 124,
+  "meter": 4,
+  "swing": 0,
+  "loop": true,
+  "seed": 606,
+  "instruments": {},
+  "progressions": {
+    "a": [
+      [
+        "Am7",
+        4
+      ],
+      [
+        "Fmaj7",
+        4
+      ],
+      [
+        "C",
+        4
+      ],
+      [
+        "G",
+        4
+      ]
+    ],
+    "b": [
+      [
+        "Dm7",
+        4
+      ],
+      [
+        "Am7",
+        4
+      ],
+      [
+        "Fmaj7",
+        4
+      ],
+      [
+        "E7",
+        4
+      ]
+    ],
+    "c": [
+      [
+        "Fmaj7",
+        4
+      ],
+      [
+        "G",
+        4
+      ],
+      [
+        "Am7",
+        4
+      ],
+      [
+        "Em7",
+        4
+      ]
+    ]
+  },
+  "tracks": {
+    "kick": {
+      "instrument": "punch-kick",
+      "gainDb": -11,
+      "pan": 0,
+      "sends": {},
+      "keytrack": 0,
+      "humanize": 0,
+      "spread": 0
+    },
+    "snare": {
+      "instrument": "snare",
+      "gainDb": -15,
+      "pan": 0,
+      "sends": {},
+      "keytrack": 0,
+      "humanize": 0,
+      "spread": 0
+    },
+    "clap": {
+      "instrument": "clap",
+      "gainDb": -17,
+      "pan": 0,
+      "sends": {},
+      "keytrack": 0,
+      "humanize": 0,
+      "spread": 0
+    },
+    "hat": {
+      "instrument": "hat",
+      "gainDb": -20,
+      "pan": -0.2,
+      "sends": {},
+      "keytrack": 0,
+      "humanize": 0.2,
+      "spread": 0
+    },
+    "bass": {
+      "instrument": "pulse-bass",
+      "gainDb": -13,
+      "pan": 0,
+      "cutoff": 1400,
+      "sends": {},
+      "keytrack": 0,
+      "humanize": 0,
+      "spread": 0
+    },
+    "arp": {
+      "instrument": "e-piano",
+      "gainDb": -12,
+      "pan": 0,
+      "sends": {
+        "reverb": -9
+      },
+      "keytrack": 0,
+      "humanize": 0,
+      "spread": 0
+    },
+    "lead": {
+      "instrument": "trance-lead",
+      "gainDb": -14,
+      "pan": 0.1,
+      "sends": {
+        "reverb": -8,
+        "delay": -11
+      },
+      "keytrack": 0,
+      "humanize": 0,
+      "spread": 0
+    }
+  },
+  "patterns": {
+    "kick-four": {
+      "bars": 1,
+      "transpose": 0,
+      "vel": 1,
+      "steps": "X...x...X...x...",
+      "stepsPerBeat": 4
+    },
+    "snare-drive": {
+      "bars": 1,
+      "transpose": 0,
+      "vel": 1,
+      "steps": "....X.......X...",
+      "stepsPerBeat": 4
+    },
+    "clap-drive": {
+      "bars": 1,
+      "transpose": 0,
+      "vel": 1,
+      "steps": "....x.......x...",
+      "stepsPerBeat": 4
+    },
+    "hat-run": {
+      "bars": 1,
+      "transpose": 0,
+      "vel": 1,
+      "steps": "xoxoxoxoxoxoxoxo",
+      "stepsPerBeat": 4
+    },
+    "bass-a": {
+      "bars": 4,
+      "transpose": 0,
+      "vel": 1,
+      "bass": {
+        "progression": "a",
+        "octave": 2,
+        "rhythm": "x.x.x.x.x.x.x.x.",
+        "tones": [
+          0
+        ]
+      },
+      "stepsPerBeat": 4
+    },
+    "bass-b": {
+      "bars": 4,
+      "transpose": 0,
+      "vel": 1,
+      "bass": {
+        "progression": "b",
+        "octave": 2,
+        "rhythm": "x.x.xxx.x.x.xxx.",
+        "tones": [
+          0
+        ]
+      },
+      "stepsPerBeat": 4
+    },
+    "bass-c": {
+      "bars": 4,
+      "transpose": 0,
+      "vel": 1,
+      "bass": {
+        "progression": "c",
+        "octave": 2,
+        "rhythm": "x...x...x...x...",
+        "tones": [
+          0
+        ]
+      },
+      "stepsPerBeat": 4
+    },
+    "arp-a": {
+      "bars": 4,
+      "transpose": 0,
+      "vel": 1,
+      "chords": {
+        "progression": "a",
+        "octave": 3,
+        "voicing": "close",
+        "slash": true,
+        "rhythm": "x.x.x.x.x.x.x.x.",
+        "strum": 0
+      },
+      "stepsPerBeat": 4
+    },
+    "arp-b": {
+      "bars": 4,
+      "transpose": 0,
+      "vel": 1,
+      "chords": {
+        "progression": "b",
+        "octave": 3,
+        "voicing": "close",
+        "slash": true,
+        "rhythm": "x.x.x.x.x.x.x.x.",
+        "strum": 0
+      },
+      "stepsPerBeat": 4
+    },
+    "arp-c": {
+      "bars": 4,
+      "transpose": 0,
+      "vel": 1,
+      "chords": {
+        "progression": "c",
+        "octave": 3,
+        "voicing": "close",
+        "slash": true,
+        "rhythm": "x...x...x...x...",
+        "strum": 0
+      },
+      "stepsPerBeat": 4
+    },
+    "lead-intro": {
+      "bars": 4,
+      "transpose": 0,
+      "vel": 1,
+      "notes": [
+        [
+          0,
+          "A4",
+          1
+        ],
+        [
+          1,
+          "C5",
+          1
+        ],
+        [
+          2,
+          "E5",
+          2
+        ],
+        [
+          4,
+          "F5",
+          1
+        ],
+        [
+          5,
+          "C5",
+          1
+        ],
+        [
+          6,
+          "A4",
+          2
+        ],
+        [
+          8,
+          "G5",
+          1
+        ],
+        [
+          9,
+          "E5",
+          1
+        ],
+        [
+          10,
+          "C5",
+          2
+        ],
+        [
+          12,
+          "D5",
+          2
+        ],
+        [
+          14,
+          "B4",
+          2
+        ]
+      ],
+      "stepsPerBeat": 4
+    },
+    "lead-a": {
+      "bars": 8,
+      "transpose": 0,
+      "vel": 1,
+      "notes": [
+        [
+          0,
+          "A5",
+          0.5
+        ],
+        [
+          0.5,
+          "E5",
+          0.5
+        ],
+        [
+          1,
+          "C5",
+          1
+        ],
+        [
+          2,
+          "E5",
+          1
+        ],
+        [
+          3,
+          "A5",
+          1
+        ],
+        [
+          4,
+          "F5",
+          0.5
+        ],
+        [
+          4.5,
+          "A5",
+          0.5
+        ],
+        [
+          5,
+          "C6",
+          1
+        ],
+        [
+          6,
+          "A5",
+          2
+        ],
+        [
+          8,
+          "G5",
+          0.5
+        ],
+        [
+          8.5,
+          "E5",
+          0.5
+        ],
+        [
+          9,
+          "C5",
+          1
+        ],
+        [
+          10,
+          "E5",
+          1
+        ],
+        [
+          11,
+          "G5",
+          1
+        ],
+        [
+          12,
+          "B5",
+          1
+        ],
+        [
+          13,
+          "G5",
+          1
+        ],
+        [
+          14,
+          "D5",
+          2
+        ],
+        [
+          16,
+          "C6",
+          1
+        ],
+        [
+          17,
+          "B5",
+          1
+        ],
+        [
+          18,
+          "A5",
+          2
+        ],
+        [
+          20,
+          "F5",
+          1
+        ],
+        [
+          21,
+          "A5",
+          1
+        ],
+        [
+          22,
+          "C6",
+          2
+        ],
+        [
+          24,
+          "E6",
+          1
+        ],
+        [
+          25,
+          "C6",
+          1
+        ],
+        [
+          26,
+          "G5",
+          2
+        ],
+        [
+          28,
+          "D6",
+          2
+        ],
+        [
+          30,
+          "B5",
+          2
+        ]
+      ],
+      "stepsPerBeat": 4
+    },
+    "lead-b": {
+      "bars": 8,
+      "transpose": 0,
+      "vel": 1,
+      "notes": [
+        [
+          0,
+          "D6",
+          1
+        ],
+        [
+          1,
+          "A5",
+          1
+        ],
+        [
+          2,
+          "F5",
+          2
+        ],
+        [
+          4,
+          "C6",
+          1
+        ],
+        [
+          5,
+          "A5",
+          1
+        ],
+        [
+          6,
+          "E5",
+          2
+        ],
+        [
+          8,
+          "F5",
+          1
+        ],
+        [
+          9,
+          "A5",
+          1
+        ],
+        [
+          10,
+          "C6",
+          2
+        ],
+        [
+          12,
+          "B5",
+          1
+        ],
+        [
+          13,
+          "G#5",
+          1
+        ],
+        [
+          14,
+          "E5",
+          2
+        ],
+        [
+          16,
+          "F5",
+          1
+        ],
+        [
+          17,
+          "A5",
+          1
+        ],
+        [
+          18,
+          "D6",
+          2
+        ],
+        [
+          20,
+          "E6",
+          1
+        ],
+        [
+          21,
+          "C6",
+          1
+        ],
+        [
+          22,
+          "A5",
+          2
+        ],
+        [
+          24,
+          "C6",
+          1
+        ],
+        [
+          25,
+          "A5",
+          1
+        ],
+        [
+          26,
+          "F5",
+          2
+        ],
+        [
+          28,
+          "B5",
+          2
+        ],
+        [
+          30,
+          "G#5",
+          2
+        ]
+      ],
+      "stepsPerBeat": 4
+    }
+  },
+  "sections": {
+    "gate": {
+      "bars": 4,
+      "play": {
+        "kick": "kick-four",
+        "hat": "hat-run",
+        "bass": "bass-a",
+        "arp": "arp-a",
+        "lead": "lead-intro"
+      },
+      "mix": {
+        "arp": {
+          "cutoff": 2000
+        }
+      },
+      "ramp": false,
+      "mixScope": "song"
+    },
+    "cruise": {
+      "bars": 16,
+      "play": {
+        "kick": "kick-four",
+        "snare": "snare-drive",
+        "hat": "hat-run",
+        "bass": "bass-a",
+        "arp": "arp-a",
+        "lead": "lead-a"
+      },
+      "mix": {
+        "arp": {
+          "cutoff": 5000
+        }
+      },
+      "ramp": {
+        "bars": 2,
+        "at": "start"
+      },
+      "mixScope": "song"
+    },
+    "afterburn": {
+      "bars": 16,
+      "play": {
+        "kick": "kick-four",
+        "snare": "snare-drive",
+        "clap": "clap-drive",
+        "hat": "hat-run",
+        "bass": "bass-b",
+        "arp": "arp-b",
+        "lead": "lead-b"
+      },
+      "mix": {
+        "arp": {
+          "cutoff": 6500
+        }
+      },
+      "ramp": false,
+      "mixScope": "song"
+    },
+    "slipstream": {
+      "bars": 8,
+      "play": {
+        "kick": "kick-four",
+        "hat": "hat-run",
+        "bass": "bass-c",
+        "arp": "arp-c",
+        "lead": "lead-intro"
+      },
+      "mix": {
+        "arp": {
+          "cutoff": 2200
+        }
+      },
+      "ramp": true,
+      "mixScope": "song"
+    },
+    "final-lap": {
+      "bars": 16,
+      "play": {
+        "kick": "kick-four",
+        "snare": "snare-drive",
+        "hat": "hat-run",
+        "bass": "bass-a",
+        "arp": "arp-a",
+        "lead": "lead-a"
+      },
+      "mix": {
+        "arp": {
+          "cutoff": 2000
+        }
+      },
+      "ramp": true,
+      "mixScope": "song"
+    }
+  },
+  "form": [
+    "gate",
+    "cruise",
+    "afterburn",
+    "slipstream",
+    "final-lap"
+  ],
+  "master": {}
+}

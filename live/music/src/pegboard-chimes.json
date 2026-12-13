@@ -1,0 +1,100 @@
+{
+  "schema": "beeps/song@1",
+  "name": "pegboard-chimes",
+  "title": "Pegboard Chimes",
+  "description": "Marble Chime Run: a crystalline marimba and glockenspiel puzzle groove in C major.",
+  "bpm": 112,
+  "meter": 4,
+  "loop": true,
+  "seed": 303,
+  "progressions": {
+    "a": [["Cmaj7", 4], ["Am7", 4], ["Fmaj7", 4], ["G6", 4]],
+    "b": [["Dm7", 4], ["G7", 4], ["Em7", 4], ["Am7", 4]],
+    "c": [["Fmaj7", 4], ["Em7", 4], ["Dm7", 4], ["G6", 4]]
+  },
+  "tracks": {
+    "kick": { "instrument": "kick", "gainDb": -12 },
+    "rim": { "instrument": "rim", "gainDb": -17, "pan": 0.2 },
+    "shaker": { "instrument": "shaker", "gainDb": -21, "pan": -0.25, "humanize": 0.3 },
+    "bass": { "instrument": "pulse-bass", "gainDb": -13, "cutoff": 1200 },
+    "marimba": { "instrument": "e-piano", "gainDb": -11, "sends": { "reverb": -9 } },
+    "glock": { "instrument": "soft-lead", "gainDb": -13, "pan": 0.15, "sends": { "reverb": -7, "delay": -11 } }
+  },
+  "patterns": {
+    "kick-hop": { "bars": 1, "steps": "X...x...X...x..." },
+    "rim-click": { "bars": 1, "steps": "....x.......x..o" },
+    "shaker-run": { "bars": 1, "steps": "xoxoxoxoxoxoxoxo" },
+    "bass-a": { "bars": 4, "bass": { "progression": "a", "octave": 2, "rhythm": "x...x.x.x...x.x." } },
+    "bass-b": { "bars": 4, "bass": { "progression": "b", "octave": 2, "rhythm": "x..xx...x..xx..." } },
+    "bass-c": { "bars": 4, "bass": { "progression": "c", "octave": 2, "rhythm": "x...x...x...x..." } },
+    "marimba-a": { "bars": 4, "chords": { "progression": "a", "octave": 3, "voicing": "close", "rhythm": "x.x.x.x.x.x.x.x." } },
+    "marimba-b": { "bars": 4, "chords": { "progression": "b", "octave": 3, "voicing": "close", "rhythm": "x.x.x.x.x.x.x.x." } },
+    "marimba-c": { "bars": 4, "chords": { "progression": "c", "octave": 3, "voicing": "close", "rhythm": "x...x...x...x..." } },
+    "glock-intro": {
+      "bars": 4,
+      "notes": [
+        [0, "E5", 1], [1, "G5", 1], [2, "C6", 2],
+        [4, "A5", 1], [5, "E5", 1], [6, "C5", 2],
+        [8, "F5", 1], [9, "A5", 1], [10, "C6", 2],
+        [12, "B5", 1], [13, "G5", 1], [14, "D5", 2]
+      ]
+    },
+    "glock-a": {
+      "bars": 8,
+      "notes": [
+        [0, "G5", 0.5], [0.5, "E5", 0.5], [1, "C5", 1], [2, "E5", 1], [3, "G5", 1],
+        [4, "A5", 0.5], [4.5, "E5", 0.5], [5, "C5", 1], [6, "E5", 2],
+        [8, "F5", 0.5], [8.5, "A5", 0.5], [9, "C6", 1], [10, "A5", 1], [11, "F5", 1],
+        [12, "G5", 1], [13, "B5", 1], [14, "D6", 2],
+        [16, "C6", 1], [17, "G5", 1], [18, "E5", 2],
+        [20, "A5", 1], [21, "E5", 1], [22, "C5", 2],
+        [24, "F5", 1], [25, "A5", 1], [26, "G5", 1], [27, "E5", 1],
+        [28, "D5", 2], [30, "G5", 2]
+      ]
+    },
+    "glock-b": {
+      "bars": 8,
+      "notes": [
+        [0, "F5", 1], [1, "A5", 1], [2, "D6", 2],
+        [4, "B5", 1], [5, "G5", 1], [6, "D5", 2],
+        [8, "E5", 1], [9, "G5", 1], [10, "B5", 2],
+        [12, "A5", 1], [13, "E5", 1], [14, "C5", 2],
+        [16, "D5", 1], [17, "F5", 1], [18, "A5", 2],
+        [20, "G5", 1], [21, "B5", 1], [22, "D6", 2],
+        [24, "E6", 1], [25, "D6", 1], [26, "B5", 2],
+        [28, "C6", 2], [30, "A5", 2]
+      ]
+    }
+  },
+  "sections": {
+    "drop": {
+      "bars": 4,
+      "play": { "kick": "kick-hop", "shaker": "shaker-run", "bass": "bass-a", "marimba": "marimba-a", "glock": "glock-intro" },
+      "mix": { "marimba": { "cutoff": 2000 } }
+    },
+    "bounce": {
+      "bars": 12,
+      "play": { "kick": "kick-hop", "rim": "rim-click", "shaker": "shaker-run", "bass": "bass-a", "marimba": "marimba-a", "glock": "glock-a" },
+      "mix": { "marimba": { "cutoff": 4800 } },
+      "ramp": { "bars": 2, "at": "start" }
+    },
+    "cascade": {
+      "bars": 16,
+      "play": { "kick": "kick-hop", "rim": "rim-click", "shaker": "shaker-run", "bass": "bass-b", "marimba": "marimba-b", "glock": "glock-b" },
+      "mix": { "marimba": { "cutoff": 6200 } }
+    },
+    "settle": {
+      "bars": 8,
+      "play": { "kick": "kick-hop", "shaker": "shaker-run", "bass": "bass-c", "marimba": "marimba-c", "glock": "glock-intro" },
+      "mix": { "marimba": { "cutoff": 2200 } },
+      "ramp": true
+    },
+    "tumble": {
+      "bars": 8,
+      "play": { "kick": "kick-hop", "rim": "rim-click", "shaker": "shaker-run", "bass": "bass-a", "marimba": "marimba-a", "glock": "glock-a" },
+      "mix": { "marimba": { "cutoff": 2000 } },
+      "ramp": true
+    }
+  },
+  "form": ["drop", "bounce", "cascade", "settle", "tumble"]
+}

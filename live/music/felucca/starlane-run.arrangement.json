@@ -1,0 +1,40 @@
+{
+  "schema": "felucca/arrangement@1",
+  "name": "Starlane Run",
+  "score": "./starlane-run.score.json",
+  "fx": { "delaySync": "3/16", "delayFeedback": 28, "reverbSize": 60, "reverbDamp": 45 },
+  "parts": {
+    "drums": {
+      "tracks": [
+        { "track": "kick", "note": "kick" },
+        { "track": "snare", "note": "snare" },
+        { "track": "clap", "note": "clap" },
+        { "track": "hat", "note": "chh" }
+      ],
+      "engine": "DRUM",
+      "preset": "CLUB 909",
+      "gainDb": -11
+    },
+    "bass": {
+      "tracks": ["bass"],
+      "engine": "ANALOG",
+      "preset": "SQR BASS",
+      "gainDb": -11
+    },
+    "arp": {
+      "tracks": ["arp"],
+      "engine": "ANALOG",
+      "preset": "PLUCK",
+      "gainDb": -13,
+      "sends": { "chorus": 20, "reverb": 20 }
+    },
+    "lead": {
+      "tracks": ["lead"],
+      "engine": "ANALOG",
+      "preset": "SAW LEAD",
+      "gainDb": -13,
+      "pan": 0.1,
+      "sends": { "delay": 20, "reverb": 20 }
+    }
+  }
+}

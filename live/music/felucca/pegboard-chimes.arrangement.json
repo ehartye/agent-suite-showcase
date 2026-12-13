@@ -1,0 +1,39 @@
+{
+  "schema": "felucca/arrangement@1",
+  "name": "Pegboard Chimes",
+  "score": "./pegboard-chimes.score.json",
+  "fx": { "delaySync": "1/8", "delayFeedback": 24, "reverbSize": 55, "reverbDamp": 45 },
+  "parts": {
+    "drums": {
+      "tracks": [
+        { "track": "kick", "note": "kick" },
+        { "track": "rim", "note": "rim" },
+        { "track": "shaker", "note": "chh" }
+      ],
+      "engine": "DRUM",
+      "preset": "ANALOG 808",
+      "gainDb": -11
+    },
+    "bass": {
+      "tracks": ["bass"],
+      "engine": "ANALOG",
+      "preset": "SUB BASS",
+      "gainDb": -11
+    },
+    "marimba": {
+      "tracks": ["marimba"],
+      "engine": "PHYS",
+      "preset": "MARIMBA",
+      "gainDb": -12,
+      "sends": { "chorus": 15, "reverb": 20 }
+    },
+    "glock": {
+      "tracks": ["glock"],
+      "engine": "FM6",
+      "preset": "GLASS BELL",
+      "gainDb": -14,
+      "pan": 0.15,
+      "sends": { "delay": 20, "reverb": 25 }
+    }
+  }
+}

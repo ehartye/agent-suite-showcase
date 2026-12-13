@@ -1,0 +1,139 @@
+[
+  {
+    "op": "add",
+    "part": {
+      "name": "planet",
+      "geometry": {
+        "type": "sphere",
+        "size": [
+          4,
+          3.7,
+          4
+        ],
+        "segments": 28
+      },
+      "color": "#d98a4e",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "pattern": {
+        "type": "stripes",
+        "color": "#7d4428",
+        "size": 0.42,
+        "axis": "y"
+      },
+      "material": {
+        "name": "GasGiant",
+        "metalness": 0.05,
+        "roughness": 0.78
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "planet_ring",
+      "geometry": {
+        "type": "lathe",
+        "profileUnits": "metres",
+        "profile": [
+          [
+            2.45,
+            -0.02
+          ],
+          [
+            3.85,
+            -0.02
+          ],
+          [
+            3.85,
+            0.02
+          ],
+          [
+            2.45,
+            0.02
+          ],
+          [
+            2.45,
+            -0.02
+          ]
+        ],
+        "segments": 48
+      },
+      "color": "#e6c89c",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotationEuler": [
+        22,
+        0,
+        -14
+      ],
+      "material": {
+        "name": "PlanetRing",
+        "metalness": 0.1,
+        "roughness": 0.55,
+        "opacity": 0.72,
+        "doubleSided": true
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "orbital_marker_0",
+      "geometry": {
+        "type": "sphere",
+        "size": [
+          0.42,
+          0.42,
+          0.42
+        ],
+        "segments": 14
+      },
+      "color": "#9fb4c7",
+      "position": [
+        -3.4,
+        1.3,
+        0.6
+      ],
+      "material": {
+        "name": "Moonlet",
+        "metalness": 0.15,
+        "roughness": 0.85
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "orbital_marker_1",
+      "geometry": {
+        "type": "sphere",
+        "size": [
+          0.26,
+          0.26,
+          0.26
+        ],
+        "segments": 14
+      },
+      "color": "#ffd280",
+      "position": [
+        3.2,
+        -1.1,
+        -0.8
+      ],
+      "material": {
+        "name": "OrbitalBeacon",
+        "metalness": 0.2,
+        "roughness": 0.3,
+        "emissive": "#ffaa40",
+        "emissiveStrength": 3.5
+      }
+    }
+  }
+]

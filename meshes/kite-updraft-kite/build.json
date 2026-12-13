@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "name": "kite-updraft-kite",
+  "operations": "ops.json",
+  "output": "../../live/public/models/kite-updraft-kite",
+  "refine": {
+    "subdivide": 1,
+    "only": [
+      "sail"
+    ]
+  }
+}
