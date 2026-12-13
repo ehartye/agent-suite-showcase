@@ -28,13 +28,14 @@ jobs:
         working-directory: live
         run: |
           npm ci
+          npm test
           npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: live/dist
 
   check:
-    # Every piece in three engines, muted: see live/scripts/check.mjs.
+    # Every piece and every /play/ page in three engines, muted: see live/scripts/check.mjs and play-check.mjs.
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     strategy:
@@ -48,19 +49,25 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: live/package-lock.json
-      - name: Build
+      - name: Build and unit-test the rhythm core
         working-directory: live
         run: |
           npm ci
+          npm test
           npm run build
       - name: Install ${{ matrix.browser }}
         working-directory: live
         run: npx playwright-core install --with-deps ${{ matrix.browser }}
-      - name: Check every piece in ${{ matrix.browser }}
+      - name: Check every piece and /play/ page in ${{ matrix.browser }}
         working-directory: live
+        # The runners have no GPU: play-check allows software WebGL here only, and labels the run "software"
+        # (its frame-time gate is then reported, not enforced). Locally it fails on a software renderer.
+        env:
+          PLAY_ALLOW_SOFTWARE: '1'
         run: |
           npx vite preview --port 4173 --strictPort &
           npx --yes wait-on@8 -t 30000 http://localhost:4173/agent-suite-showcase/
+          rc=0
           # Headless Firefox on a GPU-less runner has no WebGL; headed under xvfb it gets Mesa's software GL.
           # It also needs an audio device to start an AudioContext: a PulseAudio null sink.
           if [ "${{ matrix.browser }}" = firefox ]; then
@@ -68,10 +75,13 @@ jobs:
             pulseaudio --start --exit-idle-time=-1
             pactl load-module module-null-sink sink_name=null
             pactl set-default-sink null
-            xvfb-run -a npm run check -- http://localhost:4173/agent-suite-showcase --browser firefox --headed
+            xvfb-run -a npm run check -- http://localhost:4173/agent-suite-showcase --browser firefox --headed || rc=1
+            xvfb-run -a npm run play-check -- http://localhost:4173/agent-suite-showcase beat-check --browser firefox --headed || rc=1
           else
-            npm run check -- http://localhost:4173/agent-suite-showcase --browser ${{ matrix.browser }}
+            npm run check -- http://localhost:4173/agent-suite-showcase --browser ${{ matrix.browser }} || rc=1
+            npm run play-check -- http://localhost:4173/agent-suite-showcase beat-check --browser ${{ matrix.browser }} || rc=1
           fi
+          exit $rc
 
   deploy:
     if: github.event_name != 'pull_request'

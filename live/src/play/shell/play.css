@@ -34,6 +34,7 @@ body.game:not([data-state='playing']) .stage { filter: saturate(0.75) brightness
 .bar {
   position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap;
   padding: 10px 16px; background: linear-gradient(#070a14d0, #070a1400);
+  z-index: 2; /* above the panels: Mute and the way home stay reachable on the title and end screens */
 }
 .home { font-weight: 700; text-decoration: none; color: var(--bone-dim); padding: 6px 4px; }
 .home:hover { color: var(--bone); }
@@ -64,6 +65,7 @@ body.game:not([data-state='playing']) .stage { filter: saturate(0.75) brightness
   position: absolute; inset: 0; display: grid; place-content: center; justify-items: start; gap: 12px;
   padding: 72px max(24px, calc(50vw - 300px)) 24px;
   background: linear-gradient(90deg, #070a14f0 0%, #070a14c8 60%, #070a1460 100%);
+  z-index: 1;
 }
 .panel[hidden] { display: none; }
 .eyebrow { font-size: 13px; letter-spacing: 0.08em; color: var(--accent); margin: 0; text-transform: uppercase; }

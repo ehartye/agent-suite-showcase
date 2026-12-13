@@ -40,6 +40,20 @@ test('old readings leave the window and reset forgets everything', () => {
   assert.equal(sync.toAudio(3000), null);
 });
 
+test('the sliding maximum matches a brute-force maximum over the window', () => {
+  const sync = createClockSync({ windowMs: 50 });
+  const all = [];
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  for (let w = 0; w < 5000; w += rnd() * 3) {
+    const audio = w / 1000 + 2 - rnd() * 0.01;
+    sync.add(w, audio);
+    all.push({ w, off: audio - w / 1000 });
+    const brute = Math.max(...all.filter((r) => r.w >= w - 50).map((r) => r.off));
+    assert.equal(sync.offset, brute);
+  }
+});
+
 test('event stamps do not depend on when the handler runs', () => {
   const sync = createClockSync();
   for (let w = 0; w <= 1000; w += 16) sync.add(w, w / 1000 + 3);

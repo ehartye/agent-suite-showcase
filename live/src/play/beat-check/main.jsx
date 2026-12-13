@@ -57,6 +57,8 @@ game.heardNow = () => {
   if (!ctx) return null;
   const perf = performance.now();
   const r = readHeard(ctx, perf);
+  // A suspended clock does not advance: report where it stopped (the envelope assumes a running clock).
+  if (ctx.state !== 'running') return r.audio;
   game.sync.add(r.perf, r.audio, r.via);
   return game.sync.toAudio(perf);
 };
@@ -126,6 +128,7 @@ probe.test = {
     const queue = [...times].sort((a, b) => a - b);
     const timer = setInterval(() => {
       if (!queue.length || game.state === 'ended' || game.state === 'title') return clearInterval(timer);
+      if (game.state !== 'playing') return; // paused: the queue waits with the song
       const now = game.heardNow();
       while (queue.length && now != null && queue[0] <= now) onInput(queue.shift(), source);
     }, 4);

@@ -1,0 +1,484 @@
+// Browser checks for the /play/ pages, muted (the page measures its master before the mute):
+//   node scripts/play-check.mjs <base-url> [slug] [--browser chromium|firefox|webkit] [--headed] [--only a,b,...]
+//        [--software] [--allow-software] [--shots <dir>] [--no-full]
+// The checks drive the real page: real keyboard events (aimed at the score's beat times), a pointer and touch path,
+// real clicks on the shell's controls, and the probe (window.__game) for state. Injected inputs (the scripted
+// perfect, no-input, offset, calibration and throttled runs) go through the page's labelled test hook, which hands
+// each to the same entry point the key and pointer handlers call.
+//
+// Renderer: a software rasteriser fails the run unless software is allowed (--allow-software, or PLAY_ALLOW_SOFTWARE=1,
+// which only the CI workflow sets: its runners have no GPU). Then the run is labelled "software" and the frame-time
+// gate is reported as not applicable. --software forces Chromium onto SwiftShader (the control for that gate).
+import { mkdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { chromium, firefox, webkit } from 'playwright-core';
+
+const args = process.argv.slice(2);
+const opt = (name, dflt) => {
+  const i = args.indexOf(name);
+  if (i < 0) return dflt;
+  const v = args[i + 1];
+  args.splice(i, 2);
+  return v;
+};
+const flag = (name) => {
+  const i = args.indexOf(name);
+  if (i < 0) return false;
+  args.splice(i, 1);
+  return true;
+};
+const browserName = opt('--browser', 'chromium');
+const shots = opt('--shots', null);
+const only = opt('--only', null)?.split(',');
+const headed = flag('--headed');
+const forceSoftware = flag('--software');
+const noFull = flag('--no-full');
+const allowSoftware = flag('--allow-software') || process.env.PLAY_ALLOW_SOFTWARE === '1';
+const [base, slug = 'beat-check'] = args;
+if (!base) throw new Error('usage: play-check.mjs <base-url> [slug] [--browser chromium|firefox|webkit]');
+if (shots) mkdirSync(shots, { recursive: true });
+const want = (name) => !only || only.includes(name);
+const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+
+// The console gate's allow list: exact texts, each with its reason.
+const ALLOWED = [
+  // R3F 9.8.1 still constructs a THREE.Clock for its store; three r183+ warns once per page (agent-engine engine-r3f).
+  'THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.',
+];
+
+// Chromium on a real GPU: the platform ANGLE backend plus the high-performance GPU (agent-engine gpuArgs). With no
+// GPU flags headless Chromium picks SwiftShader. CI (software allowed) keeps Chromium's defaults, as check.mjs does.
+const angle = process.platform === 'win32' ? 'd3d11' : process.platform === 'darwin' ? 'metal' : 'gl';
+const chromiumArgs = ['--mute-audio', ...(forceSoftware ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : allowSoftware ? [] : [`--use-angle=${angle}`, '--ignore-gpu-blocklist', '--force_high_performance_gpu'])];
+const browser = await { chromium, firefox, webkit }[browserName].launch({
+  headless: !headed,
+  ...(browserName === 'chromium'
+    ? { args: chromiumArgs }
+    : browserName === 'firefox'
+      ? { firefoxUserPrefs: { 'media.volume_scale': '0.0', 'webgl.force-enabled': true, 'webgl.disable-fail-if-major-performance-caveat': true } }
+      : {}),
+});
+
+let failed = 0;
+const results = [];
+const check = (name, ok, detail) => {
+  results.push({ name, ok: !!ok, detail });
+  if (!ok) failed++;
+  console.log(`  ${ok ? 'ok  ' : 'FAIL'} ${name}  ${JSON.stringify(detail)}`);
+};
+const note = (name, detail) => console.log(`  info ${name}  ${JSON.stringify(detail)}`);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const stats = (a) => {
+  if (!a.length) return null;
+  const m = a.reduce((s, v) => s + v, 0) / a.length;
+  const sd = Math.sqrt(a.reduce((s, v) => s + (v - m) ** 2, 0) / a.length);
+  const dev = a.map((v) => Math.abs(v - m)).sort((x, y) => x - y);
+  const abs = a.map(Math.abs).sort((x, y) => x - y);
+  const r = (x) => +(x * 1000).toFixed(2);
+  return { n: a.length, meanMs: r(m), sdMs: r(sd), p95DevMs: r(dev[Math.floor(dev.length * 0.95)]), maxDevMs: r(dev.at(-1)), p95AbsMs: r(abs[Math.floor(abs.length * 0.95)]) };
+};
+
+// Counts every Web Audio node and context the page constructs (test instrumentation, installed before page code):
+// a restart that builds a node, a deck or a context shows up here.
+function countAudio() {
+  const counts = { contexts: 0, nodes: 0, byType: {} };
+  window.__audioCounts = counts;
+  const bump = (k) => { counts.nodes++; counts.byType[k] = (counts.byType[k] ?? 0) + 1; };
+  for (const name of ['GainNode', 'AnalyserNode', 'DynamicsCompressorNode', 'AudioWorkletNode', 'OscillatorNode', 'AudioBufferSourceNode', 'BiquadFilterNode', 'ConvolverNode', 'DelayNode', 'StereoPannerNode', 'ChannelMergerNode', 'ChannelSplitterNode', 'WaveShaperNode', 'ConstantSourceNode', 'PannerNode', 'IIRFilterNode', 'MediaElementAudioSourceNode']) {
+    const Orig = window[name];
+    if (typeof Orig !== 'function') continue;
+    window[name] = class extends Orig { constructor(...a) { super(...a); bump(name); } };
+  }
+  if (typeof BaseAudioContext !== 'undefined') {
+    const proto = BaseAudioContext.prototype;
+    for (const m of Object.getOwnPropertyNames(proto).filter((n) => /^create[A-Z]/.test(n) && n !== 'createBuffer' && n !== 'createPeriodicWave')) {
+      const f = proto[m];
+      proto[m] = function (...a) { bump(m); return f.apply(this, a); };
+    }
+  }
+  const AC = window.AudioContext;
+  if (AC) window.AudioContext = class extends AC { constructor(...a) { super(...a); counts.contexts++; } };
+  // Was window.__game installed before React mounted? Record it when the first canvas joins the page.
+  const seen = { probeBeforeCanvas: null };
+  window.__mount = seen;
+  new MutationObserver((_, obs) => {
+    if (document.querySelector('canvas')) { seen.probeBeforeCanvas = !!window.__game; obs.disconnect(); }
+  }).observe(document, { childList: true, subtree: true });
+}
+
+const consoleMsgs = [];
+async function openPage({ reducedMotion = 'no-preference', hasTouch = false } = {}) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, reducedMotion, hasTouch });
+  await context.addInitScript(countAudio);
+  const page = await context.newPage();
+  page.on('console', (m) => (m.type() === 'error' || m.type() === 'warning') && consoleMsgs.push(`${m.type()}: ${m.text()}`));
+  page.on('pageerror', (e) => consoleMsgs.push(`pageerror: ${e}`));
+  await page.goto(`${base.replace(/\/$/, '')}/play/${slug}/?mute`);
+  await page.waitForFunction(() => window.__game?.snapshot().ready, null, { timeout: 30000 }).catch(async (err) => {
+    throw new Error(`${err.message} (probe: ${JSON.stringify(await page.evaluate(() => window.__game?.snapshot() ?? null))}; console: ${JSON.stringify(consoleMsgs)})`);
+  });
+  return { context, page };
+}
+
+const snap = (page) => page.evaluate(() => window.__game.snapshot());
+const waitState = (page, s, timeout = 90000) => page.waitForFunction((s) => window.__game.snapshot().state === s, s, { timeout });
+const targets = (page) => page.evaluate(() => window.__game.test.targets());
+const inject = (page, times) => page.evaluate((t) => window.__game.test.inject(t), times);
+const kinds = (r) => r.judgements.slice().sort((a, b) => a.id - b.id).map((j) => [j.id, j.kind, j.dt == null ? null : +(j.dt * 1000).toFixed(6)]);
+/** Wait in the page until the heard audio clock reaches T (spinning for the last few ms), then return. */
+const aim = (page, T) =>
+  page.evaluate(
+    (T) =>
+      new Promise((resolve) => {
+        const g = window.__game.test;
+        const tick = () => {
+          const now = g.heardNow();
+          if (now == null || T - now > 0.025) return setTimeout(tick, Math.max(0, (T - (now ?? 0)) * 1000 - 20));
+          while (g.heardNow() < T) { /* spin the last few ms */ }
+          resolve();
+        };
+        tick();
+      }),
+    T,
+  );
+/** Restart from the end screen with a real click on "Play again"; wait for the new round. */
+async function restart(page) {
+  const n = (await snap(page)).round;
+  await page.click('.end-panel .restart');
+  await page.waitForFunction((n) => window.__game.snapshot().round > n && window.__game.snapshot().state === 'playing', n, { timeout: 20000 });
+}
+const releaseAfter = async (page) => {
+  await sleep(3000);
+  return page.evaluate(() => ({ band: window.__game.test.bandLevel().peak, master: window.__game.test.level().peak }));
+};
+const setHidden = (page, h) =>
+  page.evaluate((hidden) => {
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => hidden });
+    Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => (hidden ? 'hidden' : 'visible') });
+    document.dispatchEvent(new Event('visibilitychange'));
+  }, h);
+
+console.log(`\n${slug} (${browserName}${forceSoftware ? ', forced software GL' : ''}${allowSoftware ? ', software allowed' : ''})`);
+// The offsets of the known-offset run (ms from the target) and the kind each must give: perfect <= 45 ms,
+// good <= 90 ms, a tap within 150 ms takes its target as a miss, and one farther than that is a stray.
+const OFFSETS = [[0, 'perfect'], [30, 'perfect'], [-44, 'perfect'], [60, 'good'], [-85, 'good'], [120, 'miss'], [-140, 'miss'], [250, 'stray']];
+try {
+  // ---------------- the /play/ hub: lists only what exists, credits the four plugins with links
+  if (want('hub')) {
+    const c = await browser.newContext();
+    const p = await c.newPage();
+    p.on('console', (m) => (m.type() === 'error' || m.type() === 'warning') && consoleMsgs.push(`${m.type()}: ${m.text()}`));
+    const res = await p.goto(`${base.replace(/\/$/, '')}/play/`);
+    const hub = await p.evaluate(() => ({
+      links: [...document.querySelectorAll('main a')].map((a) => a.getAttribute('href')),
+      credits: [...document.querySelectorAll('.credits dt a')].map((a) => [a.textContent, a.href]),
+      demo: document.querySelector('a[href="beat-check/"] .tag')?.textContent ?? null,
+    }));
+    const page200 = (await p.request.get(new URL('beat-check/', p.url()).href)).status();
+    const four = ['agent-engine', 'agent-meshes', 'agent-beeps', 'agent-felucca'];
+    check('/play/ hub: 200, links Beat Check (labelled not a game), four plugin credits linked to their repositories', res.status() === 200 && page200 === 200 && /not a game/.test(hub.demo ?? '') &&
+      four.every((n) => hub.credits.some(([t, h]) => t === n && h === `https://github.com/ehartye/${n}`)), { status: res.status(), beatCheck: page200, ...hub });
+    await c.close();
+  }
+
+  const { page, context } = await openPage({ hasTouch: browserName !== 'firefox' });
+  const s0 = await snap(page);
+
+  // ---------------- load, probe, versions, renderer, ready
+  const mount = await page.evaluate(() => window.__mount);
+  const expected = { react: pkg.dependencies.react, 'react-dom': pkg.dependencies['react-dom'], three: pkg.dependencies.three, '@react-three/fiber': pkg.dependencies['@react-three/fiber'], vite: pkg.devDependencies.vite };
+  check('probe installed before React mounted the canvas', mount.probeBeforeCanvas === true, mount);
+  check('versions are the pinned ones', Object.entries(expected).every(([k, v]) => s0.versions[k] === v) && s0.versions.threeRevision === pkg.dependencies.three.split('.')[1] && s0.versions.reactRuntime === pkg.dependencies.react, s0.versions);
+  const software = s0.rendererClass === 'software';
+  check(`renderer is ${allowSoftware ? 'classified (software allowed: CI)' : 'a hardware GPU'}`, s0.rendererClass === 'hardware' || (software && allowSoftware), { renderer: s0.renderer, class: s0.rendererClass, label: software ? 'SOFTWARE GL' : 'hardware' });
+  check('ready means drawn: model assembled, backend known, frames drawn', s0.ready && s0.assembled && s0.models.includes('lighthouse') && s0.backend !== 'unknown' && s0.framesDrawn >= 2 && s0.drawCalls > 0, { models: s0.models, backend: s0.backend, framesDrawn: s0.framesDrawn, drawCalls: s0.drawCalls, gl: s0.gl });
+  const title = await page.evaluate(() => ({ h1: document.querySelector('.title-panel h1')?.textContent, howto: document.querySelector('.title-panel .howto')?.textContent, start: !!document.querySelector('.title-panel .begin:not([hidden])') }));
+  check('title, one-line how-to and Start; no audio before the gesture', s0.state === 'title' && title.h1 && title.howto?.length > 20 && title.start && s0.audio === null && (await page.evaluate(() => window.__audioCounts.contexts)) === 0, { ...title, state: s0.state, audio: s0.audio });
+
+  // ---------------- visible keyboard focus, and Start on a real key press
+  let focused = null;
+  for (let k = 0; k < 12 && !focused?.isStart; k++) {
+    await page.keyboard.press('Tab');
+    focused = await page.evaluate(() => {
+      const a = document.activeElement;
+      const cs = getComputedStyle(a);
+      return { tag: a.tagName, cls: a.className, isStart: a.matches('.title-panel .begin'), focusVisible: a.matches(':focus-visible'), outline: `${cs.outlineStyle} ${cs.outlineWidth}` };
+    });
+  }
+  check('keyboard focus is visible (Tab reaches Start with a focus ring)', focused?.isStart && focused.focusVisible && !/^none/.test(focused.outline) && parseFloat(focused.outline.split(' ')[1]) >= 2, focused);
+  await page.keyboard.press('Enter');
+  await waitState(page, 'playing', 30000);
+  let rms = 0;
+  for (let k = 0; k < 16; k++) {
+    rms = Math.max(rms, (await page.evaluate(() => window.__game.test.level())).rms);
+    await sleep(100);
+  }
+  const s1 = await snap(page);
+  check('Start on a real key press: one context running, band notes heard, sound on the master (before the mute)', s1.audio.state === 'running' && s1.audio.contexts === 1 && s1.audio.notes.band > 0 && rms > 0.004, { audio: s1.audio, maxRms: +rms.toFixed(4) });
+
+  // ---------------- R2 real keyboard: presses aimed at every beat, stamped at event time
+  if (want('keys')) {
+    const T = await targets(page);
+    const r0 = (await snap(page)).result;
+    for (const t of T) {
+      await aim(page, t);
+      await page.keyboard.press('Space');
+    }
+    await waitState(page, 'ended');
+    const s = await snap(page);
+    const stamps = await page.evaluate(() => window.__game.test.stamps().filter((x) => x.source === 'key'));
+    const residual = stamps.slice(-T.length).map((x, i) => x.stamp - T[i]);
+    const delivery = stamps.slice(-T.length).map((x) => (x.handlerNow - x.eventTs) / 1000);
+    const keyJudged = s.result.judgements.filter((j) => j.source === 'key');
+    check('real key presses on the beat: every beat judged from a key, perfect or good, no strays', r0.judged === 0 && keyJudged.length === T.length && s.result.counts.perfect + s.result.counts.good === T.length && s.result.strays === 0, { counts: s.result.counts, strays: s.result.strays, score: s.result.score });
+    note('input timing residual (stamp minus aimed beat, real key presses)', { browser: browserName, clock: s.clock.via, residual: stats(residual), handlerDelay: stats(delivery) });
+    check('HUD shows the score, combo and accuracy the judge holds', s.hud.score === s.result.score.toLocaleString('en') && s.hud.combo === String(s.result.combo) && s.hud.accuracy === `${(s.result.accuracy * 100).toFixed(1)}%`, s.hud);
+    const end = await page.evaluate(() => ({ visible: !document.querySelector('.end-panel').hidden, focus: document.activeElement?.matches('.end-panel .restart') }));
+    check('end screen shows the result, focus on Play again', end.visible && end.focus && s.resultText.includes(s.result.score.toLocaleString('en')), { ...end, text: s.resultText.slice(0, 80) });
+    const tail = await releaseAfter(page);
+    check('round end releases every note (band and master peak < 0.005 within 3 s)', tail.band < 0.005 && tail.master < 0.005 && (await snap(page)).audio.players === 0, { band: +tail.band.toFixed(5), master: +tail.master.toFixed(5) });
+    if (shots) await page.screenshot({ path: join(shots, `${slug}-${browserName}-end.png`) });
+  } else {
+    await page.evaluate(() => window.__game.test.endNow());
+    await waitState(page, 'ended');
+  }
+
+  // ---------------- R2 scripted perfect run (and the frame-time gate on the same round)
+  let perfect = null;
+  if (want('perfect')) {
+    await restart(page);
+    await page.evaluate(() => window.__game.resetFrames());
+    const T = await targets(page);
+    await inject(page, T);
+    await sleep(2500);
+    if (shots) await page.screenshot({ path: join(shots, `${slug}-${browserName}-play.png`) });
+    const frame = (await snap(page)).frame;
+    await waitState(page, 'ended');
+    const s = await snap(page);
+    perfect = s.result;
+    check('scripted perfect run (inputs at the beat times read from the score): maximum score, all perfect', s.result.score === s.result.maxScore && s.result.counts.perfect === T.length && s.result.judgements.every((j) => j.source === 'test-injection'), { score: s.result.score, max: s.result.maxScore, counts: s.result.counts });
+    const best = await page.evaluate(() => JSON.parse(localStorage.getItem('agent-suite-showcase:play:beat-check:best')));
+    check('local best saved in localStorage', best?.score === s.result.maxScore, best);
+    if (software) note('frame time (not gated: software GL)', frame);
+    else if (browserName === 'chromium') check('frame time p95 < 20 ms (hardware Chromium)', frame && frame.p95 < 20, frame);
+    else note(`frame time (${browserName}, reported)`, frame);
+  }
+
+  // ---------------- R2 no input
+  if (want('noinput')) {
+    await restart(page);
+    await waitState(page, 'ended');
+    const s = await snap(page);
+    check('no input scores 0, every target missed', s.result.score === 0 && s.result.counts.miss === s.result.targets && s.result.inputs === 0, { score: s.result.score, counts: s.result.counts });
+  }
+
+  // ---------------- R2 known offsets
+  let offsetRun = null;
+  const offsetTimes = (T) => T.map((t, i) => t + OFFSETS[i % OFFSETS.length][0] / 1000);
+  const expectOffsets = (r, label) => {
+    const byId = r.judgements.slice().sort((a, b) => a.id - b.id);
+    const bad = [];
+    byId.forEach((j, i) => {
+      const [ms, kind] = OFFSETS[i % OFFSETS.length];
+      const want = kind === 'stray' ? 'miss' : kind;
+      const dtOk = kind === 'stray' ? j.input == null : Math.abs(j.dt * 1000 - ms) < 1e-6;
+      if (j.kind !== want || !dtOk) bad.push({ id: j.id, ms, want: kind, got: j.kind, dt: j.dt });
+    });
+    const strays = Math.floor(r.targets / OFFSETS.length) + (r.targets % OFFSETS.length > 7 ? 1 : 0);
+    check(label, bad.length === 0 && r.strays === strays, { counts: r.counts, strays: r.strays, bad: bad.slice(0, 4) });
+  };
+  if (want('offsets')) {
+    await restart(page);
+    await inject(page, offsetTimes(await targets(page)));
+    await waitState(page, 'ended');
+    offsetRun = (await snap(page)).result;
+    expectOffsets(offsetRun, 'inputs at known offsets land in the stated windows (0/+30/-44 perfect, +60/-85 good, +120/-140 miss, +250 stray)');
+  }
+
+  // ---------------- R2 calibration: set through the end screen's control, persisted, shifts judgements exactly
+  if (want('calibration')) {
+    const input = page.locator('.end-panel input.number');
+    await input.fill('80');
+    await input.press('Tab');
+    const stored = await page.evaluate(() => localStorage.getItem('agent-suite-showcase:play:calibration-ms'));
+    await restart(page);
+    const T = await targets(page);
+    await inject(page, offsetTimes(T).map((t) => t + 0.08));
+    await waitState(page, 'ended');
+    const r = (await snap(page)).result;
+    check('calibration offset is persisted in localStorage', stored === '80', { stored });
+    expectOffsets(r, 'calibration +80 ms: inputs 80 ms late judge exactly like the uncalibrated run');
+    if (offsetRun) check('calibrated run judges identically to the known-offset run', JSON.stringify(kinds(r)) === JSON.stringify(kinds(offsetRun)), { offset: r.offset });
+    // And with the offset in place, presses on the beat now land 80 ms early.
+    await restart(page);
+    await inject(page, (await targets(page)));
+    await waitState(page, 'ended');
+    const early = (await snap(page)).result;
+    check('the offset shifts judgements by exactly the set amount (on-beat inputs judge 80 ms early)', early.judgements.every((j) => Math.abs(j.dt * 1000 + 80) < 1e-6) && early.counts.good === early.targets, { counts: early.counts, dtMs: +(early.judgements[0].dt * 1000).toFixed(6) });
+    await input.fill('0');
+    await input.press('Tab');
+  }
+
+  // ---------------- R2 frame-rate independence: the known-offset run on a starved main thread
+  if (want('throttle') && offsetRun) {
+    const cdp = browserName === 'chromium' ? await context.newCDPSession(page) : null;
+    await restart(page);
+    await cdp?.send('Emulation.setCPUThrottlingRate', { rate: 6 });
+    // Every animation frame burns 70 ms of main thread, in every browser: frames, steps and timers all run late.
+    await page.evaluate(() => {
+      const burn = () => { const t = performance.now(); while (performance.now() - t < 70) { /* starve */ } window.__burn = requestAnimationFrame(burn); };
+      window.__burn = requestAnimationFrame(burn);
+    });
+    await page.evaluate(() => window.__game.resetFrames());
+    await inject(page, offsetTimes(await targets(page)));
+    await waitState(page, 'ended', 120000);
+    const s = await snap(page);
+    await page.evaluate(() => cancelAnimationFrame(window.__burn));
+    await cdp?.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+    check('throttled frame rate gives identical judgements to the unthrottled run', JSON.stringify(kinds(s.result)) === JSON.stringify(kinds(offsetRun)), { frame: s.frame, cpuThrottle: cdp ? 6 : 'n/a', counts: s.result.counts, strays: s.result.strays });
+  }
+
+  // ---------------- pointer and touch: real clicks and taps on the stage
+  if (want('pointer')) {
+    await restart(page);
+    const T = (await targets(page)).slice(0, 8);
+    const box = await page.locator('#stage').boundingBox();
+    const sources = [];
+    for (let i = 0; i < T.length; i++) {
+      await aim(page, T[i]);
+      const useTouch = i % 2 === 1 && browserName !== 'firefox';
+      if (useTouch) await page.touchscreen.tap(box.x + box.width * 0.5, box.y + box.height * 0.5);
+      else await page.mouse.click(box.x + box.width * 0.5, box.y + box.height * 0.5);
+      sources.push(useTouch ? 'touch' : 'pointer');
+    }
+    await sleep(800);
+    const s = await snap(page);
+    const got = s.result.judgements.filter((j) => j.input != null).sort((a, b) => a.id - b.id);
+    check('pointer and touch taps are stamped and judged once each', got.length === T.length && got.every((j, i) => j.source === sources[i] && (j.kind === 'perfect' || j.kind === 'good')), { sources: got.map((j) => j.source), kinds: got.map((j) => j.kind), touch: browserName === 'firefox' ? 'not emulated in Firefox (pointer only)' : 'yes' });
+    await page.evaluate(() => window.__game.test.endNow());
+    await waitState(page, 'ended');
+  }
+
+  // ---------------- pause: hidden tab and the player's Pause, game and audio together
+  if (want('hidden')) {
+    await restart(page);
+    const T = await targets(page);
+    await inject(page, T);
+    await sleep(5000);
+    await setHidden(page, true);
+    await sleep(500);
+    const h1 = await snap(page);
+    const heard1 = await page.evaluate(() => window.__game.test.heardNow());
+    await sleep(600);
+    const h2 = await snap(page);
+    const heard2 = await page.evaluate(() => window.__game.test.heardNow());
+    await setHidden(page, false);
+    await sleep(1200);
+    let shown = await snap(page);
+    let resumedBy = 'returning to the tab';
+    if (shown.state !== 'playing') {
+      await page.keyboard.press('Shift'); // some browsers resume audio only on the next gesture
+      await sleep(600);
+      shown = await snap(page);
+      resumedBy = 'the next key';
+    }
+    check('hidden tab pauses game and audio, showing the tab resumes both', h1.state === 'paused' && h1.pausedBy === 'hidden' && h1.audio.state === 'suspended' && h2.steps === h1.steps && Math.abs(heard2 - heard1) < 0.002 && h2.result.judged === h1.result.judged && shown.state === 'playing' && shown.audio.state === 'running', {
+      hidden: { state: h1.state, by: h1.pausedBy, audio: h1.audio.state, steps: [h1.steps, h2.steps], heardDelta: +(heard2 - heard1).toFixed(4) }, shown: { state: shown.state, audio: shown.audio.state }, resumedBy,
+    });
+    await sleep(3000);
+    await page.keyboard.press('p');
+    await sleep(400);
+    const p1 = await snap(page);
+    await sleep(600);
+    const p2 = await snap(page);
+    await page.keyboard.press('p');
+    await page.waitForFunction(() => window.__game.snapshot().state === 'playing', null, { timeout: 5000 }).catch(() => {});
+    const p3 = await snap(page);
+    check('Pause (P key) pauses game and audio and resumes both', p1.state === 'paused' && p1.pausedBy === 'player' && p1.audio.state === 'suspended' && p2.steps === p1.steps && p3.state === 'playing' && p3.audio.state === 'running', { paused: [p1.state, p1.audio.state], resumed: [p3.state, p3.audio.state] });
+    await waitState(page, 'ended');
+    const s = await snap(page);
+    check('a round paused twice still judges every injected beat perfect', s.result.counts.perfect === T.length, s.result.counts);
+  }
+
+  // ---------------- mute
+  if (want('mute')) {
+    const pressed = [];
+    for (let k = 0; k < 2; k++) {
+      await page.click('.bar .mute');
+      pressed.push([await page.getAttribute('.bar .mute', 'aria-pressed'), (await snap(page)).audio.muted]);
+    }
+    check('Mute toggles both ways (button and audio)', pressed[0][0] === 'false' && pressed[0][1] === false && pressed[1][0] === 'true' && pressed[1][1] === true, pressed);
+  }
+
+  // ---------------- R7: the heaviest input burst stays under full scale
+  if (want('burst')) {
+    await restart(page);
+    await page.evaluate(() => window.__game.test.resetPeak());
+    const T = await targets(page);
+    const burst = T.flatMap((t) => [t, t + 0.16, t + 0.2, t + 0.24, t + 0.28, t + 0.32, t + 0.36, t - 0.16]);
+    await inject(page, burst);
+    await waitState(page, 'ended');
+    const s = await snap(page);
+    const peak = await page.evaluate(() => window.__game.test.peak());
+    check('master peak < 0.99 under the heaviest input burst (8 taps a beat)', peak < 0.99 && s.audio.notes.hand > 0, { peak: +peak.toFixed(4), inputs: burst.length, strays: s.result.strays, handNotes: s.audio.notes.hand });
+  }
+
+  // ---------------- R7: five restarts leak nothing (Web Audio nodes, contexts, players, three.js resources)
+  if (want('restarts')) {
+    await sleep(500);
+    const before = await page.evaluate(() => ({ audio: JSON.parse(JSON.stringify(window.__audioCounts)), s: window.__game.snapshot() }));
+    for (let k = 0; k < 5; k++) {
+      await restart(page);
+      await inject(page, (await targets(page)).slice(0, 3));
+      await sleep(2000);
+      await page.evaluate(() => window.__game.test.endNow());
+      await waitState(page, 'ended');
+    }
+    await sleep(3500);
+    const after = await page.evaluate(() => ({ audio: JSON.parse(JSON.stringify(window.__audioCounts)), s: window.__game.snapshot(), band: window.__game.test.bandLevel().peak }));
+    const g0 = before.s.gl, g1 = after.s.gl;
+    check('5 restarts leak no audio nodes, contexts, players or three.js resources', after.audio.nodes === before.audio.nodes && after.audio.contexts === 1 && after.s.audio.players === 0 && g1.geometries === g0.geometries && g1.textures === g0.textures && g1.programs === g0.programs && after.band < 0.005, {
+      nodes: [before.audio.nodes, after.audio.nodes], contexts: after.audio.contexts, players: after.s.audio.players, gl: [g0, g1], rounds: after.s.round, bandPeak: +after.band.toFixed(5),
+    });
+  }
+
+  // ---------------- a whole song: the round ends with the song
+  if (want('full') && !noFull) {
+    await page.selectOption('.end-panel select', 'full');
+    await restart(page);
+    const T = await targets(page);
+    await inject(page, T);
+    await waitState(page, 'ended', 150000);
+    const s = await snap(page);
+    const tail = await releaseAfter(page);
+    check('whole song: a perfect run scores the maximum and the round ends with the song, released', s.lengthMode === 'full' && s.result.targets === T.length && T.length > 80 && s.result.score === s.result.maxScore && tail.band < 0.005 && (await snap(page)).audio.players === 0, { targets: T.length, score: s.result.score, max: s.result.maxScore, band: +tail.band.toFixed(5) });
+    await page.selectOption('.end-panel select', 'short');
+  }
+
+  const errs = (await snap(page)).errors;
+  check('no page errors in the probe', errs.length === 0, errs);
+  await context.close();
+
+  // ---------------- reduced motion: the camera holds still; the default page's camera moves (the control)
+  if (want('reduced')) {
+    const cam = async (rm) => {
+      const { context: c, page: p } = await openPage({ reducedMotion: rm });
+      const a = (await snap(p)).camera;
+      await sleep(1000);
+      const s = await snap(p);
+      await c.close();
+      return { reducedMotion: s.reducedMotion, moved: Math.hypot(...s.camera.map((v, i) => v - a[i])) };
+    };
+    const still = await cam('reduce');
+    const moving = await cam('no-preference');
+    check('reduced motion (emulated media) holds the camera still; without it the camera moves', still.reducedMotion === true && still.moved < 1e-4 && moving.reducedMotion === false && moving.moved > 0.01, { reduce: still, normal: moving });
+  }
+} catch (err) {
+  check('ran to the end', false, String(err?.stack ?? err).slice(0, 1200));
+}
+
+const unexpected = consoleMsgs.filter((m) => !ALLOWED.some((a) => m.includes(a)));
+check('console gate: no errors or warnings beyond the allowed list', unexpected.length === 0, { unexpected: unexpected.slice(0, 8), allowedSeen: consoleMsgs.length - unexpected.length });
+await browser.close();
+console.log(`\n${results.filter((r) => r.ok).length} ok, ${failed} failed (${browserName})`);
+process.exit(failed ? 1 : 0);
