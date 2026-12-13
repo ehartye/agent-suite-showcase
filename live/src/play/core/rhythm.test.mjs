@@ -1,0 +1,203 @@
+// node --test src/play/core/  (the pure judge, clock sync and loop: no browser, no dependencies)
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { createJudge, classify, maxScore, multiplier, WINDOWS, SETTLE, POINTS } from './rhythm.mjs';
+import { createFixedLoop, createSession } from './loop.mjs';
+
+// 32 beats at 120 bpm starting at 10 s (beat i at 10 + 0.5 i).
+const beats = (n = 32, start = 10, spb = 0.5) => Array.from({ length: n }, (_, i) => ({ id: i, time: start + i * spb }));
+const END = 10 + 32 * 0.5 + 2;
+
+/** Press each time, stepping once after each press, then step past the end. */
+function run(targets, presses, { offset = 0 } = {}) {
+  const j = createJudge({ targets, offset });
+  for (const t of presses) { j.press(t); j.step(t + 0.001); }
+  j.step(END + 10);
+  return j.result();
+}
+
+test('a perfect run scores the maximum, every judgement perfect', () => {
+  const t = beats();
+  const r = run(t, t.map((x) => x.time));
+  assert.equal(r.counts.perfect, 32);
+  assert.equal(r.counts.good + r.counts.miss + r.strays, 0);
+  assert.equal(r.score, maxScore(32));
+  assert.equal(r.score, r.maxScore);
+  assert.equal(r.accuracy, 1);
+  assert.equal(r.maxCombo, 32);
+});
+
+test('no input scores 0: every target missed once the round settles', () => {
+  const j = createJudge({ targets: beats() });
+  j.step(10 + 31 * 0.5); // the last beat is now: nothing may be called missed before its window and the settle pass
+  // Only the beats more than catch + settle (450 ms) in the past are called missed: all but the last one.
+  assert.equal(j.result().counts.miss, 31);
+  j.step(END + 10);
+  const r = j.result();
+  assert.equal(r.score, 0);
+  assert.equal(r.counts.miss, 32);
+  assert.equal(r.accuracy, 0);
+  assert.equal(r.combo, 0);
+  assert.ok(j.done);
+});
+
+test('known offsets land in the expected windows, including the exact edges', () => {
+  const cases = [
+    [0, 'perfect'], [0.02, 'perfect'], [-0.045, 'perfect'], [0.045, 'perfect'],
+    [0.0451, 'good'], [-0.06, 'good'], [0.09, 'good'], [-0.09, 'good'],
+    [0.0901, 'miss'], [-0.12, 'miss'], [0.15, 'miss'], [-0.15, 'miss'],
+  ];
+  for (const [dt, want] of cases) {
+    const r = run(beats(1), [10 + dt]);
+    assert.equal(r.judgements[0].kind, want, `dt ${dt}`);
+    assert.ok(Math.abs(r.judgements[0].dt - dt) < 1e-9);
+    assert.equal(r.strays, 0, `dt ${dt}`);
+    assert.equal(classify(dt), want);
+  }
+  // Just outside the catch window: the input is a stray and the target is missed with no input.
+  for (const dt of [0.1501, -0.1501]) {
+    const r = run(beats(1), [10 + dt]);
+    assert.equal(r.strays, 1, `dt ${dt}`);
+    assert.equal(r.judgements[0].kind, 'miss');
+    assert.equal(r.judgements[0].input, null);
+  }
+});
+
+test('calibration: an input at t with offset o judges exactly like t - o with offset 0', () => {
+  const t = beats();
+  const o = 0.07;
+  const presses = t.map((x, i) => x.time + o + ((i % 7) - 3) * 0.031); // a spread across every window
+  const shifted = run(t, presses, { offset: o });
+  const plain = run(t, presses.map((p) => p - o));
+  assert.deepEqual(shifted.judgements.map((j) => [j.id, j.kind, +j.dt.toFixed(9)]), plain.judgements.map((j) => [j.id, j.kind, +j.dt.toFixed(9)]));
+  assert.equal(shifted.score, plain.score);
+  // And it matters: the same presses with no offset judge differently.
+  assert.notDeepEqual(run(t, presses).judgements.map((j) => j.kind), plain.judgements.map((j) => j.kind));
+  // A consistently 70 ms late player is all perfect once calibrated.
+  assert.equal(run(t, t.map((x) => x.time + o), { offset: o }).counts.perfect, 32);
+  assert.equal(run(t, t.map((x) => x.time + o)).counts.perfect, 0);
+});
+
+test('calibration also delays when a silent target is called missed', () => {
+  const j = createJudge({ targets: beats(1), offset: 0.1 });
+  j.step(10 + WINDOWS.catch + SETTLE + 0.05); // past the horizon with no offset, not with +100 ms
+  assert.equal(j.result().judged, 0);
+  j.press(10.1 + 0.01); // a late player's tap still lands
+  j.step(10.2);
+  assert.equal(j.result().judgements[0].kind, 'perfect');
+});
+
+test('one input cannot be judged against two targets', () => {
+  // Two targets 100 ms apart, one press between them: it takes the nearer one only.
+  const t = [{ id: 'a', time: 10 }, { id: 'b', time: 10.1 }];
+  const r = run(t, [10.04]);
+  assert.equal(r.judgements.filter((j) => j.input !== null).length, 1);
+  assert.deepEqual(r.judgements.map((j) => [j.id, j.kind]).sort(), [['a', 'perfect'], ['b', 'miss']]);
+  // Two presses on one target: the second is a stray (or takes the next target), never the same target again.
+  const r2 = run(beats(2), [10, 10.01]);
+  assert.equal(r2.judgements.filter((j) => j.id === 0).length, 1);
+  assert.equal(r2.strays + r2.judgements.filter((j) => j.input !== null && j.id === 1).length, 1);
+});
+
+test('an input between targets is a stray, breaks the combo and takes nothing', () => {
+  const t = beats(4);
+  const r = run(t, [10, 10.5, 10.75, 11, 11.5]); // 10.75 is midway: 250 ms from both neighbours
+  assert.equal(r.strays, 1);
+  assert.equal(r.counts.perfect, 4);
+  assert.equal(r.maxCombo, 2); // broken by the stray
+  assert.equal(r.accuracy, 1); // strays do not count against accuracy
+  assert.equal(r.score, 300 * 4); // two runs of 2 hits, all at x1
+});
+
+test('the nearest pending target wins, an earlier skipped one is missed', () => {
+  const t = [{ id: 0, time: 10 }, { id: 1, time: 10.12 }];
+  const r = run(t, [10.11]);
+  assert.deepEqual(r.judgements.map((j) => [j.id, j.kind]), [[1, 'perfect'], [0, 'miss']]);
+});
+
+test('combo and accuracy math', () => {
+  assert.equal(multiplier(0), 1);
+  assert.equal(multiplier(7), 1);
+  assert.equal(multiplier(8), 2);
+  assert.equal(multiplier(23), 3);
+  assert.equal(multiplier(24), 4);
+  assert.equal(multiplier(1000), 4);
+  assert.equal(maxScore(8), 8 * 300);
+  assert.equal(maxScore(9), 8 * 300 + 600);
+  assert.equal(maxScore(32), 300 * (8 * 1 + 8 * 2 + 8 * 3 + 8 * 4));
+  // 10 perfect, 1 good, 1 miss, 2 perfect.
+  const t = beats(14);
+  const presses = t.map((x) => x.time);
+  presses[10] += 0.07; // good
+  presses.splice(11, 1); // miss target 11
+  const r = run(t, presses);
+  assert.deepEqual(r.counts, { perfect: 12, good: 1, miss: 1 });
+  // hits 0..9 perfect: 8x300 + 2x600; hit 10 good at x2 (combo 10): 200; miss resets; 12, 13 perfect at x1.
+  assert.equal(r.score, 8 * 300 + 2 * 600 + 2 * POINTS.good + 2 * 300);
+  assert.equal(r.maxCombo, 11);
+  assert.equal(r.combo, 2);
+  assert.equal(r.accuracy, (12 + 0.5) / 14);
+});
+
+test('latched inputs are judged by stamp, not by when the step runs', () => {
+  const t = beats();
+  const presses = t.map((x, i) => x.time + ((i * 37) % 13 - 6) * 0.012);
+  const results = [];
+  // The same stamps consumed by steps at 30 Hz, 60 Hz, 144 Hz and an irregular, stalling schedule.
+  for (const schedule of [1 / 30, 1 / 60, 1 / 144, 'irregular']) {
+    const j = createJudge({ targets: t });
+    let now = 9.5, k = 0, i = 0;
+    while (now < END + 5) {
+      const dt = schedule === 'irregular' ? [0.004, 0.2, 0.016, 0.05, 0.31][k++ % 5] : schedule;
+      now += dt;
+      while (i < presses.length && presses[i] <= now) j.press(presses[i++]); // delivered when the event fires
+      j.step(now);
+    }
+    results.push(j.result().judgements.map((x) => [x.id, x.kind, +x.dt.toFixed(9)]));
+  }
+  for (const r of results.slice(1)) assert.deepEqual(r, results[0]);
+});
+
+test('a late-delivered input inside its window is not beaten by the miss pass', () => {
+  // The step runs at 10.2 before the input stamped 10.03 arrives (a busy main thread delivers it at 10.25).
+  const j = createJudge({ targets: beats(1) });
+  j.step(10.2);
+  j.step(10.25 - 0.001);
+  j.press(10.03);
+  j.step(10.25);
+  assert.equal(j.result().judgements[0].kind, 'perfect');
+});
+
+test('inputs latched out of order are judged in stamp order', () => {
+  const j = createJudge({ targets: beats(2) });
+  j.press(10.5);
+  j.press(10);
+  j.step(10.6);
+  assert.deepEqual(j.result().judgements.map((x) => [x.id, x.kind]), [[0, 'perfect'], [1, 'perfect']]);
+});
+
+test('the fixed loop: a 144 Hz display over a 60 Hz step runs no step on most frames; a stall is capped', () => {
+  const loop = createFixedLoop({ step: 1 / 60 });
+  let none = 0;
+  for (let i = 0; i < 144; i++) if (loop.advance(1 / 144, () => {}) === 0) none++;
+  assert.ok(none >= 80, `${none}`);
+  assert.equal(loop.advance(10, () => {}), 5);
+});
+
+test('the session judges a press made on a frame that runs no step at the next step', () => {
+  const j = createJudge({ targets: beats(1) });
+  let clock = 9.9;
+  const s = createSession({ step: 1 / 60, onStep: () => j.step(clock) });
+  s.frameUpdate(1 / 60); // one step
+  j.press(10.001);
+  clock = 10.005;
+  const ran = s.loop.advance(0, () => {}); // a frame with no step: nothing judged yet
+  assert.equal(ran, 0);
+  assert.equal(j.result().judged, 0);
+  s.frameUpdate(1 / 60);
+  assert.equal(j.result().judgements[0].kind, 'perfect');
+  s.paused = true;
+  j.press(10.5);
+  s.frameUpdate(1);
+  assert.equal(j.latched, 1); // paused: no step, the latch waits
+});

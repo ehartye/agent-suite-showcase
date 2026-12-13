@@ -1,0 +1,150 @@
+// The rhythm judge: pure, framework-free (no DOM, React or three.js), so it runs under `node --test`.
+//
+// Contract (R2):
+// - Every time here is a time on the AudioContext clock, in seconds: targets are the score's own note or beat
+//   times (`Band.timeOf(beat)` = the frame felucca schedules the note on, divided by the sample rate); inputs are
+//   stamped onto the same clock at event time (see clock.mjs), never at frame or step time.
+// - `press(t)` latches a stamped input. `step(now)` is called from the fixed step: it judges every latched input by
+//   its stamp, in stamp order, then finalises the notes no input can reach any more. A judgement therefore does not
+//   depend on when (or how often) a step runs: only on the stamps and the targets.
+// - Calibration: `offset` (seconds) is how late the player's taps arrive. An input stamped `t` is judged as if it
+//   were at `t - offset`, so an input at `t` with offset `o` judges exactly like an input at `t - o` with offset 0.
+//   A positive offset forgives late taps (for example a Bluetooth headset or a slow display), a negative one early.
+//
+// Windows (absolute distance between the calibrated input and the target):
+//   perfect <= 45 ms, good <= 90 ms, and an input within 150 ms of a pending target (the catch window) still takes
+//   it, as a miss. An input farther than that from every pending target is a stray: it takes nothing, breaks the
+//   combo and does not change accuracy.
+// Why these numbers: real Playwright key presses aimed at beat times on this stack landed with a spread of a few
+// milliseconds around their mean in Chromium and about 10 ms in Firefox, whose AudioContext clock advances in chunks
+// of 10 ms or more (scripts/play-check.mjs logs the residual of every aimed press). 45 ms keeps a perfect window several
+// times wider than that measured spread, so a scripted on-beat run is all perfect in both browsers, while staying
+// near the 40-50 ms "perfect" bands rhythm games commonly use; good doubles it; 150 ms is under half the gap between
+// beats at 200 bpm (300 ms), so the catch window of one target never reaches past the midpoint to the next beat.
+export const WINDOWS = Object.freeze({ perfect: 0.045, good: 0.09, catch: 0.15 });
+
+// After a target's catch window closes, wait this long before calling it missed: an input stamped inside the window
+// may still be on its way (a busy main thread delivers events late, and a step runs only on the next frame).
+export const SETTLE = 0.3;
+
+export const POINTS = Object.freeze({ perfect: 300, good: 100, miss: 0 });
+// Accuracy credit per judgement (a stray takes no target, so it has none).
+export const CREDIT = Object.freeze({ perfect: 1, good: 0.5, miss: 0 });
+// Combo multiplier: x1, then one more for every 8 hits in a row before this one, up to x4.
+export const COMBO_STEP = 8;
+export const MAX_MULTIPLIER = 4;
+
+export const multiplier = (comboBefore) => Math.min(MAX_MULTIPLIER, 1 + Math.floor(comboBefore / COMBO_STEP));
+
+/** The kind of a calibrated input that is `dt` seconds from its target (absolute value inside the catch window). */
+export function classify(dt, windows = WINDOWS) {
+  const a = Math.abs(dt);
+  if (a <= windows.perfect + 1e-9) return 'perfect';
+  if (a <= windows.good + 1e-9) return 'good';
+  return 'miss';
+}
+
+/** The highest score a round of `n` targets can give: every target perfect. */
+export function maxScore(n) {
+  let s = 0;
+  for (let i = 0; i < n; i++) s += POINTS.perfect * multiplier(i);
+  return s;
+}
+
+/**
+ * @param {{ targets: { id?: string|number, time: number }[], windows?: typeof WINDOWS, offset?: number, settle?: number }} opts
+ */
+export function createJudge({ targets, windows = WINDOWS, offset = 0, settle = SETTLE }) {
+  const notes = targets
+    .map((t, i) => ({ id: t.id ?? i, time: t.time, result: null }))
+    .sort((a, b) => a.time - b.time);
+  const latch = [];
+  const judgements = [];
+  const strays = [];
+  const counts = { perfect: 0, good: 0, miss: 0 };
+  let score = 0, combo = 0, maxCombo = 0, credit = 0, inputs = 0;
+  let first = 0; // every note before this index is resolved
+
+  const resolve = (note, kind, input) => {
+    note.result = kind;
+    counts[kind]++;
+    credit += CREDIT[kind];
+    if (kind === 'miss') combo = 0;
+    else {
+      score += POINTS[kind] * multiplier(combo);
+      combo++;
+      maxCombo = Math.max(maxCombo, combo);
+    }
+    const j = { id: note.id, time: note.time, kind, input: input?.t ?? null, at: input ? input.at : null, dt: input ? input.at - note.time : null, source: input?.source ?? null };
+    judgements.push(j);
+    while (first < notes.length && notes[first].result) first++;
+    return j;
+  };
+
+  const judgeOne = (input) => {
+    const at = input.at;
+    // Targets whose catch window closed before this input can no longer be hit by it or any later input.
+    for (let i = first; i < notes.length && notes[i].time + windows.catch < at - 1e-9; i++) if (!notes[i].result) resolve(notes[i], 'miss', null);
+    // The nearest pending target inside the catch window (an earlier one wins a tie).
+    let best = null;
+    for (let i = first; i < notes.length && notes[i].time - windows.catch <= at + 1e-9; i++) {
+      const n = notes[i];
+      if (n.result || Math.abs(at - n.time) > windows.catch + 1e-9) continue;
+      if (!best || Math.abs(at - n.time) < Math.abs(at - best.time) - 1e-12) best = n;
+    }
+    if (best) return resolve(best, classify(at - best.time, windows), input);
+    combo = 0;
+    const s = { t: input.t, at, source: input.source ?? null };
+    strays.push(s);
+    return { kind: 'stray', ...s };
+  };
+
+  return {
+    windows,
+    get offset() { return offset; },
+    /** Calibration in seconds (positive: the player's taps arrive late). Applies to inputs judged from now on. */
+    setOffset(o) { offset = o; },
+    /** Latch one input stamped on the audio clock. Nothing is judged until the next step. */
+    press(t, source = 'key') {
+      inputs++;
+      latch.push({ t, source });
+    },
+    /** How many inputs wait in the latch. */
+    get latched() { return latch.length; },
+    /**
+     * Judge the latched inputs (in stamp order) and finalise the targets no input can reach any more.
+     * @param {number} now the audio-clock time of this step (same clock as the stamps)
+     * @returns {object[]} the judgements and strays this step made, in order
+     */
+    step(now) {
+      const made = [];
+      const batch = latch.splice(0).sort((a, b) => a.t - b.t);
+      for (const input of batch) made.push(judgeOne({ ...input, at: input.t - offset }));
+      const horizon = now - offset - windows.catch - settle;
+      for (let i = first; i < notes.length && notes[i].time < horizon; i++) if (!notes[i].result) made.push(resolve(notes[i], 'miss', null));
+      return made;
+    },
+    /** Every target resolved. */
+    get done() { return first >= notes.length; },
+    /** The time after which `step` resolves the last target (for an end screen that waits for the last judgement). */
+    get settlesAt() { return notes.length ? notes[notes.length - 1].time + offset + windows.catch + settle : 0; },
+    /** Plain-data result: safe to copy into a probe or save. */
+    result() {
+      const judged = counts.perfect + counts.good + counts.miss;
+      return {
+        targets: notes.length,
+        judged,
+        inputs,
+        counts: { ...counts },
+        strays: strays.length,
+        score,
+        maxScore: maxScore(notes.length),
+        combo,
+        maxCombo,
+        accuracy: judged ? credit / judged : 0,
+        offset,
+        judgements: judgements.map((j) => ({ ...j })),
+      };
+    },
+  };
+}
