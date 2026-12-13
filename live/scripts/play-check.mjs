@@ -655,9 +655,12 @@ try {
 // pixels back, which a GPU run does not (agent-engine webgpu-and-headless). Allowed only when the renderer was
 // classified software and software is allowed, so a hardware run still fails on it.
 const ALLOWED_SOFTWARE = [/GL Driver Message \(OpenGL, Performance, GL_CLOSE_PATH_NV, High\): GPU stall due to ReadPixels/];
-const allowed = [...ALLOWED, ...(allowSoftware && rendererClass === 'software' ? ALLOWED_SOFTWARE : [])];
+// Firefox only: its RENDERER is always a sanitised bucket ("..., or similar"), so the stage reads the unmasked string
+// from WEBGL_debug_renderer_info to classify the device, and Firefox warns once when a page asks for that extension.
+const ALLOWED_FIREFOX = ['WEBGL_debug_renderer_info is deprecated in Firefox and will be removed. Please use RENDERER.'];
+const allowed = [...ALLOWED, ...(allowSoftware && rendererClass === 'software' ? ALLOWED_SOFTWARE : []), ...(browserName === 'firefox' ? ALLOWED_FIREFOX : [])];
 const unexpected = consoleMsgs.filter((m) => !allowed.some((a) => (a instanceof RegExp ? a.test(m) : m.includes(a))));
-check('console gate: no errors or warnings beyond the allowed list', unexpected.length === 0, { unexpected: unexpected.slice(0, 8), allowedSeen: consoleMsgs.length - unexpected.length, softwareEntries: allowed.length > ALLOWED.length });
+check('console gate: no errors or warnings beyond the allowed list', unexpected.length === 0, { unexpected: unexpected.slice(0, 8), allowedSeen: consoleMsgs.length - unexpected.length, softwareEntries: allowSoftware && rendererClass === 'software', firefoxEntry: browserName === 'firefox' });
 await browser.close();
 console.log(`\n${results.filter((r) => r.ok).length} ok, ${failed} failed (${browserName})`);
 process.exit(failed ? 1 : 0);
