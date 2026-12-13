@@ -46,7 +46,10 @@ There is deliberately no hook that returns the judge's target times. A check fin
 it fetches `/scores/<scoreFile>`, matches the heard band notes (`bandNotes()`) note for note against the score's
 `on` events to find the frame the song started on, and takes beat `b` at `start + b * 60 / bpm`. It aims and
 injects at those times, and after the round asserts that every judged target (`result.judgements[].time`) sits
-on them within one sample frame and on the heard note at that beat's frame.
+on them within one sample frame and on a heard note at that beat (a heard note may be up to 10 ms late, never early:
+felucca plays a command that reaches the worklet after its frame at once). In the throttled round (a starved main
+thread) felucca drops and delays band notes, so only the start and the targets are gated there; late and dropped
+notes are reported.
 
 | Hook | Meaning |
 |---|---|

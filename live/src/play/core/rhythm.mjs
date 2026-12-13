@@ -12,8 +12,14 @@
 //   earlier that reaches a later step (a busy main thread, an out-of-order delivery) can still take its target.
 // - Score, combo and max combo are folded over the resolved targets and strays in time order (a hit or a caught
 //   miss at its calibrated input time, a silent miss at its target time, a stray at its input time), never in the
-//   order the steps resolved them. So they do not depend on how inputs were split across steps either. The fold
-//   covers what is settled: everything before the catch window of the earliest pending target.
+//   order the steps resolved them. The fold covers what is settled: everything before the catch window of the
+//   earliest pending target, so the HUD's score and combo wait for a skipped target's settle pass (about 0.5 s).
+// - So the whole result does not depend on how inputs were split across steps when they arrive in stamp order, or
+//   when each input has only one target inside its catch window (targets at least two catch windows, 300 ms, apart).
+//   It can when an earlier-stamped input arrives a step after a later one and both are inside the catch window of
+//   the same two targets: the first judged takes the nearer target and the other gets what is left (targets 10.0 and
+//   10.1 s, press 10.05 judged a step before press 10.045: good and good, against perfect and good in one step).
+//   Real events arrive in stamp order; the gap between beats in the games is longer than 300 ms.
 // - Calibration: `offset` (seconds) is how late the player's taps arrive. An input stamped `t` is judged as if it
 //   were at `t - offset`, so an input at `t` with offset `o` judges exactly like an input at `t - o` with offset 0.
 //   A positive offset forgives late taps (for example a Bluetooth headset or a slow display), a negative one early.

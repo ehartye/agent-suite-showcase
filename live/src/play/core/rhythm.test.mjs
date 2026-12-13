@@ -240,7 +240,7 @@ test('an earlier-stamped input arriving in a later step is not lost (inputs acro
   assert.deepEqual(settled(split.result()), settled(batch.result()));
 });
 
-test('score and combo do not depend on how inputs are split across steps', () => {
+test('score and combo do not depend on how inputs are split across steps (one target per catch window)', () => {
   // Inputs around every beat (each inside one target's catch window only) plus strays midway between beats,
   // delivered in many random step partitions and arrival orders: the settled result is always the same.
   let seed = 7;

@@ -150,7 +150,9 @@ npm run play-check -- http://127.0.0.1:4173/agent-suite-showcase beat-check --br
 - **Beat times from the score, not the judge.** The check fetches the round's score file itself and finds the
   song's start frame from the band notes felucca reports heard. Every aimed or injected input is placed on
   `start + beat * 60 / bpm`. After each round every judged target must sit on those times (within one sample frame)
-  and on the heard note at that beat.
+  and on a heard note at that beat (heard notes may be up to 10 ms late, never early). In the throttled round the
+  starved main thread makes felucca drop or delay band notes, so there only the start and the targets are gated
+  and late or dropped notes are reported.
 - **Real input.** Real key presses aimed at every beat are checked, with the timing residual logged. The pointer
   and touch taps are real too.
 - **Scripted runs.** These are:
