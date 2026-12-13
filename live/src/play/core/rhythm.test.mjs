@@ -13,6 +13,7 @@ function run(targets, presses, { offset = 0 } = {}) {
   const j = createJudge({ targets, offset });
   for (const t of presses) { j.press(t); j.step(t + 0.001); }
   j.step(END + 10);
+  j.step(END + 10, END + 11); // a second step, later in wall time, calls the silent targets missed
   return j.result();
 }
 
@@ -30,9 +31,12 @@ test('a perfect run scores the maximum, every judgement perfect', () => {
 test('no input scores 0: every target missed once the round settles', () => {
   const j = createJudge({ targets: beats() });
   j.step(10 + 31 * 0.5); // the last beat is now: nothing may be called missed before its window and the settle pass
+  assert.equal(j.result().judged, 0); // the first step past the horizon only marks them
+  j.step(10 + 31 * 0.5 + 0.1);
   // Only the beats more than catch + settle (450 ms) in the past are called missed: all but the last one.
   assert.equal(j.result().counts.miss, 31);
   j.step(END + 10);
+  j.step(END + 10.2);
   const r = j.result();
   assert.equal(r.score, 0);
   assert.equal(r.counts.miss, 32);
@@ -166,6 +170,25 @@ test('a late-delivered input inside its window is not beaten by the miss pass', 
   j.press(10.03);
   j.step(10.25);
   assert.equal(j.result().judgements[0].kind, 'perfect');
+});
+
+test('after a stall, inputs queued during it are judged before any target is called missed', () => {
+  // The audio clock moves 1.2 s between two steps (a stalled main thread, or a clock reading that jumps ahead).
+  // The first step after the stall sees three beats past the horizon but calls none missed; the inputs stamped on
+  // them arrive (events and timers queued during the stall) and the next step, 16 ms later, judges them perfect.
+  const j = createJudge({ targets: beats(4) });
+  j.press(10);
+  j.step(10.01, 100);
+  j.step(11.21 + 0.45, 100.016); // the stall: beats 1 and 2 (10.5, 11.0) are past the horizon
+  assert.equal(j.result().judged, 1);
+  j.press(10.5);
+  j.press(11.0);
+  j.step(11.7, 100.032);
+  assert.deepEqual(j.result().judgements.map((x) => x.kind), ['perfect', 'perfect', 'perfect']);
+  // Without an input a marked target is called missed once 0.1 s of wall time has passed.
+  j.step(12.5, 100.2);
+  j.step(12.5, 100.31);
+  assert.deepEqual(j.result().counts, { perfect: 3, good: 0, miss: 1 });
 });
 
 test('inputs latched out of order are judged in stamp order', () => {

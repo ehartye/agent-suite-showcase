@@ -27,6 +27,11 @@ export const WINDOWS = Object.freeze({ perfect: 0.045, good: 0.09, catch: 0.15 }
 // After a target's catch window closes, wait this long before calling it missed: an input stamped inside the window
 // may still be on its way (a busy main thread delivers events late, and a step runs only on the next frame).
 export const SETTLE = 0.3;
+// And a target past that horizon is only called missed on a step at least this much wall time (s) after the step
+// that first saw it there. After a stall (a long frame, a busy main thread, a clock reading that jumps ahead), the
+// first step can see the horizon far past several targets before the events and timers queued during the stall have
+// run; waiting one more step, 0.1 s later, lets every input already stamped arrive first. Judgements do not change.
+export const SETTLE_WALL = 0.1;
 
 export const POINTS = Object.freeze({ perfect: 300, good: 100, miss: 0 });
 // Accuracy credit per judgement (a stray takes no target, so it has none).
@@ -55,9 +60,9 @@ export function maxScore(n) {
 /**
  * @param {{ targets: { id?: string|number, time: number }[], windows?: typeof WINDOWS, offset?: number, settle?: number }} opts
  */
-export function createJudge({ targets, windows = WINDOWS, offset = 0, settle = SETTLE }) {
+export function createJudge({ targets, windows = WINDOWS, offset = 0, settle = SETTLE, settleWall = SETTLE_WALL }) {
   const notes = targets
-    .map((t, i) => ({ id: t.id ?? i, time: t.time, result: null }))
+    .map((t, i) => ({ id: t.id ?? i, time: t.time, result: null, expiring: null }))
     .sort((a, b) => a.time - b.time);
   const latch = [];
   const judgements = [];
@@ -115,19 +120,25 @@ export function createJudge({ targets, windows = WINDOWS, offset = 0, settle = S
     /**
      * Judge the latched inputs (in stamp order) and finalise the targets no input can reach any more.
      * @param {number} now the audio-clock time of this step (same clock as the stamps)
+     * @param {number} [wall] a monotonic wall clock in seconds (performance.now() / 1000); defaults to `now`
      * @returns {object[]} the judgements and strays this step made, in order
      */
-    step(now) {
+    step(now, wall = now) {
       const made = [];
       const batch = latch.splice(0).sort((a, b) => a.t - b.t);
       for (const input of batch) made.push(judgeOne({ ...input, at: input.t - offset }));
       const horizon = now - offset - windows.catch - settle;
-      for (let i = first; i < notes.length && notes[i].time < horizon; i++) if (!notes[i].result) made.push(resolve(notes[i], 'miss', null));
+      for (let i = first; i < notes.length && notes[i].time < horizon; i++) {
+        const n = notes[i];
+        if (n.result) continue;
+        n.expiring ??= wall;
+        if (wall - n.expiring >= settleWall - 1e-9) made.push(resolve(n, 'miss', null));
+      }
       return made;
     },
     /** Every target resolved. */
     get done() { return first >= notes.length; },
-    /** The time after which `step` resolves the last target (for an end screen that waits for the last judgement). */
+    /** The audio time after which `step` starts to resolve the last target (the round ends once `done`). */
     get settlesAt() { return notes.length ? notes[notes.length - 1].time + offset + windows.catch + settle : 0; },
     /** Plain-data result: safe to copy into a probe or save. */
     result() {

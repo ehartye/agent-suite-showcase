@@ -256,7 +256,7 @@ try {
     await waitState(page, 'ended');
     const s = await snap(page);
     perfect = s.result;
-    check('scripted perfect run (inputs at the beat times read from the score): maximum score, all perfect', s.result.score === s.result.maxScore && s.result.counts.perfect === T.length && s.result.judgements.every((j) => j.source === 'test-injection'), { score: s.result.score, max: s.result.maxScore, counts: s.result.counts });
+    check('scripted perfect run (inputs at the beat times read from the score): maximum score, all perfect', s.result.score === s.result.maxScore && s.result.counts.perfect === T.length && s.result.judgements.every((j) => j.source === 'test-injection'), { score: s.result.score, max: s.result.maxScore, counts: s.result.counts, clock: s.clock });
     const best = await page.evaluate(() => JSON.parse(localStorage.getItem('agent-suite-showcase:play:beat-check:best')));
     check('local best saved in localStorage', best?.score === s.result.maxScore, best);
     if (software) note('frame time (not gated: software GL)', frame);
@@ -451,7 +451,7 @@ try {
     await waitState(page, 'ended', 150000);
     const s = await snap(page);
     const tail = await releaseAfter(page);
-    check('whole song: a perfect run scores the maximum and the round ends with the song, released', s.lengthMode === 'full' && s.result.targets === T.length && T.length > 80 && s.result.score === s.result.maxScore && tail.band < 0.005 && (await snap(page)).audio.players === 0, { targets: T.length, score: s.result.score, max: s.result.maxScore, band: +tail.band.toFixed(5) });
+    check('whole song: a perfect run scores the maximum and the round ends with the song, released', s.lengthMode === 'full' && s.result.targets === T.length && T.length > 80 && s.result.score === s.result.maxScore && tail.band < 0.005 && (await snap(page)).audio.players === 0, { targets: T.length, score: s.result.score, max: s.result.maxScore, band: +tail.band.toFixed(5), notPerfect: s.result.judgements.filter((j) => j.kind !== 'perfect').slice(0, 6), frame: s.frame, clock: s.clock });
     await page.selectOption('.end-panel select', 'short');
   }
 

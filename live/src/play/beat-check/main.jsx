@@ -48,6 +48,11 @@ const game = {
   inputs: 0,
   peak: 0,
   stamps: [],
+  // Diagnostics for the probe: the largest jump forward of the clock sync's offset between two steps, and the
+  // longest wall-time gap between two steps of a round.
+  clockStats: { maxJumpMs: 0, maxStepGapMs: 0 },
+  lastStep: null,
+  lastOffset: null,
   heardNow: () => null,
 };
 
@@ -69,7 +74,13 @@ const session = createSession({
     if (game.state !== 'playing') return;
     const now = game.heardNow();
     if (now == null) return;
-    const made = game.judge.step(now);
+    const wall = performance.now();
+    if (game.lastStep != null) game.clockStats.maxStepGapMs = Math.max(game.clockStats.maxStepGapMs, wall - game.lastStep);
+    game.lastStep = wall;
+    const off = game.sync.offset;
+    if (game.lastOffset != null && Number.isFinite(off)) game.clockStats.maxJumpMs = Math.max(game.clockStats.maxJumpMs, (off - game.lastOffset) * 1000);
+    game.lastOffset = Number.isFinite(off) ? off : null;
+    const made = game.judge.step(now, wall / 1000);
     for (const m of made) feedback(m);
     if (made.length) shell.hud(game.judge.result(), made.at(-1));
     if (game.judge.done && now >= game.endAt) endRound();
@@ -96,7 +107,7 @@ const probe = installProbe({
       calibrationMs: shell.calibration,
       best: store.get(`${SLUG}:best`, null),
       inputs: game.inputs,
-      clock: { via: game.sync.via, readings: game.sync.size },
+      clock: { via: game.sync.via, readings: game.sync.size, ...game.clockStats },
       audio: a
         ? {
             state: a.ctx.state,
@@ -256,6 +267,9 @@ async function startRound(opts = {}) {
   game.songEnd = band.startSec + score.bodyFrames / SAMPLE_RATE;
   game.endAt = game.lengthMode === 'full' ? Math.max(game.songEnd, game.judge.settlesAt) : game.judge.settlesAt;
   game.round++;
+  game.clockStats = { maxJumpMs: 0, maxStepGapMs: 0 };
+  game.lastStep = null;
+  game.lastOffset = null;
   game.view.flashAt = null;
   game.state = 'playing';
   game.pausedBy = null;
@@ -310,6 +324,8 @@ function setPaused(p, by) {
 
 function resume() {
   game.sync.reset();
+  game.lastStep = null;
+  game.lastOffset = null;
   game.state = 'playing';
   game.pausedBy = null;
   session.paused = false;
@@ -324,6 +340,7 @@ function onVisibility() {
 
 function onContextState() {
   game.sync.reset(); // the clock relation changed while the context was not running
+  game.lastOffset = null;
   const ctx = game.audio.ctx;
   if (ctx.state === 'running' && game.state === 'paused' && (game.pausedBy === 'hidden' || game.pausedBy === 'resuming') && !document.hidden) resume();
 }
