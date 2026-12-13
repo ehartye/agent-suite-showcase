@@ -330,9 +330,10 @@ const OFFSETS = [[0, 'perfect'], [30, 'perfect'], [-44, 'perfect'], [60, 'good']
 // it. The raw reading (currentTime - baseLatency - outputLatency, read before the page's handler and moved back to the
 // event) lags the true clock by up to one chunk of currentTime (about 9-11 ms in both browsers) plus the chunk
 // corners' jitter, never leads it; a correct stamp sits on the true clock, so 0 to about 12 ms after the raw reading.
-// Measured with the fixed sync, real presses 0.25-1.15 s after Start and after 4 hidden-tab and 2 Pause resumes, two
-// runs a browser: max 10.0 ms (Chromium) and 11.3 ms (Firefox), min -0.3 ms. The old sync led by 214-254 ms after
-// Start and 37-46 ms after one resume in four (Chromium). Gated on the maximum of each segment.
+// Measured with the fixed sync (the critic's tool, presses 0.25-1.15 s after Start and after 4 hidden-tab and 2 Pause
+// resumes, two runs a browser; and this gate and the restart gate in every play-check run since): max 11.4 ms in
+// Chromium (hardware and SwiftShader) and 12.0 ms in Firefox, min -0.3 ms; about 3 ms of margin. The old sync led by
+// 214-254 ms after Start and 37-46 ms after one resume in four (Chromium). Gated on the maximum of each segment.
 const CLOCK_LEAD_MS = 15;
 const CLOCK_BEHIND_MS = 5;
 try {
@@ -620,7 +621,7 @@ try {
     await page.evaluate(() => cancelAnimationFrame(window.__burn));
     await cdp?.send('Emulation.setCPUThrottlingRate', { rate: 1 });
     const cmp = compareRuns(s.result, offsetRun, frameMs);
-    check('throttled frame rate gives identical judgements to the unthrottled run (same kinds, dt within one frame, same strays and score)', cmp.same, { frame: s.frame, cpuThrottle: cdp ? 6 : 'n/a', counts: s.result.counts, ...cmp });
+    check('throttled frame rate gives identical judgements to the unthrottled run (same kinds, dt within one frame, same strays and score)', cmp.same, { frame: s.frame, cpuThrottle: cdp ? 6 : 'n/a', counts: s.result.counts, ...cmp, clock: s.clock });
     await verifyRound(page, P, 'throttled round', { starved: true });
   }
 

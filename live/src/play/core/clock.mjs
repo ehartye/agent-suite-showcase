@@ -32,14 +32,20 @@
 //      jitter of the chunk corners (measured up to about 10 ms in both browsers).
 // What is left: during a stall shorter than `stallMs`, and for the `dropCount` advances after a drop, stamps can
 // still lead by the time the clock lost; after a latency change, at most the change (8-16 ms in Chromium's ramp) for
-// the few ms before it is read.
+// the few ms before it is read. The other way: a clock that keeps running but whose readings stop advancing for
+// longer than `stallMs` is taken for a stall, and events until it advances again map through the latest reading, up
+// to the step early (the unit test pins 130 and 150 ms steps). Firefox's slow steps are main-thread updates: its
+// currentTime holds still inside one task and catches up at the next (measured here with busy tasks of 50-400 ms),
+// so two of the page's reads in different tasks always see it advance; play-check reports `stalls` (0 in
+// every local run, Chromium and Firefox, hardware and SwiftShader).
 // An event's `timeStamp` (same time base as `performance.now()`) plus the offset is its stamp; how late the handler
 // runs does not change it (the handler reads the clock once more first, so the latest reading is never older than
 // the event).
 // Measured: real Space presses 0.25-1.15 s after Start and after 4 hidden-tab and 2 Pause resumes, stamp minus the raw
 // clock read before the page's handler (two runs a browser): Chromium -0.3 to 10.0 ms, Firefox 0.0 to 11.3 ms; with
 // the old 1 s envelope alone, Chromium 214-217 ms after Start and 37-46 ms after one resume. play-check gates every
-// segment's maximum at 15 ms (scripts/play-check.mjs, CLOCK_LEAD_MS).
+// segment's maximum at 15 ms (scripts/play-check.mjs, CLOCK_LEAD_MS); its runs since measured at most 11.4 ms
+// (Chromium) and 12.0 ms (Firefox).
 
 /** A heard-time reading from an AudioContext-like object: { perf (ms), audio (s), latency (s), via }. */
 export function readHeard(ctx, perfNow) {
@@ -66,7 +72,7 @@ export function createClockSync(opts = {}) {
   let lastAdvance = null; // wall time (ms) of the latest reading that saw the clock advance
   let advances = 0; // clock advances seen since the sync last forgot
   let low = []; // consecutive advancing readings that sat below the envelope's bound
-  const counts = { latencyResets: 0, drops: 0, resets: 0 };
+  const counts = { latencyResets: 0, drops: 0, stalls: 0, resets: 0 };
 
   const push = (perf, off) => {
     while (head < readings.length && readings[head].perf < perf - windowMs) head++;
@@ -97,6 +103,7 @@ export function createClockSync(opts = {}) {
       const off = audio - perf / 1000;
       if (last && audio !== last.audio && perf >= last.perf) {
         const fromStall = stalled();
+        if (fromStall) counts.stalls++;
         advances = fromStall ? 1 : advances + 1;
         lastAdvance = perf;
         // The clock reached `audio` after the previous reading: the true offset is at most this bound.
@@ -133,7 +140,7 @@ export function createClockSync(opts = {}) {
     get via() { return via; },
     /** 'envelope' (settled), 'latest' (just after a start, resume, latency change or drop), 'stalled', or null. */
     get mode() { return latest == null ? null : stalled() ? 'stalled' : settled() ? 'envelope' : 'latest'; },
-    /** Latency resets, drops and full resets so far. */
+    /** Latency resets, drops, stalls (ended: the clock advanced after `stallMs` without) and full resets so far. */
     get counts() { return { ...counts }; },
     /** The audio-clock offset (s) events map through now: audio = wall/1000 + offset. -Infinity with no readings. */
     get offset() {

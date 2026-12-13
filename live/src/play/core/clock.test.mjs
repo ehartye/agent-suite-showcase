@@ -85,12 +85,13 @@ test('renderer classification, ready and console gate', () => {
 });
 
 // ---------------------------------------------------------------- the clock does not lead after a start, resume or stall
-// The bound on how far a stamp may sit after the raw clock read at the event (the same quantity and bound play-check
-// gates in the browser, CLOCK_LEAD_MS there). A raw reading lags the true clock by up to one chunk (10.7 ms) plus the
-// jitter of the chunk corners (up to about 6 ms here), and Firefox's performance.now() moves in whole ms, so a correct
-// stamp sits 0 to about 17 ms after the raw reading: replaying these recordings, steady running (300-1200 ms) gave
-// p99 13.5-15.1 ms and max 14.0-17.3 ms with the old sync and the new one alike. 15 ms would fail a correct stamp, so
-// the bound is 20 ms; the leads it exists to catch were 30-48 ms (resume) and 200-254 ms (start).
+// The bound on how far a stamp may sit after the raw clock read at the event: the quantity play-check gates in the
+// browser at 15 ms (CLOCK_LEAD_MS there, where every run measured at most 12.0 ms). The replay's tail is wider than
+// the browser's: the recorder (scripts/clock-record.mjs) sees each change of currentTime on a timer that fires every
+// 1-4 ms, so a recorded change is up to ~4 ms late, and Firefox's timestamps are whole ms; a replayed raw reading
+// therefore lags more than a real one. Replaying these recordings, steady running (300-1200 ms) gave p99 13.5-15.1 ms
+// and max 14.0-17.3 ms with the old sync and the new one alike, so a 15 ms bound would fail a correct stamp here and
+// the unit bound is 20 ms. The leads it exists to catch were 30-48 ms (resume) and 200-254 ms (start).
 const LEAD_BOUND = 0.02;
 const REC = JSON.parse(readFileSync(new URL('./clock-recordings.json', import.meta.url), 'utf8'));
 
@@ -220,6 +221,29 @@ test('a stall that loses time: the lead is gone within a few clock advances afte
     assert.ok(after <= LEAD_BOUND, `stall ${ms} ms: led by ${(after * 1000).toFixed(2)} ms after it`);
     // During the stall a stamp extrapolates until the stall is recognised (stallMs), never more than that.
     assert.ok(during <= (CLOCK_DEFAULTS.stallMs + 20) / 1000, `stall ${ms} ms: led by ${(during * 1000).toFixed(2)} ms during it`);
+  }
+});
+
+test('a running clock whose readings stop advancing for longer than stallMs is taken for a stall (the stated limit)', () => {
+  // 10 ms chunks with one 130 or 150 ms step, read every 4 ms. Up to stallMs (120 ms) after the last advance the
+  // envelope extrapolates (on time); after that, until the clock moves again, events map through the latest reading
+  // and come out up to the step early; then three advances later the envelope is back.
+  for (const big of [130, 150]) {
+    const clock = steppedClock({ bigEvery: 0, jitterMs: 0 });
+    const heard = (p) => (p >= 3000 && p < 3000 + big ? clock.heardAt(3000) : clock.heardAt(p));
+    const sync = createClockSync();
+    let worstInside = 0, worstOutside = 0;
+    for (let p = clock.first; p < clock.last; p += 4) {
+      sync.add(p, heard(p), null, 0.04);
+      const err = sync.toAudio(p) - clock.truth(p); // negative: early
+      if (p >= 3000 + CLOCK_DEFAULTS.stallMs + 4 && p < 3000 + big) worstInside = Math.min(worstInside, err);
+      else if (p > 1100) worstOutside = Math.min(worstOutside, err);
+      assert.ok(err <= 0.0005, `step ${big} ms: led by ${(err * 1000).toFixed(2)} ms at ${p}`);
+    }
+    assert.equal(sync.counts.stalls, 1, `step ${big} ms`);
+    assert.equal(sync.counts.drops, 0, `step ${big} ms`);
+    assert.ok(worstInside < -0.1 && worstInside >= -(big + 10) / 1000, `step ${big} ms: ${(worstInside * 1000).toFixed(1)} ms early inside`);
+    assert.ok(worstOutside >= -0.011, `step ${big} ms: ${(worstOutside * 1000).toFixed(1)} ms early outside the stall window`);
   }
 });
 
