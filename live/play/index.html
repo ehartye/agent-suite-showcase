@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Play · 3D rhythm pages built with agent-engine, agent-meshes, agent-beeps and agent-felucca</title>
+<meta name="description" content="The /play/ section of the agent-suite showcase: React Three Fiber pages with agent-meshes models and live felucca music, judged on the audio clock.">
+</head>
+<body class="play-hub" style="--accent: #ffd36a; --accent-ink: #1b1406">
+<main>
+  <p class="eyebrow">agent-engine · agent-meshes · agent-beeps · agent-felucca</p>
+  <h1>Play</h1>
+  <p class="lede">Rhythm games in 3D, built in your browser with React Three Fiber. Every tap is judged against the song's own beat times on the audio clock, while felucca plays the song live.</p>
+
+  <section aria-labelledby="ready-title">
+    <h2 id="ready-title">Ready now</h2>
+    <a class="tool" href="beat-check/">
+      <strong>Beat Check</strong><span class="tag">calibration page, not a game</span>
+      <p>Tap along to Paper Festival and see how each tap is judged. Set the input offset that the games will use on this device.</p>
+    </a>
+  </section>
+
+  <section class="credits" aria-labelledby="credits-title">
+    <h2 id="credits-title">Made with</h2>
+    <dl>
+      <div><dt><a href="https://github.com/ehartye/agent-engine">agent-engine</a></dt><dd>The React Three Fiber stage: pinned versions, a fixed-step core outside React, the state probe and the browser checks.</dd></div>
+      <div><dt><a href="https://github.com/ehartye/agent-meshes">agent-meshes</a></dt><dd>Every shape: models authored as named parts and built to GLB from committed sources.</dd></div>
+      <div><dt><a href="https://github.com/ehartye/agent-beeps">agent-beeps</a></dt><dd>The songs, composed for felucca's four parts and exported as scores.</dd></div>
+      <div><dt><a href="https://github.com/ehartye/agent-felucca">agent-felucca</a></dt><dd>Live performance: the band and the notes your hits play, synthesized in an AudioWorklet as you listen.</dd></div>
+    </dl>
+  </section>
+  <footer><a href="../">← The five live pieces</a></footer>
+</main>
+<script type="module" src="/src/play/hub.js"></script>
+</body>
+</html>
