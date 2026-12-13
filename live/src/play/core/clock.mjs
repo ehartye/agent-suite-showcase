@@ -15,10 +15,13 @@
 // `performance.now()`) plus that offset is its stamp; how late the handler runs does not change it.
 // Measured residuals (aimed real key presses, stamped minus target) are logged by scripts/play-check.mjs.
 
+const STALE_MS = 500;
+
 /** A heard-time reading from an AudioContext-like object: { perf (ms), audio (s), via }. */
 export function readHeard(ctx, perfNow) {
   const o = typeof ctx.getOutputTimestamp === 'function' ? ctx.getOutputTimestamp() : null;
-  if (o && o.performanceTime > 0 && o.contextTime > 0) return { perf: o.performanceTime, audio: o.contextTime, via: 'outputTimestamp' };
+  // A pair far from now is stale (it can be left over from before a suspend): use the fallback instead.
+  if (o && o.performanceTime > 0 && o.contextTime > 0 && Math.abs(o.performanceTime - perfNow) < STALE_MS) return { perf: o.performanceTime, audio: o.contextTime, via: 'outputTimestamp' };
   return { perf: perfNow, audio: ctx.currentTime - (ctx.baseLatency || 0) - (ctx.outputLatency || 0), via: 'currentTime' };
 }
 

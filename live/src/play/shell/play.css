@@ -1,0 +1,111 @@
+/* The /play/ section: the shell around every game and the play hub. Each page sets --accent on <body>. */
+:root {
+  --night: #101629;
+  --night-deep: #070a14;
+  --bone: #f1e8d4;
+  --bone-dim: #b9b2a3;
+  --rule: #f1e8d424;
+  --accent: #ffd36a;
+  --accent-ink: #1b1406;
+  --display: 'Gloock', 'Iowan Old Style', Georgia, serif;
+  --body: 'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: radial-gradient(120% 90% at 50% 0%, var(--night) 0%, var(--night-deep) 70%);
+  color: var(--bone);
+  font: 16px/1.5 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+/* Keyboard focus is always visible, on every control. */
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- a game page ---------- */
+body.game { overflow: hidden; }
+#play { position: fixed; inset: 0; }
+.stage { position: absolute; inset: 0; touch-action: none; user-select: none; -webkit-user-select: none; }
+.stage canvas { display: block; }
+body.game:not([data-state='playing']) .stage { filter: saturate(0.75) brightness(0.6); transition: filter 0.5s; }
+
+.bar {
+  position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap;
+  padding: 10px 16px; background: linear-gradient(#070a14d0, #070a1400);
+}
+.home { font-weight: 700; text-decoration: none; color: var(--bone-dim); padding: 6px 4px; }
+.home:hover { color: var(--bone); }
+.bar-title { font: 400 20px/1 var(--display); margin-right: auto; }
+.keys { color: var(--bone-dim); font-size: 14px; }
+.chip {
+  font: 700 14px/1 var(--body); min-height: 40px; min-width: 40px; padding: 0 14px; border-radius: 999px; cursor: pointer;
+  color: var(--bone); background: #ffffff14; border: 1px solid var(--rule);
+}
+.chip:hover:not(:disabled) { background: #ffffff24; }
+.chip:disabled { opacity: 0.45; cursor: default; }
+.chip[aria-pressed='true'] { background: var(--accent); color: var(--accent-ink); }
+
+.hud {
+  position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; gap: 22px; align-items: end;
+  padding: 10px 20px; border-radius: 14px; background: #070a14b8; border: 1px solid var(--rule); pointer-events: none;
+}
+.hud[hidden] { display: none; }
+.stat { display: grid; justify-items: center; min-width: 74px; }
+.stat small { color: var(--bone-dim); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
+.stat output { font: 700 26px/1.1 var(--body); font-variant-numeric: tabular-nums; }
+.hud-judgement { min-width: 90px; font: 700 18px/1 var(--body); text-transform: lowercase; color: var(--bone-dim); align-self: center; }
+.hud-judgement[data-kind='perfect'] { color: var(--accent); }
+.hud-judgement[data-kind='good'] { color: #9fe0ff; }
+.hud-judgement[data-kind='miss'], .hud-judgement[data-kind='stray'] { color: #ff8f7a; }
+
+.panel {
+  position: absolute; inset: 0; display: grid; place-content: center; justify-items: start; gap: 12px;
+  padding: 72px max(24px, calc(50vw - 300px)) 24px;
+  background: linear-gradient(90deg, #070a14f0 0%, #070a14c8 60%, #070a1460 100%);
+}
+.panel[hidden] { display: none; }
+.eyebrow { font-size: 13px; letter-spacing: 0.08em; color: var(--accent); margin: 0; text-transform: uppercase; }
+.panel h1 { font: 400 clamp(40px, 7vw, 76px)/0.95 var(--display); margin: 0; max-width: 11ch; }
+.panel h2 { font: 400 clamp(32px, 5vw, 52px)/1 var(--display); margin: 0; }
+.lede { font-size: clamp(16px, 2vw, 19px); max-width: 40ch; margin: 0; }
+.howto { margin: 0; max-width: 44ch; color: var(--bone-dim); }
+.fields { display: flex; flex-wrap: wrap; gap: 14px 22px; margin: 6px 0; }
+.field { display: grid; gap: 4px; color: var(--bone-dim); font-size: 14px; }
+.select, .number {
+  font: 700 15px/1 var(--body); min-height: 40px; padding: 0 10px; border-radius: 8px; color: var(--bone);
+  background: #ffffff10; border: 1px solid var(--rule);
+}
+.number { width: 6ch; text-align: center; }
+.stepper { display: flex; gap: 6px; align-items: center; }
+.hint { color: var(--bone-dim); font-size: 13px; max-width: 40ch; }
+.begin {
+  font: 700 18px/1 var(--body); min-height: 52px; padding: 0 30px; border-radius: 999px; cursor: pointer;
+  background: var(--accent); color: var(--accent-ink); border: 0;
+}
+.begin:disabled { opacity: 0.7; cursor: progress; }
+.best { margin: 0; color: var(--bone-dim); }
+.result p { margin: 4px 0; }
+.result .big { font: 700 44px/1 var(--body); font-variant-numeric: tabular-nums; }
+.result .big small { font-size: 18px; color: var(--bone-dim); font-weight: 400; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* ---------- the play hub ---------- */
+body.play-hub { min-height: 100%; }
+.play-hub main { max-width: 980px; margin: 0 auto; padding: 48px 20px 64px; }
+.play-hub h1 { font: 400 clamp(40px, 7vw, 72px)/0.95 var(--display); margin: 8px 0 14px; }
+.play-hub .lede { max-width: 56ch; }
+.play-hub section { margin-top: 36px; }
+.play-hub h2 { font: 400 28px/1.1 var(--display); margin: 0 0 12px; }
+.play-hub .tool { display: block; padding: 18px 20px; border-radius: 14px; border: 1px solid var(--rule); background: #ffffff08; text-decoration: none; max-width: 640px; }
+.play-hub .tool:hover { background: #ffffff12; }
+.play-hub .tool strong { font-size: 20px; }
+.play-hub .tool .tag { display: inline-block; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-ink); background: var(--accent); border-radius: 999px; padding: 2px 8px; margin-left: 8px; vertical-align: middle; }
+.play-hub .credits dl { display: grid; gap: 12px; margin: 0; }
+.play-hub .credits dt { font-weight: 700; }
+.play-hub .credits dd { margin: 0; color: var(--bone-dim); }
+.play-hub footer { margin-top: 40px; color: var(--bone-dim); font-size: 14px; }

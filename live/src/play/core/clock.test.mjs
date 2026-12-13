@@ -8,6 +8,9 @@ test('readHeard prefers getOutputTimestamp and falls back while it reads zero', 
   assert.deepEqual(readHeard(ctx, 1234), { perf: 1234, audio: 5 - 0.06, via: 'currentTime' });
   ctx.getOutputTimestamp = () => ({ contextTime: 4.93, performanceTime: 1230 });
   assert.deepEqual(readHeard(ctx, 1234), { perf: 1230, audio: 4.93, via: 'outputTimestamp' });
+  // A pair from long before now (left over from before a suspend) is not trusted.
+  ctx.getOutputTimestamp = () => ({ contextTime: 4.93, performanceTime: 200 });
+  assert.equal(readHeard(ctx, 1234).via, 'currentTime');
   delete ctx.getOutputTimestamp;
   delete ctx.outputLatency;
   assert.equal(readHeard(ctx, 1).audio, 5 - 0.01);

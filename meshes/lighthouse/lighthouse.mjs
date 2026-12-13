@@ -40,6 +40,28 @@ const lathe = (name, profile, color, finish, extra = {}) => ({
   part: { name, geometry: { type: 'lathe', profileUnits: 'metres', profile, segments: PARAMS.segments, ...extra.geometry }, color, position: extra.position ?? [0, 0, 0], ...finish, ...(extra.pattern ? { pattern: extra.pattern } : {}) },
 });
 
+/** The tower's bands from the ground up: each a frustum of the same taper, alternately white and red. */
+function towerBands(p) {
+  const H = p.towerHeight;
+  const radiusAt = (y) => p.baseRadius + (p.topRadius - p.baseRadius) * (y / H);
+  const ops = [];
+  const n = Math.max(1, Math.round(H / p.stripe));
+  for (let i = 0; i < n; i++) {
+    const y0 = (H * i) / n, y1 = (H * (i + 1)) / n;
+    const red = i % 2 === 1;
+    const profile = [[0, y0], [radiusAt(y0), y0], [radiusAt(y1), y1], [0, y1]];
+    ops.push({
+      op: 'add',
+      part: {
+        name: `tower-band-${i}`, parent: 'tower',
+        geometry: { type: 'lathe', profileUnits: 'metres', profile, segments: p.segments, corners: [1, 2] },
+        color: red ? '#b8322a' : '#f2efe6', ...mat(red ? 'TowerRed' : 'TowerWhite', { roughness: 0.6 }),
+      },
+    });
+  }
+  return ops;
+}
+
 export function lighthouseOps(p = PARAMS) {
   const H = p.towerHeight;
   const deck = H + 0.12;
@@ -47,11 +69,10 @@ export function lighthouseOps(p = PARAMS) {
   return [
     // A rough rock the tower stands on, wider than the tower, its top flush with y = 0.
     lathe('rock', [[0, -0.9], [1.9, -0.9], [2.05, -0.55], [1.7, -0.2], [1.2, 0], [0, 0]], '#4a4640', mat('Rock', { roughness: 0.95 }), { geometry: { corners: [1, 2, 3] } }),
-    // The tapered tower, painted in red and white bands (a stripes pattern baked into vertex colours).
-    lathe('tower', [[0, 0], [p.baseRadius, 0], [p.baseRadius * 0.97, 0.15], [p.topRadius, H], [0, H]], '#f2efe6', mat('TowerPaint', { roughness: 0.6 }), {
-      geometry: { corners: [1, 3] },
-      pattern: { type: 'stripes', color: '#b8322a', size: p.stripe, axis: 'y', offset: [0, p.stripe / 2, 0] },
-    }),
+    // The tapered tower: a group of stacked bands, alternately white and red (separate parts, so the bands stay
+    // crisp; a baked stripes pattern blurs across the few vertex rings of a long tapered face).
+    { op: 'add', part: { name: 'tower', geometry: { type: 'group' }, position: [0, 0, 0] } },
+    ...towerBands(p),
     // A dark door at the foot, facing +Z.
     { op: 'add', part: { name: 'door', geometry: { type: 'box', size: [0.42, 0.78, 0.12] }, color: '#2b2622', position: [0, 0.39, p.baseRadius * 0.94], ...mat('Door', { roughness: 0.8 }) } },
     // The gallery: a deck slab and a thin railing ring around the lantern room.

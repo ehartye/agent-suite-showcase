@@ -5,7 +5,7 @@
   "issues": {
     "numErrors": 0,
     "numWarnings": 0,
-    "numInfos": 9,
+    "numInfos": 14,
     "numHints": 0,
     "messages": [
       {
@@ -61,6 +61,36 @@
         "message": "This object may be unused.",
         "severity": 2,
         "pointer": "/meshes/8/primitives/0/attributes/TEXCOORD_0"
+      },
+      {
+        "code": "UNUSED_OBJECT",
+        "message": "This object may be unused.",
+        "severity": 2,
+        "pointer": "/meshes/9/primitives/0/attributes/TEXCOORD_0"
+      },
+      {
+        "code": "UNUSED_OBJECT",
+        "message": "This object may be unused.",
+        "severity": 2,
+        "pointer": "/meshes/10/primitives/0/attributes/TEXCOORD_0"
+      },
+      {
+        "code": "UNUSED_OBJECT",
+        "message": "This object may be unused.",
+        "severity": 2,
+        "pointer": "/meshes/11/primitives/0/attributes/TEXCOORD_0"
+      },
+      {
+        "code": "UNUSED_OBJECT",
+        "message": "This object may be unused.",
+        "severity": 2,
+        "pointer": "/meshes/12/primitives/0/attributes/TEXCOORD_0"
+      },
+      {
+        "code": "UNUSED_OBJECT",
+        "message": "This object may be unused.",
+        "severity": 2,
+        "pointer": "/meshes/13/primitives/0/attributes/TEXCOORD_0"
       }
     ],
     "truncated": false
@@ -76,21 +106,21 @@
         "pointer": "/buffers/0",
         "mimeType": "application/gltf-buffer",
         "storage": "glb",
-        "byteLength": 105100
+        "byteLength": 132712
       }
     ],
     "animationCount": 0,
-    "materialCount": 7,
+    "materialCount": 8,
     "hasMorphTargets": false,
     "hasSkins": false,
     "hasTextures": false,
     "hasDefaultScene": true,
-    "drawCallCount": 9,
-    "totalVertexCount": 2504,
-    "totalTriangleCount": 3084,
+    "drawCallCount": 14,
+    "totalVertexCount": 3461,
+    "totalTriangleCount": 3660,
     "maxUVs": 1,
     "maxInfluences": 0,
-    "maxAttributes": 5
+    "maxAttributes": 3
   },
   "ok": true,
   "errors": 0,
@@ -99,7 +129,7 @@
     "tolerance": 0.01,
     "findings": [],
     "ok": true,
-    "parts": 9,
+    "parts": 14,
     "groups": 1
   }
 }
