@@ -83,15 +83,18 @@ const SUN_POWER = [1.7, 2.4, 1.7];
 const PLANET_LIGHT = { drift: 0x9fc8ff, pulse: 0xffd08a, core: 0xff9a70, beacon: 0xc8f6ff };
 // At rest each planet's own light is a rim light: it sits RIM_GAP px past the night-side limb (the disc radius per
 // role), low (RIM_Z), in the world's rim colour, so the night side keeps its outline against the sky while the sun
-// still lights the day side. Strength per world and role: the dark core reads as a silhouette and gets none.
+// still lights the day side. Strength per world and role. The core is a dark rock: against the red giant's and the
+// binary's brighter skies it reads as a silhouette and gets none; its navy albedo matches the blue nebula, so there it
+// gets a closer, lower rim (RIM_SHAPE) that outlines its night limb.
 const DISC_R = { drift: 12, pulse: 8, core: 10, beacon: 7 };
 const RIM_GAP = 10;
 const RIM_Z = 3;
+const RIM_SHAPE = { core: { gap: 6, z: 1.5 } };
 const FLASH_Z = 4.4;
 const RIM_RETURN = 0.25;
 const RIM_COLOR = [0x9fb8ff, 0xffb8a0, 0x98f0ff];
 const RIM = [
-  { drift: 1.3, pulse: 0.8, core: 0, beacon: 0.2 },
+  { drift: 1.3, pulse: 0.8, core: 1.5, beacon: 0.2 },
   { drift: 0.6, pulse: 0.55, core: 0, beacon: 0.2 },
   { drift: 1, pulse: 0.5, core: 0, beacon: 0.4 },
 ];
@@ -181,10 +184,11 @@ class Planet {
     const w = this.scene.world;
     const k = Math.max(0, 1 - this.env / RIM_RETURN), e = 1 - k;
     const dx = this.x - sun.x, dy = this.y - sun.y;
-    const out = ((DISC_R[this.role] + RIM_GAP) * k) / (Math.hypot(dx, dy) || 1);
+    const shape = RIM_SHAPE[this.role];
+    const out = ((DISC_R[this.role] + (shape?.gap ?? RIM_GAP)) * k) / (Math.hypot(dx, dy) || 1);
     this.light.x = this.x + dx * out;
     this.light.y = this.y + dy * out;
-    this.light.z = FLASH_Z + (RIM_Z - FLASH_Z) * k;
+    this.light.z = FLASH_Z + ((shape?.z ?? RIM_Z) - FLASH_Z) * k;
     this.light.intensity = RIM[w][this.role] + this.env * 2.4;
     const rim = this.rimRgb[w], own = this.ownRgb;
     this.light.color.set(rim[0] * k + own[0] * e, rim[1] * k + own[1] * e, rim[2] * k + own[2] * e);
