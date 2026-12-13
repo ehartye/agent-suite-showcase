@@ -114,6 +114,7 @@ function countAudio() {
 }
 
 const consoleMsgs = [];
+let rendererClass = 'unknown';
 async function openPage({ reducedMotion = 'no-preference', hasTouch = false } = {}) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, reducedMotion, hasTouch });
   await context.addInitScript(countAudio);
@@ -197,6 +198,7 @@ try {
   check('probe installed before React mounted the canvas', mount.probeBeforeCanvas === true, mount);
   check('versions are the pinned ones', Object.entries(expected).every(([k, v]) => s0.versions[k] === v) && s0.versions.threeRevision === pkg.dependencies.three.split('.')[1] && s0.versions.reactRuntime === pkg.dependencies.react, s0.versions);
   const software = s0.rendererClass === 'software';
+  rendererClass = s0.rendererClass;
   check(`renderer is ${allowSoftware ? 'classified (software allowed: CI)' : 'a hardware GPU'}`, s0.rendererClass === 'hardware' || (software && allowSoftware), { renderer: s0.renderer, class: s0.rendererClass, label: software ? 'SOFTWARE GL' : 'hardware' });
   check('ready means drawn: model assembled, backend known, frames drawn', s0.ready && s0.assembled && s0.models.includes('lighthouse') && s0.backend !== 'unknown' && s0.framesDrawn >= 2 && s0.drawCalls > 0, { models: s0.models, backend: s0.backend, framesDrawn: s0.framesDrawn, drawCalls: s0.drawCalls, gl: s0.gl });
   const title = await page.evaluate(() => ({ h1: document.querySelector('.title-panel h1')?.textContent, howto: document.querySelector('.title-panel .howto')?.textContent, start: !!document.querySelector('.title-panel .begin:not([hidden])') }));
@@ -498,8 +500,13 @@ try {
   check('ran to the end', false, String(err?.stack ?? err).slice(0, 1200));
 }
 
-const unexpected = consoleMsgs.filter((m) => !ALLOWED.some((a) => m.includes(a)));
-check('console gate: no errors or warnings beyond the allowed list', unexpected.length === 0, { unexpected: unexpected.slice(0, 8), allowedSeen: consoleMsgs.length - unexpected.length });
+// Software GL only (CI's runners): Chromium's SwiftShader path logs a driver performance warning when WebGL reads
+// pixels back, which a GPU run does not (agent-engine webgpu-and-headless). Allowed only when the renderer was
+// classified software and software is allowed, so a hardware run still fails on it.
+const ALLOWED_SOFTWARE = [/GL Driver Message \(OpenGL, Performance, GL_CLOSE_PATH_NV, High\): GPU stall due to ReadPixels/];
+const allowed = [...ALLOWED, ...(allowSoftware && rendererClass === 'software' ? ALLOWED_SOFTWARE : [])];
+const unexpected = consoleMsgs.filter((m) => !allowed.some((a) => (a instanceof RegExp ? a.test(m) : m.includes(a))));
+check('console gate: no errors or warnings beyond the allowed list', unexpected.length === 0, { unexpected: unexpected.slice(0, 8), allowedSeen: consoleMsgs.length - unexpected.length, softwareEntries: allowed.length > ALLOWED.length });
 await browser.close();
 console.log(`\n${results.filter((r) => r.ok).length} ok, ${failed} failed (${browserName})`);
 process.exit(failed ? 1 : 0);
