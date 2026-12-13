@@ -7,6 +7,13 @@
 // - `press(t)` latches a stamped input. `step(now)` is called from the fixed step: it judges every latched input by
 //   its stamp, in stamp order, then finalises the notes no input can reach any more. A judgement therefore does not
 //   depend on when (or how often) a step runs: only on the stamps and the targets.
+// - An input takes the nearest pending target inside its catch window. Judging an input never resolves any other
+//   target: a target the player skipped is called missed only by the settle pass (below), so an input stamped
+//   earlier that reaches a later step (a busy main thread, an out-of-order delivery) can still take its target.
+// - Score, combo and max combo are folded over the resolved targets and strays in time order (a hit or a caught
+//   miss at its calibrated input time, a silent miss at its target time, a stray at its input time), never in the
+//   order the steps resolved them. So they do not depend on how inputs were split across steps either. The fold
+//   covers what is settled: everything before the catch window of the earliest pending target.
 // - Calibration: `offset` (seconds) is how late the player's taps arrive. An input stamped `t` is judged as if it
 //   were at `t - offset`, so an input at `t` with offset `o` judges exactly like an input at `t - o` with offset 0.
 //   A positive offset forgives late taps (for example a Bluetooth headset or a slow display), a negative one early.
@@ -68,29 +75,41 @@ export function createJudge({ targets, windows = WINDOWS, offset = 0, settle = S
   const judgements = [];
   const strays = [];
   const counts = { perfect: 0, good: 0, miss: 0 };
-  let score = 0, combo = 0, maxCombo = 0, credit = 0, inputs = 0;
+  let credit = 0, inputs = 0;
   let first = 0; // every note before this index is resolved
 
   const resolve = (note, kind, input) => {
     note.result = kind;
     counts[kind]++;
     credit += CREDIT[kind];
-    if (kind === 'miss') combo = 0;
-    else {
-      score += POINTS[kind] * multiplier(combo);
-      combo++;
-      maxCombo = Math.max(maxCombo, combo);
-    }
     const j = { id: note.id, time: note.time, kind, input: input?.t ?? null, at: input ? input.at : null, dt: input ? input.at - note.time : null, source: input?.source ?? null };
     judgements.push(j);
     while (first < notes.length && notes[first].result) first++;
     return j;
   };
 
+  /** Score, combo and max combo: the settled judgements and strays folded in time order (see the header). */
+  const fold = () => {
+    const until = first < notes.length ? notes[first].time - windows.catch : Infinity;
+    const events = [];
+    for (const j of judgements) events.push({ key: j.at ?? j.time, tie: j.time, kind: j.kind });
+    for (const s of strays) events.push({ key: s.at, tie: Infinity, kind: 'stray' });
+    events.sort((a, b) => a.key - b.key || a.tie - b.tie);
+    let score = 0, combo = 0, maxCombo = 0;
+    for (const e of events) {
+      if (e.key >= until) break;
+      if (e.kind === 'miss' || e.kind === 'stray') combo = 0;
+      else {
+        score += POINTS[e.kind] * multiplier(combo);
+        combo++;
+        maxCombo = Math.max(maxCombo, combo);
+      }
+    }
+    return { score, combo, maxCombo };
+  };
+
   const judgeOne = (input) => {
     const at = input.at;
-    // Targets whose catch window closed before this input can no longer be hit by it or any later input.
-    for (let i = first; i < notes.length && notes[i].time + windows.catch < at - 1e-9; i++) if (!notes[i].result) resolve(notes[i], 'miss', null);
     // The nearest pending target inside the catch window (an earlier one wins a tie).
     let best = null;
     for (let i = first; i < notes.length && notes[i].time - windows.catch <= at + 1e-9; i++) {
@@ -99,7 +118,6 @@ export function createJudge({ targets, windows = WINDOWS, offset = 0, settle = S
       if (!best || Math.abs(at - n.time) < Math.abs(at - best.time) - 1e-12) best = n;
     }
     if (best) return resolve(best, classify(at - best.time, windows), input);
-    combo = 0;
     const s = { t: input.t, at, source: input.source ?? null };
     strays.push(s);
     return { kind: 'stray', ...s };
@@ -143,6 +161,7 @@ export function createJudge({ targets, windows = WINDOWS, offset = 0, settle = S
     /** Plain-data result: safe to copy into a probe or save. */
     result() {
       const judged = counts.perfect + counts.good + counts.miss;
+      const { score, combo, maxCombo } = fold();
       return {
         targets: notes.length,
         judged,

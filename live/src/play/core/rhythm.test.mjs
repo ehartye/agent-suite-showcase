@@ -119,6 +119,23 @@ test('the nearest pending target wins, an earlier skipped one is missed', () => 
   assert.deepEqual(r.judgements.map((j) => [j.id, j.kind]), [[1, 'perfect'], [0, 'miss']]);
 });
 
+test('a later input still takes an earlier pending target inside its catch window; judging never misses another', () => {
+  // 10.11 takes the nearer target (10.12). A later input at 10.13 is 130 ms from the skipped 10.0, inside its catch
+  // window, so it takes it as a caught miss. An input at 10.2 (past 10.0's window) takes nothing and resolves
+  // nothing: 10.0 stays pending until the settle pass calls it missed.
+  const t = [{ id: 0, time: 10 }, { id: 1, time: 10.12 }];
+  assert.deepEqual(run(t, [10.11, 10.13]).judgements.map((j) => [j.id, j.kind, j.input]), [[1, 'perfect', 10.11], [0, 'miss', 10.13]]);
+  const j = createJudge({ targets: t });
+  j.press(10.11);
+  j.press(10.2);
+  j.step(10.21);
+  assert.deepEqual(j.result().judgements.map((x) => x.id), [1]);
+  assert.equal(j.result().strays, 1);
+  j.step(END + 10);
+  j.step(END + 10, END + 11);
+  assert.deepEqual(j.result().judgements.map((x) => [x.id, x.kind, x.input]), [[1, 'perfect', 10.11], [0, 'miss', null]]);
+});
+
 test('combo and accuracy math', () => {
   assert.equal(multiplier(0), 1);
   assert.equal(multiplier(7), 1);
@@ -197,6 +214,61 @@ test('inputs latched out of order are judged in stamp order', () => {
   j.press(10);
   j.step(10.6);
   assert.deepEqual(j.result().judgements.map((x) => [x.id, x.kind]), [[0, 'perfect'], [1, 'perfect']]);
+});
+
+/** Comparable form of a result: everything but the order judgements were made in. */
+const settled = (r) => ({ ...r, judgements: r.judgements.map((x) => [x.id, x.kind, x.dt == null ? null : +x.dt.toFixed(9), x.source]).sort((a, b) => a[0] - b[0]) });
+
+test('an earlier-stamped input arriving in a later step is not lost (inputs across steps)', () => {
+  // The later-stamped press is judged first; the earlier one arrives one step later. Both are perfect, and the
+  // whole result (score, combo, max combo, accuracy) equals the one the same presses give in a single batch.
+  const split = createJudge({ targets: beats(2) });
+  split.press(10.5);
+  split.step(10.51);
+  split.press(10.0);
+  split.step(10.52);
+  split.step(END + 10);
+  split.step(END + 10, END + 11);
+  const batch = createJudge({ targets: beats(2) });
+  batch.press(10.5);
+  batch.press(10.0);
+  batch.step(10.52);
+  batch.step(END + 10);
+  batch.step(END + 10, END + 11);
+  assert.deepEqual(split.result().judgements.map((x) => [x.id, x.kind]).sort(), [[0, 'perfect'], [1, 'perfect']]);
+  assert.equal(split.result().strays, 0);
+  assert.deepEqual(settled(split.result()), settled(batch.result()));
+});
+
+test('score and combo do not depend on how inputs are split across steps', () => {
+  // Inputs around every beat (each inside one target's catch window only) plus strays midway between beats,
+  // delivered in many random step partitions and arrival orders: the settled result is always the same.
+  let seed = 7;
+  const rand = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
+  const t = beats();
+  const presses = [];
+  t.forEach((x, i) => { if (i % 5 !== 3) presses.push(x.time + (rand() - 0.5) * 0.26); });
+  presses.push(10.25 + 0.5 * 6, 10.25 + 0.5 * 17); // two strays
+  const once = (order, cuts) => {
+    const j = createJudge({ targets: t });
+    let k = 0;
+    for (const n of cuts) {
+      for (const p of order.slice(k, k + n)) j.press(p);
+      k += n;
+      j.step(10 + 0.01 * k);
+    }
+    j.step(END + 10);
+    j.step(END + 10, END + 11);
+    return settled(j.result());
+  };
+  const reference = once([...presses].sort((a, b) => a - b), [presses.length]);
+  assert.ok(reference.counts.miss > 0 && reference.strays === 2 && reference.counts.perfect > 0);
+  for (let trial = 0; trial < 200; trial++) {
+    const order = [...presses].sort(() => rand() - 0.5);
+    const cuts = [];
+    for (let left = order.length; left > 0;) { const n = 1 + Math.floor(rand() * Math.min(left, 6)); cuts.push(n); left -= n; }
+    assert.deepEqual(once(order, cuts), reference, `trial ${trial}`);
+  }
 });
 
 test('the fixed loop: a 144 Hz display over a 60 Hz step runs no step on most frames; a stall is capped', () => {
