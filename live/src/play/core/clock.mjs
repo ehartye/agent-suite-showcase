@@ -6,7 +6,8 @@
 //
 // How: the heard time now is `currentTime - baseLatency - outputLatency` (the Web Audio spec's own definitions),
 // paired with `performance.now()`, in every browser. `getOutputTimestamp()` is not used: Chromium's agrees with this
-// formula (the play-check cross-check measures a median of 3 ms, the lag of one render quantum), but Firefox's pairs
+// formula (the play-check cross-check, stamp minus the raw clock read at the event, measures medians of 5.1 to 6.5 ms in
+// both browsers: a raw reading lags the true clock by up to one clock chunk), but Firefox's pairs
 // currentTime - outputLatency with performance.now() - outputLatency, which cancels the latency; its stamps came out
 // 39 ms (its outputLatency) later than the formula's.
 // A reading is not smooth: Chromium's `currentTime` moves in 2.67 ms render quanta (sometimes 10.67 ms), and

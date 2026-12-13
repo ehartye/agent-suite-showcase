@@ -8,9 +8,9 @@
 // lamp's centre, the pivot a beam attaches to. The root node is `lighthouse`.
 //
 // Usage: node meshes/lighthouse/lighthouse.mjs [--write-only] [--param name=value]
-import { execSync as execFileSync } from 'node:child_process';
-import { writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { existsSync, writeFileSync } from 'node:fs';
+import { delimiter, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -93,8 +93,16 @@ const OUT = join(HERE, '..', '..', 'live', 'public', 'models', 'lighthouse');
 writeFileSync(join(HERE, 'ops.json'), JSON.stringify(lighthouseOps(), null, 2) + '\n');
 writeFileSync(join(HERE, 'build.json'), JSON.stringify({ version: 1, name: 'lighthouse', operations: 'ops.json', output: '../../live/public/models/lighthouse' }, null, 2) + '\n');
 if (!args.includes('--write-only')) {
-  // The agent-meshes CLI that its mesh-setup skill links onto PATH (0.51.0 built the committed GLB).
-  const out = execFileSync(`agent-meshes build "${join(HERE, 'build.json')}" --no-preview`, { encoding: 'utf8', shell: true });
+  // The agent-meshes CLI that its mesh-setup skill links onto PATH (0.51.0 built the committed GLB). Its PATH entry is
+  // an npm shim (agent-meshes.cmd on Windows, which needs a shell), so run the shim's JS entry with this node instead,
+  // with an argument array and no shell. AGENT_MESHES_CLI overrides the lookup.
+  const entry = ['agent-meshes', 'scripts', 'agent-meshes.mjs'];
+  const cli = process.env.AGENT_MESHES_CLI ??
+    (process.env.PATH ?? '').split(delimiter).filter(Boolean)
+      .flatMap((d) => [join(d, 'node_modules', ...entry), join(d, '..', 'lib', 'node_modules', ...entry)])
+      .find((f) => existsSync(f));
+  if (!cli) throw new Error('agent-meshes CLI not found on PATH: run the agent-meshes mesh-setup skill, or set AGENT_MESHES_CLI');
+  const out = execFileSync(process.execPath, [cli, 'build', join(HERE, 'build.json'), '--no-preview'], { encoding: 'utf8' });
   process.stdout.write(out);
   console.error(`built ${OUT}`);
 }

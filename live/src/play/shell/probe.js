@@ -1,6 +1,6 @@
 // window.__game: the state probe every /play/ page installs before React mounts. Checks read it; nothing on the
 // page depends on it. `snapshot()` returns plain data copied on demand (safe through page.evaluate). The fields are
-// documented in live/play/PROBE.md, the interface later games build on.
+// documented in live/src/play/PROBE.md, the interface later games build on.
 import { frameStats, isReady } from '../core/loop.mjs';
 
 /**
