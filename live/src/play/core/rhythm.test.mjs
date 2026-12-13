@@ -271,6 +271,31 @@ test('score and combo do not depend on how inputs are split across steps (one ta
   }
 });
 
+test('the judge flags targets closer together than two catch windows (where the step-split guarantee stops)', () => {
+  // Quarter notes at 120 bpm (500 ms) and at 200 bpm (300 ms, exactly two catch windows): none flagged.
+  for (const spb of [0.5, 60 / 200]) {
+    const j = createJudge({ targets: beats(16, 10, spb) });
+    assert.equal(j.spacing.tight, 0, `spb ${spb}`);
+    assert.equal(j.result().spacing.tight, 0);
+    assert.ok(Math.abs(j.spacing.minGap - spb) < 1e-9);
+    assert.equal(j.spacing.limit, 2 * WINDOWS.catch);
+  }
+  // Eighths at 108 bpm are 278 ms apart: every neighbouring pair is flagged, in the judge and in its result.
+  const eighths = createJudge({ targets: beats(16, 10, 30 / 108) });
+  assert.equal(eighths.spacing.tight, 15);
+  assert.deepEqual(eighths.result().spacing, { minGap: eighths.spacing.minGap, limit: 0.3, tight: 15 });
+  assert.deepEqual(eighths.spacing.pairs[0].a, 0);
+  assert.deepEqual(eighths.spacing.pairs[0].b, 1);
+  // One close pair among wide ones, given out of order: only that pair.
+  const one = createJudge({ targets: [{ id: 'c', time: 12 }, { id: 'a', time: 10 }, { id: 'b', time: 10.2 }] });
+  assert.equal(one.spacing.tight, 1);
+  assert.deepEqual([one.spacing.pairs[0].a, one.spacing.pairs[0].b], ['a', 'b']);
+  assert.ok(Math.abs(one.spacing.minGap - 0.2) < 1e-9);
+  // No targets, one target: nothing to flag.
+  assert.deepEqual(createJudge({ targets: [] }).result().spacing, { minGap: null, limit: 0.3, tight: 0 });
+  assert.equal(createJudge({ targets: [{ time: 1 }] }).spacing.tight, 0);
+});
+
 test('the fixed loop: a 144 Hz display over a 60 Hz step runs no step on most frames; a stall is capped', () => {
   const loop = createFixedLoop({ step: 1 / 60 });
   let none = 0;

@@ -19,7 +19,9 @@
 //   It can when an earlier-stamped input arrives a step after a later one and both are inside the catch window of
 //   the same two targets: the first judged takes the nearer target and the other gets what is left (targets 10.0 and
 //   10.1 s, press 10.05 judged a step before press 10.045: good and good, against perfect and good in one step).
-//   Real events arrive in stamp order; the gap between beats in the games is longer than 300 ms.
+//   Real events arrive in stamp order. The judge flags a target list this guarantee does not cover: `spacing` (on
+//   the judge and in every result) counts the neighbouring targets closer together than two catch windows (eighths
+//   at 108 bpm are 278 ms apart, for example), so a game that judges them knows the limit applies.
 // - Calibration: `offset` (seconds) is how late the player's taps arrive. An input stamped `t` is judged as if it
 //   were at `t - offset`, so an input at `t` with offset `o` judges exactly like an input at `t - o` with offset 0.
 //   A positive offset forgives late taps (for example a Bluetooth headset or a slow display), a negative one early.
@@ -77,6 +79,15 @@ export function createJudge({ targets, windows = WINDOWS, offset = 0, settle = S
   const notes = targets
     .map((t, i) => ({ id: t.id ?? i, time: t.time, result: null, expiring: null }))
     .sort((a, b) => a.time - b.time);
+  // Neighbouring targets closer than two catch windows: one input can sit inside both windows (see the header).
+  const tight = [];
+  let minGap = null;
+  for (let i = 1; i < notes.length; i++) {
+    const gap = notes[i].time - notes[i - 1].time;
+    if (minGap == null || gap < minGap) minGap = gap;
+    if (gap < 2 * windows.catch - 1e-9) tight.push({ a: notes[i - 1].id, b: notes[i].id, gap });
+  }
+  const spacing = Object.freeze({ minGap, limit: 2 * windows.catch, tight: tight.length, pairs: Object.freeze(tight.slice(0, 8)) });
   const latch = [];
   const judgements = [];
   const strays = [];
@@ -131,6 +142,8 @@ export function createJudge({ targets, windows = WINDOWS, offset = 0, settle = S
 
   return {
     windows,
+    /** { minGap (s, null with fewer than 2 targets), limit (2 x catch), tight (pairs closer than limit), pairs (first 8) } */
+    spacing,
     get offset() { return offset; },
     /** Calibration in seconds (positive: the player's taps arrive late). Applies to inputs judged from now on. */
     setOffset(o) { offset = o; },
@@ -180,6 +193,7 @@ export function createJudge({ targets, windows = WINDOWS, offset = 0, settle = S
         maxCombo,
         accuracy: judged ? credit / judged : 0,
         offset,
+        spacing: { minGap: spacing.minGap, limit: spacing.limit, tight: spacing.tight },
         judgements: judgements.map((j) => ({ ...j })),
       };
     },
