@@ -75,9 +75,27 @@ const VOICES = [
   [['phys', 'TEMPLE BELL', -12], ['phys', 'MARIMBA', -8], ['phys', 'SYMP HARP', -9], ['phys', 'TEMPLE BELL', -12]],
   [['trio', 'RING BELL', -12], ['phase', 'BELL', -12], ['fm6', 'TUBULAR', -12], ['trio', 'RING BELL', -12]],
 ];
-const AMBIENT = [0x34406e, 0x522a24, 0x2a4a42];
+// The red giant's ambient and sun run higher: its dim crimson albedos under an orange sun otherwise sink into the
+// ember sky on both sides.
+const AMBIENT = [0x34406e, 0x8f4a3f, 0x2a4a42];
 const SUN_LIGHT = [0xc8dcff, 0xff8a50, 0xffd890];
+const SUN_POWER = [1.7, 2.4, 1.7];
 const PLANET_LIGHT = { drift: 0x9fc8ff, pulse: 0xffd08a, core: 0xff9a70, beacon: 0xc8f6ff };
+// At rest each planet's own light is a rim light: it sits RIM_GAP px past the night-side limb (the disc radius per
+// role), low (RIM_Z), in the world's rim colour, so the night side keeps its outline against the sky while the sun
+// still lights the day side. Strength per world and role: the dark core reads as a silhouette and gets none.
+const DISC_R = { drift: 12, pulse: 8, core: 10, beacon: 7 };
+const RIM_GAP = 10;
+const RIM_Z = 3;
+const FLASH_Z = 4.4;
+const RIM_RETURN = 0.25;
+const RIM_COLOR = [0x9fb8ff, 0xffb8a0, 0x98f0ff];
+const RIM = [
+  { drift: 1.3, pulse: 0.8, core: 0, beacon: 0.2 },
+  { drift: 0.6, pulse: 0.55, core: 0, beacon: 0.2 },
+  { drift: 1, pulse: 0.5, core: 0, beacon: 0.4 },
+];
+const rgb = (c) => [((c >> 16) & 255) / 255, ((c >> 8) & 255) / 255, (c & 255) / 255];
 const COMET_LIGHT = [0x9fe8ff, 0xffc070, 0xf8f0a0];
 
 /** A planet plays one band part: every heard note of that part is one reaction (light, animation, moons). */
@@ -93,7 +111,9 @@ class Planet {
     this.x = SUN.x;
     this.y = SUN.y;
     this.sprite = scene.add.sprite(0, 0, 'orbit-planets').setLighting(true);
-    this.light = scene.lights.addLight(0, 0, 44, PLANET_LIGHT[role], 0.2);
+    this.light = scene.lights.addLight(0, 0, 44, PLANET_LIGHT[role], 0, FLASH_Z);
+    this.ownRgb = rgb(PLANET_LIGHT[role]);
+    this.rimRgb = RIM_COLOR.map(rgb);
     this.moons = this.orbit.moons.map(([r, period], i) => ({
       r,
       period,
@@ -153,9 +173,21 @@ class Planet {
     const front = this.y >= SUN.y;
     this.sprite.setPosition(Math.round(this.x), Math.round(this.y)).setDepth((front ? 5 : 3) + this.y / 1000);
     this.env = Math.max(0, this.env - dt * 3);
-    this.light.x = this.x;
-    this.light.y = this.y;
-    this.light.intensity = 0.25 + this.env * 2.4;
+    // A note of this planet's part pulls its light from the rim to the disc's centre at full height, in the
+    // planet's own colour (the flash); it stays centred while the envelope is above RIM_RETURN (so a part that
+    // plays on and on, like Escape Velocity's kit, flashes from the centre and keeps its terminator) and slides
+    // back to the rim over the envelope's last stretch. Only this planet's own notes (env) move it.
+    const sun = this.scene.sunLight;
+    const w = this.scene.world;
+    const k = Math.max(0, 1 - this.env / RIM_RETURN), e = 1 - k;
+    const dx = this.x - sun.x, dy = this.y - sun.y;
+    const out = ((DISC_R[this.role] + RIM_GAP) * k) / (Math.hypot(dx, dy) || 1);
+    this.light.x = this.x + dx * out;
+    this.light.y = this.y + dy * out;
+    this.light.z = FLASH_Z + (RIM_Z - FLASH_Z) * k;
+    this.light.intensity = RIM[w][this.role] + this.env * 2.4;
+    const rim = this.rimRgb[w], own = this.ownRgb;
+    this.light.color.set(rim[0] * k + own[0] * e, rim[1] * k + own[1] * e, rim[2] * k + own[2] * e);
     for (const m of this.moons) {
       const th = m.phase + (Math.PI * 2 * T) / m.period;
       const my = this.y + Math.sin(th) * m.r * MOON_TILT;
@@ -661,7 +693,7 @@ class OrbitSong extends Piece {
       this.sunLight.x = SUN.x;
       this.sunLight.y = SUN.y;
     }
-    this.sunLight.intensity = 1.7 + this.env.sun * 0.8;
+    this.sunLight.intensity = SUN_POWER[this.world] + this.env.sun * 0.8;
 
     for (const p of this.planets) p.update(T, dt, now);
     this.moveComets(dt, T0);
