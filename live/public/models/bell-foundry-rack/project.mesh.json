@@ -1,0 +1,1162 @@
+{
+  "version": 1,
+  "name": "bell-foundry-rack",
+  "parts": [
+    {
+      "name": "plinth",
+      "geometry": {
+        "type": "box",
+        "size": [
+          4.8,
+          0.32,
+          1.8
+        ],
+        "segments": 12
+      },
+      "color": "#3f3a36",
+      "position": [
+        0,
+        0.16,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "material": {
+        "metalness": 0.05,
+        "roughness": 0.88,
+        "name": "FoundryStone"
+      }
+    },
+    {
+      "name": "arch",
+      "geometry": {
+        "type": "group",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 12
+      },
+      "color": "#64b9c4",
+      "position": [
+        0,
+        0.32,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null
+    },
+    {
+      "name": "arch_pillar_l",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.42,
+          2.8,
+          0.48
+        ],
+        "segments": 12
+      },
+      "color": "#4a433d",
+      "position": [
+        -2.05,
+        1.4,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "arch",
+      "material": {
+        "metalness": 0.05,
+        "roughness": 0.88,
+        "name": "FoundryStone"
+      }
+    },
+    {
+      "name": "arch_pillar_r",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.42,
+          2.8,
+          0.48
+        ],
+        "segments": 12
+      },
+      "color": "#4a433d",
+      "position": [
+        2.05,
+        1.4,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "arch",
+      "material": {
+        "metalness": 0.05,
+        "roughness": 0.88,
+        "name": "FoundryStone"
+      }
+    },
+    {
+      "name": "arch_beam",
+      "geometry": {
+        "type": "box",
+        "size": [
+          4.6,
+          0.28,
+          0.4
+        ],
+        "segments": 12
+      },
+      "color": "#2c3035",
+      "position": [
+        0,
+        2.84,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "arch",
+      "material": {
+        "metalness": 0.8,
+        "roughness": 0.42,
+        "name": "WroughtIron"
+      }
+    },
+    {
+      "name": "arch_crown",
+      "geometry": {
+        "type": "box",
+        "size": [
+          4.9,
+          0.22,
+          0.54
+        ],
+        "segments": 12
+      },
+      "color": "#4a433d",
+      "position": [
+        0,
+        3.06,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "arch",
+      "material": {
+        "metalness": 0.05,
+        "roughness": 0.88,
+        "name": "FoundryStone"
+      }
+    },
+    {
+      "name": "hanger_0",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.08,
+          0.22,
+          0.08
+        ],
+        "segments": 12
+      },
+      "color": "#2c3035",
+      "position": [
+        -1.35,
+        2.96,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "material": {
+        "metalness": 0.8,
+        "roughness": 0.42,
+        "name": "WroughtIron"
+      }
+    },
+    {
+      "name": "bell_0",
+      "geometry": {
+        "type": "lathe",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 24,
+        "profile": [
+          [
+            0,
+            0.092
+          ],
+          [
+            0.391,
+            0
+          ],
+          [
+            0.414,
+            0.046
+          ],
+          [
+            0.33349999999999996,
+            0.161
+          ],
+          [
+            0.27599999999999997,
+            0.391
+          ],
+          [
+            0.24149999999999996,
+            0.598
+          ],
+          [
+            0.161,
+            0.713
+          ],
+          [
+            0.092,
+            0.782
+          ],
+          [
+            0,
+            0.8049999999999999
+          ]
+        ],
+        "profileUnits": "metres"
+      },
+      "color": "#c88c38",
+      "position": [
+        -1.35,
+        2.075,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "material": {
+        "metalness": 0.88,
+        "roughness": 0.24,
+        "name": "BellBronze_0"
+      }
+    },
+    {
+      "name": "clapper_0",
+      "geometry": {
+        "type": "lathe",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 14,
+        "profile": [
+          [
+            0,
+            -0.046
+          ],
+          [
+            0.07475,
+            -0.023
+          ],
+          [
+            0.08625,
+            0.034499999999999996
+          ],
+          [
+            0.06325,
+            0.092
+          ],
+          [
+            0.020699999999999996,
+            0.1265
+          ],
+          [
+            0.020699999999999996,
+            0.8049999999999999
+          ],
+          [
+            0,
+            0.8164999999999999
+          ]
+        ],
+        "profileUnits": "metres"
+      },
+      "color": "#2c3035",
+      "position": [
+        -1.35,
+        2.075,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "material": {
+        "metalness": 0.8,
+        "roughness": 0.42,
+        "name": "WroughtIron"
+      }
+    },
+    {
+      "name": "halo_0",
+      "geometry": {
+        "type": "lathe",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 24,
+        "profile": [
+          [
+            0.391,
+            0
+          ],
+          [
+            0.529,
+            0
+          ],
+          [
+            0.529,
+            0.04
+          ],
+          [
+            0.391,
+            0.04
+          ],
+          [
+            0.391,
+            0
+          ]
+        ],
+        "profileUnits": "metres"
+      },
+      "color": "#ffb347",
+      "position": [
+        -1.35,
+        2.085,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "material": {
+        "metalness": 0,
+        "roughness": 0.2,
+        "opacity": 0.55,
+        "doubleSided": true,
+        "emissive": "#ffb347",
+        "emissiveStrength": 4.5,
+        "name": "StrikeHalo_0"
+      }
+    },
+    {
+      "name": "hanger_1",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.08,
+          0.22,
+          0.08
+        ],
+        "segments": 12
+      },
+      "color": "#2c3035",
+      "position": [
+        -0.45,
+        2.96,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "material": {
+        "metalness": 0.8,
+        "roughness": 0.42,
+        "name": "WroughtIron"
+      }
+    },
+    {
+      "name": "bell_1",
+      "geometry": {
+        "type": "lathe",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 24,
+        "profile": [
+          [
+            0,
+            0.08
+          ],
+          [
+            0.34,
+            0
+          ],
+          [
+            0.36,
+            0.04
+          ],
+          [
+            0.29,
+            0.14
+          ],
+          [
+            0.24,
+            0.34
+          ],
+          [
+            0.21,
+            0.52
+          ],
+          [
+            0.14,
+            0.62
+          ],
+          [
+            0.08,
+            0.68
+          ],
+          [
+            0,
+            0.7
+          ]
+        ],
+        "profileUnits": "metres"
+      },
+      "color": "#d4a248",
+      "position": [
+        -0.45,
+        2.1799999999999997,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "material": {
+        "metalness": 0.88,
+        "roughness": 0.24,
+        "name": "BellBronze_1"
+      }
+    },
+    {
+      "name": "clapper_1",
+      "geometry": {
+        "type": "lathe",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 14,
+        "profile": [
+          [
+            0,
+            -0.04
+          ],
+          [
+            0.065,
+            -0.02
+          ],
+          [
+            0.075,
+            0.03
+          ],
+          [
+            0.055,
+            0.08
+          ],
+          [
+            0.018,
+            0.11
+          ],
+          [
+            0.018,
+            0.7
+          ],
+          [
+            0,
+            0.71
+          ]
+        ],
+        "profileUnits": "metres"
+      },
+      "color": "#2c3035",
+      "position": [
+        -0.45,
+        2.1799999999999997,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "material": {
+        "metalness": 0.8,
+        "roughness": 0.42,
+        "name": "WroughtIron"
+      }
+    },
+    {
+      "name": "halo_1",
+      "geometry": {
+        "type": "lathe",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 24,
+        "profile": [
+          [
+            0.34,
+            0
+          ],
+          [
+            0.46,
+            0
+          ],
+          [
+            0.46,
+            0.04
+          ],
+          [
+            0.34,
+            0.04
+          ],
+          [
+            0.34,
+            0
+          ]
+        ],
+        "profileUnits": "metres"
+      },
+      "color": "#ffda66",
+      "position": [
+        -0.45,
+        2.1899999999999995,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "material": {
+        "metalness": 0,
+        "roughness": 0.2,
+        "opacity": 0.55,
+        "doubleSided": true,
+        "emissive": "#ffda66",
+        "emissiveStrength": 4.5,
+        "name": "StrikeHalo_1"
+      }
+    },
+    {
+      "name": "hanger_2",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.08,
+          0.22,
+          0.08
+        ],
+        "segments": 12
+      },
+      "color": "#2c3035",
+      "position": [
+        0.45,
+        2.96,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "material": {
+        "metalness": 0.8,
+        "roughness": 0.42,
+        "name": "WroughtIron"
+      }
+    },
+    {
+      "name": "bell_2",
+      "geometry": {
+        "type": "lathe",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 24,
+        "profile": [
+          [
+            0,
+            0.0704
+          ],
+          [
+            0.2992,
+            0
+          ],
+          [
+            0.31679999999999997,
+            0.0352
+          ],
+          [
+            0.2552,
+            0.12320000000000002
+          ],
+          [
+            0.2112,
+            0.2992
+          ],
+          [
+            0.1848,
+            0.4576
+          ],
+          [
+            0.12320000000000002,
+            0.5456
+          ],
+          [
+            0.0704,
+            0.5984
+          ],
+          [
+            0,
+            0.616
+          ]
+        ],
+        "profileUnits": "metres"
+      },
+      "color": "#c47b3b",
+      "position": [
+        0.45,
+        2.264,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "material": {
+        "metalness": 0.88,
+        "roughness": 0.24,
+        "name": "BellBronze_2"
+      }
+    },
+    {
+      "name": "clapper_2",
+      "geometry": {
+        "type": "lathe",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 14,
+        "profile": [
+          [
+            0,
+            -0.0352
+          ],
+          [
+            0.0572,
+            -0.0176
+          ],
+          [
+            0.066,
+            0.0264
+          ],
+          [
+            0.0484,
+            0.0704
+          ],
+          [
+            0.01584,
+            0.0968
+          ],
+          [
+            0.01584,
+            0.616
+          ],
+          [
+            0,
+            0.6248
+          ]
+        ],
+        "profileUnits": "metres"
+      },
+      "color": "#2c3035",
+      "position": [
+        0.45,
+        2.264,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "material": {
+        "metalness": 0.8,
+        "roughness": 0.42,
+        "name": "WroughtIron"
+      }
+    },
+    {
+      "name": "halo_2",
+      "geometry": {
+        "type": "lathe",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 24,
+        "profile": [
+          [
+            0.2992,
+            0
+          ],
+          [
+            0.4048,
+            0
+          ],
+          [
+            0.4048,
+            0.04
+          ],
+          [
+            0.2992,
+            0.04
+          ],
+          [
+            0.2992,
+            0
+          ]
+        ],
+        "profileUnits": "metres"
+      },
+      "color": "#7ce8ff",
+      "position": [
+        0.45,
+        2.2739999999999996,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "material": {
+        "metalness": 0,
+        "roughness": 0.2,
+        "opacity": 0.55,
+        "doubleSided": true,
+        "emissive": "#7ce8ff",
+        "emissiveStrength": 4.5,
+        "name": "StrikeHalo_2"
+      }
+    },
+    {
+      "name": "hanger_3",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.08,
+          0.22,
+          0.08
+        ],
+        "segments": 12
+      },
+      "color": "#2c3035",
+      "position": [
+        1.35,
+        2.96,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "material": {
+        "metalness": 0.8,
+        "roughness": 0.42,
+        "name": "WroughtIron"
+      }
+    },
+    {
+      "name": "bell_3",
+      "geometry": {
+        "type": "lathe",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 24,
+        "profile": [
+          [
+            0,
+            0.0608
+          ],
+          [
+            0.2584,
+            0
+          ],
+          [
+            0.2736,
+            0.0304
+          ],
+          [
+            0.22039999999999998,
+            0.10640000000000001
+          ],
+          [
+            0.1824,
+            0.2584
+          ],
+          [
+            0.1596,
+            0.3952
+          ],
+          [
+            0.10640000000000001,
+            0.4712
+          ],
+          [
+            0.0608,
+            0.5168
+          ],
+          [
+            0,
+            0.5319999999999999
+          ]
+        ],
+        "profileUnits": "metres"
+      },
+      "color": "#dbb05c",
+      "position": [
+        1.35,
+        2.348,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "material": {
+        "metalness": 0.88,
+        "roughness": 0.24,
+        "name": "BellBronze_3"
+      }
+    },
+    {
+      "name": "clapper_3",
+      "geometry": {
+        "type": "lathe",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 14,
+        "profile": [
+          [
+            0,
+            -0.0304
+          ],
+          [
+            0.0494,
+            -0.0152
+          ],
+          [
+            0.056999999999999995,
+            0.0228
+          ],
+          [
+            0.041800000000000004,
+            0.0608
+          ],
+          [
+            0.01368,
+            0.08360000000000001
+          ],
+          [
+            0.01368,
+            0.5319999999999999
+          ],
+          [
+            0,
+            0.5396
+          ]
+        ],
+        "profileUnits": "metres"
+      },
+      "color": "#2c3035",
+      "position": [
+        1.35,
+        2.348,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "material": {
+        "metalness": 0.8,
+        "roughness": 0.42,
+        "name": "WroughtIron"
+      }
+    },
+    {
+      "name": "halo_3",
+      "geometry": {
+        "type": "lathe",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 24,
+        "profile": [
+          [
+            0.2584,
+            0
+          ],
+          [
+            0.3496,
+            0
+          ],
+          [
+            0.3496,
+            0.04
+          ],
+          [
+            0.2584,
+            0.04
+          ],
+          [
+            0.2584,
+            0
+          ]
+        ],
+        "profileUnits": "metres"
+      },
+      "color": "#b8ff7a",
+      "position": [
+        1.35,
+        2.3579999999999997,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "material": {
+        "metalness": 0,
+        "roughness": 0.2,
+        "opacity": 0.55,
+        "doubleSided": true,
+        "emissive": "#b8ff7a",
+        "emissiveStrength": 4.5,
+        "name": "StrikeHalo_3"
+      }
+    }
+  ],
+  "bones": [],
+  "clips": [],
+  "shells": []
+}

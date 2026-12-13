@@ -1,0 +1,1205 @@
+[
+  {
+    "op": "add",
+    "part": {
+      "name": "backboard",
+      "geometry": {
+        "type": "box",
+        "size": [
+          4.52,
+          5.12,
+          0.1
+        ]
+      },
+      "color": "#2d2018",
+      "position": [
+        0,
+        2.7,
+        -0.05
+      ],
+      "material": {
+        "name": "HardwoodDark",
+        "metalness": 0,
+        "roughness": 0.72
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "frame",
+      "geometry": {
+        "type": "group"
+      },
+      "position": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "frame_left",
+      "parent": "frame",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.22,
+          5.4,
+          0.24
+        ]
+      },
+      "color": "#5a3a22",
+      "position": [
+        -2.29,
+        2.7,
+        0
+      ],
+      "material": {
+        "name": "HardwoodFrame",
+        "metalness": 0,
+        "roughness": 0.58
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "frame_right",
+      "parent": "frame",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.22,
+          5.4,
+          0.24
+        ]
+      },
+      "color": "#5a3a22",
+      "position": [
+        2.29,
+        2.7,
+        0
+      ],
+      "material": {
+        "name": "HardwoodFrame",
+        "metalness": 0,
+        "roughness": 0.58
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "frame_top",
+      "parent": "frame",
+      "geometry": {
+        "type": "box",
+        "size": [
+          4.8,
+          0.22,
+          0.24
+        ]
+      },
+      "color": "#5a3a22",
+      "position": [
+        0,
+        5.29,
+        0
+      ],
+      "material": {
+        "name": "HardwoodFrame",
+        "metalness": 0,
+        "roughness": 0.58
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "frame_bottom",
+      "parent": "frame",
+      "geometry": {
+        "type": "box",
+        "size": [
+          4.8,
+          0.24,
+          0.33999999999999997
+        ]
+      },
+      "color": "#5a3a22",
+      "position": [
+        0,
+        0.12,
+        0.04
+      ],
+      "material": {
+        "name": "HardwoodFrame",
+        "metalness": 0,
+        "roughness": 0.58
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "frame_corner_tl",
+      "parent": "frame",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.26,
+          0.26,
+          0.27999999999999997
+        ]
+      },
+      "color": "#c8a14a",
+      "position": [
+        -2.29,
+        5.29,
+        0
+      ],
+      "material": {
+        "name": "Brass",
+        "metalness": 0.85,
+        "roughness": 0.28
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "frame_corner_tr",
+      "parent": "frame",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.26,
+          0.26,
+          0.27999999999999997
+        ]
+      },
+      "color": "#c8a14a",
+      "position": [
+        2.29,
+        5.29,
+        0
+      ],
+      "material": {
+        "name": "Brass",
+        "metalness": 0.85,
+        "roughness": 0.28
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "frame_corner_bl",
+      "parent": "frame",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.26,
+          0.26,
+          0.27999999999999997
+        ]
+      },
+      "color": "#c8a14a",
+      "position": [
+        -2.29,
+        0.12,
+        0
+      ],
+      "material": {
+        "name": "Brass",
+        "metalness": 0.85,
+        "roughness": 0.28
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "frame_corner_br",
+      "parent": "frame",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.26,
+          0.26,
+          0.27999999999999997
+        ]
+      },
+      "color": "#c8a14a",
+      "position": [
+        2.29,
+        0.12,
+        0
+      ],
+      "material": {
+        "name": "Brass",
+        "metalness": 0.85,
+        "roughness": 0.28
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "hopper_0",
+      "geometry": {
+        "type": "lathe",
+        "profileUnits": "metres",
+        "profile": [
+          [
+            0.14,
+            0
+          ],
+          [
+            0.14,
+            0.14
+          ],
+          [
+            0.34,
+            0.44
+          ],
+          [
+            0.34,
+            0.52
+          ],
+          [
+            0.29,
+            0.52
+          ],
+          [
+            0.29,
+            0.44
+          ],
+          [
+            0.1,
+            0.14
+          ],
+          [
+            0.1,
+            0
+          ]
+        ],
+        "segments": 16,
+        "corners": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "color": "#d4ae54",
+      "position": [
+        -1.5,
+        5.32,
+        0.16
+      ],
+      "material": {
+        "name": "Brass",
+        "metalness": 0.85,
+        "roughness": 0.28
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "hopper_1",
+      "geometry": {
+        "type": "lathe",
+        "profileUnits": "metres",
+        "profile": [
+          [
+            0.14,
+            0
+          ],
+          [
+            0.14,
+            0.14
+          ],
+          [
+            0.34,
+            0.44
+          ],
+          [
+            0.34,
+            0.52
+          ],
+          [
+            0.29,
+            0.52
+          ],
+          [
+            0.29,
+            0.44
+          ],
+          [
+            0.1,
+            0.14
+          ],
+          [
+            0.1,
+            0
+          ]
+        ],
+        "segments": 16,
+        "corners": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "color": "#d4ae54",
+      "position": [
+        -0.5,
+        5.32,
+        0.16
+      ],
+      "material": {
+        "name": "Brass",
+        "metalness": 0.85,
+        "roughness": 0.28
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "hopper_2",
+      "geometry": {
+        "type": "lathe",
+        "profileUnits": "metres",
+        "profile": [
+          [
+            0.14,
+            0
+          ],
+          [
+            0.14,
+            0.14
+          ],
+          [
+            0.34,
+            0.44
+          ],
+          [
+            0.34,
+            0.52
+          ],
+          [
+            0.29,
+            0.52
+          ],
+          [
+            0.29,
+            0.44
+          ],
+          [
+            0.1,
+            0.14
+          ],
+          [
+            0.1,
+            0
+          ]
+        ],
+        "segments": 16,
+        "corners": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "color": "#d4ae54",
+      "position": [
+        0.5,
+        5.32,
+        0.16
+      ],
+      "material": {
+        "name": "Brass",
+        "metalness": 0.85,
+        "roughness": 0.28
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "hopper_3",
+      "geometry": {
+        "type": "lathe",
+        "profileUnits": "metres",
+        "profile": [
+          [
+            0.14,
+            0
+          ],
+          [
+            0.14,
+            0.14
+          ],
+          [
+            0.34,
+            0.44
+          ],
+          [
+            0.34,
+            0.52
+          ],
+          [
+            0.29,
+            0.52
+          ],
+          [
+            0.29,
+            0.44
+          ],
+          [
+            0.1,
+            0.14
+          ],
+          [
+            0.1,
+            0
+          ]
+        ],
+        "segments": 16,
+        "corners": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "color": "#d4ae54",
+      "position": [
+        1.5,
+        5.32,
+        0.16
+      ],
+      "material": {
+        "name": "Brass",
+        "metalness": 0.85,
+        "roughness": 0.28
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "pegs",
+      "geometry": {
+        "type": "group"
+      },
+      "position": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "peg_0_0",
+      "parent": "pegs",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.1,
+          0.32,
+          0.1
+        ],
+        "segments": 12
+      },
+      "color": "#d6b258",
+      "position": [
+        -1.5,
+        1.25,
+        0.15
+      ],
+      "rotationEuler": [
+        90,
+        0,
+        0
+      ],
+      "material": {
+        "name": "Brass",
+        "metalness": 0.85,
+        "roughness": 0.28
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "peg_0_1",
+      "parent": "pegs",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.1,
+          0.32,
+          0.1
+        ],
+        "segments": 12
+      },
+      "color": "#d6b258",
+      "position": [
+        -0.5,
+        1.25,
+        0.15
+      ],
+      "rotationEuler": [
+        90,
+        0,
+        0
+      ],
+      "material": {
+        "name": "Brass",
+        "metalness": 0.85,
+        "roughness": 0.28
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "peg_0_2",
+      "parent": "pegs",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.1,
+          0.32,
+          0.1
+        ],
+        "segments": 12
+      },
+      "color": "#d6b258",
+      "position": [
+        0.5,
+        1.25,
+        0.15
+      ],
+      "rotationEuler": [
+        90,
+        0,
+        0
+      ],
+      "material": {
+        "name": "Brass",
+        "metalness": 0.85,
+        "roughness": 0.28
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "peg_0_3",
+      "parent": "pegs",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.1,
+          0.32,
+          0.1
+        ],
+        "segments": 12
+      },
+      "color": "#d6b258",
+      "position": [
+        1.5,
+        1.25,
+        0.15
+      ],
+      "rotationEuler": [
+        90,
+        0,
+        0
+      ],
+      "material": {
+        "name": "Brass",
+        "metalness": 0.85,
+        "roughness": 0.28
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "peg_1_0",
+      "parent": "pegs",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.1,
+          0.32,
+          0.1
+        ],
+        "segments": 12
+      },
+      "color": "#d6b258",
+      "position": [
+        -1.5,
+        2.2,
+        0.15
+      ],
+      "rotationEuler": [
+        90,
+        0,
+        0
+      ],
+      "material": {
+        "name": "Brass",
+        "metalness": 0.85,
+        "roughness": 0.28
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "peg_1_1",
+      "parent": "pegs",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.1,
+          0.32,
+          0.1
+        ],
+        "segments": 12
+      },
+      "color": "#d6b258",
+      "position": [
+        -0.5,
+        2.2,
+        0.15
+      ],
+      "rotationEuler": [
+        90,
+        0,
+        0
+      ],
+      "material": {
+        "name": "Brass",
+        "metalness": 0.85,
+        "roughness": 0.28
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "peg_1_2",
+      "parent": "pegs",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.1,
+          0.32,
+          0.1
+        ],
+        "segments": 12
+      },
+      "color": "#d6b258",
+      "position": [
+        0.5,
+        2.2,
+        0.15
+      ],
+      "rotationEuler": [
+        90,
+        0,
+        0
+      ],
+      "material": {
+        "name": "Brass",
+        "metalness": 0.85,
+        "roughness": 0.28
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "peg_1_3",
+      "parent": "pegs",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.1,
+          0.32,
+          0.1
+        ],
+        "segments": 12
+      },
+      "color": "#d6b258",
+      "position": [
+        1.5,
+        2.2,
+        0.15
+      ],
+      "rotationEuler": [
+        90,
+        0,
+        0
+      ],
+      "material": {
+        "name": "Brass",
+        "metalness": 0.85,
+        "roughness": 0.28
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "peg_2_0",
+      "parent": "pegs",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.1,
+          0.32,
+          0.1
+        ],
+        "segments": 12
+      },
+      "color": "#d6b258",
+      "position": [
+        -1.5,
+        3.15,
+        0.15
+      ],
+      "rotationEuler": [
+        90,
+        0,
+        0
+      ],
+      "material": {
+        "name": "Brass",
+        "metalness": 0.85,
+        "roughness": 0.28
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "peg_2_1",
+      "parent": "pegs",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.1,
+          0.32,
+          0.1
+        ],
+        "segments": 12
+      },
+      "color": "#d6b258",
+      "position": [
+        -0.5,
+        3.15,
+        0.15
+      ],
+      "rotationEuler": [
+        90,
+        0,
+        0
+      ],
+      "material": {
+        "name": "Brass",
+        "metalness": 0.85,
+        "roughness": 0.28
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "peg_2_2",
+      "parent": "pegs",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.1,
+          0.32,
+          0.1
+        ],
+        "segments": 12
+      },
+      "color": "#d6b258",
+      "position": [
+        0.5,
+        3.15,
+        0.15
+      ],
+      "rotationEuler": [
+        90,
+        0,
+        0
+      ],
+      "material": {
+        "name": "Brass",
+        "metalness": 0.85,
+        "roughness": 0.28
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "peg_2_3",
+      "parent": "pegs",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.1,
+          0.32,
+          0.1
+        ],
+        "segments": 12
+      },
+      "color": "#d6b258",
+      "position": [
+        1.5,
+        3.15,
+        0.15
+      ],
+      "rotationEuler": [
+        90,
+        0,
+        0
+      ],
+      "material": {
+        "name": "Brass",
+        "metalness": 0.85,
+        "roughness": 0.28
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "peg_3_0",
+      "parent": "pegs",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.1,
+          0.32,
+          0.1
+        ],
+        "segments": 12
+      },
+      "color": "#d6b258",
+      "position": [
+        -1.5,
+        4.1,
+        0.15
+      ],
+      "rotationEuler": [
+        90,
+        0,
+        0
+      ],
+      "material": {
+        "name": "Brass",
+        "metalness": 0.85,
+        "roughness": 0.28
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "peg_3_1",
+      "parent": "pegs",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.1,
+          0.32,
+          0.1
+        ],
+        "segments": 12
+      },
+      "color": "#d6b258",
+      "position": [
+        -0.5,
+        4.1,
+        0.15
+      ],
+      "rotationEuler": [
+        90,
+        0,
+        0
+      ],
+      "material": {
+        "name": "Brass",
+        "metalness": 0.85,
+        "roughness": 0.28
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "peg_3_2",
+      "parent": "pegs",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.1,
+          0.32,
+          0.1
+        ],
+        "segments": 12
+      },
+      "color": "#d6b258",
+      "position": [
+        0.5,
+        4.1,
+        0.15
+      ],
+      "rotationEuler": [
+        90,
+        0,
+        0
+      ],
+      "material": {
+        "name": "Brass",
+        "metalness": 0.85,
+        "roughness": 0.28
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "peg_3_3",
+      "parent": "pegs",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.1,
+          0.32,
+          0.1
+        ],
+        "segments": 12
+      },
+      "color": "#d6b258",
+      "position": [
+        1.5,
+        4.1,
+        0.15
+      ],
+      "rotationEuler": [
+        90,
+        0,
+        0
+      ],
+      "material": {
+        "name": "Brass",
+        "metalness": 0.85,
+        "roughness": 0.28
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "tier_0",
+      "geometry": {
+        "type": "box",
+        "size": [
+          4.24,
+          0.08,
+          0.08
+        ]
+      },
+      "color": "#4ad8ff",
+      "position": [
+        0,
+        0.8300000000000001,
+        0.03
+      ],
+      "material": {
+        "name": "TierLamp0",
+        "metalness": 0.1,
+        "roughness": 0.25,
+        "emissive": "#4ad8ff",
+        "emissiveStrength": 2.8
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "tier_1",
+      "geometry": {
+        "type": "box",
+        "size": [
+          4.24,
+          0.08,
+          0.08
+        ]
+      },
+      "color": "#5cffb0",
+      "position": [
+        0,
+        1.7800000000000002,
+        0.03
+      ],
+      "material": {
+        "name": "TierLamp1",
+        "metalness": 0.1,
+        "roughness": 0.25,
+        "emissive": "#5cffb0",
+        "emissiveStrength": 2.8
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "tier_2",
+      "geometry": {
+        "type": "box",
+        "size": [
+          4.24,
+          0.08,
+          0.08
+        ]
+      },
+      "color": "#ffd45c",
+      "position": [
+        0,
+        2.73,
+        0.03
+      ],
+      "material": {
+        "name": "TierLamp2",
+        "metalness": 0.1,
+        "roughness": 0.25,
+        "emissive": "#ffd45c",
+        "emissiveStrength": 2.8
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "tier_3",
+      "geometry": {
+        "type": "box",
+        "size": [
+          4.24,
+          0.08,
+          0.08
+        ]
+      },
+      "color": "#ff7b5c",
+      "position": [
+        0,
+        3.6799999999999997,
+        0.03
+      ],
+      "material": {
+        "name": "TierLamp3",
+        "metalness": 0.1,
+        "roughness": 0.25,
+        "emissive": "#ff7b5c",
+        "emissiveStrength": 2.8
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "tray",
+      "geometry": {
+        "type": "group"
+      },
+      "position": [
+        0,
+        0.28,
+        0.26
+      ]
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "tray_floor",
+      "parent": "tray",
+      "geometry": {
+        "type": "box",
+        "size": [
+          4.359999999999999,
+          0.08,
+          0.52
+        ]
+      },
+      "color": "#462c1a",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": {
+        "name": "HardwoodFrame",
+        "metalness": 0,
+        "roughness": 0.58
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "tray_lip",
+      "parent": "tray",
+      "geometry": {
+        "type": "box",
+        "size": [
+          4.359999999999999,
+          0.22,
+          0.08
+        ]
+      },
+      "color": "#c8a14a",
+      "position": [
+        0,
+        0.09,
+        0.24
+      ],
+      "material": {
+        "name": "Brass",
+        "metalness": 0.85,
+        "roughness": 0.28
+      }
+    }
+  }
+]

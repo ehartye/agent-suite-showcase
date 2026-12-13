@@ -1,0 +1,647 @@
+{
+  "schema": "beeps/song@1",
+  "name": "storm-beacon",
+  "title": "Storm Beacon",
+  "description": "Lighthouse Keeper: a stormy nautical beacon pulse in D minor with steady swell and brassy lighthouse calls.",
+  "tags": [],
+  "bpm": 108,
+  "meter": 4,
+  "swing": 0,
+  "loop": true,
+  "seed": 101,
+  "instruments": {},
+  "progressions": {
+    "a": [
+      [
+        "Dm7",
+        4
+      ],
+      [
+        "Bb",
+        4
+      ],
+      [
+        "Fmaj7",
+        4
+      ],
+      [
+        "C",
+        4
+      ]
+    ],
+    "b": [
+      [
+        "Gm7",
+        4
+      ],
+      [
+        "Dm7",
+        4
+      ],
+      [
+        "Bb",
+        4
+      ],
+      [
+        "A7",
+        4
+      ]
+    ],
+    "c": [
+      [
+        "Bb",
+        4
+      ],
+      [
+        "C",
+        4
+      ],
+      [
+        "Dm7",
+        4
+      ],
+      [
+        "Am7",
+        4
+      ]
+    ]
+  },
+  "tracks": {
+    "kick": {
+      "instrument": "kick",
+      "gainDb": -11,
+      "pan": 0,
+      "sends": {},
+      "keytrack": 0,
+      "humanize": 0,
+      "spread": 0
+    },
+    "snare": {
+      "instrument": "snare",
+      "gainDb": -15,
+      "pan": 0,
+      "sends": {},
+      "keytrack": 0,
+      "humanize": 0,
+      "spread": 0
+    },
+    "hat": {
+      "instrument": "hat",
+      "gainDb": -20,
+      "pan": -0.2,
+      "sends": {},
+      "keytrack": 0,
+      "humanize": 0.25,
+      "spread": 0
+    },
+    "bass": {
+      "instrument": "pulse-bass",
+      "gainDb": -13,
+      "pan": 0,
+      "cutoff": 1100,
+      "sends": {},
+      "keytrack": 0,
+      "humanize": 0,
+      "spread": 0
+    },
+    "swell": {
+      "instrument": "supersaw",
+      "gainDb": -16,
+      "pan": 0,
+      "sends": {
+        "reverb": -8
+      },
+      "keytrack": 0,
+      "humanize": 0,
+      "spread": 0
+    },
+    "beacon": {
+      "instrument": "soft-lead",
+      "gainDb": -12,
+      "pan": 0.1,
+      "sends": {
+        "reverb": -8,
+        "delay": -12
+      },
+      "keytrack": 0,
+      "humanize": 0,
+      "spread": 0
+    }
+  },
+  "patterns": {
+    "kick-pulse": {
+      "bars": 1,
+      "transpose": 0,
+      "vel": 1,
+      "steps": "X...x...X...x...",
+      "stepsPerBeat": 4
+    },
+    "kick-drive": {
+      "bars": 1,
+      "transpose": 0,
+      "vel": 1,
+      "steps": "X.....x.X...x...",
+      "stepsPerBeat": 4
+    },
+    "snare-back": {
+      "bars": 1,
+      "transpose": 0,
+      "vel": 1,
+      "steps": "....X.......X...",
+      "stepsPerBeat": 4
+    },
+    "hat-steady": {
+      "bars": 1,
+      "transpose": 0,
+      "vel": 1,
+      "steps": "x.x.x.x.x.x.x.x.",
+      "stepsPerBeat": 4
+    },
+    "hat-storm": {
+      "bars": 1,
+      "transpose": 0,
+      "vel": 1,
+      "steps": "xoxoxoxoxoxoxoxo",
+      "stepsPerBeat": 4
+    },
+    "bass-a": {
+      "bars": 4,
+      "transpose": 0,
+      "vel": 1,
+      "bass": {
+        "progression": "a",
+        "octave": 2,
+        "rhythm": "x...x...x..xx...",
+        "tones": [
+          0
+        ]
+      },
+      "stepsPerBeat": 4
+    },
+    "bass-b": {
+      "bars": 4,
+      "transpose": 0,
+      "vel": 1,
+      "bass": {
+        "progression": "b",
+        "octave": 2,
+        "rhythm": "x.x.x...x.x.x...",
+        "tones": [
+          0
+        ]
+      },
+      "stepsPerBeat": 4
+    },
+    "bass-c": {
+      "bars": 4,
+      "transpose": 0,
+      "vel": 1,
+      "bass": {
+        "progression": "c",
+        "octave": 2,
+        "rhythm": "x...x...x...x...",
+        "tones": [
+          0
+        ]
+      },
+      "stepsPerBeat": 4
+    },
+    "swell-a": {
+      "bars": 4,
+      "transpose": 0,
+      "vel": 1,
+      "chords": {
+        "progression": "a",
+        "octave": 3,
+        "voicing": "lead",
+        "slash": true,
+        "rhythm": "x...x...x...x...",
+        "strum": 0
+      },
+      "stepsPerBeat": 4
+    },
+    "swell-b": {
+      "bars": 4,
+      "transpose": 0,
+      "vel": 1,
+      "chords": {
+        "progression": "b",
+        "octave": 3,
+        "voicing": "lead",
+        "slash": true,
+        "rhythm": "x...x...x...x...",
+        "strum": 0
+      },
+      "stepsPerBeat": 4
+    },
+    "swell-c": {
+      "bars": 4,
+      "transpose": 0,
+      "vel": 1,
+      "chords": {
+        "progression": "c",
+        "octave": 3,
+        "voicing": "lead",
+        "slash": true,
+        "rhythm": "x.......x.......",
+        "strum": 0
+      },
+      "stepsPerBeat": 4
+    },
+    "beacon-intro": {
+      "bars": 4,
+      "transpose": 0,
+      "vel": 1,
+      "notes": [
+        [
+          0,
+          "D5",
+          2
+        ],
+        [
+          2,
+          "F5",
+          2
+        ],
+        [
+          4,
+          "D5",
+          2
+        ],
+        [
+          6,
+          "Bb4",
+          2
+        ],
+        [
+          8,
+          "C5",
+          2
+        ],
+        [
+          10,
+          "A4",
+          2
+        ],
+        [
+          12,
+          "G4",
+          2
+        ],
+        [
+          14,
+          "A4",
+          2
+        ]
+      ],
+      "stepsPerBeat": 4
+    },
+    "beacon-a": {
+      "bars": 8,
+      "transpose": 0,
+      "vel": 1,
+      "notes": [
+        [
+          0,
+          "A4",
+          1
+        ],
+        [
+          1,
+          "D5",
+          1
+        ],
+        [
+          2,
+          "F5",
+          2
+        ],
+        [
+          4,
+          "F5",
+          1
+        ],
+        [
+          5,
+          "D5",
+          1
+        ],
+        [
+          6,
+          "Bb4",
+          2
+        ],
+        [
+          8,
+          "C5",
+          1
+        ],
+        [
+          9,
+          "A4",
+          1
+        ],
+        [
+          10,
+          "F4",
+          2
+        ],
+        [
+          12,
+          "G4",
+          1
+        ],
+        [
+          13,
+          "C5",
+          1
+        ],
+        [
+          14,
+          "E5",
+          2
+        ],
+        [
+          16,
+          "F5",
+          1
+        ],
+        [
+          17,
+          "E5",
+          1
+        ],
+        [
+          18,
+          "D5",
+          2
+        ],
+        [
+          20,
+          "D5",
+          1
+        ],
+        [
+          21,
+          "C5",
+          1
+        ],
+        [
+          22,
+          "Bb4",
+          2
+        ],
+        [
+          24,
+          "A4",
+          1
+        ],
+        [
+          25,
+          "C5",
+          1
+        ],
+        [
+          26,
+          "F5",
+          2
+        ],
+        [
+          28,
+          "E5",
+          2
+        ],
+        [
+          30,
+          "C5",
+          2
+        ]
+      ],
+      "stepsPerBeat": 4
+    },
+    "beacon-b": {
+      "bars": 8,
+      "transpose": 0,
+      "vel": 1,
+      "notes": [
+        [
+          0,
+          "G5",
+          1
+        ],
+        [
+          1,
+          "F5",
+          1
+        ],
+        [
+          2,
+          "D5",
+          2
+        ],
+        [
+          4,
+          "F5",
+          1
+        ],
+        [
+          5,
+          "E5",
+          1
+        ],
+        [
+          6,
+          "D5",
+          2
+        ],
+        [
+          8,
+          "D5",
+          1
+        ],
+        [
+          9,
+          "C5",
+          1
+        ],
+        [
+          10,
+          "Bb4",
+          2
+        ],
+        [
+          12,
+          "A4",
+          1
+        ],
+        [
+          13,
+          "C#5",
+          1
+        ],
+        [
+          14,
+          "E5",
+          2
+        ],
+        [
+          16,
+          "G5",
+          1
+        ],
+        [
+          17,
+          "Bb5",
+          1
+        ],
+        [
+          18,
+          "A5",
+          2
+        ],
+        [
+          20,
+          "F5",
+          1
+        ],
+        [
+          21,
+          "D5",
+          1
+        ],
+        [
+          22,
+          "A4",
+          2
+        ],
+        [
+          24,
+          "Bb4",
+          1
+        ],
+        [
+          25,
+          "D5",
+          1
+        ],
+        [
+          26,
+          "F5",
+          2
+        ],
+        [
+          28,
+          "E5",
+          2
+        ],
+        [
+          30,
+          "C#5",
+          2
+        ]
+      ],
+      "stepsPerBeat": 4
+    }
+  },
+  "sections": {
+    "fog": {
+      "bars": 4,
+      "play": {
+        "kick": "kick-pulse",
+        "hat": "hat-steady",
+        "bass": "bass-a",
+        "swell": "swell-a",
+        "beacon": "beacon-intro"
+      },
+      "mix": {
+        "swell": {
+          "cutoff": 1200
+        }
+      },
+      "ramp": false,
+      "mixScope": "song"
+    },
+    "watch": {
+      "bars": 12,
+      "play": {
+        "kick": "kick-drive",
+        "snare": "snare-back",
+        "hat": "hat-steady",
+        "bass": "bass-a",
+        "swell": "swell-a",
+        "beacon": "beacon-a"
+      },
+      "mix": {
+        "swell": {
+          "cutoff": 3200
+        }
+      },
+      "ramp": {
+        "bars": 2,
+        "at": "start"
+      },
+      "mixScope": "song"
+    },
+    "squall": {
+      "bars": 16,
+      "play": {
+        "kick": "kick-drive",
+        "snare": "snare-back",
+        "hat": "hat-storm",
+        "bass": "bass-b",
+        "swell": "swell-b",
+        "beacon": "beacon-b"
+      },
+      "mix": {
+        "swell": {
+          "cutoff": 5200
+        }
+      },
+      "ramp": false,
+      "mixScope": "song"
+    },
+    "lull": {
+      "bars": 8,
+      "play": {
+        "kick": "kick-pulse",
+        "hat": "hat-steady",
+        "bass": "bass-c",
+        "swell": "swell-c",
+        "beacon": "beacon-intro"
+      },
+      "mix": {
+        "swell": {
+          "cutoff": 1600
+        }
+      },
+      "ramp": true,
+      "mixScope": "song"
+    },
+    "return": {
+      "bars": 8,
+      "play": {
+        "kick": "kick-drive",
+        "snare": "snare-back",
+        "hat": "hat-steady",
+        "bass": "bass-a",
+        "swell": "swell-a",
+        "beacon": "beacon-a"
+      },
+      "mix": {
+        "swell": {
+          "cutoff": 1400
+        }
+      },
+      "ramp": true,
+      "mixScope": "song"
+    }
+  },
+  "form": [
+    "fog",
+    "watch",
+    "squall",
+    "lull",
+    "return"
+  ],
+  "master": {}
+}

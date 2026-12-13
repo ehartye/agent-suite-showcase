@@ -1,0 +1,355 @@
+[
+  {
+    "op": "add",
+    "part": {
+      "name": "hull",
+      "geometry": {
+        "type": "prism",
+        "axis": "y",
+        "outlineUnits": "metres",
+        "outline": [
+          [
+            0,
+            1.768
+          ],
+          [
+            0.44999999999999996,
+            0.816
+          ],
+          [
+            0.625,
+            -0.272
+          ],
+          [
+            0.5375,
+            -1.564
+          ],
+          [
+            -0.5375,
+            -1.564
+          ],
+          [
+            -0.625,
+            -0.272
+          ],
+          [
+            -0.44999999999999996,
+            0.816
+          ]
+        ],
+        "size": [
+          1,
+          0.72,
+          1
+        ],
+        "bevel": 0.06
+      },
+      "color": "#2b3b4e",
+      "position": [
+        0,
+        -0.14,
+        0
+      ],
+      "material": {
+        "name": "ShipHull",
+        "metalness": 0.2,
+        "roughness": 0.5
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "deck",
+      "parent": "hull",
+      "geometry": {
+        "type": "prism",
+        "axis": "y",
+        "outlineUnits": "metres",
+        "outline": [
+          [
+            0,
+            1.5558400000000001
+          ],
+          [
+            0.38699999999999996,
+            0.7180799999999999
+          ],
+          [
+            0.5375,
+            -0.23936000000000002
+          ],
+          [
+            0.46225,
+            -1.37632
+          ],
+          [
+            -0.46225,
+            -1.37632
+          ],
+          [
+            -0.5375,
+            -0.23936000000000002
+          ],
+          [
+            -0.38699999999999996,
+            0.7180799999999999
+          ]
+        ],
+        "size": [
+          1,
+          0.08,
+          1
+        ]
+      },
+      "color": "#8f6a45",
+      "position": [
+        0,
+        0.7,
+        0
+      ],
+      "material": {
+        "name": "ShipDeck",
+        "metalness": 0,
+        "roughness": 0.8
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "cabin",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.84,
+          0.62,
+          1.15
+        ]
+      },
+      "color": "#e6dfd2",
+      "position": [
+        0,
+        0.88,
+        -0.32
+      ],
+      "material": {
+        "name": "ShipCabin",
+        "metalness": 0,
+        "roughness": 0.55
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "cabin_roof",
+      "parent": "cabin",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.94,
+          0.09,
+          1.25
+        ]
+      },
+      "color": "#9b3028",
+      "position": [
+        0,
+        0.35,
+        0
+      ],
+      "material": {
+        "name": "CabinRoof",
+        "metalness": 0,
+        "roughness": 0.5
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "funnel",
+      "parent": "cabin",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.24,
+          0.45,
+          0.24
+        ],
+        "segments": 16
+      },
+      "color": "#c94132",
+      "position": [
+        0,
+        0.58,
+        -0.22
+      ],
+      "material": {
+        "name": "Funnel",
+        "metalness": 0.3,
+        "roughness": 0.45
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "mast",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.1,
+          2.3,
+          0.1
+        ],
+        "segments": 12
+      },
+      "color": "#5a4330",
+      "position": [
+        0,
+        1.77,
+        0.58
+      ],
+      "material": {
+        "name": "ShipWood",
+        "metalness": 0,
+        "roughness": 0.75
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "yardarm",
+      "parent": "mast",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.06,
+          1.05,
+          0.06
+        ],
+        "segments": 10
+      },
+      "color": "#5a4330",
+      "position": [
+        0,
+        0.506,
+        0
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        90
+      ],
+      "material": {
+        "name": "ShipWood",
+        "metalness": 0,
+        "roughness": 0.75
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "running_light",
+      "geometry": {
+        "type": "group"
+      },
+      "position": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "light_mast",
+      "parent": "running_light",
+      "geometry": {
+        "type": "sphere",
+        "size": [
+          0.18,
+          0.18,
+          0.18
+        ],
+        "segments": 12
+      },
+      "color": "#fff0b8",
+      "position": [
+        0,
+        2.98,
+        0.58
+      ],
+      "material": {
+        "name": "MastLight",
+        "metalness": 0,
+        "roughness": 0.2,
+        "emissive": "#ffd26a",
+        "emissiveStrength": 5.5
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "light_port",
+      "parent": "running_light",
+      "geometry": {
+        "type": "sphere",
+        "size": [
+          0.13,
+          0.13,
+          0.13
+        ],
+        "segments": 10
+      },
+      "color": "#ff5252",
+      "position": [
+        -0.46,
+        1.08,
+        0.22
+      ],
+      "material": {
+        "name": "PortLight",
+        "metalness": 0,
+        "roughness": 0.2,
+        "emissive": "#ff3b3b",
+        "emissiveStrength": 4.5
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "light_starboard",
+      "parent": "running_light",
+      "geometry": {
+        "type": "sphere",
+        "size": [
+          0.13,
+          0.13,
+          0.13
+        ],
+        "segments": 10
+      },
+      "color": "#4cff88",
+      "position": [
+        0.46,
+        1.08,
+        0.22
+      ],
+      "material": {
+        "name": "StarboardLight",
+        "metalness": 0,
+        "roughness": 0.2,
+        "emissive": "#35ff7a",
+        "emissiveStrength": 4.5
+      }
+    }
+  }
+]

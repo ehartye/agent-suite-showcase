@@ -107,6 +107,25 @@ body.play-hub { min-height: 100%; }
 .play-hub .tool:hover { background: #ffffff12; }
 .play-hub .tool strong { font-size: 20px; }
 .play-hub .tool .tag { display: inline-block; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-ink); background: var(--accent); border-radius: 999px; padding: 2px 8px; margin-left: 8px; vertical-align: middle; }
+.play-hub .play-games {
+  list-style: none; padding: 0; margin: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px;
+}
+.play-hub .play-card {
+  display: flex; flex-direction: column; height: 100%; text-decoration: none;
+  border-radius: 14px; overflow: hidden; border: 1px solid var(--rule); background: #ffffff08;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+.play-hub .play-card:hover { transform: translateY(-2px); border-color: var(--accent); background: #ffffff12; }
+.play-hub .play-poster { display: block; aspect-ratio: 16 / 9; background: #070a14; overflow: hidden; }
+.play-hub .play-poster img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.play-hub .play-card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; }
+.play-hub .play-card h3 { font: 400 22px/1.15 var(--display); margin: 0; }
+.play-hub .play-card .tag {
+  align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--accent-ink); background: var(--accent); border-radius: 999px; padding: 2px 9px;
+}
+.play-hub .play-card p { margin: 4px 0 0; font-size: 14px; color: var(--bone-dim); }
 .play-hub .credits dl { display: grid; gap: 12px; margin: 0; }
 .play-hub .credits dt { font-weight: 700; }
 .play-hub .credits dd { margin: 0; color: var(--bone-dim); }

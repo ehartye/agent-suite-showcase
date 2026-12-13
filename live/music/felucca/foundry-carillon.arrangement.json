@@ -1,0 +1,39 @@
+{
+  "schema": "felucca/arrangement@1",
+  "name": "Foundry Carillon",
+  "score": "./foundry-carillon.score.json",
+  "fx": { "delaySync": "1/8", "delayFeedback": 22, "reverbSize": 65, "reverbDamp": 40 },
+  "parts": {
+    "drums": {
+      "tracks": [
+        { "track": "kick", "note": "kick" },
+        { "track": "rim", "note": "rim" },
+        { "track": "hat", "note": "chh" }
+      ],
+      "engine": "DRUM",
+      "preset": "CLUB 909",
+      "gainDb": -11
+    },
+    "bass": {
+      "tracks": ["bass"],
+      "engine": "FM6",
+      "preset": "DX BASS",
+      "gainDb": -11
+    },
+    "chimes": {
+      "tracks": ["chimes"],
+      "engine": "PHYS",
+      "preset": "TEMPLE BELL",
+      "gainDb": -14,
+      "sends": { "chorus": 15, "reverb": 25 }
+    },
+    "bell": {
+      "tracks": ["bell"],
+      "engine": "FM6",
+      "preset": "TUBULAR",
+      "gainDb": -13,
+      "pan": -0.1,
+      "sends": { "delay": 20, "reverb": 30 }
+    }
+  }
+}

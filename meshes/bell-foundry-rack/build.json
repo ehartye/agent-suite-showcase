@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "name": "bell-foundry-rack",
+  "operations": "ops.json",
+  "output": "../../live/public/models/bell-foundry-rack",
+  "refine": {
+    "subdivide": 1,
+    "only": [
+      "bell_0",
+      "bell_1",
+      "bell_2",
+      "bell_3"
+    ]
+  }
+}

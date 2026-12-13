@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "name": "lighthouse-bay",
+  "operations": "ops.json",
+  "output": "../../live/public/models/lighthouse-bay",
+  "refine": {
+    "subdivide": 1,
+    "noise": 0.08,
+    "noiseScale": 1.4,
+    "only": [
+      "sea",
+      "rock_w1",
+      "rock_w2",
+      "rock_e1",
+      "rock_e2",
+      "rock_far"
+    ]
+  }
+}

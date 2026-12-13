@@ -1,0 +1,60 @@
+[
+  {
+    "op": "add",
+    "part": {
+      "name": "chime_bar",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.78,
+          0.14,
+          0.22
+        ]
+      },
+      "color": "#d8e6f2",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": {
+        "name": "ChimeMetal",
+        "metalness": 0.88,
+        "roughness": 0.2,
+        "emissive": "#6ad8ff",
+        "emissiveStrength": 0.65
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "mount_hub",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.22,
+          0.28,
+          0.22
+        ],
+        "segments": 16
+      },
+      "color": "#c9a148",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotationEuler": [
+        90,
+        0,
+        0
+      ],
+      "material": {
+        "name": "MountBrass",
+        "metalness": 0.85,
+        "roughness": 0.28
+      }
+    }
+  }
+]

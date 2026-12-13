@@ -68,6 +68,7 @@ jobs:
           npx vite preview --port 4173 --strictPort &
           npx --yes wait-on@8 -t 30000 http://localhost:4173/agent-suite-showcase/
           rc=0
+          PLAY_SLUGS="beat-check lighthouse-keeper bell-foundry marble-chime-run kite-updraft jetpack-courier starlane-pilot"
           # Headless Firefox on a GPU-less runner has no WebGL; headed under xvfb it gets Mesa's software GL.
           # It also needs an audio device to start an AudioContext: a PulseAudio null sink.
           if [ "${{ matrix.browser }}" = firefox ]; then
@@ -76,10 +77,14 @@ jobs:
             pactl load-module module-null-sink sink_name=null
             pactl set-default-sink null
             xvfb-run -a npm run check -- http://localhost:4173/agent-suite-showcase --browser firefox --headed || rc=1
-            xvfb-run -a npm run play-check -- http://localhost:4173/agent-suite-showcase beat-check --browser firefox --headed || rc=1
+            for slug in $PLAY_SLUGS; do
+              xvfb-run -a npm run play-check -- http://localhost:4173/agent-suite-showcase "$slug" --browser firefox --headed || rc=1
+            done
           else
             npm run check -- http://localhost:4173/agent-suite-showcase --browser ${{ matrix.browser }} || rc=1
-            npm run play-check -- http://localhost:4173/agent-suite-showcase beat-check --browser ${{ matrix.browser }} || rc=1
+            for slug in $PLAY_SLUGS; do
+              npm run play-check -- http://localhost:4173/agent-suite-showcase "$slug" --browser ${{ matrix.browser }} || rc=1
+            done
           fi
           exit $rc
 

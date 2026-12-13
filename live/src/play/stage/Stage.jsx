@@ -57,8 +57,8 @@ export function Model({ url, name, need = [], stage, onReady, ...props }) {
   }, [gltf, name, url, need]);
   useEffect(() => {
     if (!stage.models.includes(name)) stage.models.push(name);
-    onReady?.(scene);
-  }, [scene, name, stage, onReady]);
+    onReady?.(scene, gltf);
+  }, [scene, gltf, name, stage, onReady]);
   return <primitive object={scene} {...props} />;
 }
 

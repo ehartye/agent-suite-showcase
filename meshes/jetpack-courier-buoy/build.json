@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "name": "jetpack-courier-buoy",
+  "operations": "ops.json",
+  "output": "../../live/public/models/jetpack-courier-buoy",
+  "refine": {
+    "subdivide": 1,
+    "only": [
+      "buoy_hull"
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+[
+  {
+    "op": "add",
+    "part": {
+      "name": "marble_core",
+      "geometry": {
+        "type": "sphere",
+        "size": [
+          0.19040000000000004,
+          0.19040000000000004,
+          0.19040000000000004
+        ],
+        "segments": 16
+      },
+      "color": "#5ecbff",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": {
+        "name": "MarbleCore",
+        "metalness": 0.75,
+        "roughness": 0.18,
+        "emissive": "#38b6ff",
+        "emissiveStrength": 1.8
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "marble_shell",
+      "geometry": {
+        "type": "sphere",
+        "size": [
+          0.34,
+          0.34,
+          0.34
+        ],
+        "segments": 16
+      },
+      "color": "#e8f7ff",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "material": {
+        "name": "MarbleGlass",
+        "metalness": 0.05,
+        "roughness": 0.04,
+        "opacity": 0.3,
+        "ior": 1.5,
+        "doubleSided": true
+      }
+    }
+  }
+]

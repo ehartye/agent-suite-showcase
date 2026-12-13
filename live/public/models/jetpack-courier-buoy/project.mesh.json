@@ -1,0 +1,266 @@
+{
+  "version": 1,
+  "name": "jetpack-courier-buoy",
+  "parts": [
+    {
+      "name": "buoy_hull",
+      "geometry": {
+        "type": "lathe",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 24,
+        "profile": [
+          [
+            0,
+            -0.55
+          ],
+          [
+            0.14,
+            -0.52
+          ],
+          [
+            0.36,
+            -0.24
+          ],
+          [
+            0.48,
+            -0.06
+          ],
+          [
+            0.52,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "profileUnits": "metres"
+      },
+      "color": "#d8e0e8",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "material": {
+        "metalness": 0.65,
+        "roughness": 0.35,
+        "name": "BuoyHull"
+      }
+    },
+    {
+      "name": "landing_pad",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          1.28,
+          0.1,
+          1.28
+        ],
+        "segments": 24
+      },
+      "color": "#2e3640",
+      "position": [
+        0,
+        0.04,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "material": {
+        "metalness": 0.35,
+        "roughness": 0.65,
+        "name": "LandingPad"
+      }
+    },
+    {
+      "name": "solar_wings",
+      "geometry": {
+        "type": "group",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 12
+      },
+      "color": "#64b9c4",
+      "position": [
+        0,
+        -0.18,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null
+    },
+    {
+      "name": "solar_wing_l",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.85,
+          0.04,
+          0.36
+        ],
+        "segments": 12
+      },
+      "color": "#1b3d7a",
+      "position": [
+        -0.78,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "solar_wings",
+      "material": {
+        "metalness": 0.78,
+        "roughness": 0.18,
+        "name": "SolarArray"
+      }
+    },
+    {
+      "name": "solar_wing_r",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.85,
+          0.04,
+          0.36
+        ],
+        "segments": 12
+      },
+      "color": "#1b3d7a",
+      "position": [
+        0.78,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "solar_wings",
+      "material": {
+        "metalness": 0.78,
+        "roughness": 0.18,
+        "name": "SolarArray"
+      }
+    },
+    {
+      "name": "beacon_lamp",
+      "geometry": {
+        "type": "lathe",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 24,
+        "profile": [
+          [
+            0.62,
+            0.01
+          ],
+          [
+            0.68,
+            0.01
+          ],
+          [
+            0.68,
+            0.08
+          ],
+          [
+            0.62,
+            0.08
+          ],
+          [
+            0.62,
+            0.01
+          ]
+        ],
+        "profileUnits": "metres"
+      },
+      "color": "#7ef8ff",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "material": {
+        "metalness": 0.1,
+        "roughness": 0.15,
+        "emissive": "#3cf2ff",
+        "emissiveStrength": 6.5,
+        "name": "BeaconLamp"
+      }
+    }
+  ],
+  "bones": [],
+  "clips": [],
+  "shells": []
+}

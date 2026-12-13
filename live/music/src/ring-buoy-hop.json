@@ -1,0 +1,103 @@
+{
+  "schema": "beeps/song@1",
+  "name": "ring-buoy-hop",
+  "title": "Ring Buoy Hop",
+  "description": "Jetpack Courier: a bouncy orbital synth-funk hop in E minor with syncopated bass and bright synth stabs.",
+  "bpm": 120,
+  "meter": 4,
+  "loop": true,
+  "seed": 505,
+  "progressions": {
+    "a": [["Em7", 4], ["C", 4], ["G", 4], ["D", 4]],
+    "b": [["Am7", 4], ["Bm7", 4], ["C", 4], ["D", 4]],
+    "c": [["C", 4], ["D", 4], ["Em7", 4], ["G", 4]]
+  },
+  "tracks": {
+    "kick": { "instrument": "punch-kick", "gainDb": -11 },
+    "snare": { "instrument": "snare", "gainDb": -15 },
+    "clap": { "instrument": "clap", "gainDb": -17 },
+    "hat": { "instrument": "hat", "gainDb": -20, "pan": -0.2, "humanize": 0.2 },
+    "bass": { "instrument": "pulse-bass", "gainDb": -13, "cutoff": 1400 },
+    "keys": { "instrument": "e-piano", "gainDb": -11, "sends": { "reverb": -9 } },
+    "lead": { "instrument": "soft-lead", "gainDb": -12, "pan": 0.1, "sends": { "reverb": -8, "delay": -11 } }
+  },
+  "patterns": {
+    "kick-hop": { "bars": 1, "steps": "X...x...X...x..." },
+    "kick-funk": { "bars": 1, "steps": "X.....x.X..x...." },
+    "snare-pop": { "bars": 1, "steps": "....X.......X..." },
+    "clap-pop": { "bars": 1, "steps": "....x.......x..." },
+    "hat-hop": { "bars": 1, "steps": "xoxoxoxoxoxoxoxo" },
+    "bass-a": { "bars": 4, "bass": { "progression": "a", "octave": 2, "rhythm": "x..x..x.x..x..x." } },
+    "bass-b": { "bars": 4, "bass": { "progression": "b", "octave": 2, "rhythm": "x.x.x.x.x..x..x." } },
+    "bass-c": { "bars": 4, "bass": { "progression": "c", "octave": 2, "rhythm": "x...x...x...x..." } },
+    "keys-a": { "bars": 4, "chords": { "progression": "a", "octave": 3, "voicing": "close", "rhythm": "x..x..x.x...x..." } },
+    "keys-b": { "bars": 4, "chords": { "progression": "b", "octave": 3, "voicing": "close", "rhythm": "x.x.x.x.x.x.x.x." } },
+    "keys-c": { "bars": 4, "chords": { "progression": "c", "octave": 3, "voicing": "close", "rhythm": "x...x...x...x..." } },
+    "lead-intro": {
+      "bars": 4,
+      "notes": [
+        [0, "E5", 1], [1, "G5", 1], [2, "B5", 2],
+        [4, "C6", 1], [5, "G5", 1], [6, "E5", 2],
+        [8, "D5", 1], [9, "G5", 1], [10, "B5", 2],
+        [12, "A5", 2], [14, "F#5", 2]
+      ]
+    },
+    "lead-a": {
+      "bars": 8,
+      "notes": [
+        [0, "B4", 0.5], [0.5, "E5", 0.5], [1, "G5", 1], [2, "B5", 2],
+        [4, "G5", 1], [5, "E5", 1], [6, "C5", 2],
+        [8, "D5", 0.5], [8.5, "G5", 0.5], [9, "B5", 1], [10, "D6", 2],
+        [12, "A5", 1], [13, "F#5", 1], [14, "D5", 2],
+        [16, "E5", 1], [17, "G5", 1], [18, "B5", 1], [19, "A5", 1],
+        [20, "G5", 1], [21, "E5", 1], [22, "C5", 2],
+        [24, "B5", 1], [25, "A5", 1], [26, "G5", 2],
+        [28, "F#5", 2], [30, "D5", 2]
+      ]
+    },
+    "lead-b": {
+      "bars": 8,
+      "notes": [
+        [0, "A5", 1], [1, "C6", 1], [2, "E6", 2],
+        [4, "D6", 1], [5, "B5", 1], [6, "F#5", 2],
+        [8, "G5", 1], [9, "C6", 1], [10, "E6", 2],
+        [12, "D6", 1], [13, "A5", 1], [14, "F#5", 2],
+        [16, "E6", 1], [17, "C6", 1], [18, "A5", 2],
+        [20, "D6", 1], [21, "B5", 1], [22, "F#5", 2],
+        [24, "C6", 1], [25, "B5", 1], [26, "G5", 2],
+        [28, "A5", 2], [30, "F#5", 2]
+      ]
+    }
+  },
+  "sections": {
+    "dock": {
+      "bars": 4,
+      "play": { "kick": "kick-hop", "hat": "hat-hop", "bass": "bass-a", "keys": "keys-a", "lead": "lead-intro" },
+      "mix": { "keys": { "cutoff": 2000 } }
+    },
+    "boost": {
+      "bars": 16,
+      "play": { "kick": "kick-funk", "snare": "snare-pop", "hat": "hat-hop", "bass": "bass-a", "keys": "keys-a", "lead": "lead-a" },
+      "mix": { "keys": { "cutoff": 5000 } },
+      "ramp": { "bars": 2, "at": "start" }
+    },
+    "orbit": {
+      "bars": 16,
+      "play": { "kick": "kick-funk", "snare": "snare-pop", "clap": "clap-pop", "hat": "hat-hop", "bass": "bass-b", "keys": "keys-b", "lead": "lead-b" },
+      "mix": { "keys": { "cutoff": 6400 } }
+    },
+    "coast": {
+      "bars": 8,
+      "play": { "kick": "kick-hop", "hat": "hat-hop", "bass": "bass-c", "keys": "keys-c", "lead": "lead-intro" },
+      "mix": { "keys": { "cutoff": 2200 } },
+      "ramp": true
+    },
+    "landing": {
+      "bars": 12,
+      "play": { "kick": "kick-funk", "snare": "snare-pop", "hat": "hat-hop", "bass": "bass-a", "keys": "keys-a", "lead": "lead-a" },
+      "mix": { "keys": { "cutoff": 2000 } },
+      "ramp": true
+    }
+  },
+  "form": ["dock", "boost", "orbit", "coast", "landing"]
+}

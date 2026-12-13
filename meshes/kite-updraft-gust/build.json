@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "name": "kite-updraft-gust",
+  "operations": "ops.json",
+  "output": "../../live/public/models/kite-updraft-gust",
+  "refine": {
+    "subdivide": 1,
+    "only": [
+      "gust_outer",
+      "gust_inner"
+    ]
+  }
+}

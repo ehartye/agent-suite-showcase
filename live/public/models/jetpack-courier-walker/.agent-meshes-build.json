@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "generator": "agent-meshes",
+  "config": "../../../../meshes/jetpack-courier-walker/build.json",
+  "files": [
+    "project.mesh.json",
+    "model.glb",
+    "verification.json"
+  ]
+}

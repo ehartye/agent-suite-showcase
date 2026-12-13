@@ -1,0 +1,39 @@
+{
+  "schema": "felucca/arrangement@1",
+  "name": "Paper Updraft",
+  "score": "./paper-updraft.score.json",
+  "fx": { "delaySync": "1/8", "delayFeedback": 25, "reverbSize": 65, "reverbDamp": 40 },
+  "parts": {
+    "drums": {
+      "tracks": [
+        { "track": "kick", "note": "kick" },
+        { "track": "rim", "note": "rim" },
+        { "track": "shaker", "note": "chh" }
+      ],
+      "engine": "DRUM",
+      "preset": "ANALOG 808",
+      "gainDb": -11
+    },
+    "bass": {
+      "tracks": ["bass"],
+      "engine": "FM6",
+      "preset": "DX BASS",
+      "gainDb": -12
+    },
+    "harp": {
+      "tracks": ["harp"],
+      "engine": "PHYS",
+      "preset": "SYMP HARP",
+      "gainDb": -14,
+      "sends": { "chorus": 20, "reverb": 30 }
+    },
+    "flute": {
+      "tracks": ["flute"],
+      "engine": "ANALOG",
+      "preset": "SINE KEY",
+      "gainDb": -12,
+      "pan": 0.1,
+      "sends": { "delay": 20, "reverb": 25 }
+    }
+  }
+}

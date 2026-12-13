@@ -73,11 +73,18 @@ export function maxScore(n) {
 }
 
 /**
- * @param {{ targets: { id?: string|number, time: number }[], windows?: typeof WINDOWS, offset?: number, settle?: number }} opts
+ * @param {{ targets: { id?: string|number, time: number, bonusPoints?: number, meta?: any }[], windows?: typeof WINDOWS, offset?: number, settle?: number, settleWall?: number, accept?: (note: object, payload: any) => boolean | { hit?: boolean, bonus?: number, reason?: string } }} opts
  */
-export function createJudge({ targets, windows = WINDOWS, offset = 0, settle = SETTLE, settleWall = SETTLE_WALL }) {
+export function createJudge({ targets, windows = WINDOWS, offset = 0, settle = SETTLE, settleWall = SETTLE_WALL, accept = null }) {
   const notes = targets
-    .map((t, i) => ({ id: t.id ?? i, time: t.time, result: null, expiring: null }))
+    .map((t, i) => ({
+      id: t.id ?? i,
+      time: t.time,
+      bonusPoints: Number.isFinite(t.bonusPoints) ? t.bonusPoints : 0,
+      meta: t.meta ?? null,
+      result: null,
+      expiring: null,
+    }))
     .sort((a, b) => a.time - b.time);
   // Neighbouring targets closer than two catch windows: one input can sit inside both windows (see the header).
   const tight = [];
@@ -95,11 +102,23 @@ export function createJudge({ targets, windows = WINDOWS, offset = 0, settle = S
   let credit = 0, inputs = 0;
   let first = 0; // every note before this index is resolved
 
-  const resolve = (note, kind, input) => {
+  const resolve = (note, kind, input, bonus = 0, reason = null) => {
     note.result = kind;
     counts[kind]++;
     credit += CREDIT[kind];
-    const j = { id: note.id, time: note.time, kind, input: input?.t ?? null, at: input ? input.at : null, dt: input ? input.at - note.time : null, source: input?.source ?? null };
+    const j = {
+      id: note.id,
+      time: note.time,
+      kind,
+      input: input?.t ?? null,
+      at: input ? input.at : null,
+      dt: input ? input.at - note.time : null,
+      source: input?.source ?? null,
+      meta: note.meta ?? null,
+      payload: input?.payload ?? null,
+      bonus,
+      reason,
+    };
     judgements.push(j);
     while (first < notes.length && notes[first].result) first++;
     return j;
@@ -109,15 +128,15 @@ export function createJudge({ targets, windows = WINDOWS, offset = 0, settle = S
   const fold = () => {
     const until = first < notes.length ? notes[first].time - windows.catch : Infinity;
     const events = [];
-    for (const j of judgements) events.push({ key: j.at ?? j.time, tie: j.time, kind: j.kind });
-    for (const s of strays) events.push({ key: s.at, tie: Infinity, kind: 'stray' });
+    for (const j of judgements) events.push({ key: j.at ?? j.time, tie: j.time, kind: j.kind, bonus: j.bonus ?? 0 });
+    for (const s of strays) events.push({ key: s.at, tie: Infinity, kind: 'stray', bonus: 0 });
     events.sort((a, b) => a.key - b.key || a.tie - b.tie);
     let score = 0, combo = 0, maxCombo = 0;
     for (const e of events) {
       if (e.key >= until) break;
       if (e.kind === 'miss' || e.kind === 'stray') combo = 0;
       else {
-        score += POINTS[e.kind] * multiplier(combo);
+        score += POINTS[e.kind] * multiplier(combo) + (e.bonus || 0);
         combo++;
         maxCombo = Math.max(maxCombo, combo);
       }
@@ -134,7 +153,18 @@ export function createJudge({ targets, windows = WINDOWS, offset = 0, settle = S
       if (n.result || Math.abs(at - n.time) > windows.catch + 1e-9) continue;
       if (!best || Math.abs(at - n.time) < Math.abs(at - best.time) - 1e-12) best = n;
     }
-    if (best) return resolve(best, classify(at - best.time, windows), input);
+    if (best) {
+      const timingKind = classify(at - best.time, windows);
+      if (timingKind !== 'miss' && typeof accept === 'function') {
+        const v = accept(best, input.payload);
+        if (v === false || (v && typeof v === 'object' && v.hit === false)) {
+          return resolve(best, 'miss', input, 0, (v && v.reason) || 'wrong-action');
+        }
+        const bonus = v && typeof v === 'object' && Number.isFinite(v.bonus) ? v.bonus : 0;
+        return resolve(best, timingKind, input, bonus, null);
+      }
+      return resolve(best, timingKind, input, 0, null);
+    }
     const s = { t: input.t, at, source: input.source ?? null };
     strays.push(s);
     return { kind: 'stray', ...s };
@@ -148,9 +178,9 @@ export function createJudge({ targets, windows = WINDOWS, offset = 0, settle = S
     /** Calibration in seconds (positive: the player's taps arrive late). Applies to inputs judged from now on. */
     setOffset(o) { offset = o; },
     /** Latch one input stamped on the audio clock. Nothing is judged until the next step. */
-    press(t, source = 'key') {
+    press(t, source = 'key', payload = null) {
       inputs++;
-      latch.push({ t, source });
+      latch.push({ t, source, payload });
     },
     /** How many inputs wait in the latch. */
     get latched() { return latch.length; },
@@ -188,7 +218,7 @@ export function createJudge({ targets, windows = WINDOWS, offset = 0, settle = S
         counts: { ...counts },
         strays: strays.length,
         score,
-        maxScore: maxScore(notes.length),
+        maxScore: maxScore(notes.length) + notes.reduce((s, n) => s + (n.bonusPoints || 0), 0),
         combo,
         maxCombo,
         accuracy: judged ? credit / judged : 0,

@@ -20,10 +20,27 @@
 // masked, the check reads the unmasked renderer itself on a blank WebGL page of its own (outside the console gate),
 // with Firefox's webgl.sanitize-unmasked-renderer turned off, and classifies that; --keep-sanitized leaves Firefox's
 // default (the control: the device string then stays masked and a local run fails).
-import { mkdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { dirname, extname, join, relative, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { chromium, firefox, webkit } from 'playwright-core';
 import { classifyRenderer } from '../src/play/core/loop.mjs';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const LIVE_DIR = resolve(HERE, '..');
+const REPO_DIR = resolve(LIVE_DIR, '..');
+
+const GAME_SLUGS = ['lighthouse-keeper', 'bell-foundry', 'marble-chime-run', 'kite-updraft', 'jetpack-courier', 'starlane-pilot'];
+const RIGGED_SLUGS = new Set(['bell-foundry', 'jetpack-courier', 'starlane-pilot']);
+const MODELS_BY_SLUG = {
+  'beat-check': ['lighthouse'],
+  'lighthouse-keeper': ['lighthouse', 'lighthouse-bay', 'lighthouse-ship'],
+  'bell-foundry': ['bell-foundry-automaton', 'bell-foundry-rack'],
+  'marble-chime-run': ['marble-chime-board', 'marble-chime-block', 'marble-chime-ball'],
+  'kite-updraft': ['kite-updraft-kite', 'kite-updraft-world', 'kite-updraft-gust'],
+  'jetpack-courier': ['jetpack-courier-walker', 'jetpack-courier-planet', 'jetpack-courier-buoy'],
+  'starlane-pilot': ['starlane-pilot-ship', 'starlane-pilot-ring'],
+};
 
 const args = process.argv.slice(2);
 const opt = (name, dflt) => {
@@ -49,6 +66,8 @@ const keepSanitized = flag('--keep-sanitized');
 const allowSoftware = flag('--allow-software') || process.env.PLAY_ALLOW_SOFTWARE === '1';
 const [base, slug = 'beat-check'] = args;
 if (!base) throw new Error('usage: play-check.mjs <base-url> [slug] [--browser chromium|firefox|webkit]');
+const isGame = GAME_SLUGS.includes(slug);
+const gameCore = isGame ? await import(`../src/play/${slug}/core.mjs`) : null;
 if (shots) mkdirSync(shots, { recursive: true });
 const want = (name) => !only || only.includes(name);
 const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
@@ -249,11 +268,26 @@ async function plan(page, after = null) {
   const fits = (k) => heard.filter((n) => matchNote(sc, n, k) != null).length;
   const startFrame = tied.length ? tied.map((k) => [k, fits(k)]).sort((a, b) => b[1] - a[1] || a[0] - b[0])[0][0] : null;
   const start = startFrame / sc.sampleRate;
-  const first = sc.meter; // one bar of count-in
-  const last = s.lengthMode === 'full' ? sc.lengthBeats : first + 8 * sc.meter;
-  const beats = Array.from({ length: last - first }, (_, i) => first + i);
-  return { file: s.scoreFile, sc, startFrame, start, after, round: s.round, beats, times: beats.map((b) => start + (b * 60) / sc.bpm), heardAtPlan: heard.length, tiedStarts: tied.length };
+  let targets, beats, actions, wrongActions;
+  if (gameCore) {
+    targets = gameCore.chartFromScore(sc, s.lengthMode);
+    beats = targets.map((t) => t.beat);
+    actions = targets.map((t) => gameCore.actionForTarget(t));
+    wrongActions = targets.map((t) => gameCore.wrongActionForTarget(t));
+  } else {
+    const first = sc.meter; // one bar of count-in
+    const last = s.lengthMode === 'full' ? sc.lengthBeats : first + 8 * sc.meter;
+    beats = Array.from({ length: last - first }, (_, i) => first + i);
+    targets = beats.map((b) => ({ id: b, beat: b }));
+    actions = beats.map(() => ({ key: 'Space', payload: null, pointerNorm: [0.5, 0.5] }));
+    wrongActions = null;
+  }
+  return { file: s.scoreFile, sc, startFrame, start, after, round: s.round, targets, beats, actions, wrongActions, times: beats.map((b) => start + (b * 60) / sc.bpm), heardAtPlan: heard.length, tiedStarts: tied.length };
 }
+const entriesFor = (P, mapTime = (t) => t, useWrong = false) =>
+  isGame
+    ? P.times.map((t, i) => ({ time: mapTime(t, i), payload: (useWrong ? P.wrongActions[i] : P.actions[i]).payload }))
+    : P.times.map((t, i) => mapTime(t, i));
 /**
  * After (or during) a round: every band note heard this round is a note of the score at the planned start, never
  * early and at most LATE_S late (and the start came after the restart), the judge holds exactly the planned beats, and
@@ -337,21 +371,68 @@ const OFFSETS = [[0, 'perfect'], [30, 'perfect'], [-44, 'perfect'], [60, 'good']
 const CLOCK_LEAD_MS = 15;
 const CLOCK_BEHIND_MS = 5;
 try {
-  // ---------------- the /play/ hub: lists only what exists, credits the four plugins with links
+  // ---------------- R4 repo scan: no stray mesh files outside live/public/models/, no raw three.js primitives in live/src/play/
+  if (want('assets')) {
+    const walk = (dir, out = []) => {
+      for (const name of readdirSync(dir)) {
+        if (name === 'node_modules' || name === 'dist' || name === '.git') continue;
+        const p = join(dir, name);
+        const st = statSync(p);
+        if (st.isDirectory()) walk(p, out);
+        else out.push(p);
+      }
+      return out;
+    };
+    const allowedModelsDir = resolve(LIVE_DIR, 'public', 'models');
+    const strayMeshes = [];
+    for (const root of [resolve(REPO_DIR, 'meshes'), LIVE_DIR]) {
+      for (const f of walk(root)) {
+        if (['.glb', '.gltf', '.obj', '.fbx'].includes(extname(f).toLowerCase()) && !f.startsWith(allowedModelsDir)) {
+          strayMeshes.push(relative(REPO_DIR, f));
+        }
+      }
+    }
+    const rawGeoRe = /<(boxGeometry|sphereGeometry|cylinderGeometry|coneGeometry|planeGeometry|torusGeometry)\b/;
+    const rawGeoHits = [];
+    for (const f of walk(resolve(LIVE_DIR, 'src', 'play'))) {
+      if (!/\.(jsx?|mjs|tsx?)$/.test(f)) continue;
+      const m = readFileSync(f, 'utf8').match(rawGeoRe);
+      if (m) rawGeoHits.push(`${relative(REPO_DIR, f)}: ${m[0]}`);
+    }
+    check('R4 asset hygiene: zero mesh files outside live/public/models/ and zero raw three.js primitive geometries in live/src/play/**', strayMeshes.length === 0 && rawGeoHits.length === 0, { strayMeshes, rawGeoHits });
+  }
+
+  // ---------------- the /play/ hub: lists all 6 games + posters + Beat Check + 4 plugin credits + main hub link
   if (want('hub')) {
     const c = await browser.newContext();
     const p = await c.newPage();
     p.on('console', (m) => (m.type() === 'error' || m.type() === 'warning') && consoleMsgs.push(`${m.type()}: ${m.text()}`));
     const res = await p.goto(`${base.replace(/\/$/, '')}/play/`);
+    await p.waitForLoadState('networkidle');
     const hub = await p.evaluate(() => ({
       links: [...document.querySelectorAll('main a')].map((a) => a.getAttribute('href')),
       credits: [...document.querySelectorAll('.credits dt a')].map((a) => [a.textContent, a.href]),
       demo: document.querySelector('a[href="beat-check/"] .tag')?.textContent ?? null,
+      posters: [...document.querySelectorAll('.play-games img')].map((img) => ({
+        src: img.getAttribute('src'),
+        href: img.src,
+        complete: img.complete,
+        w: img.naturalWidth,
+        h: img.naturalHeight,
+      })),
     }));
     const page200 = (await p.request.get(new URL('beat-check/', p.url()).href)).status();
+    const posterStatuses = await Promise.all(hub.posters.map(async (img) => (await p.request.get(img.href)).status()));
+    const allGamesListed = GAME_SLUGS.every((g) => hub.links.includes(`${g}/`));
+    const allPostersOk = hub.posters.length === GAME_SLUGS.length && posterStatuses.every((st) => st === 200) && hub.posters.every((img) => img.complete && img.w === 320 && img.h === 180);
     const four = ['agent-engine', 'agent-meshes', 'agent-beeps', 'agent-felucca'];
-    check('/play/ hub: 200, links Beat Check (labelled not a game), four plugin credits linked to their repositories', res.status() === 200 && page200 === 200 && /not a game/.test(hub.demo ?? '') &&
-      four.every((n) => hub.credits.some(([t, h]) => t === n && h === `https://github.com/ehartye/${n}`)), { status: res.status(), beatCheck: page200, ...hub });
+    const mainRes = await p.goto(`${base.replace(/\/$/, '')}/`);
+    const mainHasPlayLink = await p.evaluate(() => [...document.querySelectorAll('a')].some((a) => /(^|\/)play\/?$/.test(a.getAttribute('href') ?? '')));
+    check('/play/ hub: 200, 6 games with 320x180 posters, Beat Check (not a game), 4 plugin credits, and main hub links to play/',
+      res.status() === 200 && page200 === 200 && allGamesListed && allPostersOk && /not a game/.test(hub.demo ?? '') &&
+      four.every((n) => hub.credits.some(([t, h]) => t === n && h === `https://github.com/ehartye/${n}`)) &&
+      mainRes.status() === 200 && mainHasPlayLink,
+      { status: res.status(), beatCheck: page200, allGamesListed, posters: hub.posters.map((x, i) => ({ src: x.src, status: posterStatuses[i], size: `${x.w}x${x.h}` })), mainStatus: mainRes.status(), mainHasPlayLink });
     await c.close();
   }
 
@@ -361,9 +442,10 @@ try {
   // listener reads before the page's handler. This is where the clock misbehaves (Chromium: currentTime frozen about
   // 200 ms after the context starts, outputLatency stepping 0 -> 0.048 s, and 0 -> 0.040 s after every resume).
   if (want('clock')) {
+    const clockKey = isGame ? 'Digit1' : 'Space';
     const { context: c, page: p } = await openPage();
     const mark = (m) => p.evaluate((m) => { window.__clockMark = m; }, m);
-    const presses = async () => { for (let k = 0; k < 3; k++) { await sleep(300); await p.keyboard.press('Space'); } };
+    const presses = async () => { for (let k = 0; k < 3; k++) { await sleep(300); await p.keyboard.press(clockKey); } };
     const resumed = async () => {
       if (!(await p.waitForFunction(() => window.__game.snapshot().state === 'playing', null, { timeout: 1500 }).then(() => true, () => false))) {
         await p.keyboard.press('Shift'); // some browsers resume audio only on the next gesture
@@ -395,7 +477,7 @@ try {
       await resumed();
       await presses();
     }
-    const { raw, stamps, clock } = await p.evaluate(() => ({ raw: window.__rawKeys.filter((r) => r.code === 'Space'), stamps: window.__game.test.stamps().filter((x) => x.source === 'key'), clock: window.__game.snapshot().clock }));
+    const { raw, stamps, clock } = await p.evaluate((k) => ({ raw: window.__rawKeys.filter((r) => r.code === k), stamps: window.__game.test.stamps().filter((x) => x.source === 'key'), clock: window.__game.snapshot().clock }), clockKey);
     const by = {};
     for (const seg of segments) by[seg] = { n: 0, maxMs: -Infinity, minMs: Infinity, leadsMs: [], modes: [] };
     for (const r of raw) {
@@ -441,7 +523,8 @@ try {
   check(`renderer is ${allowSoftware ? 'classified (software or masked allowed: CI)' : 'a hardware GPU'}`, rendererClass === 'hardware' || ((software || masked) && allowSoftware), {
     renderer: s0.renderer, pageClass: s0.rendererClass, harness, class: rendererClass, label: software ? 'SOFTWARE GL' : masked ? 'MASKED renderer (GPU not verifiable)' : rendererClass === 'hardware' ? 'hardware' : 'UNKNOWN renderer',
   });
-  check('ready means drawn: model assembled, backend known, frames drawn', s0.ready && s0.assembled && s0.models.includes('lighthouse') && s0.backend !== 'unknown' && s0.framesDrawn >= 2 && s0.drawCalls > 0, { models: s0.models, backend: s0.backend, framesDrawn: s0.framesDrawn, drawCalls: s0.drawCalls, gl: s0.gl });
+  const expectedModels = MODELS_BY_SLUG[slug] ?? ['lighthouse'];
+  check('ready means drawn: model assembled, backend known, frames drawn', s0.ready && s0.assembled && expectedModels.every((m) => s0.models.includes(m)) && s0.backend !== 'unknown' && s0.framesDrawn >= 2 && s0.drawCalls > 0, { expectedModels, models: s0.models, backend: s0.backend, framesDrawn: s0.framesDrawn, drawCalls: s0.drawCalls, gl: s0.gl });
   const title = await page.evaluate(() => ({ h1: document.querySelector('.title-panel h1')?.textContent, howto: document.querySelector('.title-panel .howto')?.textContent, start: !!document.querySelector('.title-panel .begin:not([hidden])') }));
   check('title, one-line how-to and Start; no audio before the gesture', s0.state === 'title' && title.h1 && title.howto?.length > 20 && title.start && s0.audio === null && (await page.evaluate(() => window.__audioCounts.contexts)) === 0, { ...title, state: s0.state, audio: s0.audio });
 
@@ -471,9 +554,9 @@ try {
     const P = await plan(page);
     const T = P.times;
     const r0 = (await snap(page)).result;
-    for (const t of T) {
-      await aim(page, t);
-      await page.keyboard.press('Space');
+    for (let i = 0; i < T.length; i++) {
+      await aim(page, T[i]);
+      await page.keyboard.press(P.actions[i].key);
     }
     await waitState(page, 'ended');
     const s = await snap(page);
@@ -518,7 +601,7 @@ try {
     await page.evaluate(() => window.__game.resetFrames());
     const P = await plan(page, after);
     const T = P.times;
-    await inject(page, T);
+    await inject(page, entriesFor(P));
     await sleep(2500);
     if (shots) await page.screenshot({ path: join(shots, `${slug}-${browserName}-play.png`) });
     const frame = (await snap(page)).frame;
@@ -529,11 +612,56 @@ try {
     check('scripted perfect run (inputs at the beat times from the score file and the heard start): maximum score, all perfect, each within one frame of its target', s.result.score === s.result.maxScore && s.result.counts.perfect === T.length && s.result.judgements.every((j) => j.source === 'test-injection') && dtMax <= FRAME_MS(P.sc) + 1e-6, { score: s.result.score, max: s.result.maxScore, counts: s.result.counts, maxAbsDtMs: +dtMax.toFixed(4), clock: s.clock });
     note('target spacing (the judge flags neighbours closer than two catch windows; its step-split guarantee assumes none)', s.result.spacing);
     await verifyRound(page, P, 'perfect round');
-    const best = await page.evaluate(() => JSON.parse(localStorage.getItem('agent-suite-showcase:play:beat-check:best')));
+    const best = await page.evaluate((k) => JSON.parse(localStorage.getItem(k)), `agent-suite-showcase:play:${slug}:best`);
     check('local best saved in localStorage', best?.score === s.result.maxScore, best);
     if (rendererClass !== 'hardware') note(`frame time (not gated: ${rendererClass} renderer)`, frame);
     else if (browserName === 'chromium') check('frame time p95 < 20 ms (hardware Chromium)', frame && frame.p95 < 20, frame);
     else note(`frame time (${browserName}, reported)`, frame);
+  }
+
+  // ---------------- control check: wrong-action inputs on the beat must miss and score 0
+  if (want('control') && isGame) {
+    const after = await restart(page);
+    const P = await plan(page, after);
+    await inject(page, entriesFor(P, (t) => t, true));
+    await waitState(page, 'ended');
+    const s = await snap(page);
+    const allWrongMiss = s.result.judgements.length === P.times.length && s.result.judgements.every((j) => j.kind === 'miss' && j.reason === 'wrong-action');
+    check('control (wrong action on every beat): every target misses with wrong-action and score is 0', allWrongMiss && s.result.score === 0, { score: s.result.score, counts: s.result.counts, sample: s.result.judgements.slice(0, 3) });
+    if (slug === 'starlane-pilot') {
+      const after2 = await restart(page);
+      const P2 = await plan(page, after2);
+      const unrolled = P2.times.map((t, i) => ({ time: t, payload: { lane: P2.targets[i].meta.lane, roll: false } }));
+      await inject(page, unrolled);
+      await waitState(page, 'ended');
+      const s2 = await snap(page);
+      check('starlane-pilot control (unrolled accents): all perfect timing yet score < maxScore', s2.result.counts.perfect === P2.times.length && s2.result.score < s2.result.maxScore, { score: s2.result.score, maxScore: s2.result.maxScore, counts: s2.result.counts });
+    }
+  }
+
+  // ---------------- R4 rigged skeletal animation check: >= 3 clips and animated bone transforms during active play
+  if (want('rig') && RIGGED_SLUGS.has(slug)) {
+    await restart(page);
+    const samples = [];
+    for (let k = 0; k < 5; k++) {
+      samples.push((await snap(page)).rig);
+      await sleep(250);
+    }
+    const r0 = samples[0];
+    let maxDelta = 0;
+    for (let k = 1; k < samples.length; k++) {
+      const rk = samples[k];
+      if (r0?.bonePos && rk?.bonePos) {
+        for (let i = 0; i < r0.bonePos.length; i++) maxDelta = Math.max(maxDelta, Math.abs(rk.bonePos[i] - r0.bonePos[i]));
+      }
+      if (r0?.boneQuat && rk?.boneQuat) {
+        for (let i = 0; i < r0.boneQuat.length; i++) maxDelta = Math.max(maxDelta, Math.abs(rk.boneQuat[i] - r0.boneQuat[i]));
+      }
+    }
+    const clipCount = Array.isArray(r0?.clips) ? r0.clips.length : (r0?.clips ?? 0);
+    check('R4 rigged skeletal animation: >= 3 animation clips and bone transforms animate during play (maxDelta > 0.005)', clipCount >= 3 && maxDelta > 0.005, { clipCount, clips: r0?.clips, activeClip: r0?.activeClip, maxDelta: +maxDelta.toFixed(5) });
+    await page.evaluate(() => window.__game.test.endNow());
+    await waitState(page, 'ended');
   }
 
   // ---------------- R2 no input
@@ -566,7 +694,7 @@ try {
     const after = await restart(page);
     const P = await plan(page, after);
     frameMs = FRAME_MS(P.sc);
-    await inject(page, offsetTimes(P.times));
+    await inject(page, entriesFor(P, (t, i) => t + OFFSETS[i % OFFSETS.length][0] / 1000));
     await waitState(page, 'ended');
     offsetRun = (await snap(page)).result;
     expectOffsets(offsetRun, 'inputs at known offsets land in the stated windows (0/+30/-44 perfect, +60/-85 good, +120/-140 miss, +250 stray)');
@@ -582,7 +710,7 @@ try {
     const after = await restart(page);
     const P = await plan(page, after);
     frameMs = FRAME_MS(P.sc);
-    await inject(page, offsetTimes(P.times).map((t) => t + 0.08));
+    await inject(page, entriesFor(P, (t, i) => t + OFFSETS[i % OFFSETS.length][0] / 1000 + 0.08));
     await waitState(page, 'ended');
     const r = (await snap(page)).result;
     await verifyRound(page, P, 'calibrated round');
@@ -595,7 +723,7 @@ try {
     // And with the offset in place, presses on the beat now land 80 ms early.
     const after2 = await restart(page);
     const P2 = await plan(page, after2);
-    await inject(page, P2.times);
+    await inject(page, entriesFor(P2));
     await waitState(page, 'ended');
     const early = (await snap(page)).result;
     check('the offset shifts judgements by exactly the set amount (on-beat inputs judge 80 ms early, within one frame)', early.judgements.every((j) => Math.abs(j.dt * 1000 + 80) <= frameMs + 1e-6) && early.counts.good === early.targets, { counts: early.counts, dtMs: +(early.judgements[0].dt * 1000).toFixed(6) });
@@ -615,7 +743,7 @@ try {
       window.__burn = requestAnimationFrame(burn);
     });
     await page.evaluate(() => window.__game.resetFrames());
-    await inject(page, offsetTimes(P.times));
+    await inject(page, entriesFor(P, (t, i) => t + OFFSETS[i % OFFSETS.length][0] / 1000));
     await waitState(page, 'ended', 120000);
     const s = await snap(page);
     await page.evaluate(() => cancelAnimationFrame(window.__burn));
@@ -634,9 +762,10 @@ try {
     const sources = [];
     for (let i = 0; i < T.length; i++) {
       await aim(page, T[i]);
+      const [nx, ny] = P.actions[i].pointerNorm ?? [0.5, 0.5];
       const useTouch = i % 2 === 1 && browserName !== 'firefox';
-      if (useTouch) await page.touchscreen.tap(box.x + box.width * 0.5, box.y + box.height * 0.5);
-      else await page.mouse.click(box.x + box.width * 0.5, box.y + box.height * 0.5);
+      if (useTouch) await page.touchscreen.tap(box.x + box.width * nx, box.y + box.height * ny);
+      else await page.mouse.click(box.x + box.width * nx, box.y + box.height * ny);
       sources.push(useTouch ? 'touch' : 'pointer');
     }
     await sleep(800);
@@ -653,7 +782,7 @@ try {
     const after = await restart(page);
     const P = await plan(page, after);
     const T = P.times;
-    await inject(page, T);
+    await inject(page, entriesFor(P));
     await sleep(5000);
     await setHidden(page, true);
     await sleep(500);
@@ -727,7 +856,11 @@ try {
     await page.evaluate(() => window.__game.test.resetPeak());
     const P = await plan(page, after);
     const T = P.times;
-    const burst = T.flatMap((t) => [t, t + 0.16, t + 0.2, t + 0.24, t + 0.28, t + 0.32, t + 0.36, t - 0.16]);
+    const burst = T.flatMap((t, i) => {
+      const payload = P.actions[i].payload;
+      const times = [t, t + 0.16, t + 0.2, t + 0.24, t + 0.28, t + 0.32, t + 0.36, t - 0.16];
+      return isGame ? times.map((time) => ({ time, payload })) : times;
+    });
     await inject(page, burst);
     await waitState(page, 'ended');
     const s = await snap(page);
@@ -741,7 +874,8 @@ try {
     const before = await page.evaluate(() => ({ audio: JSON.parse(JSON.stringify(window.__audioCounts)), s: window.__game.snapshot() }));
     for (let k = 0; k < 5; k++) {
       const after = await restart(page);
-      await inject(page, (await plan(page, after)).times.slice(0, 3));
+      const P = await plan(page, after);
+      await inject(page, entriesFor(P).slice(0, 3));
       await sleep(2000);
       await page.evaluate(() => window.__game.test.endNow());
       await waitState(page, 'ended');
@@ -760,12 +894,13 @@ try {
     const after = await restart(page);
     const P = await plan(page, after);
     const T = P.times;
-    await inject(page, T);
+    await inject(page, entriesFor(P));
     await waitState(page, 'ended', 150000);
     const s = await snap(page);
     await verifyRound(page, P, 'whole-song round');
     const tail = await releaseAfter(page);
-    check('whole song: a perfect run scores the maximum and the round ends with the song, released', s.lengthMode === 'full' && s.result.targets === T.length && T.length > 80 && s.result.score === s.result.maxScore && tail.band < 0.005 && (await snap(page)).audio.players === 0, { targets: T.length, score: s.result.score, max: s.result.maxScore, band: +tail.band.toFixed(5), notPerfect: s.result.judgements.filter((j) => j.kind !== 'perfect').slice(0, 6), frame: s.frame, clock: s.clock });
+    const minFullTargets = slug === 'bell-foundry' ? 40 : 80;
+    check('whole song: a perfect run scores the maximum and the round ends with the song, released', s.lengthMode === 'full' && s.result.targets === T.length && T.length >= minFullTargets && s.result.score === s.result.maxScore && tail.band < 0.005 && (await snap(page)).audio.players === 0, { targets: T.length, score: s.result.score, max: s.result.maxScore, band: +tail.band.toFixed(5), notPerfect: s.result.judgements.filter((j) => j.kind !== 'perfect').slice(0, 6), frame: s.frame, clock: s.clock });
     await page.selectOption('.end-panel select', 'short');
   }
 

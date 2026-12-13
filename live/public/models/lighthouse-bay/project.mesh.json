@@ -1,0 +1,1164 @@
+{
+  "version": 1,
+  "name": "lighthouse-bay",
+  "parts": [
+    {
+      "name": "sea",
+      "geometry": {
+        "type": "lathe",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 24,
+        "profile": [
+          [
+            0,
+            -0.6
+          ],
+          [
+            24,
+            -0.6
+          ],
+          [
+            24,
+            -0.02
+          ],
+          [
+            18.72,
+            0.04
+          ],
+          [
+            13.440000000000001,
+            -0.03
+          ],
+          [
+            8.16,
+            0.03
+          ],
+          [
+            3.84,
+            -0.02
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "profileUnits": "metres"
+      },
+      "color": "#102438",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "material": {
+        "metalness": 0.15,
+        "roughness": 0.38,
+        "name": "StormySea"
+      }
+    },
+    {
+      "name": "rocks",
+      "geometry": {
+        "type": "group",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 12
+      },
+      "color": "#64b9c4",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null
+    },
+    {
+      "name": "rock_w1",
+      "geometry": {
+        "type": "lathe",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 12,
+        "profile": [
+          [
+            0,
+            -0.4
+          ],
+          [
+            2.4,
+            -0.4
+          ],
+          [
+            2.208,
+            0.63
+          ],
+          [
+            1.392,
+            1.4040000000000001
+          ],
+          [
+            0.528,
+            1.8
+          ],
+          [
+            0,
+            1.728
+          ]
+        ],
+        "profileUnits": "metres"
+      },
+      "color": "#3c3e42",
+      "position": [
+        -9.5,
+        0,
+        5.5
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "rocks",
+      "material": {
+        "metalness": 0,
+        "roughness": 0.92,
+        "name": "BayRock"
+      }
+    },
+    {
+      "name": "rock_w2",
+      "geometry": {
+        "type": "lathe",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 12,
+        "profile": [
+          [
+            0,
+            -0.4
+          ],
+          [
+            3.1,
+            -0.4
+          ],
+          [
+            2.8520000000000003,
+            0.875
+          ],
+          [
+            1.7979999999999998,
+            1.9500000000000002
+          ],
+          [
+            0.682,
+            2.5
+          ],
+          [
+            0,
+            2.4
+          ]
+        ],
+        "profileUnits": "metres"
+      },
+      "color": "#3c3e42",
+      "position": [
+        -11,
+        0,
+        12
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "rocks",
+      "material": {
+        "metalness": 0,
+        "roughness": 0.92,
+        "name": "BayRock"
+      }
+    },
+    {
+      "name": "rock_e1",
+      "geometry": {
+        "type": "lathe",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 12,
+        "profile": [
+          [
+            0,
+            -0.4
+          ],
+          [
+            2.2,
+            -0.4
+          ],
+          [
+            2.0240000000000005,
+            0.5599999999999999
+          ],
+          [
+            1.276,
+            1.2480000000000002
+          ],
+          [
+            0.48400000000000004,
+            1.6
+          ],
+          [
+            0,
+            1.536
+          ]
+        ],
+        "profileUnits": "metres"
+      },
+      "color": "#3c3e42",
+      "position": [
+        9.2,
+        0,
+        6
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "rocks",
+      "material": {
+        "metalness": 0,
+        "roughness": 0.92,
+        "name": "BayRock"
+      }
+    },
+    {
+      "name": "rock_e2",
+      "geometry": {
+        "type": "lathe",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 12,
+        "profile": [
+          [
+            0,
+            -0.4
+          ],
+          [
+            3,
+            -0.4
+          ],
+          [
+            2.7600000000000002,
+            0.84
+          ],
+          [
+            1.7399999999999998,
+            1.8719999999999999
+          ],
+          [
+            0.66,
+            2.4
+          ],
+          [
+            0,
+            2.304
+          ]
+        ],
+        "profileUnits": "metres"
+      },
+      "color": "#3c3e42",
+      "position": [
+        10.8,
+        0,
+        12.5
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "rocks",
+      "material": {
+        "metalness": 0,
+        "roughness": 0.92,
+        "name": "BayRock"
+      }
+    },
+    {
+      "name": "rock_far",
+      "geometry": {
+        "type": "lathe",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 12,
+        "profile": [
+          [
+            0,
+            -0.4
+          ],
+          [
+            4,
+            -0.4
+          ],
+          [
+            3.68,
+            0.48999999999999994
+          ],
+          [
+            2.32,
+            1.0919999999999999
+          ],
+          [
+            0.88,
+            1.4
+          ],
+          [
+            0,
+            1.3439999999999999
+          ]
+        ],
+        "profileUnits": "metres"
+      },
+      "color": "#3c3e42",
+      "position": [
+        0,
+        0,
+        19.5
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "rocks",
+      "material": {
+        "metalness": 0,
+        "roughness": 0.92,
+        "name": "BayRock"
+      }
+    },
+    {
+      "name": "marker_0",
+      "geometry": {
+        "type": "group",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 12
+      },
+      "color": "#64b9c4",
+      "position": [
+        -4.800000000000001,
+        0,
+        9
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null
+    },
+    {
+      "name": "marker_0_float",
+      "geometry": {
+        "type": "lathe",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 16,
+        "profile": [
+          [
+            0,
+            -0.25
+          ],
+          [
+            0.42,
+            -0.25
+          ],
+          [
+            0.48,
+            0.05
+          ],
+          [
+            0.34,
+            0.35
+          ],
+          [
+            0.18,
+            0.42
+          ],
+          [
+            0,
+            0.42
+          ]
+        ],
+        "profileUnits": "metres",
+        "corners": [
+          1,
+          2,
+          4
+        ]
+      },
+      "color": "#c83e32",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "marker_0",
+      "material": {
+        "metalness": 0,
+        "roughness": 0.55,
+        "name": "BuoyRed"
+      }
+    },
+    {
+      "name": "marker_0_mast",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.1,
+          0.65,
+          0.1
+        ],
+        "segments": 12
+      },
+      "color": "#2c3136",
+      "position": [
+        0,
+        0.72,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "marker_0",
+      "material": {
+        "metalness": 0.7,
+        "roughness": 0.45,
+        "name": "BuoyIron"
+      }
+    },
+    {
+      "name": "marker_0_lamp",
+      "geometry": {
+        "type": "sphere",
+        "size": [
+          0.24,
+          0.24,
+          0.24
+        ],
+        "segments": 16
+      },
+      "color": "#3ad1ff",
+      "position": [
+        0,
+        1.12,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "marker_0",
+      "material": {
+        "metalness": 0,
+        "roughness": 0.2,
+        "emissive": "#3ad1ff",
+        "emissiveStrength": 4.5,
+        "name": "MarkerLamp0"
+      }
+    },
+    {
+      "name": "marker_1",
+      "geometry": {
+        "type": "group",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 12
+      },
+      "color": "#64b9c4",
+      "position": [
+        -1.6,
+        0,
+        9
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null
+    },
+    {
+      "name": "marker_1_float",
+      "geometry": {
+        "type": "lathe",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 16,
+        "profile": [
+          [
+            0,
+            -0.25
+          ],
+          [
+            0.42,
+            -0.25
+          ],
+          [
+            0.48,
+            0.05
+          ],
+          [
+            0.34,
+            0.35
+          ],
+          [
+            0.18,
+            0.42
+          ],
+          [
+            0,
+            0.42
+          ]
+        ],
+        "profileUnits": "metres",
+        "corners": [
+          1,
+          2,
+          4
+        ]
+      },
+      "color": "#e6dfd0",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "marker_1",
+      "material": {
+        "metalness": 0,
+        "roughness": 0.55,
+        "name": "BuoyWhite"
+      }
+    },
+    {
+      "name": "marker_1_mast",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.1,
+          0.65,
+          0.1
+        ],
+        "segments": 12
+      },
+      "color": "#2c3136",
+      "position": [
+        0,
+        0.72,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "marker_1",
+      "material": {
+        "metalness": 0.7,
+        "roughness": 0.45,
+        "name": "BuoyIron"
+      }
+    },
+    {
+      "name": "marker_1_lamp",
+      "geometry": {
+        "type": "sphere",
+        "size": [
+          0.24,
+          0.24,
+          0.24
+        ],
+        "segments": 16
+      },
+      "color": "#5cffb0",
+      "position": [
+        0,
+        1.12,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "marker_1",
+      "material": {
+        "metalness": 0,
+        "roughness": 0.2,
+        "emissive": "#5cffb0",
+        "emissiveStrength": 4.5,
+        "name": "MarkerLamp1"
+      }
+    },
+    {
+      "name": "marker_2",
+      "geometry": {
+        "type": "group",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 12
+      },
+      "color": "#64b9c4",
+      "position": [
+        1.6,
+        0,
+        9
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null
+    },
+    {
+      "name": "marker_2_float",
+      "geometry": {
+        "type": "lathe",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 16,
+        "profile": [
+          [
+            0,
+            -0.25
+          ],
+          [
+            0.42,
+            -0.25
+          ],
+          [
+            0.48,
+            0.05
+          ],
+          [
+            0.34,
+            0.35
+          ],
+          [
+            0.18,
+            0.42
+          ],
+          [
+            0,
+            0.42
+          ]
+        ],
+        "profileUnits": "metres",
+        "corners": [
+          1,
+          2,
+          4
+        ]
+      },
+      "color": "#c83e32",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "marker_2",
+      "material": {
+        "metalness": 0,
+        "roughness": 0.55,
+        "name": "BuoyRed"
+      }
+    },
+    {
+      "name": "marker_2_mast",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.1,
+          0.65,
+          0.1
+        ],
+        "segments": 12
+      },
+      "color": "#2c3136",
+      "position": [
+        0,
+        0.72,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "marker_2",
+      "material": {
+        "metalness": 0.7,
+        "roughness": 0.45,
+        "name": "BuoyIron"
+      }
+    },
+    {
+      "name": "marker_2_lamp",
+      "geometry": {
+        "type": "sphere",
+        "size": [
+          0.24,
+          0.24,
+          0.24
+        ],
+        "segments": 16
+      },
+      "color": "#ffd15c",
+      "position": [
+        0,
+        1.12,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "marker_2",
+      "material": {
+        "metalness": 0,
+        "roughness": 0.2,
+        "emissive": "#ffd15c",
+        "emissiveStrength": 4.5,
+        "name": "MarkerLamp2"
+      }
+    },
+    {
+      "name": "marker_3",
+      "geometry": {
+        "type": "group",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 12
+      },
+      "color": "#64b9c4",
+      "position": [
+        4.800000000000001,
+        0,
+        9
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null
+    },
+    {
+      "name": "marker_3_float",
+      "geometry": {
+        "type": "lathe",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 16,
+        "profile": [
+          [
+            0,
+            -0.25
+          ],
+          [
+            0.42,
+            -0.25
+          ],
+          [
+            0.48,
+            0.05
+          ],
+          [
+            0.34,
+            0.35
+          ],
+          [
+            0.18,
+            0.42
+          ],
+          [
+            0,
+            0.42
+          ]
+        ],
+        "profileUnits": "metres",
+        "corners": [
+          1,
+          2,
+          4
+        ]
+      },
+      "color": "#e6dfd0",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "marker_3",
+      "material": {
+        "metalness": 0,
+        "roughness": 0.55,
+        "name": "BuoyWhite"
+      }
+    },
+    {
+      "name": "marker_3_mast",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.1,
+          0.65,
+          0.1
+        ],
+        "segments": 12
+      },
+      "color": "#2c3136",
+      "position": [
+        0,
+        0.72,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "marker_3",
+      "material": {
+        "metalness": 0.7,
+        "roughness": 0.45,
+        "name": "BuoyIron"
+      }
+    },
+    {
+      "name": "marker_3_lamp",
+      "geometry": {
+        "type": "sphere",
+        "size": [
+          0.24,
+          0.24,
+          0.24
+        ],
+        "segments": 16
+      },
+      "color": "#ff6e6e",
+      "position": [
+        0,
+        1.12,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "marker_3",
+      "material": {
+        "metalness": 0,
+        "roughness": 0.2,
+        "emissive": "#ff6e6e",
+        "emissiveStrength": 4.5,
+        "name": "MarkerLamp3"
+      }
+    },
+    {
+      "name": "beam_cone",
+      "geometry": {
+        "type": "group",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 12
+      },
+      "color": "#64b9c4",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null
+    },
+    {
+      "name": "beam_cone_mesh",
+      "geometry": {
+        "type": "cone",
+        "size": [
+          4.4,
+          16,
+          4.4
+        ],
+        "segments": 24
+      },
+      "color": "#ffe999",
+      "position": [
+        0,
+        0,
+        8
+      ],
+      "rotation": [
+        -0.7071067811865475,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "beam_cone",
+      "material": {
+        "metalness": 0,
+        "roughness": 0.1,
+        "opacity": 0.2,
+        "doubleSided": true,
+        "emissive": "#ffdf7a",
+        "emissiveStrength": 2.2,
+        "name": "BeamGlass"
+      }
+    }
+  ],
+  "bones": [],
+  "clips": [],
+  "shells": []
+}

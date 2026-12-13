@@ -1,0 +1,450 @@
+{
+  "version": 1,
+  "name": "starlane-pilot-ring",
+  "parts": [
+    {
+      "name": "ring_frame",
+      "geometry": {
+        "type": "lathe",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 32,
+        "profile": [
+          [
+            1.65,
+            -0.14
+          ],
+          [
+            1.92,
+            -0.14
+          ],
+          [
+            1.92,
+            0.14
+          ],
+          [
+            1.65,
+            0.14
+          ],
+          [
+            1.65,
+            -0.14
+          ]
+        ],
+        "profileUnits": "metres"
+      },
+      "color": "#4e5b6e",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0.7071067811865475,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "material": {
+        "metalness": 0.78,
+        "roughness": 0.3,
+        "name": "GateAlloy"
+      }
+    },
+    {
+      "name": "ring_glow",
+      "geometry": {
+        "type": "lathe",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 32,
+        "profile": [
+          [
+            1.56,
+            -0.08
+          ],
+          [
+            1.66,
+            -0.08
+          ],
+          [
+            1.66,
+            0.08
+          ],
+          [
+            1.56,
+            0.08
+          ],
+          [
+            1.56,
+            -0.08
+          ]
+        ],
+        "profileUnits": "metres"
+      },
+      "color": "#8af4ff",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0.7071067811865475,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "material": {
+        "metalness": 0,
+        "roughness": 0.15,
+        "emissive": "#38e8ff",
+        "emissiveStrength": 6,
+        "name": "RingGlow"
+      }
+    },
+    {
+      "name": "accent_frame",
+      "geometry": {
+        "type": "lathe",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 32,
+        "profile": [
+          [
+            1.92,
+            -0.1
+          ],
+          [
+            2.16,
+            -0.1
+          ],
+          [
+            2.16,
+            0.1
+          ],
+          [
+            1.92,
+            0.1
+          ],
+          [
+            1.92,
+            -0.1
+          ]
+        ],
+        "profileUnits": "metres"
+      },
+      "color": "#d9a438",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0.7071067811865475,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "material": {
+        "metalness": 0.88,
+        "roughness": 0.22,
+        "name": "AccentGold"
+      }
+    },
+    {
+      "name": "accent_glow",
+      "geometry": {
+        "type": "lathe",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 32,
+        "profile": [
+          [
+            2.15,
+            -0.05
+          ],
+          [
+            2.24,
+            -0.05
+          ],
+          [
+            2.24,
+            0.05
+          ],
+          [
+            2.15,
+            0.05
+          ],
+          [
+            2.15,
+            -0.05
+          ]
+        ],
+        "profileUnits": "metres"
+      },
+      "color": "#ffe07a",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0.7071067811865475,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "material": {
+        "metalness": 0,
+        "roughness": 0.15,
+        "emissive": "#ffbf38",
+        "emissiveStrength": 7,
+        "name": "AccentGlow"
+      }
+    },
+    {
+      "name": "accent_fins",
+      "geometry": {
+        "type": "group",
+        "size": [
+          1,
+          1,
+          1
+        ],
+        "segments": 12
+      },
+      "color": "#64b9c4",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null
+    },
+    {
+      "name": "accent_fin_top",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.18,
+          0.52,
+          0.2
+        ],
+        "segments": 12
+      },
+      "color": "#d9a438",
+      "position": [
+        0,
+        2.38,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "accent_fins",
+      "material": {
+        "metalness": 0.88,
+        "roughness": 0.22,
+        "name": "AccentGold"
+      }
+    },
+    {
+      "name": "accent_fin_bottom",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.18,
+          0.52,
+          0.2
+        ],
+        "segments": 12
+      },
+      "color": "#d9a438",
+      "position": [
+        0,
+        -2.38,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "accent_fins",
+      "material": {
+        "metalness": 0.88,
+        "roughness": 0.22,
+        "name": "AccentGold"
+      }
+    },
+    {
+      "name": "accent_fin_left",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.52,
+          0.18,
+          0.2
+        ],
+        "segments": 12
+      },
+      "color": "#d9a438",
+      "position": [
+        -2.38,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "accent_fins",
+      "material": {
+        "metalness": 0.88,
+        "roughness": 0.22,
+        "name": "AccentGold"
+      }
+    },
+    {
+      "name": "accent_fin_right",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.52,
+          0.18,
+          0.2
+        ],
+        "segments": 12
+      },
+      "color": "#d9a438",
+      "position": [
+        2.38,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "accent_fins",
+      "material": {
+        "metalness": 0.88,
+        "roughness": 0.22,
+        "name": "AccentGold"
+      }
+    },
+    {
+      "name": "pylon",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.24,
+          0.9,
+          0.24
+        ],
+        "segments": 12
+      },
+      "color": "#3c4654",
+      "position": [
+        0,
+        -2.95,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": null,
+      "material": {
+        "metalness": 0.78,
+        "roughness": 0.3,
+        "name": "GateAlloy"
+      }
+    }
+  ],
+  "bones": [],
+  "clips": [],
+  "shells": []
+}

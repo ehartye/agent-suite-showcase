@@ -321,3 +321,151 @@ test('the session judges a press made on a frame that runs no step at the next s
   s.frameUpdate(1);
   assert.equal(j.latched, 1); // paused: no step, the latch waits
 });
+
+test('backward compatibility: omitted accept, bonusPoints and meta keep defaults', () => {
+  const r = run(beats(3), [10, 10.5]);
+  assert.equal(r.maxScore, maxScore(3));
+  assert.equal(r.score, 600);
+  for (const j of r.judgements) {
+    assert.equal(j.meta, null);
+    assert.equal(j.payload, null);
+    assert.equal(j.bonus, 0);
+    assert.equal(j.reason, null);
+  }
+});
+
+test('accept turns wrong-lane, wrong-bell and wrong-slant hits into misses that break combo', () => {
+  const targets = [
+    { id: 0, time: 10.0, meta: { lane: 0 } },
+    { id: 1, time: 10.5, meta: { bell: 'C4' } },
+    { id: 2, time: 11.0, meta: { slant: 'left' } },
+    { id: 3, time: 11.5, meta: { lane: 2 } },
+  ];
+  const j = createJudge({
+    targets,
+    accept: (note, payload) => {
+      if (note.meta.lane != null) return payload?.lane === note.meta.lane;
+      if (note.meta.bell != null) return payload?.bell === note.meta.bell ? true : { hit: false, reason: 'wrong-bell' };
+      if (note.meta.slant != null) return payload?.slant === note.meta.slant ? true : { hit: false };
+      return true;
+    },
+  });
+  j.press(10.0, 'key', { lane: 0 });         // perfect
+  j.press(10.5, 'key', { bell: 'G4' });      // wrong bell -> miss ('wrong-bell')
+  j.press(11.0, 'key', { slant: 'right' });  // wrong slant -> miss ('wrong-action')
+  j.press(11.5, 'key', { lane: 2 });         // perfect
+  j.step(12.5);
+  j.step(13.0, 13.5);
+  const r = j.result();
+  assert.deepEqual(r.counts, { perfect: 2, good: 0, miss: 2 });
+  assert.equal(r.strays, 0);
+  assert.equal(r.maxCombo, 1);
+  assert.equal(r.combo, 1);
+  assert.equal(r.score, 600);
+  assert.deepEqual(r.judgements[0].meta, { lane: 0 });
+  assert.deepEqual(r.judgements[0].payload, { lane: 0 });
+  assert.equal(r.judgements[0].reason, null);
+  assert.equal(r.judgements[1].kind, 'miss');
+  assert.equal(r.judgements[1].reason, 'wrong-bell');
+  assert.equal(r.judgements[2].kind, 'miss');
+  assert.equal(r.judgements[2].reason, 'wrong-action');
+  assert.equal(r.judgements[3].kind, 'perfect');
+});
+
+test('bonusPoints and accept bonus fold into score and maxScore', () => {
+  const targets = [
+    { id: 0, time: 10.0, bonusPoints: 150, meta: { accented: true } },
+    { id: 1, time: 10.5, bonusPoints: 0, meta: { accented: false } },
+    { id: 2, time: 11.0, bonusPoints: 200, meta: { accented: true } },
+  ];
+  const j = createJudge({
+    targets,
+    accept: (note, payload) => {
+      if (note.meta.accented && payload?.roll) return { hit: true, bonus: note.bonusPoints };
+      return true;
+    },
+  });
+  j.press(10.0, 'key', { roll: true });   // perfect 300 + 150 bonus
+  j.press(10.5, 'key', { roll: false });  // perfect 300
+  j.press(11.06, 'key', { roll: true });  // good 100 + 200 bonus
+  j.step(12.0);
+  j.step(12.5, 13.0);
+  const r = j.result();
+  assert.equal(r.maxScore, maxScore(3) + 350);
+  assert.equal(r.score, 300 + 150 + 300 + 100 + 200);
+  assert.deepEqual(r.judgements.map((x) => x.bonus), [150, 0, 200]);
+});
+
+test('calibration offset shift invariance with accept and bonusPoints', () => {
+  const targets = beats(8).map((b, i) => ({ ...b, bonusPoints: i % 2 === 0 ? 100 : 0, meta: { lane: i % 3 } }));
+  const accept = (note, payload) => {
+    if (payload?.lane !== note.meta.lane) return false;
+    return { hit: true, bonus: payload?.boost ? note.bonusPoints : 0 };
+  };
+  const o = 0.065;
+  const inputs = targets.map((t, i) => ({
+    t: t.time + o + ((i % 5) - 2) * 0.025,
+    payload: { lane: i === 3 ? (t.meta.lane + 1) % 3 : t.meta.lane, boost: i % 2 === 0 },
+  }));
+  const runWith = (offset, list) => {
+    const j = createJudge({ targets, offset, accept });
+    for (const p of list) { j.press(p.t, 'key', p.payload); j.step(p.t + 0.001); }
+    j.step(END + 10);
+    j.step(END + 10, END + 11);
+    return j.result();
+  };
+  const shifted = runWith(o, inputs);
+  const plain = runWith(0, inputs.map((p) => ({ ...p, t: p.t - o })));
+  assert.equal(shifted.score, plain.score);
+  assert.equal(shifted.maxScore, plain.maxScore);
+  assert.equal(shifted.maxCombo, plain.maxCombo);
+  assert.deepEqual(
+    shifted.judgements.map((x) => [x.id, x.kind, +x.dt.toFixed(9), x.bonus, x.reason]),
+    plain.judgements.map((x) => [x.id, x.kind, +x.dt.toFixed(9), x.bonus, x.reason]),
+  );
+});
+
+test('step-split invariance with accept and bonus', () => {
+  let seed = 19;
+  const rand = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
+  const targets = beats(16).map((b, i) => ({ ...b, bonusPoints: i % 3 === 0 ? 120 : 0, meta: { lane: i % 4 } }));
+  const accept = (note, payload) => {
+    if (payload?.lane !== note.meta.lane) return { hit: false, reason: 'wrong-lane' };
+    return { hit: true, bonus: payload?.roll ? note.bonusPoints : 0 };
+  };
+  const presses = [];
+  targets.forEach((x, i) => {
+    if (i % 6 !== 4) {
+      presses.push({
+        t: x.time + (rand() - 0.5) * 0.16,
+        payload: { lane: i % 5 === 1 ? (x.meta.lane + 1) % 4 : x.meta.lane, roll: i % 3 === 0 },
+      });
+    }
+  });
+  const norm = (r) => ({
+    ...r,
+    judgements: r.judgements
+      .map((x) => [x.id, x.kind, x.dt == null ? null : +x.dt.toFixed(9), x.bonus, x.reason])
+      .sort((a, b) => a[0] - b[0]),
+  });
+  const once = (order, cuts) => {
+    const j = createJudge({ targets, accept });
+    let k = 0;
+    for (const n of cuts) {
+      for (const p of order.slice(k, k + n)) j.press(p.t, 'key', p.payload);
+      k += n;
+      j.step(10 + 0.01 * k);
+    }
+    j.step(END + 10);
+    j.step(END + 10, END + 11);
+    return norm(j.result());
+  };
+  const reference = once([...presses].sort((a, b) => a.t - b.t), [presses.length]);
+  assert.ok(reference.counts.miss > 0 && reference.counts.perfect > 0);
+  for (let trial = 0; trial < 100; trial++) {
+    const order = [...presses].sort(() => rand() - 0.5);
+    const cuts = [];
+    for (let left = order.length; left > 0;) { const n = 1 + Math.floor(rand() * Math.min(left, 5)); cuts.push(n); left -= n; }
+    assert.deepEqual(once(order, cuts), reference, `trial ${trial}`);
+  }
+});

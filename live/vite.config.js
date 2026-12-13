@@ -8,6 +8,7 @@ import react from '@vitejs/plugin-react';
 const pages = [
   'index', 'lantern-choir/index', 'weather-engine/index', 'clockwork-orchestra/index', 'night-garden/index', 'orbit-song/index',
   'play/index', 'play/beat-check/index',
+  'play/lighthouse-keeper/index', 'play/bell-foundry/index', 'play/marble-chime-run/index', 'play/kite-updraft/index', 'play/jetpack-courier/index', 'play/starlane-pilot/index',
 ].filter((p) => existsSync(`${p}.html`));
 
 // The /play/ probe reports the versions it was built with, read from package.json so they cannot drift.

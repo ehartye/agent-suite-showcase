@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "name": "kite-updraft-world",
+  "operations": "ops.json",
+  "output": "../../live/public/models/kite-updraft-world",
+  "refine": {
+    "subdivide": 1,
+    "noise": 0.12,
+    "noiseScale": 2.2,
+    "only": [
+      "hill_west",
+      "hill_center",
+      "hill_east"
+    ]
+  }
+}

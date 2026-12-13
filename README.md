@@ -39,12 +39,23 @@ respects reduced motion.
   that Phaser draws as a texture every frame. Its eight knobs carry the scene's state: ripple rings, lightning,
   per-part envelopes, firefly positions, comet flares.
 
-## /play/: 3D rhythm pages (React Three Fiber)
+## /play/: 3D rhythm games (React Three Fiber)
 
-A second section, at https://ehartye.github.io/agent-suite-showcase/play/, is being built: small original 3D rhythm
+A second section, at https://ehartye.github.io/agent-suite-showcase/play/, hosts six original 3D rhythm
 games on React Three Fiber, following [agent-engine](https://github.com/ehartye/agent-engine)'s engine-r3f skill,
 with every shape from [agent-meshes](https://github.com/ehartye/agent-meshes) and the songs from agent-beeps,
-performed live by agent-felucca. The foundation is in place; the games are not yet. What exists:
+performed live by agent-felucca.
+
+| Game | Mechanics | Song | agent-meshes models |
+|---|---|---|---|
+| [Lighthouse Keeper](https://ehartye.github.io/agent-suite-showcase/play/lighthouse-keeper/) | aim & timing (4 harbor sectors) | Storm Beacon | `lighthouse`, `lighthouse-bay`, `lighthouse-ship` |
+| [Bell Foundry](https://ehartye.github.io/agent-suite-showcase/play/bell-foundry/) | rhythm memory call-and-response (4 bells) | Foundry Carillon | `bell-foundry-automaton` (rigged), `bell-foundry-rack` |
+| [Marble Chime Run](https://ehartye.github.io/agent-suite-showcase/play/marble-chime-run/) | rhythm puzzle (4 columns × 2 slants) | Pegboard Chimes | `marble-chime-board`, `marble-chime-block`, `marble-chime-ball` |
+| [Kite Updraft](https://ehartye.github.io/agent-suite-showcase/play/kite-updraft/) | rhythm steering (4 wind corridors) | Paper Updraft | `kite-updraft-kite`, `kite-updraft-world`, `kite-updraft-gust` |
+| [Jetpack Courier](https://ehartye.github.io/agent-suite-showcase/play/jetpack-courier/) | space platforming (4 orbital buoy lanes) | Ring Buoy Hop | `jetpack-courier-walker` (rigged), `jetpack-courier-planet`, `jetpack-courier-buoy` |
+| [Starlane Pilot](https://ehartye.github.io/agent-suite-showcase/play/starlane-pilot/) | space flight (4 warp lanes + barrel-roll accents) | Starlane Run | `starlane-pilot-ship` (rigged), `starlane-pilot-ring` |
+
+Shared foundation:
 
 - **Beat Check** (`/play/beat-check/`), a calibration page and not a game. You tap along to Paper Festival,
   each tap is judged against the song's beat times, and you set the input offset the games will use.
@@ -142,9 +153,10 @@ over the same interval; and every band note released after a stop.
 The `/play/` pages have their own check and unit tests:
 
 ```sh
-npm test                                                                    # the rhythm core, in node
+npm test                                                                    # core + all 6 games' headless tests, in node
 npm run play-check -- http://127.0.0.1:4173/agent-suite-showcase beat-check                    # Chromium
-npm run play-check -- http://127.0.0.1:4173/agent-suite-showcase beat-check --browser firefox
+npm run play-check -- http://127.0.0.1:4173/agent-suite-showcase lighthouse-keeper             # Chromium
+npm run play-check -- http://127.0.0.1:4173/agent-suite-showcase bell-foundry --browser firefox
 ```
 
 `play-check` drives the real page through all of these:

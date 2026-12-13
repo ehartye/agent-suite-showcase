@@ -1,0 +1,73 @@
+{
+  "uri": "model.glb",
+  "mimeType": "model/gltf-binary",
+  "validatorVersion": "2.0.0-dev.3.10",
+  "issues": {
+    "numErrors": 0,
+    "numWarnings": 0,
+    "numInfos": 2,
+    "numHints": 0,
+    "messages": [
+      {
+        "code": "UNUSED_OBJECT",
+        "message": "This object may be unused.",
+        "severity": 2,
+        "pointer": "/meshes/0/primitives/0/attributes/TEXCOORD_0"
+      },
+      {
+        "code": "UNUSED_OBJECT",
+        "message": "This object may be unused.",
+        "severity": 2,
+        "pointer": "/meshes/1/primitives/0/attributes/TEXCOORD_0"
+      }
+    ],
+    "truncated": false
+  },
+  "info": {
+    "version": "2.0",
+    "generator": "Khronos glTF Blender I/O v5.2.40",
+    "extensionsUsed": [
+      "KHR_materials_emissive_strength"
+    ],
+    "resources": [
+      {
+        "pointer": "/buffers/0",
+        "mimeType": "application/gltf-buffer",
+        "storage": "glb",
+        "byteLength": 177376
+      }
+    ],
+    "animationCount": 0,
+    "materialCount": 2,
+    "hasMorphTargets": false,
+    "hasSkins": false,
+    "hasTextures": false,
+    "hasDefaultScene": true,
+    "drawCallCount": 2,
+    "totalVertexCount": 4643,
+    "totalTriangleCount": 4800,
+    "maxUVs": 1,
+    "maxInfluences": 0,
+    "maxAttributes": 3
+  },
+  "ok": true,
+  "errors": 0,
+  "warnings": 0,
+  "detached": {
+    "tolerance": 0.01,
+    "findings": [
+      {
+        "code": "DETACHED_PART",
+        "parts": [
+          "gust_inner"
+        ],
+        "nearest": "gust_outer",
+        "gap": 0.204,
+        "message": "DETACHED_PART: gust_inner touches nothing else: 0.204 m from the nearest part (gust_outer), more than the 0.01 m tolerance. Move it onto its neighbour or overlap them."
+      }
+    ],
+    "ok": false,
+    "parts": 2,
+    "groups": 2
+  }
+}

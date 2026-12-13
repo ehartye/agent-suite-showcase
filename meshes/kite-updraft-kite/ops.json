@@ -1,0 +1,682 @@
+[
+  {
+    "op": "add",
+    "part": {
+      "name": "sail",
+      "geometry": {
+        "type": "prism",
+        "axis": "y",
+        "outlineUnits": "metres",
+        "outline": [
+          [
+            0,
+            0.9800000000000001
+          ],
+          [
+            0.675,
+            0.24500000000000002
+          ],
+          [
+            0,
+            -0.77
+          ],
+          [
+            -0.675,
+            0.24500000000000002
+          ]
+        ],
+        "size": [
+          1,
+          0.04,
+          1
+        ],
+        "bevel": 0.01
+      },
+      "color": "#e8483c",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotationEuler": [
+        -90,
+        0,
+        0
+      ],
+      "pattern": {
+        "type": "stripes",
+        "color": "#ffd24c",
+        "size": 0.25
+      },
+      "material": {
+        "name": "KitePaper",
+        "metalness": 0,
+        "roughness": 0.72
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "spars",
+      "geometry": {
+        "type": "group"
+      },
+      "position": [
+        0,
+        0,
+        -0.03
+      ]
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "spar_spine",
+      "parent": "spars",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.035,
+          1.7149999999999999,
+          0.035
+        ],
+        "segments": 10
+      },
+      "color": "#c9a66b",
+      "position": [
+        0,
+        0.105,
+        0
+      ],
+      "material": {
+        "name": "Bamboo",
+        "metalness": 0,
+        "roughness": 0.65
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "spar_cross",
+      "parent": "spars",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.032,
+          1.296,
+          0.032
+        ],
+        "segments": 10
+      },
+      "color": "#c9a66b",
+      "position": [
+        0,
+        0.24500000000000002,
+        0
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        90
+      ],
+      "material": {
+        "name": "Bamboo",
+        "metalness": 0,
+        "roughness": 0.65
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "bridle",
+      "geometry": {
+        "type": "sphere",
+        "size": [
+          0.08,
+          0.08,
+          0.08
+        ],
+        "segments": 12
+      },
+      "color": "#f5efe0",
+      "position": [
+        0,
+        0.24500000000000002,
+        0.02
+      ],
+      "material": {
+        "name": "BridleCord",
+        "metalness": 0,
+        "roughness": 0.85
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "tail_0",
+      "geometry": {
+        "type": "group"
+      },
+      "position": [
+        0,
+        -1.155,
+        0
+      ]
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "tail_0_cord",
+      "parent": "tail_0",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.016,
+          0.42,
+          0.016
+        ],
+        "segments": 8
+      },
+      "color": "#f0ead8",
+      "position": [
+        0,
+        0.21,
+        0
+      ],
+      "material": {
+        "name": "BridleCord",
+        "metalness": 0,
+        "roughness": 0.85
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "tail_0_bow_l",
+      "parent": "tail_0",
+      "geometry": {
+        "type": "cone",
+        "size": [
+          0.14,
+          0.22,
+          0.06
+        ],
+        "segments": 8
+      },
+      "color": "#ffd24c",
+      "position": [
+        -0.1,
+        0,
+        0
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        -90
+      ],
+      "material": {
+        "name": "Ribbon0",
+        "metalness": 0,
+        "roughness": 0.55
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "tail_0_bow_r",
+      "parent": "tail_0",
+      "geometry": {
+        "type": "cone",
+        "size": [
+          0.14,
+          0.22,
+          0.06
+        ],
+        "segments": 8
+      },
+      "color": "#ffd24c",
+      "position": [
+        0.1,
+        0,
+        0
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        90
+      ],
+      "material": {
+        "name": "Ribbon0",
+        "metalness": 0,
+        "roughness": 0.55
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "tail_1",
+      "geometry": {
+        "type": "group"
+      },
+      "position": [
+        0,
+        -1.575,
+        0
+      ]
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "tail_1_cord",
+      "parent": "tail_1",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.016,
+          0.42,
+          0.016
+        ],
+        "segments": 8
+      },
+      "color": "#f0ead8",
+      "position": [
+        0,
+        0.21,
+        0
+      ],
+      "material": {
+        "name": "BridleCord",
+        "metalness": 0,
+        "roughness": 0.85
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "tail_1_bow_l",
+      "parent": "tail_1",
+      "geometry": {
+        "type": "cone",
+        "size": [
+          0.14,
+          0.22,
+          0.06
+        ],
+        "segments": 8
+      },
+      "color": "#4ad8ff",
+      "position": [
+        -0.1,
+        0,
+        0
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        -90
+      ],
+      "material": {
+        "name": "Ribbon1",
+        "metalness": 0,
+        "roughness": 0.55
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "tail_1_bow_r",
+      "parent": "tail_1",
+      "geometry": {
+        "type": "cone",
+        "size": [
+          0.14,
+          0.22,
+          0.06
+        ],
+        "segments": 8
+      },
+      "color": "#4ad8ff",
+      "position": [
+        0.1,
+        0,
+        0
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        90
+      ],
+      "material": {
+        "name": "Ribbon1",
+        "metalness": 0,
+        "roughness": 0.55
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "tail_2",
+      "geometry": {
+        "type": "group"
+      },
+      "position": [
+        0,
+        -1.995,
+        0
+      ]
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "tail_2_cord",
+      "parent": "tail_2",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.016,
+          0.42,
+          0.016
+        ],
+        "segments": 8
+      },
+      "color": "#f0ead8",
+      "position": [
+        0,
+        0.21,
+        0
+      ],
+      "material": {
+        "name": "BridleCord",
+        "metalness": 0,
+        "roughness": 0.85
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "tail_2_bow_l",
+      "parent": "tail_2",
+      "geometry": {
+        "type": "cone",
+        "size": [
+          0.14,
+          0.22,
+          0.06
+        ],
+        "segments": 8
+      },
+      "color": "#ff6e9c",
+      "position": [
+        -0.1,
+        0,
+        0
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        -90
+      ],
+      "material": {
+        "name": "Ribbon2",
+        "metalness": 0,
+        "roughness": 0.55
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "tail_2_bow_r",
+      "parent": "tail_2",
+      "geometry": {
+        "type": "cone",
+        "size": [
+          0.14,
+          0.22,
+          0.06
+        ],
+        "segments": 8
+      },
+      "color": "#ff6e9c",
+      "position": [
+        0.1,
+        0,
+        0
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        90
+      ],
+      "material": {
+        "name": "Ribbon2",
+        "metalness": 0,
+        "roughness": 0.55
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "tail_3",
+      "geometry": {
+        "type": "group"
+      },
+      "position": [
+        0,
+        -2.415,
+        0
+      ]
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "tail_3_cord",
+      "parent": "tail_3",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.016,
+          0.42,
+          0.016
+        ],
+        "segments": 8
+      },
+      "color": "#f0ead8",
+      "position": [
+        0,
+        0.21,
+        0
+      ],
+      "material": {
+        "name": "BridleCord",
+        "metalness": 0,
+        "roughness": 0.85
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "tail_3_bow_l",
+      "parent": "tail_3",
+      "geometry": {
+        "type": "cone",
+        "size": [
+          0.14,
+          0.22,
+          0.06
+        ],
+        "segments": 8
+      },
+      "color": "#5cffb0",
+      "position": [
+        -0.1,
+        0,
+        0
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        -90
+      ],
+      "material": {
+        "name": "Ribbon3",
+        "metalness": 0,
+        "roughness": 0.55
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "tail_3_bow_r",
+      "parent": "tail_3",
+      "geometry": {
+        "type": "cone",
+        "size": [
+          0.14,
+          0.22,
+          0.06
+        ],
+        "segments": 8
+      },
+      "color": "#5cffb0",
+      "position": [
+        0.1,
+        0,
+        0
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        90
+      ],
+      "material": {
+        "name": "Ribbon3",
+        "metalness": 0,
+        "roughness": 0.55
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "tail_4",
+      "geometry": {
+        "type": "group"
+      },
+      "position": [
+        0,
+        -2.835,
+        0
+      ]
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "tail_4_cord",
+      "parent": "tail_4",
+      "geometry": {
+        "type": "cylinder",
+        "size": [
+          0.016,
+          0.42,
+          0.016
+        ],
+        "segments": 8
+      },
+      "color": "#f0ead8",
+      "position": [
+        0,
+        0.21,
+        0
+      ],
+      "material": {
+        "name": "BridleCord",
+        "metalness": 0,
+        "roughness": 0.85
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "tail_4_bow_l",
+      "parent": "tail_4",
+      "geometry": {
+        "type": "cone",
+        "size": [
+          0.14,
+          0.22,
+          0.06
+        ],
+        "segments": 8
+      },
+      "color": "#ff9b4c",
+      "position": [
+        -0.1,
+        0,
+        0
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        -90
+      ],
+      "material": {
+        "name": "Ribbon4",
+        "metalness": 0,
+        "roughness": 0.55
+      }
+    }
+  },
+  {
+    "op": "add",
+    "part": {
+      "name": "tail_4_bow_r",
+      "parent": "tail_4",
+      "geometry": {
+        "type": "cone",
+        "size": [
+          0.14,
+          0.22,
+          0.06
+        ],
+        "segments": 8
+      },
+      "color": "#ff9b4c",
+      "position": [
+        0.1,
+        0,
+        0
+      ],
+      "rotationEuler": [
+        0,
+        0,
+        90
+      ],
+      "material": {
+        "name": "Ribbon4",
+        "metalness": 0,
+        "roughness": 0.55
+      }
+    }
+  }
+]

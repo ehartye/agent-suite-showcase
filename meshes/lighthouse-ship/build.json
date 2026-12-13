@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "name": "lighthouse-ship",
+  "operations": "ops.json",
+  "output": "../../live/public/models/lighthouse-ship",
+  "refine": {
+    "subdivide": 1,
+    "only": [
+      "hull"
+    ]
+  }
+}
