@@ -1,13 +1,15 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { createClockSync, readHeard } from './clock.mjs';
+import { createClockSync, readHeard, CLOCK_DEFAULTS } from './clock.mjs';
 import { classifyRenderer, consoleGate, frameStats, isReady } from './loop.mjs';
 
 test('readHeard is currentTime minus the base and output latencies, paired with the wall time', () => {
   const ctx = { currentTime: 5, baseLatency: 0.01, outputLatency: 0.05, getOutputTimestamp: () => ({ contextTime: 4.97, performanceTime: 1230 }) };
-  assert.deepEqual(readHeard(ctx, 1234), { perf: 1234, audio: 5 - 0.06, via: 'currentTime-latency' });
+  assert.deepEqual(readHeard(ctx, 1234), { perf: 1234, audio: 5 - (0.01 + 0.05), latency: 0.01 + 0.05, via: 'currentTime-latency' });
   delete ctx.outputLatency; // a browser without it
   assert.equal(readHeard(ctx, 1).audio, 5 - 0.01);
+  assert.equal(readHeard(ctx, 1).latency, 0.01);
 });
 
 test('the sync keeps the upper envelope of a clock that advances in chunks', () => {
@@ -35,7 +37,7 @@ test('old readings leave the window and reset forgets everything', () => {
 });
 
 test('the sliding maximum matches a brute-force maximum over the window', () => {
-  const sync = createClockSync({ windowMs: 50 });
+  const sync = createClockSync({ windowMs: 50, settleAdvances: 0 }); // the envelope from the first reading
   const all = [];
   let seed = 7;
   const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
@@ -80,4 +82,168 @@ test('renderer classification, ready and console gate', () => {
   assert.equal(isReady({ assembled: true, backend: 'webgl2', framesDrawn: 2 }), true);
   assert.deepEqual(consoleGate(['THREE.Clock: This module has been deprecated', 'boom'], ['THREE.Clock: This module has been deprecated']), ['boom']);
   assert.deepEqual(frameStats([16, 17, 15, 40]), { n: 4, p50: 17, p95: 40, max: 40 });
+});
+
+// ---------------------------------------------------------------- the clock does not lead after a start, resume or stall
+// The bound on how far a stamp may sit after the raw clock read at the event (the same quantity and bound play-check
+// gates in the browser, CLOCK_LEAD_MS there). A raw reading lags the true clock by up to one chunk (10.7 ms) plus the
+// jitter of the chunk corners (up to about 6 ms here), and Firefox's performance.now() moves in whole ms, so a correct
+// stamp sits 0 to about 17 ms after the raw reading: replaying these recordings, steady running (300-1200 ms) gave
+// p99 13.5-15.1 ms and max 14.0-17.3 ms with the old sync and the new one alike. 15 ms would fail a correct stamp, so
+// the bound is 20 ms; the leads it exists to catch were 30-48 ms (resume) and 200-254 ms (start).
+const LEAD_BOUND = 0.02;
+const REC = JSON.parse(readFileSync(new URL('./clock-recordings.json', import.meta.url), 'utf8'));
+
+/** The recorded clock at wall time p: the last recorded change at or before p (null before the first). */
+const clockAt = (rows, p) => {
+  let r = null;
+  for (const row of rows) { if (row[0] <= p) r = row; else break; }
+  return r && { currentTime: r[1], baseLatency: r[2], outputLatency: r[3], state: r[4] };
+};
+
+/**
+ * Replays a recorded window the way the page reads it: the fixed step reads the clock every `readMs`, and every
+ * `eventMs` an event happens whose handler runs `handlerMs` later. The raw reading is taken just before the page's
+ * handler (play-check's capture listener) and moved back to the event; the page reads once more, then stamps the
+ * event through the sync. Returns every event's stamp minus that raw reading, in seconds, with the wall time.
+ */
+function replay(rows, { readMs = 1000 / 60, eventMs = 5, handlerMs = 1.5, sync = createClockSync() } = {}) {
+  const start = rows.find((r) => r[4] === 'running')[0];
+  const end = rows.at(-1)[0];
+  const read = (p) => {
+    const c = clockAt(rows, p);
+    if (c?.state !== 'running') return null;
+    const r = readHeard(c, p);
+    sync.add(r.perf, r.audio, r.via, r.latency);
+    return r;
+  };
+  const leads = [];
+  let nextRead = start, nextEvent = start;
+  while (Math.min(nextRead, nextEvent) <= end) {
+    if (nextRead <= nextEvent) { read(nextRead); nextRead += readMs; continue; }
+    const e = nextEvent, h = e + handlerMs;
+    nextEvent += eventMs;
+    const c = clockAt(rows, h - 0.05);
+    if (c?.state !== 'running') continue;
+    const raw = readHeard(c, h - 0.05).audio - (h - 0.05 - e) / 1000;
+    if (!read(h)) continue;
+    leads.push({ at: e - start, lead: sync.toAudio(e) - raw });
+  }
+  return { leads, sync };
+}
+
+const worst = (leads) => leads.reduce((m, l) => (l.lead > m.lead ? l : m), { lead: -Infinity });
+
+for (const [browser, label] of [['chromium', 'start'], ['chromium', 'resume-hidden-0'], ['firefox', 'start'], ['firefox', 'resume-hidden-0']]) {
+  test(`recorded ${browser} ${label}: stamps never lead the raw clock read at the event by more than 20 ms`, () => {
+    const rows = REC[browser].find((w) => w.label === label).rows;
+    for (const readMs of [1000 / 60, 4, 0.5, 70]) {
+      const { leads } = replay(rows, { readMs });
+      assert.ok(leads.length > 100, `${leads.length} events`);
+      const w = worst(leads);
+      assert.ok(w.lead <= LEAD_BOUND, `reads every ${readMs} ms: lead ${(w.lead * 1000).toFixed(2)} ms at ${w.at.toFixed(1)} ms`);
+      // and never far behind it either (a stamp behind the raw clock would be a stamp too early)
+      const behind = Math.min(...leads.map((l) => l.lead));
+      assert.ok(behind >= -0.002, `reads every ${readMs} ms: ${(behind * 1000).toFixed(2)} ms behind the raw clock`);
+    }
+  });
+}
+
+test('recorded Chromium start: the clock is frozen ~200 ms while running, then outputLatency steps 0 -> 0.048 s', () => {
+  // What the replay above is up against (so the recording keeps exercising it).
+  const rows = REC.chromium.find((w) => w.label === 'start').rows.filter((r) => r[4] === 'running');
+  const frozenFor = rows.find((r) => r[1] > rows[0][1])[0] - rows[0][0];
+  assert.ok(frozenFor > 150, `frozen ${frozenFor} ms`);
+  const lats = [...new Set(rows.map((r) => r[3]))];
+  assert.ok(lats[0] === 0 && lats.at(-1) >= 0.04 && lats.length >= 3, JSON.stringify(lats));
+  const off = (r) => r[1] - r[2] - r[3] - r[0] / 1000;
+  assert.ok(off(rows[0]) - off(rows.at(-1)) > 0.15, `offset fell ${((off(rows[0]) - off(rows.at(-1))) * 1000).toFixed(1)} ms`);
+  const { sync } = replay(REC.chromium.find((w) => w.label === 'start').rows);
+  assert.equal(sync.mode, 'envelope');
+  assert.ok(sync.counts.latencyResets >= 3, JSON.stringify(sync.counts));
+});
+
+/**
+ * A synthetic stepped clock with a known truth: heard(t) = t/1000 - 5. currentTime moves at corner times only, to
+ * the true value at the nominal corner, reported up to `jitterMs` late; the chunk is `chunkMs`, and every
+ * `bigEvery`-th chunk is `bigMs` long (Firefox's 100 ms steps). `stall` freezes the clock from `at` for `ms` and the
+ * clock then continues `ms` behind (a device glitch that lost time).
+ */
+function steppedClock({ chunkMs = 10, bigEvery = 7, bigMs = 100, jitterMs = 2, untilMs = 6000, seed = 3, stall = null } = {}) {
+  let s = seed;
+  const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  const corners = []; // [reported at (ms), heard value (s)]
+  let lost = 0;
+  for (let t = 1000, k = 0; t < untilMs; k++) {
+    if (stall && t >= stall.at && lost === 0) { t += stall.ms; lost = stall.ms; continue; }
+    corners.push([t + rnd() * jitterMs, (t - lost) / 1000 - 5 + 1]);
+    t += bigEvery && k % bigEvery === bigEvery - 1 ? bigMs : chunkMs;
+  }
+  corners.sort((a, b) => a[0] - b[0]);
+  const heardAt = (p) => { let v = null; for (const c of corners) { if (c[0] <= p) v = c[1]; else break; } return v; };
+  const truth = (p) => (stall && p >= stall.at ? (p < stall.at + stall.ms ? stall.at / 1000 : (p - stall.ms) / 1000) : p / 1000) - 5 + 1;
+  return { heardAt, truth, first: corners[0][0], last: corners.at(-1)[0] };
+}
+
+test('Firefox-style stepped clock (10 ms chunks and 100 ms steps): no drop fires, stamps never lead the true clock', () => {
+  for (const [name, readMs] of [['60 Hz steps (phase-locked to the 100 ms step)', 1000 / 60], ['an inject timer', 4], ['a starved page', 130], ['a 70 ms burn', 70]]) {
+    const clock = steppedClock();
+    const sync = createClockSync();
+    let maxLead = -Infinity, maxLag = 0;
+    for (let p = clock.first; p < clock.last; p += readMs) {
+      sync.add(p, clock.heardAt(p), null, 0.022);
+      const e = p - 1; // an event 1 ms before this read
+      const lead = sync.toAudio(e) - clock.truth(e);
+      maxLead = Math.max(maxLead, lead);
+      if (p > clock.first + 1000 && readMs < 20) maxLag = Math.max(maxLag, -lead);
+    }
+    assert.equal(sync.counts.drops, 0, `${name}: drops ${sync.counts.drops}`);
+    assert.ok(maxLead <= 0.0005, `${name}: led the true clock by ${(maxLead * 1000).toFixed(2)} ms`);
+    // With dense reads the envelope finds the corners: within the corner jitter (2 ms) and the read phase (3.3 ms) of the truth.
+    assert.ok(maxLag <= 0.005, `${name}: lagged ${(maxLag * 1000).toFixed(2)} ms`);
+  }
+});
+
+test('a stall that loses time: the lead is gone within a few clock advances after the clock moves again', () => {
+  for (const ms of [40, 300]) {
+    const clock = steppedClock({ bigEvery: 0, stall: { at: 3000, ms } });
+    const sync = createClockSync();
+    let during = -Infinity, after = -Infinity;
+    for (let p = clock.first; p < clock.last; p += 1000 / 60) {
+      sync.add(p, clock.heardAt(p), null, 0.04);
+      const lead = sync.toAudio(p - 1) - clock.truth(p - 1);
+      if (p - 1 >= 3000 && p - 1 < 3000 + ms) during = Math.max(during, lead);
+      // after: from the second step after the clock moves again (two advances, dropCount)
+      if (p - 1 >= 3000 + ms + 2 * (1000 / 60)) after = Math.max(after, lead);
+    }
+    assert.ok(sync.counts.drops >= 1, `stall ${ms} ms: drops ${sync.counts.drops}`);
+    assert.ok(after <= LEAD_BOUND, `stall ${ms} ms: led by ${(after * 1000).toFixed(2)} ms after it`);
+    // During the stall a stamp extrapolates until the stall is recognised (stallMs), never more than that.
+    assert.ok(during <= (CLOCK_DEFAULTS.stallMs + 20) / 1000, `stall ${ms} ms: led by ${(during * 1000).toFixed(2)} ms during it`);
+  }
+});
+
+test('no outputLatency (undefined, or 0 for good): the sync still settles and never returns null after a reading', () => {
+  for (const ctx of [{ baseLatency: 0.01 }, { baseLatency: 0.01, outputLatency: 0 }, {}]) {
+    const sync = createClockSync();
+    for (let p = 1000; p < 2000; p += 1000 / 60) {
+      ctx.currentTime = Math.floor((p - 1000) / 10) * 0.01; // 10 ms chunks
+      const r = readHeard(ctx, p);
+      sync.add(r.perf, r.audio, r.via, r.latency);
+      assert.notEqual(sync.toAudio(p), null);
+    }
+    assert.equal(sync.mode, 'envelope', JSON.stringify(ctx));
+    assert.equal(sync.counts.latencyResets, 0);
+  }
+});
+
+test('a latency change forgets the readings held: an old reading cannot lead by the change', () => {
+  const sync = createClockSync();
+  for (let p = 0; p < 500; p += 10) sync.add(p, p / 1000 + 2, null, 0.01); // offset 2 s, latency 10 ms
+  assert.equal(sync.mode, 'envelope');
+  // outputLatency appears: the heard clock is now 40 ms behind.
+  sync.add(510, 0.51 + 2 - 0.04, null, 0.05);
+  assert.equal(sync.counts.latencyResets, 1);
+  assert.equal(sync.mode, 'latest');
+  assert.ok(Math.abs(sync.toAudio(510) - (0.51 + 2 - 0.04)) < 1e-9);
 });

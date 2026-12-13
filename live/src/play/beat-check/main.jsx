@@ -68,7 +68,7 @@ game.heardNow = () => {
   const r = readHeard(ctx, perf);
   // A suspended clock does not advance: report where it stopped (the envelope assumes a running clock).
   if (ctx.state !== 'running') return r.audio;
-  game.sync.add(r.perf, r.audio, r.via);
+  game.sync.add(r.perf, r.audio, r.via, r.latency);
   return game.sync.toAudio(perf);
 };
 
@@ -112,7 +112,7 @@ const probe = installProbe({
       calibrationMs: shell.calibration,
       best: store.get(`${SLUG}:best`, null),
       inputs: game.inputs,
-      clock: { via: game.sync.via, readings: game.sync.size, ...game.clockStats },
+      clock: { via: game.sync.via, mode: game.sync.mode, readings: game.sync.size, ...game.sync.counts, ...game.clockStats },
       audio: a
         ? {
             state: a.ctx.state,
@@ -173,9 +173,9 @@ function onInput(t, source) {
 function stampEvent(e, source) {
   const ctx = game.audio?.ctx;
   if (game.state !== 'playing' || !ctx || ctx.state !== 'running') return;
-  game.heardNow(); // one more reading, so the sync is never empty
+  game.heardNow(); // one more reading, here in the handler: the latest reading is never older than the event
   const t = game.sync.toAudio(e.timeStamp);
-  game.stamps.push({ source, eventTs: e.timeStamp, handlerNow: performance.now(), stamp: t, via: game.sync.via });
+  game.stamps.push({ source, eventTs: e.timeStamp, handlerNow: performance.now(), stamp: t, via: game.sync.via, mode: game.sync.mode });
   if (game.stamps.length > 400) game.stamps.shift();
   onInput(t, source);
 }
