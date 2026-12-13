@@ -63,6 +63,17 @@ test('renderer classification, ready and console gate', () => {
   assert.equal(classifyRenderer('ANGLE (Microsoft, Microsoft Basic Render Driver Direct3D11 vs_5_0 ps_5_0, D3D11)'), 'software');
   assert.equal(classifyRenderer('ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F58) Direct3D11 vs_5_0 ps_5_0, D3D11)'), 'hardware');
   assert.equal(classifyRenderer(''), 'unknown');
+  // Masked or sanitised strings name no real device, so they cannot be called hardware: Chromium's plain RENDERER,
+  // Firefox's plain RENDERER (and its sanitised bucket, the default for every page), Safari's masked string.
+  for (const masked of ['WebKit WebGL', 'webkit webgl', 'WebKit', 'Mozilla', 'Apple GPU', 'Generic Renderer',
+    'ANGLE (NVIDIA, NVIDIA GeForce GTX 980 Direct3D11 vs_5_0 ps_5_0), or similar',
+    'ANGLE (Intel, Intel(R) HD Graphics Direct3D11 vs_5_0 ps_5_0), or similar']) {
+    assert.equal(classifyRenderer(masked), 'masked', masked);
+  }
+  // A software rasteriser stays software even when sanitised; a real device string with "similar" in it is not masked.
+  assert.equal(classifyRenderer('llvmpipe, or similar'), 'software');
+  assert.equal(classifyRenderer('ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1091)'), 'hardware');
+  assert.equal(classifyRenderer('Similar Corp GPU 3000'), 'hardware');
   assert.equal(isReady({ assembled: true, backend: 'webgl2', framesDrawn: 1 }), false);
   assert.equal(isReady({ assembled: false, backend: 'webgl2', framesDrawn: 5 }), false);
   assert.equal(isReady({ assembled: true, backend: 'unknown', framesDrawn: 5 }), false);

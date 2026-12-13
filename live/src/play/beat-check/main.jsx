@@ -7,6 +7,7 @@ import '@fontsource/atkinson-hyperlegible-next/400.css';
 import '@fontsource/atkinson-hyperlegible-next/700.css';
 import '../shell/play.css';
 import React from 'react';
+import { version as reactDomVersion } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import * as THREE from 'three';
 import { startAudio } from '../../stage/audio.js';
@@ -24,7 +25,7 @@ const SONG = { index: 0, name: 'Paper Festival', file: 'paper-festival.live.json
 const SCORES = [SONG.file]; // every score the page needs, fetched before the first round
 const COUNT_IN = 4; // one bar to find the beat before the first judged one
 const SHORT_BEATS = 32; // "8 bars": the quick check; "whole song" judges every beat after the count-in
-const SAMPLE_RATE = 48000;
+const HEARD_CAP = 4000; // band notes kept per round for the probe (a whole song of Paper Festival has 1058)
 const TAP_KEYS = new Set(['Space', 'KeyJ', 'KeyF', 'KeyK', 'KeyD']);
 const params = new URLSearchParams(location.search);
 
@@ -44,6 +45,9 @@ const game = {
   sync: createClockSync(),
   view: { lamp: null, baseGlow: 1, flashAt: null, flashGain: 0 },
   notes: { band: 0, hand: 0 },
+  // The band notes felucca reported heard on the active deck this round: { part, note, time }, where time is the
+  // frame the worklet played the note on divided by the sample rate. Observed audio, not the judge's targets.
+  heard: [],
   contexts: 0,
   inputs: 0,
   peak: 0,
@@ -91,13 +95,14 @@ const session = createSession({
 const probe = installProbe({
   slug: SLUG,
   kind: 'demo',
-  versions: { ...__PLAY_VERSIONS__, threeRevision: THREE.REVISION, reactRuntime: React.version },
+  versions: { ...__PLAY_VERSIONS__, threeRevision: THREE.REVISION, reactRuntime: React.version, reactDomRuntime: reactDomVersion },
   read: () => {
     const a = game.audio;
     return {
       state: game.state,
       pausedBy: game.pausedBy,
       song: SONG.name,
+      scoreFile: SONG.file,
       lengthMode: game.lengthMode,
       round: game.round,
       result: game.judge?.result() ?? null,
@@ -129,10 +134,11 @@ game.markAssembled = () => probe.markAssembled();
 
 // Test hooks. Everything here is for the browser checks and labelled as such: an injected input carries the
 // source "test-injection" and goes through onInput, the same entry point the key and pointer handlers call.
+// There is deliberately no hook that hands out the judge's target times: a check derives them from the score file
+// and the band notes heard (bandNotes), so a wrong target cannot vouch for itself.
 probe.test = {
-  label: 'test hooks: injected inputs are labelled source "test-injection" and enter through onInput like real events',
-  targets: () => game.targets.map((t) => t.time),
-  beats: () => game.targets.map((t) => t.id),
+  label: 'test hooks: injected inputs are labelled source "test-injection" and enter through onInput like real events; bandNotes are observed audio',
+  bandNotes: () => game.heard.map((n) => ({ ...n })),
   heardNow: () => game.heardNow(),
   /** Queue inputs at exact audio times; each is handed to onInput once the heard clock reaches it. */
   inject(times, source = 'test-injection') {
@@ -235,7 +241,13 @@ function start(opts) {
     .then(async (audio) => {
       game.audio = audio;
       const band = (game.band = new Band(audio));
-      band.decks.forEach((deck, i) => deck.live.onNote(() => { if (band.active === i) game.notes.band++; }));
+      band.decks.forEach((deck, i) =>
+        deck.live.onNote(({ part, note, time }) => {
+          if (band.active !== i) return;
+          game.notes.band++;
+          if (game.heard.length < HEARD_CAP) game.heard.push({ part, note, time });
+        }),
+      );
       audio.hand.onNote(() => game.notes.hand++);
       // The hand: a felucca voice for hits (part 0), a drum for misses and stray taps (part 1, not melodic).
       audio.hand.voice(0, 'fm6', 'E.PIANO', { gainDb: -4, reverb: 0.2 });
@@ -253,18 +265,34 @@ function start(opts) {
     });
 }
 
+// Set synchronously on entry, so a second activation of Play again (a double click, Enter then a click) that runs
+// before the first round has started returns instead of starting a second one.
+let roundStarting = false;
+
 async function startRound(opts = {}) {
   const { band } = game;
-  if (!band || game.state === 'playing' || game.state === 'paused') return;
+  if (!band || roundStarting || game.state === 'playing' || game.state === 'paused') return;
+  roundStarting = true;
+  try {
+    await beginRound(opts);
+  } finally {
+    roundStarting = false;
+  }
+}
+
+async function beginRound(opts) {
+  const { band } = game;
   game.lengthMode = params.has('length') ? game.lengthMode : opts.length === 'full' ? 'full' : 'short';
   const score = await loadScore(SONG.file);
   await band.play(SONG.index, SONG.file, { loop: false });
+  // The new deck's first note is 80 ms ahead and heard later still: every note recorded from now is this round's.
+  game.heard = [];
   const last = game.lengthMode === 'full' ? score.lengthBeats : COUNT_IN + SHORT_BEATS;
   game.targets = [];
   for (let b = COUNT_IN; b < last; b++) game.targets.push({ id: b, time: band.timeOf(b) });
   game.judge = createJudge({ targets: game.targets, offset: shell.calibration / 1000 });
   // The song ends at its last frame (felucca has no hard stop: band.stop() releases what still rings).
-  game.songEnd = band.startSec + score.bodyFrames / SAMPLE_RATE;
+  game.songEnd = band.startSec + score.bodyFrames / score.sampleRate;
   game.endAt = game.lengthMode === 'full' ? Math.max(game.songEnd, game.judge.settlesAt) : game.judge.settlesAt;
   game.round++;
   game.clockStats = { maxJumpMs: 0, maxStepGapMs: 0 };

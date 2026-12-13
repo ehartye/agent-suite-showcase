@@ -8,13 +8,17 @@ import { classifyRenderer } from '../core/loop.mjs';
 
 const FRAME_SAMPLES = 600;
 
-/** The renderer string of a WebGL context. Firefox gives the real string as RENDERER (and warns when the debug
- * extension is asked), Chromium masks RENDERER as "WebKit WebGL" and needs WEBGL_debug_renderer_info. */
+/** The renderer string of a WebGL context: RENDERER unless it is masked or sanitised, then the unmasked one from
+ * WEBGL_debug_renderer_info if the browser gives it. Chromium masks RENDERER as "WebKit WebGL" and unmasks through
+ * the extension. Firefox sanitises both to a bucket ("..., or similar") by default; its extension gives the real
+ * string only with `webgl.sanitize-unmasked-renderer` off (play-check sets it). A string that stays masked is
+ * reported as it is and classified 'masked'. */
 export function rendererString(gl) {
   const plain = String(gl.getParameter(gl.RENDERER) ?? '');
-  if (plain && !/^(webkit webgl|webkit|mozilla)$/i.test(plain.trim())) return plain;
+  if (plain && classifyRenderer(plain) !== 'masked') return plain;
   const ext = gl.getExtension('WEBGL_debug_renderer_info');
-  return ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : plain;
+  const unmasked = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) ?? '') : '';
+  return unmasked || plain;
 }
 
 /** The one place the fixed-step game is driven from R3F, ahead of every view; also the probe's counters. */

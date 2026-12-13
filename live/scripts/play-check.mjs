@@ -1,14 +1,23 @@
 // Browser checks for the /play/ pages, muted (the page measures its master before the mute):
 //   node scripts/play-check.mjs <base-url> [slug] [--browser chromium|firefox|webkit] [--headed] [--only a,b,...]
-//        [--software] [--allow-software] [--shots <dir>] [--no-full]
+//        [--software] [--allow-software] [--keep-sanitized] [--shots <dir>] [--no-full]
 // The checks drive the real page: real keyboard events (aimed at the score's beat times), a pointer and touch path,
 // real clicks on the shell's controls, and the probe (window.__game) for state. Injected inputs (the scripted
 // perfect, no-input, offset, calibration and throttled runs) go through the page's labelled test hook, which hands
 // each to the same entry point the key and pointer handlers call.
 //
-// Renderer: a software rasteriser fails the run unless software is allowed (--allow-software, or PLAY_ALLOW_SOFTWARE=1,
-// which only the CI workflow sets: its runners have no GPU). Then the run is labelled "software" and the frame-time
-// gate is reported as not applicable. --software forces Chromium onto SwiftShader (the control for that gate).
+// Where the beat times come from (R2): never from the page's judge. The check fetches the score file itself
+// (/scores/<file>.live.json), reads the band notes felucca reported heard this round (the worklet's frame of each
+// note, through the probe's bandNotes), matches them note for note against the score's events to find the frame the
+// song started on, and computes every beat as start + beat * 60 / bpm. Inputs are aimed and injected at those times,
+// and after each round every judged target must sit on them (and on the heard note at that beat).
+//
+// Renderer: a software rasteriser or a masked renderer string fails the run unless allowed (--allow-software, or
+// PLAY_ALLOW_SOFTWARE=1, which only the CI workflow sets: its runners have no GPU). Then the run is labelled with the
+// class ("software" or "masked") and the frame-time gate is reported as not applicable. --software forces Chromium
+// onto SwiftShader (the control for that gate). Firefox sanitises its renderer string by default; the check turns
+// that off (webgl.sanitize-unmasked-renderer) so the real device is classified; --keep-sanitized leaves Firefox's
+// default (the control: the string is then masked and a local run fails).
 import { mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium, firefox, webkit } from 'playwright-core';
@@ -33,6 +42,7 @@ const only = opt('--only', null)?.split(',');
 const headed = flag('--headed');
 const forceSoftware = flag('--software');
 const noFull = flag('--no-full');
+const keepSanitized = flag('--keep-sanitized');
 const allowSoftware = flag('--allow-software') || process.env.PLAY_ALLOW_SOFTWARE === '1';
 const [base, slug = 'beat-check'] = args;
 if (!base) throw new Error('usage: play-check.mjs <base-url> [slug] [--browser chromium|firefox|webkit]');
@@ -55,7 +65,7 @@ const browser = await { chromium, firefox, webkit }[browserName].launch({
   ...(browserName === 'chromium'
     ? { args: chromiumArgs }
     : browserName === 'firefox'
-      ? { firefoxUserPrefs: { 'media.volume_scale': '0.0', 'webgl.force-enabled': true, 'webgl.disable-fail-if-major-performance-caveat': true } }
+      ? { firefoxUserPrefs: { 'media.volume_scale': '0.0', 'webgl.force-enabled': true, 'webgl.disable-fail-if-major-performance-caveat': true, ...(keepSanitized ? {} : { 'webgl.sanitize-unmasked-renderer': false }) } }
       : {}),
 });
 
@@ -130,7 +140,6 @@ async function openPage({ reducedMotion = 'no-preference', hasTouch = false } = 
 
 const snap = (page) => page.evaluate(() => window.__game.snapshot());
 const waitState = (page, s, timeout = 90000) => page.waitForFunction((s) => window.__game.snapshot().state === s, s, { timeout });
-const targets = (page) => page.evaluate(() => window.__game.test.targets());
 const inject = (page, times) => page.evaluate((t) => window.__game.test.inject(t), times);
 const kinds = (r) => r.judgements.slice().sort((a, b) => a.id - b.id).map((j) => [j.id, j.kind, j.dt == null ? null : +(j.dt * 1000).toFixed(6)]);
 /** Wait in the page until the heard audio clock reaches T (spinning for the last few ms), then return. */
@@ -149,12 +158,106 @@ const aim = (page, T) =>
       }),
     T,
   );
-/** Restart from the end screen with a real click on "Play again"; wait for the new round. */
+/** Restart from the end screen with a real click on "Play again"; wait for the new round. Returns the heard audio
+ * time just before the click (a round's song must start after it). */
 async function restart(page) {
   const n = (await snap(page)).round;
+  const before = await page.evaluate(() => window.__game.test.heardNow());
   await page.click('.end-panel .restart');
   await page.waitForFunction((n) => window.__game.snapshot().round > n && window.__game.snapshot().state === 'playing', n, { timeout: 20000 });
+  return before;
 }
+
+// ---------------- the score, read by the check itself, and the song start observed in the audio
+const scores = new Map();
+async function scoreFile(file) {
+  if (!scores.has(file)) {
+    const res = await fetch(`${base.replace(/\/$/, '')}/scores/${file}`);
+    if (!res.ok) throw new Error(`score ${file}: HTTP ${res.status}`);
+    const score = await res.json();
+    const on = new Map(); // "part:note" -> every frame (from the song's start) the score starts that note on
+    for (const e of score.events) if (e[1] === 'on') { const k = `${e[2]}:${e[3]}`; if (!on.has(k)) on.set(k, []); on.get(k).push(e[0]); }
+    const onFrames = new Set(score.events.filter((e) => e[1] === 'on').map((e) => e[0]));
+    scores.set(file, { ...score, on, onFrames, framesPerBeat: (60 / score.bpm) * score.sampleRate });
+  }
+  return scores.get(file);
+}
+// A note can be heard a little after its frame, never before: when felucca's send reaches the worklet after the
+// note's frame has started rendering, the worklet plays it at once and reports the frame it really played on (seen:
+// 55 frames, 1.1 ms, once in a whole song). A heard note matches a score note up to this late.
+const LATE_S = 0.01;
+/** Is a heard note this score's note at `startFrame`? Its lateness in frames (0 on time), or null if it is not. */
+const matchNote = (sc, n, startFrame) => {
+  const f = Math.round(n.time * sc.sampleRate) - startFrame;
+  const late = Math.round(LATE_S * sc.sampleRate);
+  let best = null;
+  for (const ef of sc.on.get(`${n.part}:${n.note}`) ?? []) if (f - ef >= -1 && f - ef <= late && (best == null || f - ef < best)) best = f - ef;
+  return best;
+};
+/**
+ * The plan of the round now playing, from the score file and the band notes heard: the frame the song started on
+ * (the start every heard note agrees with), and the time of every beat the round judges (one bar of count-in, then
+ * 8 bars, or the rest of the song). Nothing here comes from the judge.
+ */
+async function plan(page, after = null) {
+  await page.waitForFunction(() => window.__game.test.bandNotes().length >= 6, null, { timeout: 20000 });
+  const [s, heard] = await Promise.all([snap(page), page.evaluate(() => window.__game.test.bandNotes())]);
+  const sc = await scoreFile(s.scoreFile);
+  const votes = new Map();
+  for (const n of heard) for (const ef of sc.on.get(`${n.part}:${n.note}`) ?? []) {
+    const k = Math.round(n.time * sc.sampleRate) - ef;
+    votes.set(k, (votes.get(k) ?? 0) + 1);
+  }
+  const [startFrame] = [...votes].sort((a, b) => b[1] - a[1])[0] ?? [null];
+  const start = startFrame / sc.sampleRate;
+  const first = sc.meter; // one bar of count-in
+  const last = s.lengthMode === 'full' ? sc.lengthBeats : first + 8 * sc.meter;
+  const beats = Array.from({ length: last - first }, (_, i) => first + i);
+  return { file: s.scoreFile, sc, startFrame, start, after, round: s.round, beats, times: beats.map((b) => start + (b * 60) / sc.bpm), heardAtPlan: heard.length };
+}
+/**
+ * After (or during) a round: every band note heard this round is a note of the score at the planned start (and the
+ * start came after the restart), the judge holds exactly the planned beats, and every judged target sits on its beat
+ * time (within one sample frame, far inside 1 ms) and on the heard note at that beat's frame where the score has one.
+ */
+async function verifyRound(page, p, label) {
+  const [s, heard] = await Promise.all([snap(page), page.evaluate(() => window.__game.test.bandNotes())]);
+  const sc = p.sc;
+  const frame = 1 / sc.sampleRate;
+  const lateness = heard.map((n) => matchNote(sc, n, p.startFrame));
+  const unmatched = heard.filter((_, i) => lateness[i] == null);
+  const late = lateness.filter((l) => l != null && l > 1);
+  const heardFrames = heard.map((n) => Math.round(n.time * sc.sampleRate)).sort((a, b) => a - b);
+  const lateFrames = Math.round(LATE_S * sc.sampleRate);
+  let maxErr = 0, atNotes = 0, beatsWithNotes = 0;
+  const bad = [];
+  for (const j of s.result.judgements) {
+    const b = j.id;
+    const want = p.start + (b * 60) / sc.bpm;
+    const err = Math.abs(j.time - want);
+    maxErr = Math.max(maxErr, err);
+    if (!p.beats.includes(b) || err > frame + 1e-9) bad.push({ beat: b, time: j.time, want, errMs: +(err * 1000).toFixed(4) });
+    const beatFrame = Math.round(b * sc.framesPerBeat);
+    if ([-1, 0, 1].some((d) => sc.onFrames.has(beatFrame + d))) {
+      beatsWithNotes++;
+      // The band was heard on this beat: a heard note from the target's frame (one frame early) to LATE_S after it.
+      const tf = Math.round(j.time * sc.sampleRate);
+      if (heardFrames.some((f) => f - tf >= -1 && f - tf <= lateFrames)) atNotes++;
+      else bad.push({ beat: b, noHeardNoteAt: (p.startFrame + beatFrame) / sc.sampleRate, target: j.time });
+    }
+  }
+  check(`${label}: targets are the score's beats at the heard song start (score file + felucca notes, not the judge)`,
+    heard.length >= 6 && unmatched.length === 0 && (p.after == null || p.start > p.after) && s.round === p.round && s.result.targets === p.beats.length && bad.length === 0 && s.result.judgements.length > 0, {
+      start: +p.start.toFixed(6), heard: heard.length, unmatched: unmatched.slice(0, 3), judged: s.result.judgements.length, targets: [s.result.targets, p.beats.length],
+      maxErrUs: +(maxErr * 1e6).toFixed(2), onHeardNotes: `${atNotes}/${beatsWithNotes}`, lateNotes: late.length, maxLateMs: late.length ? +((Math.max(...late) / sc.sampleRate) * 1000).toFixed(3) : 0, startAfterRestart: p.after == null ? 'first round' : p.start > p.after, bad: bad.slice(0, 4),
+    });
+}
+const FRAME_MS = (sc) => 1000 / sc.sampleRate;
+/** Same targets, same kinds, and each dt equal within one sample frame (each round's start is rounded to a frame). */
+const sameJudgements = (a, b, tolMs) => {
+  const ka = kinds(a), kb = kinds(b);
+  return ka.length === kb.length && ka.every(([id, k, dt], i) => id === kb[i][0] && k === kb[i][1] && (dt == null ? kb[i][2] == null : Math.abs(dt - kb[i][2]) <= tolMs + 1e-6));
+};
 const releaseAfter = async (page) => {
   await sleep(3000);
   return page.evaluate(() => ({ band: window.__game.test.bandLevel().peak, master: window.__game.test.level().peak }));
@@ -196,10 +299,14 @@ try {
   const mount = await page.evaluate(() => window.__mount);
   const expected = { react: pkg.dependencies.react, 'react-dom': pkg.dependencies['react-dom'], three: pkg.dependencies.three, '@react-three/fiber': pkg.dependencies['@react-three/fiber'], vite: pkg.devDependencies.vite };
   check('probe installed before React mounted the canvas', mount.probeBeforeCanvas === true, mount);
-  check('versions are the pinned ones', Object.entries(expected).every(([k, v]) => s0.versions[k] === v) && s0.versions.threeRevision === pkg.dependencies.three.split('.')[1] && s0.versions.reactRuntime === pkg.dependencies.react, s0.versions);
+  check('versions are the pinned ones (build-time from package.json, runtime from React, ReactDOM and three)', Object.entries(expected).every(([k, v]) => s0.versions[k] === v) && s0.versions.threeRevision === pkg.dependencies.three.split('.')[1] && s0.versions.reactRuntime === pkg.dependencies.react && s0.versions.reactDomRuntime === pkg.dependencies['react-dom'], s0.versions);
   const software = s0.rendererClass === 'software';
+  const masked = s0.rendererClass === 'masked';
   rendererClass = s0.rendererClass;
-  check(`renderer is ${allowSoftware ? 'classified (software allowed: CI)' : 'a hardware GPU'}`, s0.rendererClass === 'hardware' || (software && allowSoftware), { renderer: s0.renderer, class: s0.rendererClass, label: software ? 'SOFTWARE GL' : 'hardware' });
+  // Locally only 'hardware' passes: a masked string cannot show the device is a GPU. CI allows software and masked.
+  check(`renderer is ${allowSoftware ? 'classified (software or masked allowed: CI)' : 'a hardware GPU'}`, s0.rendererClass === 'hardware' || ((software || masked) && allowSoftware), {
+    renderer: s0.renderer, class: s0.rendererClass, label: software ? 'SOFTWARE GL' : masked ? 'MASKED renderer (GPU not verifiable)' : s0.rendererClass === 'hardware' ? 'hardware' : 'UNKNOWN renderer',
+  });
   check('ready means drawn: model assembled, backend known, frames drawn', s0.ready && s0.assembled && s0.models.includes('lighthouse') && s0.backend !== 'unknown' && s0.framesDrawn >= 2 && s0.drawCalls > 0, { models: s0.models, backend: s0.backend, framesDrawn: s0.framesDrawn, drawCalls: s0.drawCalls, gl: s0.gl });
   const title = await page.evaluate(() => ({ h1: document.querySelector('.title-panel h1')?.textContent, howto: document.querySelector('.title-panel .howto')?.textContent, start: !!document.querySelector('.title-panel .begin:not([hidden])') }));
   check('title, one-line how-to and Start; no audio before the gesture', s0.state === 'title' && title.h1 && title.howto?.length > 20 && title.start && s0.audio === null && (await page.evaluate(() => window.__audioCounts.contexts)) === 0, { ...title, state: s0.state, audio: s0.audio });
@@ -227,7 +334,8 @@ try {
 
   // ---------------- R2 real keyboard: presses aimed at every beat, stamped at event time
   if (want('keys')) {
-    const T = await targets(page);
+    const P = await plan(page);
+    const T = P.times;
     const r0 = (await snap(page)).result;
     for (const t of T) {
       await aim(page, t);
@@ -240,6 +348,7 @@ try {
     const delivery = stamps.slice(-T.length).map((x) => (x.handlerNow - x.eventTs) / 1000);
     const keyJudged = s.result.judgements.filter((j) => j.source === 'key');
     check('real key presses on the beat: every beat judged from a key, perfect or good, no strays', r0.judged === 0 && keyJudged.length === T.length && s.result.counts.perfect + s.result.counts.good === T.length && s.result.strays === 0, { counts: s.result.counts, strays: s.result.strays, score: s.result.score });
+    await verifyRound(page, P, 'real-key round');
     note('input timing residual (stamp minus aimed beat, real key presses)', { browser: browserName, clock: s.clock.via, residual: stats(residual), handlerDelay: stats(delivery) });
     // The aim above uses the page's own clock, so it cannot see an error in the mapping itself. Cross-check each
     // stamp against the raw clock read at the event by the harness: currentTime - baseLatency - outputLatency, moved
@@ -252,7 +361,8 @@ try {
     });
     const xs = cross.filter((v) => v != null).sort((a, b) => a - b);
     const med = xs[xs.length >> 1] * 1000;
-    check('stamps agree with the raw AudioContext clock read independently at each key press (median within -5..+25 ms)', xs.length === T.length && med > -5 && med < 25, {
+    // Measured medians 5.1 to 6.5 ms (Chromium and Firefox, hardware and SwiftShader; single presses -0.1 to 12.3 ms).
+    check('stamps agree with the raw AudioContext clock read independently at each key press (median within -2..+15 ms)', xs.length === T.length && med > -2 && med < 15, {
       medianMs: +med.toFixed(2), minMs: +(xs[0] * 1000).toFixed(2), maxMs: +(xs.at(-1) * 1000).toFixed(2), matched: xs.length,
     });
     check('HUD shows the score, combo and accuracy the judge holds', s.hud.score === s.result.score.toLocaleString('en') && s.hud.combo === String(s.result.combo) && s.hud.accuracy === `${(s.result.accuracy * 100).toFixed(1)}%`, s.hud);
@@ -269,9 +379,10 @@ try {
   // ---------------- R2 scripted perfect run (and the frame-time gate on the same round)
   let perfect = null;
   if (want('perfect')) {
-    await restart(page);
+    const after = await restart(page);
     await page.evaluate(() => window.__game.resetFrames());
-    const T = await targets(page);
+    const P = await plan(page, after);
+    const T = P.times;
     await inject(page, T);
     await sleep(2500);
     if (shots) await page.screenshot({ path: join(shots, `${slug}-${browserName}-play.png`) });
@@ -279,43 +390,51 @@ try {
     await waitState(page, 'ended');
     const s = await snap(page);
     perfect = s.result;
-    check('scripted perfect run (inputs at the beat times read from the score): maximum score, all perfect', s.result.score === s.result.maxScore && s.result.counts.perfect === T.length && s.result.judgements.every((j) => j.source === 'test-injection'), { score: s.result.score, max: s.result.maxScore, counts: s.result.counts, clock: s.clock });
+    const dtMax = Math.max(...s.result.judgements.map((j) => Math.abs(j.dt ?? Infinity))) * 1000;
+    check('scripted perfect run (inputs at the beat times from the score file and the heard start): maximum score, all perfect, each within one frame of its target', s.result.score === s.result.maxScore && s.result.counts.perfect === T.length && s.result.judgements.every((j) => j.source === 'test-injection') && dtMax <= FRAME_MS(P.sc) + 1e-6, { score: s.result.score, max: s.result.maxScore, counts: s.result.counts, maxAbsDtMs: +dtMax.toFixed(4), clock: s.clock });
+    await verifyRound(page, P, 'perfect round');
     const best = await page.evaluate(() => JSON.parse(localStorage.getItem('agent-suite-showcase:play:beat-check:best')));
     check('local best saved in localStorage', best?.score === s.result.maxScore, best);
-    if (software) note('frame time (not gated: software GL)', frame);
+    if (rendererClass !== 'hardware') note(`frame time (not gated: ${rendererClass} renderer)`, frame);
     else if (browserName === 'chromium') check('frame time p95 < 20 ms (hardware Chromium)', frame && frame.p95 < 20, frame);
     else note(`frame time (${browserName}, reported)`, frame);
   }
 
   // ---------------- R2 no input
   if (want('noinput')) {
-    await restart(page);
+    const after = await restart(page);
+    const P = await plan(page, after);
     await waitState(page, 'ended');
     const s = await snap(page);
     check('no input scores 0, every target missed', s.result.score === 0 && s.result.counts.miss === s.result.targets && s.result.inputs === 0, { score: s.result.score, counts: s.result.counts });
+    await verifyRound(page, P, 'no-input round');
   }
 
   // ---------------- R2 known offsets
   let offsetRun = null;
   const offsetTimes = (T) => T.map((t, i) => t + OFFSETS[i % OFFSETS.length][0] / 1000);
+  let frameMs = 1000 / 48000; // set from the score's sample rate by the first plan
   const expectOffsets = (r, label) => {
     const byId = r.judgements.slice().sort((a, b) => a.id - b.id);
     const bad = [];
     byId.forEach((j, i) => {
       const [ms, kind] = OFFSETS[i % OFFSETS.length];
       const want = kind === 'stray' ? 'miss' : kind;
-      const dtOk = kind === 'stray' ? j.input == null : Math.abs(j.dt * 1000 - ms) < 1e-6;
+      const dtOk = kind === 'stray' ? j.input == null : Math.abs(j.dt * 1000 - ms) <= frameMs + 1e-6;
       if (j.kind !== want || !dtOk) bad.push({ id: j.id, ms, want: kind, got: j.kind, dt: j.dt });
     });
     const strays = Math.floor(r.targets / OFFSETS.length) + (r.targets % OFFSETS.length > 7 ? 1 : 0);
     check(label, bad.length === 0 && r.strays === strays, { counts: r.counts, strays: r.strays, bad: bad.slice(0, 4) });
   };
   if (want('offsets')) {
-    await restart(page);
-    await inject(page, offsetTimes(await targets(page)));
+    const after = await restart(page);
+    const P = await plan(page, after);
+    frameMs = FRAME_MS(P.sc);
+    await inject(page, offsetTimes(P.times));
     await waitState(page, 'ended');
     offsetRun = (await snap(page)).result;
     expectOffsets(offsetRun, 'inputs at known offsets land in the stated windows (0/+30/-44 perfect, +60/-85 good, +120/-140 miss, +250 stray)');
+    await verifyRound(page, P, 'known-offset round');
   }
 
   // ---------------- R2 calibration: set through the end screen's control, persisted, shifts judgements exactly
@@ -324,20 +443,23 @@ try {
     await input.fill('80');
     await input.press('Tab');
     const stored = await page.evaluate(() => localStorage.getItem('agent-suite-showcase:play:calibration-ms'));
-    await restart(page);
-    const T = await targets(page);
-    await inject(page, offsetTimes(T).map((t) => t + 0.08));
+    const after = await restart(page);
+    const P = await plan(page, after);
+    frameMs = FRAME_MS(P.sc);
+    await inject(page, offsetTimes(P.times).map((t) => t + 0.08));
     await waitState(page, 'ended');
     const r = (await snap(page)).result;
+    await verifyRound(page, P, 'calibrated round');
     check('calibration offset is persisted in localStorage', stored === '80', { stored });
     expectOffsets(r, 'calibration +80 ms: inputs 80 ms late judge exactly like the uncalibrated run');
-    if (offsetRun) check('calibrated run judges identically to the known-offset run', JSON.stringify(kinds(r)) === JSON.stringify(kinds(offsetRun)), { offset: r.offset });
+    if (offsetRun) check('calibrated run judges identically to the known-offset run (same kinds, dt within one frame)', sameJudgements(r, offsetRun, frameMs), { offset: r.offset });
     // And with the offset in place, presses on the beat now land 80 ms early.
-    await restart(page);
-    await inject(page, (await targets(page)));
+    const after2 = await restart(page);
+    const P2 = await plan(page, after2);
+    await inject(page, P2.times);
     await waitState(page, 'ended');
     const early = (await snap(page)).result;
-    check('the offset shifts judgements by exactly the set amount (on-beat inputs judge 80 ms early)', early.judgements.every((j) => Math.abs(j.dt * 1000 + 80) < 1e-6) && early.counts.good === early.targets, { counts: early.counts, dtMs: +(early.judgements[0].dt * 1000).toFixed(6) });
+    check('the offset shifts judgements by exactly the set amount (on-beat inputs judge 80 ms early, within one frame)', early.judgements.every((j) => Math.abs(j.dt * 1000 + 80) <= frameMs + 1e-6) && early.counts.good === early.targets, { counts: early.counts, dtMs: +(early.judgements[0].dt * 1000).toFixed(6) });
     await input.fill('0');
     await input.press('Tab');
   }
@@ -345,7 +467,8 @@ try {
   // ---------------- R2 frame-rate independence: the known-offset run on a starved main thread
   if (want('throttle') && offsetRun) {
     const cdp = browserName === 'chromium' ? await context.newCDPSession(page) : null;
-    await restart(page);
+    const after = await restart(page);
+    const P = await plan(page, after); // before the main thread is starved
     await cdp?.send('Emulation.setCPUThrottlingRate', { rate: 6 });
     // Every animation frame burns 70 ms of main thread, in every browser: frames, steps and timers all run late.
     await page.evaluate(() => {
@@ -353,18 +476,20 @@ try {
       window.__burn = requestAnimationFrame(burn);
     });
     await page.evaluate(() => window.__game.resetFrames());
-    await inject(page, offsetTimes(await targets(page)));
+    await inject(page, offsetTimes(P.times));
     await waitState(page, 'ended', 120000);
     const s = await snap(page);
     await page.evaluate(() => cancelAnimationFrame(window.__burn));
     await cdp?.send('Emulation.setCPUThrottlingRate', { rate: 1 });
-    check('throttled frame rate gives identical judgements to the unthrottled run', JSON.stringify(kinds(s.result)) === JSON.stringify(kinds(offsetRun)), { frame: s.frame, cpuThrottle: cdp ? 6 : 'n/a', counts: s.result.counts, strays: s.result.strays });
+    check('throttled frame rate gives identical judgements to the unthrottled run (same kinds, dt within one frame)', sameJudgements(s.result, offsetRun, frameMs), { frame: s.frame, cpuThrottle: cdp ? 6 : 'n/a', counts: s.result.counts, strays: s.result.strays });
+    await verifyRound(page, P, 'throttled round');
   }
 
   // ---------------- pointer and touch: real clicks and taps on the stage
   if (want('pointer')) {
-    await restart(page);
-    const T = (await targets(page)).slice(0, 8);
+    const after = await restart(page);
+    const P = await plan(page, after);
+    const T = P.times.slice(0, 8);
     const box = await page.locator('#stage').boundingBox();
     const sources = [];
     for (let i = 0; i < T.length; i++) {
@@ -378,14 +503,16 @@ try {
     const s = await snap(page);
     const got = s.result.judgements.filter((j) => j.input != null).sort((a, b) => a.id - b.id);
     check('pointer and touch taps are stamped and judged once each', got.length === T.length && got.every((j, i) => j.source === sources[i] && (j.kind === 'perfect' || j.kind === 'good')), { sources: got.map((j) => j.source), kinds: got.map((j) => j.kind), touch: browserName === 'firefox' ? 'not emulated in Firefox (pointer only)' : 'yes' });
+    await verifyRound(page, P, 'pointer round');
     await page.evaluate(() => window.__game.test.endNow());
     await waitState(page, 'ended');
   }
 
   // ---------------- pause: hidden tab and the player's Pause, game and audio together
   if (want('hidden')) {
-    await restart(page);
-    const T = await targets(page);
+    const after = await restart(page);
+    const P = await plan(page, after);
+    const T = P.times;
     await inject(page, T);
     await sleep(5000);
     await setHidden(page, true);
@@ -421,6 +548,7 @@ try {
     await waitState(page, 'ended');
     const s = await snap(page);
     check('a round paused twice still judges every injected beat perfect', s.result.counts.perfect === T.length, s.result.counts);
+    await verifyRound(page, P, 'paused round');
   }
 
   // ---------------- mute
@@ -433,11 +561,32 @@ try {
     check('Mute toggles both ways (button and audio)', pressed[0][0] === 'false' && pressed[0][1] === false && pressed[1][0] === 'true' && pressed[1][1] === true, pressed);
   }
 
+  // ---------------- a double activation of Play again starts one round, not two
+  if (want('double')) {
+    if ((await snap(page)).state !== 'ended') {
+      await page.evaluate(() => window.__game.test.endNow());
+      await waitState(page, 'ended');
+    }
+    const before = await snap(page);
+    // Two activations in one task, the worst case for a handler that awaits before it starts the round (a fast
+    // double click, or Enter on the focused button and a click).
+    await page.evaluate(() => { const b = document.querySelector('.end-panel .restart'); b.click(); b.click(); });
+    await page.waitForFunction((n) => window.__game.snapshot().round > n && window.__game.snapshot().state === 'playing', before.round, { timeout: 20000 });
+    await sleep(1500); // past the 0.34 s a replaced deck takes to fade and stop
+    const after = await snap(page);
+    check('a double activation of Play again starts one round, not two', after.round === before.round + 1 && after.state === 'playing' && after.audio.players === 1 && after.rounds.length === before.rounds.length, {
+      round: [before.round, after.round], state: after.state, players: after.audio.players, activeDeck: [before.audio.activeDeck, after.audio.activeDeck],
+    });
+    await page.evaluate(() => window.__game.test.endNow());
+    await waitState(page, 'ended');
+  }
+
   // ---------------- R7: the heaviest input burst stays under full scale
   if (want('burst')) {
-    await restart(page);
+    const after = await restart(page);
     await page.evaluate(() => window.__game.test.resetPeak());
-    const T = await targets(page);
+    const P = await plan(page, after);
+    const T = P.times;
     const burst = T.flatMap((t) => [t, t + 0.16, t + 0.2, t + 0.24, t + 0.28, t + 0.32, t + 0.36, t - 0.16]);
     await inject(page, burst);
     await waitState(page, 'ended');
@@ -451,8 +600,8 @@ try {
     await sleep(500);
     const before = await page.evaluate(() => ({ audio: JSON.parse(JSON.stringify(window.__audioCounts)), s: window.__game.snapshot() }));
     for (let k = 0; k < 5; k++) {
-      await restart(page);
-      await inject(page, (await targets(page)).slice(0, 3));
+      const after = await restart(page);
+      await inject(page, (await plan(page, after)).times.slice(0, 3));
       await sleep(2000);
       await page.evaluate(() => window.__game.test.endNow());
       await waitState(page, 'ended');
@@ -468,11 +617,13 @@ try {
   // ---------------- a whole song: the round ends with the song
   if (want('full') && !noFull) {
     await page.selectOption('.end-panel select', 'full');
-    await restart(page);
-    const T = await targets(page);
+    const after = await restart(page);
+    const P = await plan(page, after);
+    const T = P.times;
     await inject(page, T);
     await waitState(page, 'ended', 150000);
     const s = await snap(page);
+    await verifyRound(page, P, 'whole-song round');
     const tail = await releaseAfter(page);
     check('whole song: a perfect run scores the maximum and the round ends with the song, released', s.lengthMode === 'full' && s.result.targets === T.length && T.length > 80 && s.result.score === s.result.maxScore && tail.band < 0.005 && (await snap(page)).audio.players === 0, { targets: T.length, score: s.result.score, max: s.result.maxScore, band: +tail.band.toFixed(5), notPerfect: s.result.judgements.filter((j) => j.kind !== 'perfect').slice(0, 6), frame: s.frame, clock: s.clock });
     await page.selectOption('.end-panel select', 'short');

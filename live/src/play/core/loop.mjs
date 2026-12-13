@@ -67,10 +67,21 @@ export function frameStats(frames) {
 /** Software rasterisers: WebGL works on them with no error, so only the renderer string gives them away. */
 export const SOFTWARE_RENDERER = /swiftshader|llvmpipe|softpipe|software|basic render|microsoft basic|warp/i;
 
-/** 'hardware' or 'software' from a WebGL renderer string ('unknown' when there is none). */
+/** Masked or sanitised renderer strings, which name no real device: Chromium's and WebKit's plain RENDERER
+ * ("WebKit WebGL"), Firefox's plain RENDERER ("Mozilla" in older builds) and its sanitised bucket (a representative
+ * model followed by ", or similar", what every page gets by default), Safari's "Apple GPU", "Generic Renderer". */
+export const MASKED_RENDERER = /^(webkit webgl|webkit|mozilla|apple gpu|generic renderer)$|, or similar\s*$/i;
+
+/**
+ * The class of a WebGL renderer string: 'software' (a software rasteriser, also when sanitised), 'masked' (a masked
+ * or sanitised string: it cannot show whether the device is a GPU), 'hardware', or 'unknown' (no string).
+ * Only 'hardware' passes the local check; CI allows 'software' and 'masked' and labels the run with the class.
+ * (engine-r3f's probe names a software run `webgl-fallback`; here that is rendererClass 'software'.)
+ */
 export function classifyRenderer(renderer) {
   if (!renderer) return 'unknown';
-  return SOFTWARE_RENDERER.test(renderer) ? 'software' : 'hardware';
+  if (SOFTWARE_RENDERER.test(renderer)) return 'software';
+  return MASKED_RENDERER.test(renderer.trim()) ? 'masked' : 'hardware';
 }
 
 /** Console messages that are not on the allow list (each entry a substring or RegExp). */

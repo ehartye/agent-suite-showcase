@@ -61,7 +61,8 @@ performed live by agent-felucca. The foundation is in place; the games are not y
   - One `useFrame` at priority -2 feeds the fixed-step session.
   - `window.__game` is installed before React mounts.
   - `ready` means two frames drawn after the agent-meshes GLB is assembled.
-  - The renderer string is classified as hardware or software.
+  - The renderer string is classified as hardware, software, or masked (a sanitised string such as Firefox's
+    default "..., or similar", which cannot show the device is a GPU).
 - **The probe** (`window.__game`), documented field by field in [`live/src/play/PROBE.md`](live/src/play/PROBE.md).
   It is the interface the games build on.
 - **The shell** (`live/src/play/shell/`), shared by every page. It has:
@@ -143,8 +144,13 @@ npm run play-check -- http://127.0.0.1:4173/agent-suite-showcase beat-check --br
 
 `play-check` drives the real page through all of these:
 - **Startup.** The probe is installed before React mounts. It reports the pinned versions, a hardware renderer
-  (it fails on software unless `PLAY_ALLOW_SOFTWARE=1`, which only CI sets), and `ready`. The title screen and
-  visible keyboard focus are checked, and Start is pressed with a real key.
+  (it fails on a software or masked renderer unless `PLAY_ALLOW_SOFTWARE=1`, which only CI sets; CI labels the
+  class), and `ready`. Firefox's renderer sanitising is turned off in the check so the real device is classified.
+  The title screen and visible keyboard focus are checked, and Start is pressed with a real key.
+- **Beat times from the score, not the judge.** The check fetches the round's score file itself and finds the
+  song's start frame from the band notes felucca reports heard. Every aimed or injected input is placed on
+  `start + beat * 60 / bpm`. After each round every judged target must sit on those times (within one sample frame)
+  and on the heard note at that beat.
 - **Real input.** Real key presses aimed at every beat are checked, with the timing residual logged. The pointer
   and touch taps are real too.
 - **Scripted runs.** These are:
@@ -155,7 +161,8 @@ npm run play-check -- http://127.0.0.1:4173/agent-suite-showcase beat-check --br
   - the same scripted run on a starved main thread (CPU throttling and 70 ms frames), which must give identical
     judgements.
 - **Pause and display.** Hiding the tab pauses game and audio and showing it resumes both; the P key does the
-  same. Mute, the HUD, the end screen and restart are checked.
+  same. Mute, the HUD, the end screen and restart are checked, and a double activation of Play again starts one
+  round, not two.
 - **Measurements.** These cover:
   - frame time p95 under 20 ms on hardware Chromium;
   - master peak under 0.99 in the heaviest input burst;
