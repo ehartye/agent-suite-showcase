@@ -8,14 +8,16 @@ import { classifyRenderer } from '../core/loop.mjs';
 
 const FRAME_SAMPLES = 600;
 
-/** The renderer string of a WebGL context: RENDERER unless it is masked or sanitised, then the unmasked one from
+/** The renderer string of a WebGL context: RENDERER unless it is masked, then the unmasked one from
  * WEBGL_debug_renderer_info if the browser gives it. Chromium masks RENDERER as "WebKit WebGL" and unmasks through
- * the extension. Firefox sanitises both to a bucket ("..., or similar") by default; its extension gives the real
- * string only with `webgl.sanitize-unmasked-renderer` off (play-check sets it). A string that stays masked is
- * reported as it is and classified 'masked'. */
+ * the extension. Firefox's RENDERER is a sanitised bucket ("..., or similar"); its extension is deprecated (Firefox
+ * warns once when a page asks for it) and gives the same bucket by default, so a Firefox page does not ask: the
+ * string is reported as it is and classified 'masked', and play-check reads the device itself on a blank page of its
+ * own. A string that stays masked is reported as it is and classified 'masked'. */
 export function rendererString(gl) {
   const plain = String(gl.getParameter(gl.RENDERER) ?? '');
   if (plain && classifyRenderer(plain) !== 'masked') return plain;
+  if (/, or similar\s*$/i.test(plain)) return plain; // Firefox's sanitised bucket: the extension adds nothing but a warning
   const ext = gl.getExtension('WEBGL_debug_renderer_info');
   const unmasked = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) ?? '') : '';
   return unmasked || plain;

@@ -15,12 +15,15 @@
 // Renderer: a software rasteriser or a masked renderer string fails the run unless allowed (--allow-software, or
 // PLAY_ALLOW_SOFTWARE=1, which only the CI workflow sets: its runners have no GPU). Then the run is labelled with the
 // class ("software" or "masked") and the frame-time gate is reported as not applicable. --software forces Chromium
-// onto SwiftShader (the control for that gate). Firefox sanitises its renderer string by default; the check turns
-// that off (webgl.sanitize-unmasked-renderer) so the real device is classified; --keep-sanitized leaves Firefox's
-// default (the control: the string is then masked and a local run fails).
+// onto SwiftShader (the control for that gate). Firefox's page reports its sanitised bucket ("..., or similar",
+// class masked) and does not ask for WEBGL_debug_renderer_info (deprecated: Firefox warns). When the page's string is
+// masked, the check reads the unmasked renderer itself on a blank WebGL page of its own (outside the console gate),
+// with Firefox's webgl.sanitize-unmasked-renderer turned off, and classifies that; --keep-sanitized leaves Firefox's
+// default (the control: the device string then stays masked and a local run fails).
 import { mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium, firefox, webkit } from 'playwright-core';
+import { classifyRenderer } from '../src/play/core/loop.mjs';
 
 const args = process.argv.slice(2);
 const opt = (name, dflt) => {
@@ -107,13 +110,13 @@ function countAudio() {
     }
   }
   const AC = window.AudioContext;
-  if (AC) window.AudioContext = class extends AC { constructor(...a) { super(...a); counts.contexts++; window.__ctx = this; } };
+  if (AC) window.AudioContext = class extends AC { constructor(...a) { super(...a); counts.contexts++; window.__ctx = this; window.__ctxAt = performance.now(); } };
   // An independent reading for every key press, taken before the page's handlers run: the raw AudioContext clock
   // and latencies, not the page's clock sync. The check compares the page's stamp with it.
   window.__rawKeys = [];
   addEventListener('keydown', (e) => {
     const c = window.__ctx;
-    if (c) window.__rawKeys.push({ ts: e.timeStamp, now: performance.now(), cur: c.currentTime, base: c.baseLatency || 0, out: c.outputLatency || 0 });
+    if (c) window.__rawKeys.push({ ts: e.timeStamp, now: performance.now(), cur: c.currentTime, base: c.baseLatency || 0, out: c.outputLatency || 0, code: e.code, mark: window.__clockMark ?? null, sinceCtxMs: performance.now() - window.__ctxAt });
   }, { capture: true });
   // Was window.__game installed before React mounted? Record it when the first canvas joins the page.
   const seen = { probeBeforeCanvas: null };
@@ -138,6 +141,23 @@ async function openPage({ reducedMotion = 'no-preference', hasTouch = false } = 
   return { context, page };
 }
 
+/** The renderer the browser gives a blank page of the check's own: RENDERER and, through WEBGL_debug_renderer_info,
+ * the unmasked one. Its console is not watched (Firefox warns there that the extension is deprecated). */
+async function harnessRenderer() {
+  const c = await browser.newContext();
+  const p = await c.newPage();
+  await p.setContent('<canvas width="4" height="4"></canvas>');
+  const r = await p.evaluate(() => {
+    const cv = document.querySelector('canvas');
+    const gl = cv.getContext('webgl2') ?? cv.getContext('webgl');
+    if (!gl) return null;
+    const ext = gl.getExtension('WEBGL_debug_renderer_info');
+    return { plain: String(gl.getParameter(gl.RENDERER) ?? ''), unmasked: ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) ?? '') : null };
+  });
+  await c.close();
+  return r;
+}
+
 const snap = (page) => page.evaluate(() => window.__game.snapshot());
 const waitState = (page, s, timeout = 90000) => page.waitForFunction((s) => window.__game.snapshot().state === s, s, { timeout });
 const inject = (page, times) => page.evaluate((t) => window.__game.test.inject(t), times);
@@ -159,10 +179,20 @@ const aim = (page, T) =>
     T,
   );
 /** Restart from the end screen with a real click on "Play again"; wait for the new round. Returns the raw
- * AudioContext time read just before the click, with the page's heard time (a round's song must start after them). */
+ * AudioContext time read just before the click (a round's song must start after it), with the page's heard time and
+ * the raw heard time (currentTime - baseLatency - outputLatency) read just before it: their difference at every
+ * restart is gated (restartLeads, below). */
+const restartLeads = [];
 async function restart(page) {
   const n = (await snap(page)).round;
-  const before = await page.evaluate(() => ({ ctx: window.__ctx.currentTime, heard: window.__game.test.heardNow() }));
+  const before = await page.evaluate(() => {
+    const c = window.__ctx;
+    const p0 = performance.now();
+    const raw = c.currentTime - (c.baseLatency || 0) - (c.outputLatency || 0);
+    const heard = window.__game.test.heardNow();
+    return { ctx: c.currentTime, raw, heard, gapMs: performance.now() - p0 };
+  });
+  restartLeads.push({ round: n, leadMs: +((before.heard - before.raw) * 1000).toFixed(2), gapMs: +before.gapMs.toFixed(3) });
   await page.click('.end-panel .restart');
   await page.waitForFunction((n) => window.__game.snapshot().round > n && window.__game.snapshot().state === 'playing', n, { timeout: 20000 });
   return before;
@@ -212,12 +242,17 @@ async function plan(page, after = null) {
     const k = Math.round(n.time * sc.sampleRate) - ef;
     votes.set(k, (votes.get(k) ?? 0) + 1);
   }
-  const [startFrame] = [...votes].sort((a, b) => b[1] - a[1])[0] ?? [null];
+  // The start most heard notes agree with exactly. A tie (never seen) is broken explicitly, not by insertion order:
+  // first by how many heard notes match the score at that start up to LATE_S late, then by the earlier frame.
+  const top = Math.max(0, ...votes.values());
+  const tied = [...votes].filter(([, n]) => n === top).map(([k]) => k);
+  const fits = (k) => heard.filter((n) => matchNote(sc, n, k) != null).length;
+  const startFrame = tied.length ? tied.map((k) => [k, fits(k)]).sort((a, b) => b[1] - a[1] || a[0] - b[0])[0][0] : null;
   const start = startFrame / sc.sampleRate;
   const first = sc.meter; // one bar of count-in
   const last = s.lengthMode === 'full' ? sc.lengthBeats : first + 8 * sc.meter;
   const beats = Array.from({ length: last - first }, (_, i) => first + i);
-  return { file: s.scoreFile, sc, startFrame, start, after, round: s.round, beats, times: beats.map((b) => start + (b * 60) / sc.bpm), heardAtPlan: heard.length };
+  return { file: s.scoreFile, sc, startFrame, start, after, round: s.round, beats, times: beats.map((b) => start + (b * 60) / sc.bpm), heardAtPlan: heard.length, tiedStarts: tied.length };
 }
 /**
  * After (or during) a round: every band note heard this round is a note of the score at the planned start, never
@@ -258,15 +293,23 @@ async function verifyRound(page, p, label, { starved = false } = {}) {
   for (const frames of sc.on.values()) for (const f of frames) if (f <= lastRel) due++;
   check(`${label}: targets are the score's beats at the heard song start (score file + felucca notes, not the judge)${starved ? ' [starved: late or dropped band notes reported, not gated]' : ''}`,
     heard.length >= 6 && unmatched.length === 0 && (p.after == null || p.start > p.after.ctx) && s.round === p.round && s.result.targets === p.beats.length && bad.length === 0 && s.result.judgements.length > 0, {
-      start: +p.start.toFixed(6), heard: heard.length, unmatched: unmatched.slice(0, 3), judged: s.result.judgements.length, targets: [s.result.targets, p.beats.length],
+      start: +p.start.toFixed(6), tiedStarts: p.tiedStarts, heard: heard.length, unmatched: unmatched.slice(0, 3), judged: s.result.judgements.length, targets: [s.result.targets, p.beats.length],
       maxErrUs: +(maxErr * 1e6).toFixed(2), onHeardNotes: `${atNotes}/${beatsWithNotes}`, droppedNotes: Math.max(0, due - heard.length), lateNotes: late.length, maxLateMs: late.length ? +((Math.max(...late) / sc.sampleRate) * 1000).toFixed(3) : 0, startAfterRestart: p.after == null ? 'first round' : p.start > p.after.ctx, beforeClick: p.after, bad: bad.slice(0, 4),
     });
 }
 const FRAME_MS = (sc) => 1000 / sc.sampleRate;
-/** Same targets, same kinds, and each dt equal within one sample frame (each round's start is rounded to a frame). */
-const sameJudgements = (a, b, tolMs) => {
+/** Two rounds judged alike: same targets and kinds, each dt equal within one sample frame (each round's start is
+ * rounded to a frame), the same strays and the same score. Returns the verdict with the largest dt difference. */
+const compareRuns = (a, b, tolMs) => {
   const ka = kinds(a), kb = kinds(b);
-  return ka.length === kb.length && ka.every(([id, k, dt], i) => id === kb[i][0] && k === kb[i][1] && (dt == null ? kb[i][2] == null : Math.abs(dt - kb[i][2]) <= tolMs + 1e-6));
+  let maxDtDiffMs = 0;
+  const sameTargets = ka.length === kb.length && ka.every(([id, k, dt], i) => {
+    if (id !== kb[i][0] || k !== kb[i][1] || (dt == null) !== (kb[i][2] == null)) return false;
+    if (dt != null) maxDtDiffMs = Math.max(maxDtDiffMs, Math.abs(dt - kb[i][2]));
+    return true;
+  });
+  const same = sameTargets && maxDtDiffMs <= tolMs + 1e-6 && a.strays === b.strays && a.score === b.score;
+  return { same, maxDtDiffMs: +maxDtDiffMs.toFixed(6), targets: [ka.length, kb.length], strays: [a.strays, b.strays], score: [a.score, b.score] };
 };
 const releaseAfter = async (page) => {
   await sleep(3000);
@@ -283,6 +326,15 @@ console.log(`\n${slug} (${browserName}${forceSoftware ? ', forced software GL' :
 // The offsets of the known-offset run (ms from the target) and the kind each must give: perfect <= 45 ms,
 // good <= 90 ms, a tap within 150 ms takes its target as a miss, and one farther than that is a stray.
 const OFFSETS = [[0, 'perfect'], [30, 'perfect'], [-44, 'perfect'], [60, 'good'], [-85, 'good'], [120, 'miss'], [-140, 'miss'], [250, 'stray']];
+// How far a stamp (or the heard clock at a restart) may sit after the raw clock read at the same moment, and before
+// it. The raw reading (currentTime - baseLatency - outputLatency, read before the page's handler and moved back to the
+// event) lags the true clock by up to one chunk of currentTime (about 9-11 ms in both browsers) plus the chunk
+// corners' jitter, never leads it; a correct stamp sits on the true clock, so 0 to about 12 ms after the raw reading.
+// Measured with the fixed sync, real presses 0.25-1.15 s after Start and after 4 hidden-tab and 2 Pause resumes, two
+// runs a browser: max 10.0 ms (Chromium) and 11.3 ms (Firefox), min -0.3 ms. The old sync led by 214-254 ms after
+// Start and 37-46 ms after one resume in four (Chromium). Gated on the maximum of each segment.
+const CLOCK_LEAD_MS = 15;
+const CLOCK_BEHIND_MS = 5;
 try {
   // ---------------- the /play/ hub: lists only what exists, credits the four plugins with links
   if (want('hub')) {
@@ -302,6 +354,69 @@ try {
     await c.close();
   }
 
+  // ---------------- R2 the input clock right after the audio starts and after every resume: on a page of its own, so
+  // the presses (count-in strays) touch no other round. Real Space presses about 0.3, 0.6 and 0.9 s after Start, after
+  // each of three hidden-tab resumes and after each of two Pause resumes; each stamp against the raw clock the capture
+  // listener reads before the page's handler. This is where the clock misbehaves (Chromium: currentTime frozen about
+  // 200 ms after the context starts, outputLatency stepping 0 -> 0.048 s, and 0 -> 0.040 s after every resume).
+  if (want('clock')) {
+    const { context: c, page: p } = await openPage();
+    const mark = (m) => p.evaluate((m) => { window.__clockMark = m; }, m);
+    const presses = async () => { for (let k = 0; k < 3; k++) { await sleep(300); await p.keyboard.press('Space'); } };
+    const resumed = async () => {
+      if (!(await p.waitForFunction(() => window.__game.snapshot().state === 'playing', null, { timeout: 1500 }).then(() => true, () => false))) {
+        await p.keyboard.press('Shift'); // some browsers resume audio only on the next gesture
+        await waitState(p, 'playing', 5000);
+      }
+    };
+    const segments = ['start'];
+    await mark('start');
+    await p.click('.title-panel .begin');
+    await waitState(p, 'playing', 30000);
+    await presses();
+    for (let k = 0; k < 3; k++) {
+      await sleep(700);
+      await setHidden(p, true);
+      await sleep(800);
+      await mark(`hidden-${k}`);
+      segments.push(`hidden-${k}`);
+      await setHidden(p, false);
+      await resumed();
+      await presses();
+    }
+    for (let k = 0; k < 2; k++) {
+      await sleep(700);
+      await p.keyboard.press('p');
+      await sleep(800);
+      await mark(`pause-${k}`);
+      segments.push(`pause-${k}`);
+      await p.keyboard.press('p');
+      await resumed();
+      await presses();
+    }
+    const { raw, stamps, clock } = await p.evaluate(() => ({ raw: window.__rawKeys.filter((r) => r.code === 'Space'), stamps: window.__game.test.stamps().filter((x) => x.source === 'key'), clock: window.__game.snapshot().clock }));
+    const by = {};
+    for (const seg of segments) by[seg] = { n: 0, maxMs: -Infinity, minMs: Infinity, leadsMs: [], modes: [] };
+    for (const r of raw) {
+      const st = stamps.find((x) => x.eventTs === r.ts);
+      const seg = by[r.mark];
+      if (!st || !seg) continue;
+      const lead = (st.stamp - (r.cur - r.base - r.out - (r.now - r.ts) / 1000)) * 1000;
+      seg.n++;
+      seg.leadsMs.push(+lead.toFixed(2));
+      seg.modes.push(st.mode);
+      seg.maxMs = Math.max(seg.maxMs, +lead.toFixed(2));
+      seg.minMs = Math.min(seg.minMs, +lead.toFixed(2));
+      if (r.mark === 'start') seg.sinceCtxMs = [...(seg.sinceCtxMs ?? []), Math.round(r.sinceCtxMs)];
+    }
+    const bad = Object.entries(by).filter(([, v]) => v.n !== 3 || v.maxMs > CLOCK_LEAD_MS || v.minMs < -CLOCK_BEHIND_MS).map(([k]) => k);
+    check(`input clock right after Start and after every resume: real presses 0.3/0.6/0.9 s after each, stamp minus the raw clock read before the page's handler, max <= ${CLOCK_LEAD_MS} ms and min >= -${CLOCK_BEHIND_MS} ms in every segment`, bad.length === 0, {
+      bad, maxMs: Math.max(...Object.values(by).map((v) => v.maxMs)), segments: by, clock,
+    });
+    await p.evaluate(() => window.__game.test.endNow()).catch(() => {});
+    await c.close();
+  }
+
   const { page, context } = await openPage({ hasTouch: browserName !== 'firefox' });
   const s0 = await snap(page);
 
@@ -310,12 +425,20 @@ try {
   const expected = { react: pkg.dependencies.react, 'react-dom': pkg.dependencies['react-dom'], three: pkg.dependencies.three, '@react-three/fiber': pkg.dependencies['@react-three/fiber'], vite: pkg.devDependencies.vite };
   check('probe installed before React mounted the canvas', mount.probeBeforeCanvas === true, mount);
   check('versions are the pinned ones (build-time from package.json, runtime from React, ReactDOM and three)', Object.entries(expected).every(([k, v]) => s0.versions[k] === v) && s0.versions.threeRevision === pkg.dependencies.three.split('.')[1] && s0.versions.reactRuntime === pkg.dependencies.react && s0.versions.reactDomRuntime === pkg.dependencies['react-dom'], s0.versions);
-  const software = s0.rendererClass === 'software';
-  const masked = s0.rendererClass === 'masked';
+  // The page's own class, unless its string is masked: then the device the check reads on its own blank page.
   rendererClass = s0.rendererClass;
+  let harness = null;
+  if (s0.rendererClass === 'masked') {
+    harness = await harnessRenderer();
+    const hc = classifyRenderer(harness?.unmasked || harness?.plain || '');
+    harness = { ...harness, class: hc };
+    if (hc !== 'masked' && hc !== 'unknown') rendererClass = hc;
+  }
+  const software = rendererClass === 'software';
+  const masked = rendererClass === 'masked';
   // Locally only 'hardware' passes: a masked string cannot show the device is a GPU. CI allows software and masked.
-  check(`renderer is ${allowSoftware ? 'classified (software or masked allowed: CI)' : 'a hardware GPU'}`, s0.rendererClass === 'hardware' || ((software || masked) && allowSoftware), {
-    renderer: s0.renderer, class: s0.rendererClass, label: software ? 'SOFTWARE GL' : masked ? 'MASKED renderer (GPU not verifiable)' : s0.rendererClass === 'hardware' ? 'hardware' : 'UNKNOWN renderer',
+  check(`renderer is ${allowSoftware ? 'classified (software or masked allowed: CI)' : 'a hardware GPU'}`, rendererClass === 'hardware' || ((software || masked) && allowSoftware), {
+    renderer: s0.renderer, pageClass: s0.rendererClass, harness, class: rendererClass, label: software ? 'SOFTWARE GL' : masked ? 'MASKED renderer (GPU not verifiable)' : rendererClass === 'hardware' ? 'hardware' : 'UNKNOWN renderer',
   });
   check('ready means drawn: model assembled, backend known, frames drawn', s0.ready && s0.assembled && s0.models.includes('lighthouse') && s0.backend !== 'unknown' && s0.framesDrawn >= 2 && s0.drawCalls > 0, { models: s0.models, backend: s0.backend, framesDrawn: s0.framesDrawn, drawCalls: s0.drawCalls, gl: s0.gl });
   const title = await page.evaluate(() => ({ h1: document.querySelector('.title-panel h1')?.textContent, howto: document.querySelector('.title-panel .howto')?.textContent, start: !!document.querySelector('.title-panel .begin:not([hidden])') }));
@@ -362,8 +485,9 @@ try {
     note('input timing residual (stamp minus aimed beat, real key presses)', { browser: browserName, clock: s.clock.via, residual: stats(residual), handlerDelay: stats(delivery) });
     // The aim above uses the page's own clock, so it cannot see an error in the mapping itself. Cross-check each
     // stamp against the raw clock read at the event by the harness: currentTime - baseLatency - outputLatency, moved
-    // back by how long after the event it was read. That reading lags the true clock by up to one clock chunk
-    // (2.7-10.7 ms in Chromium, 10 ms or more in Firefox), never leads it, so stamp minus raw sits a little above 0.
+    // back by how long after the event it was read. While the clock runs steadily that reading lags the true clock by
+    // up to one clock chunk (about 9-11 ms, more when Firefox's clock steps further), so stamp minus raw sits a little
+    // above 0. (Right after Start and after a resume the clock is not steady: the clock section gates those presses.)
     const raw = await page.evaluate(() => window.__rawKeys);
     const cross = stamps.slice(-T.length).map((x) => {
       const r = raw.find((k) => k.ts === x.eventTs);
@@ -402,6 +526,7 @@ try {
     perfect = s.result;
     const dtMax = Math.max(...s.result.judgements.map((j) => Math.abs(j.dt ?? Infinity))) * 1000;
     check('scripted perfect run (inputs at the beat times from the score file and the heard start): maximum score, all perfect, each within one frame of its target', s.result.score === s.result.maxScore && s.result.counts.perfect === T.length && s.result.judgements.every((j) => j.source === 'test-injection') && dtMax <= FRAME_MS(P.sc) + 1e-6, { score: s.result.score, max: s.result.maxScore, counts: s.result.counts, maxAbsDtMs: +dtMax.toFixed(4), clock: s.clock });
+    note('target spacing (the judge flags neighbours closer than two catch windows; its step-split guarantee assumes none)', s.result.spacing);
     await verifyRound(page, P, 'perfect round');
     const best = await page.evaluate(() => JSON.parse(localStorage.getItem('agent-suite-showcase:play:beat-check:best')));
     check('local best saved in localStorage', best?.score === s.result.maxScore, best);
@@ -462,7 +587,10 @@ try {
     await verifyRound(page, P, 'calibrated round');
     check('calibration offset is persisted in localStorage', stored === '80', { stored });
     expectOffsets(r, 'calibration +80 ms: inputs 80 ms late judge exactly like the uncalibrated run');
-    if (offsetRun) check('calibrated run judges identically to the known-offset run (same kinds, dt within one frame)', sameJudgements(r, offsetRun, frameMs), { offset: r.offset });
+    if (offsetRun) {
+      const cmp = compareRuns(r, offsetRun, frameMs);
+      check('calibrated run judges identically to the known-offset run (same kinds, dt within one frame, same strays and score)', cmp.same, { offset: r.offset, ...cmp });
+    }
     // And with the offset in place, presses on the beat now land 80 ms early.
     const after2 = await restart(page);
     const P2 = await plan(page, after2);
@@ -491,7 +619,8 @@ try {
     const s = await snap(page);
     await page.evaluate(() => cancelAnimationFrame(window.__burn));
     await cdp?.send('Emulation.setCPUThrottlingRate', { rate: 1 });
-    check('throttled frame rate gives identical judgements to the unthrottled run (same kinds, dt within one frame)', sameJudgements(s.result, offsetRun, frameMs), { frame: s.frame, cpuThrottle: cdp ? 6 : 'n/a', counts: s.result.counts, strays: s.result.strays });
+    const cmp = compareRuns(s.result, offsetRun, frameMs);
+    check('throttled frame rate gives identical judgements to the unthrottled run (same kinds, dt within one frame, same strays and score)', cmp.same, { frame: s.frame, cpuThrottle: cdp ? 6 : 'n/a', counts: s.result.counts, ...cmp });
     await verifyRound(page, P, 'throttled round', { starved: true });
   }
 
@@ -639,6 +768,13 @@ try {
     await page.selectOption('.end-panel select', 'short');
   }
 
+  if (restartLeads.length) {
+    const leads = restartLeads.map((r) => r.leadMs);
+    check(`at every restart the page's heard clock agrees with the raw clock read just before it (within -${CLOCK_BEHIND_MS}..+${CLOCK_LEAD_MS} ms)`, leads.every((l) => l <= CLOCK_LEAD_MS && l >= -CLOCK_BEHIND_MS), {
+      restarts: leads.length, maxMs: Math.max(...leads), minMs: Math.min(...leads), leads: restartLeads,
+    });
+  }
+
   const errs = (await snap(page)).errors;
   check('no page errors in the probe', errs.length === 0, errs);
   await context.close();
@@ -665,12 +801,9 @@ try {
 // pixels back, which a GPU run does not (agent-engine webgpu-and-headless). Allowed only when the renderer was
 // classified software and software is allowed, so a hardware run still fails on it.
 const ALLOWED_SOFTWARE = [/GL Driver Message \(OpenGL, Performance, GL_CLOSE_PATH_NV, High\): GPU stall due to ReadPixels/];
-// Firefox only: its RENDERER is always a sanitised bucket ("..., or similar"), so the stage reads the unmasked string
-// from WEBGL_debug_renderer_info to classify the device, and Firefox warns once when a page asks for that extension.
-const ALLOWED_FIREFOX = ['WEBGL_debug_renderer_info is deprecated in Firefox and will be removed. Please use RENDERER.'];
-const allowed = [...ALLOWED, ...(allowSoftware && rendererClass === 'software' ? ALLOWED_SOFTWARE : []), ...(browserName === 'firefox' ? ALLOWED_FIREFOX : [])];
+const allowed = [...ALLOWED, ...(allowSoftware && rendererClass === 'software' ? ALLOWED_SOFTWARE : [])];
 const unexpected = consoleMsgs.filter((m) => !allowed.some((a) => (a instanceof RegExp ? a.test(m) : m.includes(a))));
-check('console gate: no errors or warnings beyond the allowed list', unexpected.length === 0, { unexpected: unexpected.slice(0, 8), allowedSeen: consoleMsgs.length - unexpected.length, softwareEntries: allowSoftware && rendererClass === 'software', firefoxEntry: browserName === 'firefox' });
+check('console gate: no errors or warnings beyond the allowed list', unexpected.length === 0, { unexpected: unexpected.slice(0, 8), allowedSeen: consoleMsgs.length - unexpected.length, softwareEntries: allowSoftware && rendererClass === 'software' });
 await browser.close();
 console.log(`\n${results.filter((r) => r.ok).length} ok, ${failed} failed (${browserName})`);
 process.exit(failed ? 1 : 0);

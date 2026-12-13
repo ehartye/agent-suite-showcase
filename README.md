@@ -54,6 +54,10 @@ performed live by agent-felucca. The foundation is in place; the games are not y
     window; a tap outside every window is a stray.
   - `clock.mjs` stamps each key or pointer event at its own `timeStamp`, mapped onto the heard audio clock
     (`currentTime - baseLatency - outputLatency`). A latched input is judged by its stamp, so frame rate cannot change a judgement.
+    The mapping forgets its readings when a latency changes, follows the latest reading until the clock has advanced
+    steadily (Chromium freezes `currentTime` for about 200 ms after the context starts and steps `outputLatency` up
+    after every resume), and drops readings a stall has made stale; play-check gates real presses right after Start
+    and after every resume against the raw clock.
   - The calibration offset `o` (positive: taps arrive late) judges an input at `t` as `t - o`.
   - `npm test` runs the unit tests in node.
 - **The stage** (`live/src/play/stage/Stage.jsx`), built to engine-r3f:
@@ -62,7 +66,8 @@ performed live by agent-felucca. The foundation is in place; the games are not y
   - `window.__game` is installed before React mounts.
   - `ready` means two frames drawn after the agent-meshes GLB is assembled.
   - The renderer string is classified as hardware, software, or masked (a sanitised string such as Firefox's
-    default "..., or similar", which cannot show the device is a GPU).
+    "..., or similar", which cannot show the device is a GPU). A Firefox page does not ask for the deprecated
+    `WEBGL_debug_renderer_info` (Firefox warns); play-check reads the device on a blank page of its own instead.
 - **The probe** (`window.__game`), documented field by field in [`live/src/play/PROBE.md`](live/src/play/PROBE.md).
   It is the interface the games build on.
 - **The shell** (`live/src/play/shell/`), shared by every page. It has:
