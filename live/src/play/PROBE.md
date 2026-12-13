@@ -33,7 +33,7 @@ Returns plain data, copied on demand (safe through `page.evaluate`).
 | `result` | The judge's result for the current round: `targets`, `judged`, `inputs`, `counts` (`perfect`, `good`, `miss`), `strays`, `score`, `maxScore`, `combo`, `maxCombo`, `accuracy` (0 to 1), `offset` (s), and `judgements` (each: target `id` and `time`, `kind`, stamped `input`, calibrated `at`, signed `dt` in s, `source`: `key`, `pointer`, `touch` or `test-injection`) |
 | `hud`, `resultText` | The text the player sees in the HUD (`score`, `combo`, `accuracy`, `judgement`) and on the end screen |
 | `calibrationMs`, `best` | The player's input offset in ms (positive: taps arrive late) and the local best, both from `localStorage` |
-| `clock` | Which mapping stamps inputs (`outputTimestamp` or `currentTime`), how many readings the sync holds, and per round the largest forward jump of the sync's offset between two steps (`maxJumpMs`) and the longest wall-time gap between two steps (`maxStepGapMs`) |
+| `clock` | Which mapping stamps inputs (`currentTime-latency`: currentTime minus baseLatency and outputLatency, kept as an upper envelope), how many readings the sync holds, and per round the largest forward jump of the sync's offset between two steps (`maxJumpMs`) and the longest wall-time gap between two steps (`maxStepGapMs`) |
 | `audio` | `state` of the AudioContext, `muted`, `contexts` created (1 for the life of the page), `players` (score players still running), `activeDeck`, `notes` heard (`band`, `hand`), `sampleRate`, `baseLatency`, `outputLatency` |
 
 ## Test hooks (`window.__game.test`)

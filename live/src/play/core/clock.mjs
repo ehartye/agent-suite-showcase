@@ -4,27 +4,23 @@
 // (the "heard" time). A player who taps exactly as they hear a note scheduled at context time T is stamped T, so the
 // judge compares like with like. Output latency is therefore inside the mapping, not in the player's calibration.
 //
-// How: `AudioContext.getOutputTimestamp()` pairs a context time with the `performance.now()` time it is heard at.
-// Where that is missing or not yet valid (Chromium reports { 0, 0 } for a moment after the context starts), the
-// heard time is `currentTime - baseLatency - outputLatency`, paired with `performance.now()`. Both agree to about
-// 2 ms in Chromium and exactly in Firefox (measured: 68 vs 66 ms, 39.1 vs 39.1 ms of latency).
-// Neither reading is smooth: Chromium's `currentTime` moves in 2.67 ms render quanta, and Firefox's in chunks of
-// 10 ms or more (up to 100 ms seen), so a single reading lags the true clock by up to one chunk. The sync keeps the
-// upper envelope of (audio time - wall time) over the last second of readings: a reading can only lag the true
-// clock, never lead it, so the largest offset seen is the closest. An event's `timeStamp` (same time base as
-// `performance.now()`) plus that offset is its stamp; how late the handler runs does not change it.
-// Measured residual (stamp minus the beat a real Playwright key press was aimed at, 32 presses, play-check):
-// Chromium mean +0.96 ms, sd 0.24 ms; Firefox mean +5.7 ms, sd 6.2 ms, 95% within 22 ms. The residual includes the
-// harness's own aim and dispatch jitter, so it is an upper bound on the mapping error.
-
-const STALE_MS = 500;
+// How: the heard time now is `currentTime - baseLatency - outputLatency` (the Web Audio spec's own definitions),
+// paired with `performance.now()`, in every browser. `getOutputTimestamp()` is not used: Chromium's agrees with this
+// formula (the play-check cross-check measures a median of 3 ms, the lag of one render quantum), but Firefox's pairs
+// currentTime - outputLatency with performance.now() - outputLatency, which cancels the latency; its stamps came out
+// 39 ms (its outputLatency) later than the formula's.
+// A reading is not smooth: Chromium's `currentTime` moves in 2.67 ms render quanta (sometimes 10.67 ms), and
+// Firefox's in chunks of 10 ms or more (up to 100 ms seen), so a single reading lags the true clock by up to one
+// chunk. The sync keeps the upper envelope of (audio time - wall time) over the last second of readings: a reading
+// can only lag the true clock, never lead it, so the largest offset seen is the closest. An event's `timeStamp` (same
+// time base as `performance.now()`) plus that offset is its stamp; how late the handler runs does not change it.
+// Measured (play-check, 32 real Playwright key presses aimed at the beats; logs in the m1 handoff): stamp minus the
+// aimed beat, which includes the harness's own aim and dispatch jitter, had a mean of +1 to +1.1 ms and sd 0.2 to
+// 0.5 ms in Chromium, and a mean of +1.5 to +5.7 ms and sd 0.5 to 6.2 ms in Firefox (95% within 22 ms in the worst run).
 
 /** A heard-time reading from an AudioContext-like object: { perf (ms), audio (s), via }. */
 export function readHeard(ctx, perfNow) {
-  const o = typeof ctx.getOutputTimestamp === 'function' ? ctx.getOutputTimestamp() : null;
-  // A pair far from now is stale (it can be left over from before a suspend): use the fallback instead.
-  if (o && o.performanceTime > 0 && o.contextTime > 0 && Math.abs(o.performanceTime - perfNow) < STALE_MS) return { perf: o.performanceTime, audio: o.contextTime, via: 'outputTimestamp' };
-  return { perf: perfNow, audio: ctx.currentTime - (ctx.baseLatency || 0) - (ctx.outputLatency || 0), via: 'currentTime' };
+  return { perf: perfNow, audio: ctx.currentTime - (ctx.baseLatency || 0) - (ctx.outputLatency || 0), via: 'currentTime-latency' };
 }
 
 /**

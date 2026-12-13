@@ -97,7 +97,14 @@ function countAudio() {
     }
   }
   const AC = window.AudioContext;
-  if (AC) window.AudioContext = class extends AC { constructor(...a) { super(...a); counts.contexts++; } };
+  if (AC) window.AudioContext = class extends AC { constructor(...a) { super(...a); counts.contexts++; window.__ctx = this; } };
+  // An independent reading for every key press, taken before the page's handlers run: the raw AudioContext clock
+  // and latencies, not the page's clock sync. The check compares the page's stamp with it.
+  window.__rawKeys = [];
+  addEventListener('keydown', (e) => {
+    const c = window.__ctx;
+    if (c) window.__rawKeys.push({ ts: e.timeStamp, now: performance.now(), cur: c.currentTime, base: c.baseLatency || 0, out: c.outputLatency || 0 });
+  }, { capture: true });
   // Was window.__game installed before React mounted? Record it when the first canvas joins the page.
   const seen = { probeBeforeCanvas: null };
   window.__mount = seen;
@@ -232,6 +239,20 @@ try {
     const keyJudged = s.result.judgements.filter((j) => j.source === 'key');
     check('real key presses on the beat: every beat judged from a key, perfect or good, no strays', r0.judged === 0 && keyJudged.length === T.length && s.result.counts.perfect + s.result.counts.good === T.length && s.result.strays === 0, { counts: s.result.counts, strays: s.result.strays, score: s.result.score });
     note('input timing residual (stamp minus aimed beat, real key presses)', { browser: browserName, clock: s.clock.via, residual: stats(residual), handlerDelay: stats(delivery) });
+    // The aim above uses the page's own clock, so it cannot see an error in the mapping itself. Cross-check each
+    // stamp against the raw clock read at the event by the harness: currentTime - baseLatency - outputLatency, moved
+    // back by how long after the event it was read. That reading lags the true clock by up to one clock chunk
+    // (2.7-10.7 ms in Chromium, 10 ms or more in Firefox), never leads it, so stamp minus raw sits a little above 0.
+    const raw = await page.evaluate(() => window.__rawKeys);
+    const cross = stamps.slice(-T.length).map((x) => {
+      const r = raw.find((k) => k.ts === x.eventTs);
+      return r ? x.stamp - (r.cur - r.base - r.out - (r.now - r.ts) / 1000) : null;
+    });
+    const xs = cross.filter((v) => v != null).sort((a, b) => a - b);
+    const med = xs[xs.length >> 1] * 1000;
+    check('stamps agree with the raw AudioContext clock read independently at each key press (median within -5..+25 ms)', xs.length === T.length && med > -5 && med < 25, {
+      medianMs: +med.toFixed(2), minMs: +(xs[0] * 1000).toFixed(2), maxMs: +(xs.at(-1) * 1000).toFixed(2), matched: xs.length,
+    });
     check('HUD shows the score, combo and accuracy the judge holds', s.hud.score === s.result.score.toLocaleString('en') && s.hud.combo === String(s.result.combo) && s.hud.accuracy === `${(s.result.accuracy * 100).toFixed(1)}%`, s.hud);
     const end = await page.evaluate(() => ({ visible: !document.querySelector('.end-panel').hidden, focus: document.activeElement?.matches('.end-panel .restart') }));
     check('end screen shows the result, focus on Play again', end.visible && end.focus && s.resultText.includes(s.result.score.toLocaleString('en')), { ...end, text: s.resultText.slice(0, 80) });

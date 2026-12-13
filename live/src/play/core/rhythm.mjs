@@ -16,12 +16,12 @@
 //   it, as a miss. An input farther than that from every pending target is a stray: it takes nothing, breaks the
 //   combo and does not change accuracy.
 // Why these numbers: real Playwright key presses aimed at the beats of a round (scripts/play-check.mjs logs the
-// residual, stamp minus beat, of every press) landed at mean +0.96 ms, sd 0.24 ms, worst 2 ms in Chromium, and mean
-// +5.7 ms, sd 6.2 ms, 95% within 22 ms, worst 24 ms in Firefox, whose AudioContext clock advances in chunks of
-// 10 ms or more. A 45 ms perfect window is about twice Firefox's worst, so an on-beat scripted run is all perfect in
-// both browsers, and it sits near the 40-50 ms perfect bands rhythm games commonly use. Good doubles it. The 150 ms
-// catch window is under half the gap between beats at 200 bpm (300 ms), so one target's catch window never reaches
-// past the midpoint to the next beat.
+// residual, stamp minus beat, of every press) landed with a mean of +1 ms, sd at most 0.5 ms and the worst about
+// 3 ms from the beat in Chromium, and with a mean of +1.5 to +5.7 ms, sd 0.5 to 6.2 ms and the worst 24 ms in Firefox,
+// whose AudioContext clock advances in chunks of 10 ms or more. A 45 ms perfect window is about twice Firefox's worst,
+// so an on-beat scripted run is all perfect in both browsers, and it sits near the 40-50 ms perfect bands rhythm
+// games commonly use. Good doubles it. The 150 ms catch window is under half the gap between beats at 200 bpm
+// (300 ms), so one target's catch window never reaches past the midpoint to the next beat.
 export const WINDOWS = Object.freeze({ perfect: 0.045, good: 0.09, catch: 0.15 });
 
 // After a target's catch window closes, wait this long before calling it missed: an input stamped inside the window

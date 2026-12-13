@@ -3,16 +3,10 @@ import { test } from 'node:test';
 import { createClockSync, readHeard } from './clock.mjs';
 import { classifyRenderer, consoleGate, frameStats, isReady } from './loop.mjs';
 
-test('readHeard prefers getOutputTimestamp and falls back while it reads zero', () => {
-  const ctx = { currentTime: 5, baseLatency: 0.01, outputLatency: 0.05, getOutputTimestamp: () => ({ contextTime: 0, performanceTime: 0 }) };
-  assert.deepEqual(readHeard(ctx, 1234), { perf: 1234, audio: 5 - 0.06, via: 'currentTime' });
-  ctx.getOutputTimestamp = () => ({ contextTime: 4.93, performanceTime: 1230 });
-  assert.deepEqual(readHeard(ctx, 1234), { perf: 1230, audio: 4.93, via: 'outputTimestamp' });
-  // A pair from long before now (left over from before a suspend) is not trusted.
-  ctx.getOutputTimestamp = () => ({ contextTime: 4.93, performanceTime: 200 });
-  assert.equal(readHeard(ctx, 1234).via, 'currentTime');
-  delete ctx.getOutputTimestamp;
-  delete ctx.outputLatency;
+test('readHeard is currentTime minus the base and output latencies, paired with the wall time', () => {
+  const ctx = { currentTime: 5, baseLatency: 0.01, outputLatency: 0.05, getOutputTimestamp: () => ({ contextTime: 4.97, performanceTime: 1230 }) };
+  assert.deepEqual(readHeard(ctx, 1234), { perf: 1234, audio: 5 - 0.06, via: 'currentTime-latency' });
+  delete ctx.outputLatency; // a browser without it
   assert.equal(readHeard(ctx, 1).audio, 5 - 0.01);
 });
 

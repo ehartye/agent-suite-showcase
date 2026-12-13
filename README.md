@@ -52,8 +52,8 @@ performed live by agent-felucca. The foundation is in place; the games are not y
   - `rhythm.mjs` is the judge. It judges every input against the score's own beat times
     (`Band.timeOf(beat)`) on the AudioContext clock. The windows are perfect 45 ms, good 90 ms and a 150 ms catch
     window; a tap outside every window is a stray.
-  - `clock.mjs` stamps each key or pointer event at its own `timeStamp`, mapped onto the heard audio clock with
-    `getOutputTimestamp()`. A latched input is judged by its stamp, so frame rate cannot change a judgement.
+  - `clock.mjs` stamps each key or pointer event at its own `timeStamp`, mapped onto the heard audio clock
+    (`currentTime - baseLatency - outputLatency`). A latched input is judged by its stamp, so frame rate cannot change a judgement.
   - The calibration offset `o` (positive: taps arrive late) judges an input at `t` as `t - o`.
   - `npm test` runs the unit tests in node.
 - **The stage** (`live/src/play/stage/Stage.jsx`), built to engine-r3f:
