@@ -4,15 +4,16 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 
 const [base, ...slugsArg] = process.argv.slice(2);
-const slugs = slugsArg.length ? slugsArg : ['lantern-choir', 'weather-engine', 'clockwork-orchestra', 'night-garden'];
+const slugs = slugsArg.length ? slugsArg : ['lantern-choir', 'weather-engine', 'clockwork-orchestra', 'night-garden', 'orbit-song'];
 const plan = {
   'lantern-choir': { keys: ['3', '5', '6'], waitMs: 6000 },
   'weather-engine': { keys: [], waitMs: 5000, poke: 'strike' },
   'clockwork-orchestra': { keys: [], waitMs: 9000 },
   'night-garden': { keys: [], waitMs: 12000 },
+  'orbit-song': { keys: ['1', '3'], waitMs: 12000, at: 1.2 },
 };
 mkdirSync(new URL('../public/posters/', import.meta.url), { recursive: true });
-const browser = await chromium.launch();
+const browser = await chromium.launch({ args: ['--mute-audio'] });
 for (const slug of slugs) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
   await page.goto(`${base.replace(/\/$/, '')}/${slug}/?mute`);
