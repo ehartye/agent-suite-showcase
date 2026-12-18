@@ -34,13 +34,13 @@
       },
       {
         "path": "generate.mjs",
-        "sha256": "5652cdb01100ceccf84c4cfe0ba72f627dcef3ee8b9bf740f35eabc0a1e23f1d"
+        "sha256": "35f313c5ed6008a67b2729bf86304ba12bd6641deddcc7baa30d7c398430a68b"
       }
     ]
   },
   "generatorInput": {
-    "bytes": 20905,
-    "sha256": "f5fcba1dc14e1c85d8537e1aa241f6fc0e90ea04dc86c5a56700bf154f044c7f",
+    "bytes": 20911,
+    "sha256": "190efdc824b4f094ecc45dcfe8991568fa47eedad81465c68fe843831d1a4af4",
     "stderr": {
       "text": "",
       "totalBytes": 0,
@@ -60,36 +60,36 @@
   },
   "integrity": {
     "wprops.png": {
-      "bytes": 2615,
-      "sha256": "9a8647bcd48caa7d5c35c25c5e6332b134727185bd03f142b05b15973bf9131c"
+      "bytes": 2574,
+      "sha256": "8865daa1c37b9aa21f871d5314407b856b9f6700ae491cbe5600e2c5f1b847bb"
     },
     "wprops.atlas.json": {
       "bytes": 12297,
       "sha256": "0dd1518de04c67585a9fe62da8921f54195e1cb06b4b7c6541bbcd8a62ca31d8"
     },
     "wprops.project.json": {
-      "bytes": 66399,
-      "sha256": "b545f2ecc50ecd980ff68ddb2e8974b1304a774c55c72512122e360d811a6635"
+      "bytes": 66405,
+      "sha256": "5c4ecab21b1ff9a46b032176a7129bc7e9ccdd95721f293d051ff22a4139c437"
     },
     "contact.png": {
-      "bytes": 34013,
-      "sha256": "1617490755841a8fe0a593e0571359b8a9254292428d91b7bb02d923b0dcd7ad"
+      "bytes": 33959,
+      "sha256": "63b0ff3f294bc71e5a004e5dbdd93107147c0862360d357025071c410dae18ff"
     },
     "preview.html": {
-      "bytes": 16462,
-      "sha256": "e7927b8fd3143e9d5cf3fb6902515138d93744b41a26e79b6ab27b82d5d0f31d"
+      "bytes": 16406,
+      "sha256": "beca6ad122378a86d5bfd577407009406c4da1fccbc36acc8c65f0d877355aee"
     },
     "verification.json": {
       "bytes": 723,
       "sha256": "6f3d0c6f385b30458229150dcc0c32dba08002f943d86ea8acd070a1065a054a"
     },
     "operations.json": {
-      "bytes": 36725,
-      "sha256": "6b4cb849420a51066d8a00873aff4542fc715020cca9e4a44c0d25efe900791c"
+      "bytes": 36731,
+      "sha256": "26eabc4221fe3f46a2aa427bf8d56b703db2cd174a19a9a468ae111092c6f309"
     },
     "wprops.normal.png": {
-      "bytes": 3394,
-      "sha256": "69ec2db62325a55ad8a8cfcfa46cb2580b819d8fcded7dea6f5e3ae956a0134e"
+      "bytes": 3275,
+      "sha256": "d1cd87a777c714c7bc1b5f2b20a541d9a7e3a8a36ca009c4249aca0bd2cd3590"
     },
     "wprops.normal.atlas.json": {
       "bytes": 12366,
