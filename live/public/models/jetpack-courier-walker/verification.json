@@ -4,8 +4,8 @@
   "validatorVersion": "2.0.0-dev.3.10",
   "issues": {
     "numErrors": 0,
-    "numWarnings": 20,
-    "numInfos": 20,
+    "numWarnings": 24,
+    "numInfos": 24,
     "numHints": 0,
     "messages": [
       {
@@ -129,6 +129,30 @@
         "pointer": "/meshes/19/primitives/0/attributes/TEXCOORD_0"
       },
       {
+        "code": "UNUSED_OBJECT",
+        "message": "This object may be unused.",
+        "severity": 2,
+        "pointer": "/meshes/20/primitives/0/attributes/TEXCOORD_0"
+      },
+      {
+        "code": "UNUSED_OBJECT",
+        "message": "This object may be unused.",
+        "severity": 2,
+        "pointer": "/meshes/21/primitives/0/attributes/TEXCOORD_0"
+      },
+      {
+        "code": "UNUSED_OBJECT",
+        "message": "This object may be unused.",
+        "severity": 2,
+        "pointer": "/meshes/22/primitives/0/attributes/TEXCOORD_0"
+      },
+      {
+        "code": "UNUSED_OBJECT",
+        "message": "This object may be unused.",
+        "severity": 2,
+        "pointer": "/meshes/23/primitives/0/attributes/TEXCOORD_0"
+      },
+      {
         "code": "NODE_SKINNED_MESH_NON_ROOT",
         "message": "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh.",
         "severity": 1,
@@ -247,6 +271,30 @@
         "message": "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh.",
         "severity": 1,
         "pointer": "/nodes/29"
+      },
+      {
+        "code": "NODE_SKINNED_MESH_NON_ROOT",
+        "message": "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh.",
+        "severity": 1,
+        "pointer": "/nodes/30"
+      },
+      {
+        "code": "NODE_SKINNED_MESH_NON_ROOT",
+        "message": "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh.",
+        "severity": 1,
+        "pointer": "/nodes/31"
+      },
+      {
+        "code": "NODE_SKINNED_MESH_NON_ROOT",
+        "message": "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh.",
+        "severity": 1,
+        "pointer": "/nodes/32"
+      },
+      {
+        "code": "NODE_SKINNED_MESH_NON_ROOT",
+        "message": "Node with a skinned mesh is not root. Parent transforms will not affect a skinned mesh.",
+        "severity": 1,
+        "pointer": "/nodes/33"
       }
     ],
     "truncated": false
@@ -262,25 +310,25 @@
         "pointer": "/buffers/0",
         "mimeType": "application/gltf-buffer",
         "storage": "glb",
-        "byteLength": 467960
+        "byteLength": 528672
       }
     ],
     "animationCount": 3,
-    "materialCount": 9,
+    "materialCount": 10,
     "hasMorphTargets": false,
     "hasSkins": true,
     "hasTextures": false,
     "hasDefaultScene": true,
-    "drawCallCount": 20,
-    "totalVertexCount": 8100,
-    "totalTriangleCount": 9968,
+    "drawCallCount": 24,
+    "totalVertexCount": 9190,
+    "totalTriangleCount": 11944,
     "maxUVs": 1,
     "maxInfluences": 4,
     "maxAttributes": 5
   },
   "ok": true,
   "errors": 0,
-  "warnings": 20,
+  "warnings": 24,
   "detached": {
     "tolerance": 0.01,
     "findings": [],

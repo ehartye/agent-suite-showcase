@@ -24,6 +24,36 @@ const packMetal = { material: { name: 'JetpackMetal', metalness: 0.72, roughness
 const visorGold = { material: { name: 'VisorGold', metalness: 0.85, roughness: 0.08, opacity: 0.78, ior: 1.5, doubleSided: true } };
 const plumeGlow = { material: { name: 'ThrusterPlume', metalness: 0, roughness: 0.15, emissive: '#38d9ff', emissiveStrength: 7.0, opacity: 0.82, doubleSided: true } };
 
+// The shin pivot is 44 cm above the sole. Keep the cuff on the shin axis
+// and stretch the toe and tread forward together along +Z.
+function boot(side) {
+  const anchor = `shin_${side}`;
+  function layer(label, size, y, z, profile, color, finish) {
+    const name = `${label}_${side}`;
+    return [
+      { op: 'add', part: {
+        name, anchor, position: [0, y, z], color, ...finish,
+        geometry: { type: 'lathe', segments: 24, size, profile },
+      } },
+      { op: 'bind', name, binding: { type: 'rigid', bone: anchor } },
+    ];
+  }
+  return [
+    ...layer('boot', [0.17, 0.11, 0.26], -0.36, 0.045, [
+      [0, -0.5], [0.44, -0.5], [0.49, -0.41], [0.5, -0.26],
+      [0.48, -0.04], [0.41, 0.18], [0.29, 0.38], [0.14, 0.47], [0, 0.5],
+    ], '#e86a2c', suitAccent),
+    ...layer('boot_cuff', [0.16, 0.12, 0.17], -0.335, 0, [
+      [0, -0.5], [0.44, -0.5], [0.5, -0.31], [0.49, -0.1],
+      [0.46, 0.22], [0.49, 0.32], [0.49, 0.42], [0.45, 0.5], [0, 0.5],
+    ], '#e86a2c', suitAccent),
+    ...layer('boot_sole', [0.174, 0.034, 0.264], -0.423, 0.045, [
+      [0, -0.5], [0.38, -0.5], [0.46, -0.39], [0.5, -0.09],
+      [0.5, 0.28], [0.47, 0.5], [0, 0.5],
+    ], '#303644', darkJoint),
+  ];
+}
+
 export function walkerOps() {
   return [
     // --- SKELETON (root-first) ---
@@ -253,18 +283,7 @@ export function walkerOps() {
     },
     { op: 'bind', name: 'suit_shin_l', binding: { type: 'rigid', bone: 'shin_l' } },
 
-    {
-      op: 'add',
-      part: {
-        name: 'boot_l',
-        anchor: 'shin_l',
-        geometry: { type: 'box', size: [0.16, 0.12, 0.26] },
-        color: '#e86a2c',
-        position: [0, -0.38, 0.05],
-        ...suitAccent,
-      },
-    },
-    { op: 'bind', name: 'boot_l', binding: { type: 'rigid', bone: 'shin_l' } },
+    ...boot('l'),
 
     {
       op: 'add',
@@ -292,18 +311,7 @@ export function walkerOps() {
     },
     { op: 'bind', name: 'suit_shin_r', binding: { type: 'rigid', bone: 'shin_r' } },
 
-    {
-      op: 'add',
-      part: {
-        name: 'boot_r',
-        anchor: 'shin_r',
-        geometry: { type: 'box', size: [0.16, 0.12, 0.26] },
-        color: '#e86a2c',
-        position: [0, -0.38, 0.05],
-        ...suitAccent,
-      },
-    },
-    { op: 'bind', name: 'boot_r', binding: { type: 'rigid', bone: 'shin_r' } },
+    ...boot('r'),
 
     // --- ANIMATION CLIPS ---
     // 1. float_idle (2.4s): gentle zero-g bob & limb drift
