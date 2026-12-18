@@ -73,12 +73,15 @@ function saguaro(p, sway) {
 }
 
 function pine(p, sway) {
-  p.rect('trunk', 15, 40, 3, 8, C.wood);
-  [[8, 12, 24], [12, 9, 30], [17, 6, 36]].forEach(([y, hw, base], i) => {
-    const s = sway * (i === 0 ? 1 : 0);
-    draw(p, 'polygon', 'tier', C.pine, { points: [[16 + s, y - 6], [16 - hw + s, base - 14 + i * 4 + 6], [16 + hw + s, base - 14 + i * 4 + 6]], filled: true }, dome);
-    p.line('snow', 16 - hw + 2 + s, base - 14 + i * 4 + 5, 16 + s, y - 5, C.snow);
-  });
+  p.rect('trunk', 15, 36, 3, 12, C.wood);
+  // Overlap the trunk and layer the boughs from the broad base up to the swaying tip.
+  function tier(x, top, base, halfWidth) {
+    draw(p, 'polygon', 'tier', C.pine, { points: [[x, top], [x - halfWidth, base], [x + halfWidth, base]], filled: true }, dome);
+    p.line('snow', x - halfWidth + 2, base - 1, x, top + 1, C.snow);
+  }
+  tier(16, 21, 40, 12);
+  tier(16, 11, 28, 9);
+  tier(16 + sway, 2, 16, 6);
 }
 
 const at = (i) => new P(ops, cellAt(i));
