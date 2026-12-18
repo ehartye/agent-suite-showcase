@@ -396,6 +396,8 @@ try {
     await p.waitForURL(root);
     await p.waitForLoadState('networkidle');
     const hub = await p.evaluate(() => ({
+      title: document.title,
+      heading: document.querySelector('h1')?.textContent,
       credits: [...document.querySelectorAll('.credits dt a')].map(a => [a.textContent, a.href]),
       demo: document.querySelector('a[href="play/beat-check/"] .tag')?.textContent ?? '',
       posters: [...document.querySelectorAll('.play-games img')].map(img => ({
@@ -403,6 +405,8 @@ try {
         src: img.src, w: img.naturalWidth, h: img.naturalHeight,
       })),
     }));
+    check('gallery title and heading match Play the Light', hub.heading === 'Play the Light' &&
+      hub.title.startsWith(hub.heading), { title: hub.title, heading: hub.heading });
     const flat = ['lantern-choir','weather-engine','clockwork-orchestra','night-garden','orbit-song'];
     const titles = [...flat.map(s => s+'/'), ...GAME_SLUGS.map(s => 'play/'+s+'/')];
     const responses = await Promise.all([...titles,'play/beat-check/'].map(async href => (await p.request.get(new URL(href,root).href)).status()));

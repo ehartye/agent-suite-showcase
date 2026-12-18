@@ -1,4 +1,4 @@
-# agent-suite-showcase
+# Play the Light
 
 Eleven musical worlds share one gallery. Guide a ship with light, send a pearl through a cascade
 of chimes or grow a choir in a moonlit garden. The browser performs the score and your part together.
@@ -10,7 +10,7 @@ of chimes or grow a choir in a moonlit garden. The browser performs the score an
 - [agent-phaser](https://github.com/ehartye/agent-phaser) guides the five pixel-art stages and browser checks,
 - [agent-meshes](https://github.com/ehartye/agent-meshes) supplies the animated characters and instruments for six 3D pieces built with [agent-engine](https://github.com/ehartye/agent-engine).
 
-[Open the gallery](https://ehartye.github.io/agent-suite-showcase/)
+[Open the Play the Light gallery](https://ehartye.github.io/agent-suite-showcase/)
 
 ## Pixel-art instruments
 
