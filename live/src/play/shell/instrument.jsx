@@ -23,7 +23,7 @@ export function mountInstrument({ slug, song, title, accent, stageLabel, howTo, 
     markAssembled: () => probe.markAssembled(),
   };
   let muted = new URLSearchParams(location.search).has('mute') || store.get('muted', false);
-  let audio, band, peak = 0, inputs = 0;
+  let audio, band, peak = 0, inputs = 0, roundStartedAt = Infinity;
   const notes = { hand: 0, band: 0 };
   const heard = [];
   const probe = installProbe({
@@ -123,18 +123,23 @@ export function mountInstrument({ slug, song, title, accent, stageLabel, howTo, 
         audio.setMuted(muted);
         band = game.band = new Band(audio);
         band.decks.forEach((deck, index) => deck.live.onNote(({ part, note, time }) => {
-          if (index !== band.active) return;
+          if (index !== band.active || time < roundStartedAt) return;
           notes.band++;
           if (heard.length < 4000) heard.push({ part, note, time });
         }));
-        audio.hand.onNote(() => notes.hand++);
+        // Worklet reports may still be in flight when Finish flushes its
+        // queue. Attribute notes by the frame that sounded, even on replay.
+        audio.hand.onNote(({ time }) => {
+          if (time >= roundStartedAt) notes.hand++;
+        });
         audio.hand.voice(0, ...(voice ?? ['fm6', 'E.PIANO', { gainDb: -4, reverb: 0.3 }]));
         setInterval(() => { peak = Math.max(peak, audio.level().peak); }, 20);
         audio.ctx.addEventListener('statechange', resumeIfReady);
       }
       await band.play(song.index, song.file);
       if (game.state === 'failed') return band.stop();
-      audio.handBus.gain.setTargetAtTime(1, audio.ctx.currentTime, .018);
+      roundStartedAt = audio.ctx.currentTime;
+      audio.handBus.gain.setTargetAtTime(1, roundStartedAt, .018);
       game.model = create();
       control = controls();
       resize();
