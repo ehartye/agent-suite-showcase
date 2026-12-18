@@ -647,7 +647,16 @@ async function checkInstrument(page, s1) {
       await page.mouse.up();
     }
     await sleep(550);
-    const s = await snap(page);
+    let s = await snap(page);
+    // A slow software frame can queue the note while its worklet report is
+    // still in flight. Wait for that report without sending another gesture.
+    if (rendererClass === 'software' && s.audio.notes.hand === initial.audio.notes.hand) {
+      await page.waitForFunction(n => window.__game.snapshot().audio.notes.hand > n,
+        initial.audio.notes.hand, { timeout: 3000 }).catch(err => {
+          if (err.name !== 'TimeoutError') throw err;
+        });
+      s = await snap(page);
+    }
     check(source + ' reaches the same play surface and releases',
       s.inputs > initial.inputs && Math.abs(s.input.x-x) < .006 && !s.input.down && s.audio.notes.hand > initial.audio.notes.hand,
       { inputs: s.inputs, x: s.input.x, down: s.input.down, hand: [initial.audio.notes.hand,s.audio.notes.hand] });
