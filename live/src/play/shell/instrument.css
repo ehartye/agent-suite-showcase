@@ -1,0 +1,63 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: #fffaf1;
+  background: #080e1c;
+  font: 400 17px/1.4 'Atkinson Hyperlegible Next', sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden;
+}
+#stage { position: fixed; inset: 0; outline: none; touch-action: none; }
+nav {
+  position: fixed; inset: 0 0 auto;
+  display: flex; align-items: center; gap: 8px;
+  padding: max(18px, env(safe-area-inset-top)) 2.4vw 38px;
+  background: linear-gradient(#0409158a,transparent);
+  pointer-events: none;
+}
+a, button, output {
+  color: inherit;
+  text-decoration: none;
+  font: 700 15px/1 'Atkinson Hyperlegible Next', sans-serif;
+  background: #081126aa;
+  border: 1px solid #fffcf136;
+  padding: 13px 17px;
+  border-radius: 50px;
+  backdrop-filter: blur(10px);
+}
+a { margin-right: auto; }
+output { margin-right: auto; color: var(--accent); }
+nav:has(output:not([hidden])) a { margin-right: 0; }
+button, a { cursor: pointer; pointer-events: auto; }
+button:hover, a:hover { background: #10192e; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+section {
+  position: fixed; inset: auto 0 0;
+  padding: 16vh 5vw max(5vh, env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, #050916ba 53%, #050916e8);
+  pointer-events: none;
+}
+h1,h2 { font: 400 clamp(42px, 5.2vw, 90px)/1.1 Gloock, Georgia, serif; margin: .12em 0; }
+small { font-size: 13px; text-transform: uppercase; font-weight: bold; letter-spacing: .2em; color: var(--accent); }
+p { max-width: 42em; margin: 10px 0 20px; font-size: clamp(17px, 1.5vw, 22px); }
+.begin { background: var(--accent); color: #09111f; font-size: 18px; padding: 15px 36px; border: none; }
+.begin::after { content: '  →'; }
+.begin:hover { background: white; }
+.keys { font-size: 15px; margin-left: 20px; }
+@media (max-width: 640px) {
+  nav { flex-wrap: wrap; gap: 5px; }
+  nav > * { font-size: 14px; padding: 13px; }
+  output { position: absolute; top: calc(max(18px, env(safe-area-inset-top)) + 50px); }
+  nav:has(output:not([hidden])) a { margin-right: auto; }
+  section { padding-bottom: max(4vh, env(safe-area-inset-bottom)); }
+  h1,h2 { font-size: 10vw; }
+  .keys { display: block; margin: 10px 0 0; }
+}
+@media (pointer: coarse) { .keys { display: none; } }
+@media (max-height: 540px) {
+  section { padding: 5vh 3vw 3vh; }
+  h1,h2 { font-size: 30px; }
+  p { margin: 4px 0 9px; font-size: 16px; }
+  small { display: none; }
+}
