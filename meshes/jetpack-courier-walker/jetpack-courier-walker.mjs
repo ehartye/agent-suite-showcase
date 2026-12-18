@@ -54,6 +54,66 @@ function boot(side) {
   ];
 }
 
+// Both sleeves turn at the cap. The forearm and glove share the elbow pivot.
+const upperArmLength = 0.235;
+function sleeve(side) {
+  const shoulder = 'arm_' + side;
+  const elbow = 'elbow_' + side;
+  function piece(label, anchor, y, geometry, color, finish) {
+    const name = label + '_' + side;
+    return [
+      { op: 'add', part: { name, anchor, position: [0, y, 0], geometry, color, ...finish } },
+      { op: 'bind', name, binding: { type: 'rigid', bone: anchor } },
+    ];
+  }
+  return [
+    ...piece('shoulder', shoulder, 0.012, {
+      type: 'lathe', size: [0.204, 0.155, 0.19], segments: 20,
+      profile: [[0,-0.5], [0.41,-0.5], [0.49,-0.39], [0.5,-0.18],
+        [0.47,0.1], [0.38,0.32], [0.23,0.46], [0,0.5]],
+    }, '#f2f6fa', suitWhite),
+    ...piece('shoulder_band', shoulder, -0.067, {
+      type: 'cylinder', size: [0.171, 0.026, 0.164], segments: 20,
+    }, '#e86a2c', suitAccent),
+    ...piece('suit_arm', shoulder, -0.13, {
+      type: 'capsule', size: [0.14, 0.18, 0.14], segments: 16,
+    }, '#e8edf2', suitWhite),
+    ...piece('elbow_seal', elbow, 0, {
+      type: 'sphere', size: [0.128, 0.128, 0.128], segments: 16,
+    }, '#34344c', darkJoint),
+    ...piece('forearm', elbow, -0.108, {
+      type: 'lathe', size: [0.14, 0.157, 0.14], segments: 18,
+      profile: [[0,-0.5], [0.37,-0.5], [0.43,-0.42], [0.5,0.14],
+        [0.49,0.31], [0.42,0.43], [0.30,0.5], [0,0.5]],
+    }, '#e8edf2', suitWhite),
+    ...piece('wrist_seal', elbow, -0.183, {
+      type: 'cylinder', size: [0.119, 0.028, 0.119], segments: 16,
+    }, '#34344c', darkJoint),
+    ...piece('glove', elbow, -0.232, {
+      type: 'sphere', size: [0.12, 0.135, 0.14], segments: 16,
+    }, '#e86a2c', suitAccent),
+  ];
+}
+
+// Each pose gives time, backward swing, outward lift and elbow flexion in degrees.
+function armTracks(side, poses) {
+  const sign = side === 'l' ? -1 : 1;
+  return [
+    {
+      bone: 'arm_' + side,
+      property: 'rotation',
+      keys: poses.map(([time, swing, lift]) => ({
+        time, value: qAxis(swing, 0, sign * lift, Math.hypot(swing, lift)),
+      })),
+    },
+    {
+      bone: 'elbow_' + side,
+      property: 'rotation',
+      keys: poses.map(([time, , , bend]) => ({ time, value: qAxis(1, 0, 0, -bend) })),
+    },
+  ];
+}
+
 export function walkerOps() {
   return [
     // --- SKELETON (root-first) ---
@@ -61,8 +121,10 @@ export function walkerOps() {
     { op: 'bone.add', bone: { name: 'hips', parent: 'root', position: [0, 0.88, 0] } },
     { op: 'bone.add', bone: { name: 'spine', parent: 'hips', position: [0, 0.20, 0] } },
     { op: 'bone.add', bone: { name: 'head', parent: 'spine', position: [0, 0.48, 0] } },
-    { op: 'bone.add', bone: { name: 'arm_l', parent: 'spine', position: [-0.30, 0.38, 0] } },
-    { op: 'bone.add', bone: { name: 'arm_r', parent: 'spine', position: [0.30, 0.38, 0] } },
+    { op: 'bone.add', bone: { name: 'arm_l', parent: 'spine', position: [-0.265, 0.36, 0] } },
+    { op: 'bone.add', bone: { name: 'arm_r', parent: 'spine', position: [0.265, 0.36, 0] } },
+    { op: 'bone.add', bone: { name: 'elbow_l', parent: 'arm_l', position: [0, -upperArmLength, 0] } },
+    { op: 'bone.add', bone: { name: 'elbow_r', parent: 'arm_r', position: [0, -upperArmLength, 0] } },
     { op: 'bone.add', bone: { name: 'thigh_l', parent: 'hips', position: [-0.14, -0.06, 0] } },
     { op: 'bone.add', bone: { name: 'shin_l', parent: 'thigh_l', position: [0, -0.38, 0] } },
     { op: 'bone.add', bone: { name: 'thigh_r', parent: 'hips', position: [0.14, -0.06, 0] } },
@@ -204,57 +266,8 @@ export function walkerOps() {
     { op: 'bind', name: 'helmet_visor', binding: { type: 'rigid', bone: 'head' } },
 
     // --- ARMS ---
-    {
-      op: 'add',
-      part: {
-        name: 'suit_arm_l',
-        anchor: 'arm_l',
-        geometry: { type: 'capsule', size: [0.14, 0.48, 0.14], segments: 16 },
-        color: '#e8edf2',
-        position: [0, -0.22, 0],
-        ...suitWhite,
-      },
-    },
-    { op: 'bind', name: 'suit_arm_l', binding: { type: 'rigid', bone: 'arm_l' } },
-
-    {
-      op: 'add',
-      part: {
-        name: 'glove_l',
-        anchor: 'arm_l',
-        geometry: { type: 'sphere', size: [0.12, 0.12, 0.14], segments: 12 },
-        color: '#e86a2c',
-        position: [0, -0.46, 0.02],
-        ...suitAccent,
-      },
-    },
-    { op: 'bind', name: 'glove_l', binding: { type: 'rigid', bone: 'arm_l' } },
-
-    {
-      op: 'add',
-      part: {
-        name: 'suit_arm_r',
-        anchor: 'arm_r',
-        geometry: { type: 'capsule', size: [0.14, 0.48, 0.14], segments: 16 },
-        color: '#e8edf2',
-        position: [0, -0.22, 0],
-        ...suitWhite,
-      },
-    },
-    { op: 'bind', name: 'suit_arm_r', binding: { type: 'rigid', bone: 'arm_r' } },
-
-    {
-      op: 'add',
-      part: {
-        name: 'glove_r',
-        anchor: 'arm_r',
-        geometry: { type: 'sphere', size: [0.12, 0.12, 0.14], segments: 12 },
-        color: '#e86a2c',
-        position: [0, -0.46, 0.02],
-        ...suitAccent,
-      },
-    },
-    { op: 'bind', name: 'glove_r', binding: { type: 'rigid', bone: 'arm_r' } },
+    ...sleeve('l'),
+    ...sleeve('r'),
 
     // --- LEGS & BOOTS ---
     {
@@ -339,24 +352,14 @@ export function walkerOps() {
               { time: 2.4, value: qAxis(1, 0, 0, 4) },
             ],
           },
-          {
-            bone: 'arm_l',
-            property: 'rotation',
-            keys: [
-              { time: 0.0, value: qAxis(0, 0, 1, -18) },
-              { time: 1.2, value: qAxis(0, 0, 1, -30) },
-              { time: 2.4, value: qAxis(0, 0, 1, -18) },
-            ],
-          },
-          {
-            bone: 'arm_r',
-            property: 'rotation',
-            keys: [
-              { time: 0.0, value: qAxis(0, 0, 1, 18) },
-              { time: 1.2, value: qAxis(0, 0, 1, 30) },
-              { time: 2.4, value: qAxis(0, 0, 1, 18) },
-            ],
-          },
+          ...armTracks('l', [
+            [0, 21, 20, 54], [0.6, 26, 25, 62], [1.2, 29, 29, 72],
+            [1.8, 24, 24, 64], [2.4, 21, 20, 54],
+          ]),
+          ...armTracks('r', [
+            [0, -9, 17, 41], [0.6, -5, 21, 36], [1.2, 2, 26, 32],
+            [1.8, -4, 22, 37], [2.4, -9, 17, 41],
+          ]),
           {
             bone: 'thigh_l',
             property: 'rotation',
@@ -431,24 +434,14 @@ export function walkerOps() {
               { time: 0.8, value: Q0 },
             ],
           },
-          {
-            bone: 'arm_l',
-            property: 'rotation',
-            keys: [
-              { time: 0.0, value: qAxis(0, 0, 1, -15) },
-              { time: 0.35, value: qAxis(1, 0, 0, 25) },
-              { time: 0.8, value: qAxis(0, 0, 1, -15) },
-            ],
-          },
-          {
-            bone: 'arm_r',
-            property: 'rotation',
-            keys: [
-              { time: 0.0, value: qAxis(0, 0, 1, 15) },
-              { time: 0.35, value: qAxis(1, 0, 0, 25) },
-              { time: 0.8, value: qAxis(0, 0, 1, 15) },
-            ],
-          },
+          ...armTracks('l', [
+            [0, 21, 20, 54], [0.22, 34, 18, 69], [0.4, 30, 17, 87],
+            [0.62, 24, 19, 73], [0.8, 21, 20, 54],
+          ]),
+          ...armTracks('r', [
+            [0, -9, 17, 41], [0.25, -32, 13, 55], [0.4, -36, 12, 65],
+            [0.63, -19, 15, 58], [0.8, -9, 17, 41],
+          ]),
           {
             bone: 'thigh_l',
             property: 'rotation',
@@ -514,24 +507,12 @@ export function walkerOps() {
               { time: 0.7, value: Q0 },
             ],
           },
-          {
-            bone: 'arm_l',
-            property: 'rotation',
-            keys: [
-              { time: 0.0, value: Q0 },
-              { time: 0.25, value: qAxis(0, 0, 1, -55) },
-              { time: 0.7, value: Q0 },
-            ],
-          },
-          {
-            bone: 'arm_r',
-            property: 'rotation',
-            keys: [
-              { time: 0.0, value: Q0 },
-              { time: 0.25, value: qAxis(0, 0, 1, 55) },
-              { time: 0.7, value: Q0 },
-            ],
-          },
+          ...armTracks('l', [
+            [0, 21, 20, 54], [0.25, 6, 57, 34], [0.43, 9, 47, 45], [0.7, 21, 20, 54],
+          ]),
+          ...armTracks('r', [
+            [0, -9, 17, 41], [0.25, -21, 49, 28], [0.43, -15, 38, 33], [0.7, -9, 17, 41],
+          ]),
           {
             bone: 'thigh_l',
             property: 'rotation',
