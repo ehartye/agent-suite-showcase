@@ -425,16 +425,14 @@ try {
       posters.slice(1).filter((img,i) => img.page.startsWith('play/') !== posters[i].page.startsWith('play/')).length >= 2,
       { responses, posters:posters.map(({ page,w,h }) => [page,w,h]), credited, demo:hub.demo });
     if (slug === 'beat-check') {
-      // Check the two families at the same base URL and a narrow viewport.
+      // check.mjs exercises the matching narrow round trip in Phaser.
       await p.setViewportSize({ width: 390, height: 844 });
-      for (const href of [flat[0] + '/', 'play/' + GAME_SLUGS[0] + '/']) {
-        await p.locator('.play-games a[href="' + href + '"]').click();
-        await p.waitForURL(root + href, { waitUntil: 'networkidle' });
-        const home = p.locator('a.home:visible').first();
-        await home.click();
-        await p.waitForURL(root, { waitUntil: 'networkidle' });
-        check(href + ' returns to the mixed gallery', await p.locator('.play-games a.card').count() === 11, p.url());
-      }
+      const href = 'play/' + GAME_SLUGS[0] + '/';
+      await p.locator('.play-games a[href="' + href + '"]').click();
+      await p.waitForURL(root + href, { waitUntil: 'networkidle' });
+      await p.locator('a.home:visible').first().click();
+      await p.waitForURL(root, { waitUntil: 'networkidle' });
+      check(href + ' returns to the mixed gallery', await p.locator('.play-games a.card').count() === 11, p.url());
     }
     await c.close();
   }
