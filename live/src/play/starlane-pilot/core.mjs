@@ -1,70 +1,54 @@
-// Starlane Pilot: pure headless chart and judgement rules (no DOM, React or three.js).
+const patterns = [
+  [[.2,.62],[.32,.34],[.53,.26],[.77,.43],[.68,.72],[.45,.6]],
+  [[.17,.46],[.36,.62],[.46,.28],[.64,.42],[.82,.26],[.72,.76]],
+  [[.2,.28],[.45,.35],[.24,.76],[.56,.64],[.79,.72],[.74,.23]],
+];
 
-export const SONG = Object.freeze({ index: 0, name: 'Starlane Run', file: 'starlane-run.live.json' });
-export const ROLL_BONUS = 150;
-export const LANES = 4;
+export function create() {
+  return {
+    x: .5, y: .77, bank: 0, rings: patterns[0], order: [], replay: -1,
+    lastHit: -10, tone: -1, lastTone: -10,
+    progress: { label: 'Constellations', value: 0, goal: 3 },
+  };
+}
 
-const LANE_KEYS = Object.freeze(['Digit1', 'Digit2', 'Digit3', 'Digit4']);
-const ROLL_KEYS = Object.freeze(['KeyQ', 'KeyW', 'KeyE', 'KeyR']);
-
-const PATTERNS = Object.freeze([
-  [0, 1, 2, 3],
-  [3, 2, 1, 0],
-  [1, 2, 3, 2],
-  [2, 1, 0, 1],
-]);
-
-/**
- * Build deterministic gate-ring targets from a felucca score.
- * Beat `b` from `score.meter` (after 1-bar count-in) up to `lengthMode === 'full' ? score.lengthBeats : score.meter + 8 * score.meter`.
- * Accented beats fall on every bar's downbeat (`b % score.meter === 0`) and award `ROLL_BONUS` when barrel-rolled.
- */
-export function chartFromScore(score, lengthMode = 'short') {
-  const meter = score.meter || 4;
-  const start = meter;
-  const end = lengthMode === 'full' ? score.lengthBeats : Math.min(score.lengthBeats, start + 8 * meter);
-  const targets = [];
-  for (let b = start; b < end; b++) {
-    const bar = Math.floor(b / meter);
-    const step = b % meter;
-    const lane = PATTERNS[bar % PATTERNS.length][step % LANES];
-    const accent = b % meter === 0;
-    targets.push({
-      id: b,
-      beat: b,
-      lane,
-      accent,
-      bonusPoints: accent ? ROLL_BONUS : 0,
-      meta: { lane, accent },
-    });
+export function step(m, input, dt, beat, play) {
+  const dx = input.x - m.x;
+  const dy = input.y - m.y;
+  if (input.active) {
+    const speed = Math.min(1, 1.25 * dt / Math.max(.01, Math.hypot(dx,dy)));
+    m.x = Math.max(.08, Math.min(.92, m.x + dx * speed));
+    m.y = Math.max(.19, Math.min(.88, m.y + dy * speed));
+    m.bank += (Math.max(-.6, Math.min(.6, -dx * 5)) - m.bank) * .16;
   }
-  return targets;
-}
-
-/**
- * Accept callback for `createJudge`.
- * Passing through the right lane hits; rolling on an accented ring earns `+ROLL_BONUS` extra points.
- */
-export function acceptInput(target, payload) {
-  if (payload?.lane !== target.meta.lane) return { hit: false, reason: 'wrong-action' };
-  return { hit: true, bonus: target.meta.accent && payload?.roll ? ROLL_BONUS : 0 };
-}
-
-/** The optimal action for a target (flies its lane, barrel-rolls if accented). */
-export function actionForTarget(target) {
-  const { lane, accent } = target.meta;
-  return {
-    payload: { lane, roll: accent },
-    key: accent ? ROLL_KEYS[lane] : LANE_KEYS[lane],
-    pointerNorm: [(lane + 0.5) / LANES, accent ? 0.25 : 0.7],
-  };
-}
-
-/** A guaranteed wrong-lane action for a target. */
-export function wrongActionForTarget(target) {
-  const lane = (target.meta.lane + 1) % LANES;
-  return {
-    payload: { lane, roll: false },
-    key: LANE_KEYS[lane],
-  };
+  if (m.replay >= 0) {
+    const idx = Math.floor((beat - m.lastHit) * 2) - 1;
+    if (idx >= m.order.length) {
+      m.rings = patterns[m.progress.value % patterns.length];
+      m.order = [];
+      m.replay = -1;
+    } else if (idx >= m.replay) {
+      play(m.order[idx], 95, .36);
+      m.replay++;
+    }
+    return;
+  }
+  if (!input.active) return;
+  const ring = m.rings.findIndex(([x,y], i) => !m.order.includes(i) && Math.hypot(m.x-x, m.y-y) < .094);
+  if (ring >= 0) {
+    m.order.push(ring);
+    m.lastHit = beat;
+    play(ring, 100, .72);
+    if (m.order.length === m.rings.length) {
+      m.progress.value++;
+      m.replay = 0;
+    }
+  } else {
+    const tone = Math.round((1 - m.y) * 5 + m.x * 2);
+    if ((tone !== m.tone || input.pressed) && beat - m.lastTone > .35) {
+      play(tone, 54, .24, 48);
+      m.tone = tone;
+      m.lastTone = beat;
+    }
+  }
 }

@@ -102,7 +102,7 @@ const preview = [{ from: -1, to: 0, start: 0 }, { from: 6, to: 9, start: 0 }, { 
 
 export function MarbleScene({ game, stage }) {
   const grove = usePainting(bamboo), board = usePainting(engraving);
-  const bars = useRef([]), lights = useRef([]), balls = useRef([]), cursor = useRef();
+  const collars = useRef([]), bars = useRef([]), lights = useRef([]), balls = useRef([]), cursor = useRef();
   useFrame(({ camera }, dt) => {
     const m = game.model;
     const t = stage.reducedMotion ? 0 : game.time;
@@ -119,6 +119,7 @@ export function MarbleScene({ game, stage }) {
     bars.current.forEach(({ obj, bar }, i) => {
       const lit = m.hit[i] !== null;
       const flash = lit ? Math.exp(-6 * (game.beat - m.hit[i])) : 0;
+      collars.current[i].visible = lit;
       const intensity = lit ? .52 : .075;
       bar.material.emissiveIntensity = intensity + flash * 1.7 + (i === m.selected ? .4 : 0);
       const target = -m.tilt[i] * .39;
@@ -190,6 +191,9 @@ export function MarbleScene({ game, stage }) {
       {game.model.tilt.map((_, i) => (
         <group key={i} position={[barX(i),barY(i),.34]}>
           <group ref={obj => { if (obj && !bars.current[i]) bars.current[i] = { obj }; }} />
+          <mesh position-z={.15} ref={el => collars.current[i] = el}>
+            <torusGeometry args={[.128, .026, 8, 30]} /><meshBasicMaterial color="#bafffb" />
+          </mesh>
           <Glow color={palette[i % 4]} ref={el => lights.current[i] = el} scale={1.1} />
         </group>
       ))}
