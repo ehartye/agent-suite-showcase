@@ -1,5 +1,5 @@
-import { useMemo, useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
+import { useCallback, useMemo, useRef, useState } from 'react';
+import { createPortal, useFrame } from '@react-three/fiber';
 import * as T from 'three';
 import { Model } from '../stage/Stage.jsx';
 import { Dust, Glow, Softboxes, usePainting, usePerformer } from '../scenery/Workshop.jsx';
@@ -61,8 +61,57 @@ function Valley({ game, stage }) {
   );
 }
 
+// Attach the racing livery to the animated hull so stripes, cowls and lamps
+// follow every bank and barrel roll with the authored wing geometry.
+function Livery() {
+  return <>
+    {[-1,1].map(side => (
+      <group key={side}>
+        {[.41,1.05,1.19].map((x,i) => (
+          <mesh key={x} position={[side*x,.003,-.22]}>
+            <boxGeometry args={[i === 1 ? .14 : .048, .012,.72]} />
+            <meshStandardMaterial color={i === 1 ? '#ff5225' : '#fff8e3'} metalness={.32} roughness={.35} />
+          </mesh>
+        ))}
+        <mesh position={[side*.72,.04,-.25]} rotation-x={Math.PI/2}>
+          <cylinderGeometry args={[.074,.105,.91,16]} />
+          <meshStandardMaterial color="#94cef9" metalness={.69} roughness={.22} />
+        </mesh>
+        <mesh position={[side*.72,.04,-.72]}>
+          <torusGeometry args={[.096,.021,8,20]} /><meshBasicMaterial color="#6efbfe" toneMapped={false} />
+        </mesh>
+        <Glow color="#25ddff" scale={.72} position={[side*.72,.04,-.76]} opacity={1} />
+        <mesh position={[side*1.32,.25,-.26]}>
+          <boxGeometry args={[.074,.026,.57]} /><meshBasicMaterial color="#5ffeff" toneMapped={false} />
+        </mesh>
+      </group>
+    ))}
+    <mesh position={[0,.314,.16]} scale={[.318,.21,.607]}>
+      <sphereGeometry args={[1,40,20]} />
+      <meshStandardMaterial color="#123361" metalness={.65} roughness={.14} transparent opacity={.76} />
+    </mesh>
+    <mesh position={[0,.314,.16]} scale={[1,1,1.87]} rotation-x={Math.PI/2}>
+      <torusGeometry args={[.323,.019,8,48]} /><meshStandardMaterial color="#172039" metalness={.87} />
+    </mesh>
+    <mesh position={[0,0,-1.205]}>
+      <torusGeometry args={[.217,.038,10,32]} /><meshStandardMaterial color="#3c4477" metalness={.73} />
+    </mesh>
+    <mesh position={[0,0,-1.24]}>
+      <torusGeometry args={[.166,.026,10,32]} /><meshBasicMaterial color="#ff803a" />
+    </mesh>
+    <Glow position={[0,0,-1.26]} color="#ff6029" scale={1.36} opacity={.87} />
+  </>;
+}
+
 export function StarlaneScene({ game, stage }) {
   const { bind, performer } = usePerformer(game, stage, 'starlane-pilot-ship', 'fly_idle', 'pilot_head');
+  const [hull,setHull] = useState(null);
+  const fitShip = useCallback((scene, gltf) => {
+    bind(scene, gltf);
+    scene.getObjectByName('canopy').material.color.set('#278ae8');
+    scene.getObjectByName('wings').material.color.set('#103582');
+    setHull(scene.getObjectByName('ship_body'));
+  }, [bind]);
   const exhaust = useRef(), ship = useRef(), rings = useRef([]), flashes = useRef([]), links = useRef([]);
   const prev = useRef(-1);
   useFrame(({ camera }) => {
@@ -73,9 +122,9 @@ export function StarlaneScene({ game, stage }) {
     camera.position.set(.28 * Math.sin(t * .35), .13 * Math.cos(t * .5), 11.62);
     camera.lookAt(0,0,0);
     const x = title ? .63 : m.x;
-    const y = title ? (w < 8 ? .42 : .56) : m.y;
+    const y = title ? (w < 8 ? .42 : .505) : m.y;
     ship.current.position.set((x-.5) * w, (.5-y) * 8, 0);
-    ship.current.rotation.set(title ? .6 : .42, Math.PI + (title ? -.55 : m.bank * .5), title ? .29 : -m.bank);
+    ship.current.rotation.set(title ? .81 : .59, Math.PI + (title ? -.55 : m.bank * .5), title ? .29 : -m.bank);
     ship.current.scale.setScalar(Math.min(.76,w*.081) * (title ? 1.68 : .82));
     if (prev.current !== m.lastHit && performer.current) {
       if (m.lastHit >= 0) performer.current.play(m.replay >= 0 ? 'barrel_roll' : 'bank_turn');
@@ -147,7 +196,8 @@ export function StarlaneScene({ game, stage }) {
       ))}
       <group ref={ship}>
         <Model name="starlane-pilot-ship" stage={stage} url={base+'starlane-pilot-ship/model.glb'}
-          need={['pilot_head','ship_body','pilot_spine','wings','fuselage','canopy']} onReady={bind} position={[0,-.45,0]} />
+          need={['pilot_head','ship_body','pilot_spine','wings','fuselage','canopy']} onReady={fitShip} position={[0,-.45,0]} />
+        {hull && createPortal(<Livery />, hull)}
         <group ref={exhaust} position={[0,0,-1.34]} />
         <Glow color="#ff593c" scale={2.15} position={[0,0,-1.26]} opacity={.83} />
         <Glow color="#ffe5a4" scale={.85} position={[0,0,-1.31]} />

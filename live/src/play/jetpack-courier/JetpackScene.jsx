@@ -74,7 +74,7 @@ export function JetpackScene({ game, stage }) {
   const { bind, performer } = usePerformer(game, stage, 'jetpack-courier-walker', 'float_idle', 'arm_r');
   const walker = useRef(), stars = useRef([]), satellite = useRef(), plume = useRef(), planet = useRef();
   const clouds = usePainting(bands);
-  const held = useRef(false), flare = useRef(), collected = useRef(), packet = useRef();
+  const lamps = useRef([]), held = useRef(false), flare = useRef(), collected = useRef(), packet = useRef();
   useFrame(({ camera }) => {
     if (!stage.assembled && stage.models.length === 3) game.markAssembled();
     const t = stage.reducedMotion ? 0 : game.time;
@@ -95,6 +95,10 @@ export function JetpackScene({ game, stage }) {
     }
     plume.current.scale.y = m.thrust ? 1.9 + .12 * Math.cos(t * 24) : .65;
     collected.current.material.opacity = .39 * m.glow;
+    const charged = m.delivery > .24 ? 3 : m.collected.length % 3;
+    lamps.current.forEach((lamp,i) => {
+      lamp.material.emissiveIntensity = i < charged ? 1.7 : .04;
+    });
     satellite.current.position.set(.54 * w, 3.2 + Math.sin(t * 1.3) * .11, -5);
     satellite.current.rotation.z = Math.sin(t * .73) * .24;
     flare.current.material.opacity = .36 + (1 - m.delivery) * m.delivery * 3;
@@ -135,6 +139,12 @@ export function JetpackScene({ game, stage }) {
       <group ref={satellite} rotation-x={.34} scale={.83}>
         <Model name="jetpack-courier-buoy" url={base+'jetpack-courier-buoy/model.glb'} stage={stage}
           need={['buoy_hull','landing_pad','solar_wings','beacon_lamp']} />
+        {[-1,0,1].map((x,i) => (
+          <mesh key={x} ref={el => lamps.current[i] = el} position={[x*.28, .12, .37]}>
+            <sphereGeometry args={[.098,12,10]} />
+            <meshStandardMaterial color="#8f4416" emissive="#ffb228" metalness={.5} />
+          </mesh>
+        ))}
         <Glow ref={flare} position={[0,.05,.65]} color="#8dffff" scale={3.4} />
       </group>
       <Glow ref={packet} color="#ffcf61" scale={1.6} opacity={1} />

@@ -1,15 +1,18 @@
 # agent-suite-showcase
 
-Five small interactive worlds that are built live in the browser. Nothing in them is a recording:
+Eleven musical worlds share one gallery. Guide a ship with light, send a pearl through a cascade
+of chimes or grow a choir in a moonlit garden. The browser performs the score and your part together.
 
 - [agent-beeps](https://github.com/ehartye/agent-beeps) composes each song and exports it as a score,
 - [agent-felucca](https://github.com/ehartye/agent-felucca) synthesizes every note in an AudioWorklet, both the band and the visitor's instrument,
 - [agent-sprites](https://github.com/ehartye/agent-sprites) draws every sprite with a matching normal map,
-- [agent-vizard](https://github.com/ehartye/agent-vizard) renders a custom shader per piece into the scene, driven by exact note events,
-- [agent-phaser](https://github.com/ehartye/agent-phaser) ships no code in the page, but its skills shaped the Phaser stage every piece
-  runs on: the pinned Phaser 4.2.1, normal-mapped lights within a light budget, and the browser checks.
+- [agent-vizard](https://github.com/ehartye/agent-vizard) renders a custom shader per pixel-art piece into the scene, driven by exact note events,
+- [agent-phaser](https://github.com/ehartye/agent-phaser) guides the five pixel-art stages and browser checks,
+- [agent-meshes](https://github.com/ehartye/agent-meshes) supplies the animated characters and instruments for six 3D pieces built with [agent-engine](https://github.com/ehartye/agent-engine).
 
-**Play them:** https://ehartye.github.io/agent-suite-showcase/
+[Open the gallery](https://ehartye.github.io/agent-suite-showcase/)
+
+## Pixel-art instruments
 
 | Piece | You | Songs | Worlds |
 |---|---|---|---|
@@ -19,10 +22,10 @@ Five small interactive worlds that are built live in the browser. Nothing in the
 | [Night Garden](https://ehartye.github.io/agent-suite-showcase/night-garden/) | plant seeds that grow into voices | Moonflower, Glowworm Reel | moon garden, dawn garden, glow cave |
 | [Orbit Song](https://ehartye.github.io/agent-suite-showcase/orbit-song/) | fling comets that sing as they pass the planets | Cold Orbit, Escape Velocity | blue nebula, red giant, binary suns |
 
-Every piece has a song switcher, a world switcher and three knobs, works with a keyboard and touch, and
+Each pixel-art piece has a song switcher, a world switcher and three knobs, works with a keyboard and touch, and
 respects reduced motion.
 
-## How a piece is put together
+### How a pixel-art piece is put together
 
 - **Band.** Each song is a `beeps/song@1` file (`live/music/src`) written for four parts. `beeps song score`
   exports a `beeps/score@1`; a `felucca/arrangement@1` (`live/music/felucca`) gives each part a felucca engine
@@ -39,38 +42,31 @@ respects reduced motion.
   that Phaser draws as a texture every frame. Its eight knobs carry the scene's state: ripple rings, lightning,
   per-part envelopes, firefly positions, comet flares.
 
-## /play/: 3D rhythm games (React Three Fiber)
+## 3D instruments
 
-A second section, at https://ehartye.github.io/agent-suite-showcase/play/, hosts six original 3D rhythm
-games on React Three Fiber, following [agent-engine](https://github.com/ehartye/agent-engine)'s engine-r3f skill,
-with every shape from [agent-meshes](https://github.com/ehartye/agent-meshes) and the songs from agent-beeps,
-performed live by agent-felucca.
+The same gallery links directly to each 3D instrument. The old `/play/` address redirects to the gallery.
+Choose Start to hear the score. Explore with a pointer, touch or the arrow keys and Space.
+Pause shows the controls again. Finish displays what you made, and Play again starts a fresh performance.
+Each goal is a suggestion. Play continues for as long as you like.
 
-| Game | Mechanics | Song | agent-meshes models |
+| Piece | Gesture | Song | agent-meshes models |
 |---|---|---|---|
-| [Lighthouse Keeper](https://ehartye.github.io/agent-suite-showcase/play/lighthouse-keeper/) | aim & timing (4 harbor sectors) | Storm Beacon | `lighthouse`, `lighthouse-bay`, `lighthouse-ship` |
-| [Bell Foundry](https://ehartye.github.io/agent-suite-showcase/play/bell-foundry/) | rhythm memory call-and-response (4 bells) | Foundry Carillon | `bell-foundry-automaton` (rigged), `bell-foundry-rack` |
-| [Marble Chime Run](https://ehartye.github.io/agent-suite-showcase/play/marble-chime-run/) | rhythm puzzle (4 columns × 2 slants) | Pegboard Chimes | `marble-chime-board`, `marble-chime-block`, `marble-chime-ball` |
-| [Kite Updraft](https://ehartye.github.io/agent-suite-showcase/play/kite-updraft/) | rhythm steering (4 wind corridors) | Paper Updraft | `kite-updraft-kite`, `kite-updraft-world`, `kite-updraft-gust` |
-| [Jetpack Courier](https://ehartye.github.io/agent-suite-showcase/play/jetpack-courier/) | space platforming (4 orbital buoy lanes) | Ring Buoy Hop | `jetpack-courier-walker` (rigged), `jetpack-courier-planet`, `jetpack-courier-buoy` |
-| [Starlane Pilot](https://ehartye.github.io/agent-suite-showcase/play/starlane-pilot/) | space flight (4 warp lanes + barrel-roll accents) | Starlane Run | `starlane-pilot-ship` (rigged), `starlane-pilot-ring` |
+| [Lighthouse Keeper](https://ehartye.github.io/agent-suite-showcase/play/lighthouse-keeper/) | sweep the beam over boats until they reach safety | Storm Beacon | `lighthouse`, `lighthouse-bay`, `lighthouse-ship` |
+| [Bell Foundry](https://ehartye.github.io/agent-suite-showcase/play/bell-foundry/) | brush bells to record an eight-beat loop and tap beads to erase notes | Foundry Carillon | `bell-foundry-automaton` (rigged), `bell-foundry-rack` |
+| [Marble Chime Run](https://ehartye.github.io/agent-suite-showcase/play/marble-chime-run/) | tilt chimes to route pearls through sixteen switches | Pegboard Chimes | `marble-chime-board`, `marble-chime-block`, `marble-chime-ball` |
+| [Kite Updraft](https://ehartye.github.io/agent-suite-showcase/play/kite-updraft/) | draw a melody or hold to weave a figure eight | Paper Updraft | `kite-updraft-kite`, `kite-updraft-world`, `kite-updraft-gust` |
+| [Jetpack Courier](https://ehartye.github.io/agent-suite-showcase/play/jetpack-courier/) | hold to rise and release to descend, collecting three stars per chord | Ring Buoy Hop | `jetpack-courier-walker` (rigged), `jetpack-courier-planet`, `jetpack-courier-buoy` |
+| [Starlane Pilot](https://ehartye.github.io/agent-suite-showcase/play/starlane-pilot/) | steer a constellation in any order and hear the route played back | Starlane Run | `starlane-pilot-ship` (rigged), `starlane-pilot-ring` |
 
-Shared foundation:
+### How the 3D pieces work
 
-- **Beat Check** (`/play/beat-check/`), a calibration page and not a game. You tap along to Paper Festival,
-  each tap is judged against the song's beat times, and you set the input offset the games will use.
-- **The rhythm core** (`live/src/play/core/`), which is pure and has no DOM, React or three.js:
-  - `rhythm.mjs` is the judge. It judges every input against the score's own beat times
-    (`Band.timeOf(beat)`) on the AudioContext clock. The windows are perfect 45 ms, good 90 ms and a 150 ms catch
-    window; a tap outside every window is a stray.
-  - `clock.mjs` stamps each key or pointer event at its own `timeStamp`, mapped onto the heard audio clock
-    (`currentTime - baseLatency - outputLatency`). A latched input is judged by its stamp, so frame rate cannot change a judgement.
-    The mapping forgets its readings when a latency changes, follows the latest reading until the clock has advanced
-    steadily (Chromium freezes `currentTime` for about 200 ms after the context starts and steps `outputLatency` up
-    after every resume), and drops readings a stall has made stale; play-check gates real presses right after Start
-    and after every resume against the raw clock.
-  - The calibration offset `o` (positive: taps arrive late) judges an input at `t` as `t - o`.
-  - `npm test` runs the unit tests in node.
+- **Performance.** The six instruments share `live/src/play/shell/instrument.jsx`.
+  Each `core.mjs` defines a model and a fixed-step update. The visitor can play at any time.
+  Melodies follow the live harmony, while the carillon, pearl cascade and constellation playback
+  use the score clock. The GLB models appear alongside procedural scenery, lighting and effects.
+- **Beat Check** (`/play/beat-check/`) remains a separate calibration tool.
+  It uses the timing judge and input clock in `live/src/play/core/` to compare taps against
+  Paper Festival. Calibration and best scores apply only to Beat Check.
 - **The stage** (`live/src/play/stage/Stage.jsx`), built to engine-r3f:
   - It uses pinned react/react-dom 19.3.0, three 0.186.1 and @react-three/fiber 9.8.1.
   - One `useFrame` at priority -2 feeds the fixed-step session.
@@ -81,33 +77,20 @@ Shared foundation:
     `WEBGL_debug_renderer_info` (Firefox warns); play-check reads the device on a blank page of its own instead.
 - **The probe** (`window.__game`), documented field by field in [`live/src/play/PROBE.md`](live/src/play/PROBE.md).
   It is the interface the games build on.
-- **The shell** (`live/src/play/shell/`), shared by every page. It has:
-  - a title, a how-to line and a Start button that needs a real gesture;
-  - a HUD with score, combo and accuracy;
-  - pause, which pauses game and audio together and also triggers on a hidden tab;
-  - mute, visible keyboard focus and reduced motion;
-  - an end screen with restart;
-  - a local best score and the input offset, both kept in `localStorage` only.
-- **Audio** reuses the site's `audio.js` and `band.js`: one AudioContext and two band decks for the life of the
-  page. `Band.play(..., { loop: false })` plays a score once, and a round ends with `band.stop()`, which releases
-  every note.
-- **Models**: `meshes/<model>/<model>.mjs` is the source of each model. It writes `ops.json` and `build.json` and runs
+- **Audio** reuses the site's `audio.js` and `band.js`. Each page keeps one AudioContext and
+  two decks. The score loops until Finish. Pausing or hiding a tab suspends play and sound together.
+- **Models** `meshes/<model>/<model>.mjs` is the source of each model. It writes `ops.json` and `build.json` and runs
   `agent-meshes build`, whose output folder `live/public/models/<model>/` is committed whole. CI has no agent-meshes
   runtime, so it never rebuilds them. The lighthouse rebuilds byte-identical, with the same sha256.
 
-**Why `/play/` is pages of the existing `live/` app and not a second Vite app:**
-- `audio.js` imports `../plugins.js`, and the pinned felucca code comes from the one pin file into one `public/vendor`.
-- CI builds and publishes a single `live/dist`.
-- The games must reuse the audio stack, not fork it.
-
-A second app would need its own pin file or a shared vendor folder, a second build, and a merged deploy. In
-`vite.config.js`, React and three go into their own `r3f` chunk, so the five Phaser pieces load none of them.
+The gallery and all pieces use the same Vite app and pinned audio plugins.
+In `vite.config.js`, React and three go into their own `r3f` chunk, so the five Phaser pieces load none of them.
 
 ## Layout
 
 ```
 live/
-  index.html, <piece>/index.html   the hub and the five pieces (Vite multi-page)
+  index.html, <piece>/index.html   the shared gallery and five pixel-art pieces (Vite multi-page)
   src/stage/                       audio bus, band decks, controls, the Piece base class
   src/pieces/                      one scene per piece
   src/shaders/                     vizard Custom GLSL, one per piece and one for the hub sky
@@ -116,7 +99,7 @@ live/
   public/scores, public/posters    compiled live-scores and native-resolution posters
   plugins.json, plugins.lock.json  pinned plugin browser code (see below)
   scripts/check.mjs                browser checks for every piece
-  play/, src/play/                 the /play/ hub and pages; core (judge, clock, loop), shell, stage, probe
+  play/, src/play/                 six 3D pieces, the gallery redirect and Beat Check
   scripts/play-check.mjs           browser checks for every /play/ page
   public/models/<model>/           agent-meshes build output (GLB), committed
 meshes/<model>/                    agent-meshes sources for the /play/ models
@@ -159,20 +142,23 @@ npm run play-check -- http://127.0.0.1:4173/agent-suite-showcase lighthouse-keep
 npm run play-check -- http://127.0.0.1:4173/agent-suite-showcase bell-foundry --browser firefox
 ```
 
-`play-check` drives the real page through all of these:
+The browser check verifies a shared gallery with eleven links and previews. It follows the old
+`/play/` route to the gallery and verifies the return links.
 - **Startup.** The probe is installed before React mounts. It reports the pinned versions, a hardware renderer
   (it fails on a software or masked renderer unless `PLAY_ALLOW_SOFTWARE=1`, which only CI sets; CI labels the
   class), and `ready`. Firefox's renderer sanitising is turned off in the check so the real device is classified.
   The title screen and visible keyboard focus are checked, and Start is pressed with a real key.
-- **Beat times from the score, not the judge.** The check fetches the round's score file itself and finds the
+- **Visitor performances.** The six instruments are driven with real keys, mouse movement and touch
+  where emulated. Checks compare the band with the score file and measure the visitor's separate voice.
+  Rigged models must have three clips and move their bones during play.
+- **Beat Check timing.** The check fetches the round's score file itself and finds the
   song's start frame from the band notes felucca reports heard. Every aimed or injected input is placed on
   `start + beat * 60 / bpm`. After each round every judged target must sit on those times (within one sample frame)
   and on a heard note at that beat (heard notes may be up to 10 ms late, never early). In the throttled round the
   starved main thread makes felucca drop or delay band notes, so there only the start and the targets are gated
   and late or dropped notes are reported.
-- **Real input.** Real key presses aimed at every beat are checked, with the timing residual logged. The pointer
-  and touch taps are real too.
-- **Scripted runs.** These are:
+- **Beat Check input.** The test aims key presses at beats, logs the timing residual and verifies
+  pointer and touch gestures. Scripted cases include
   - a perfect run, which must reach the maximum score;
   - a run with no input, which must score 0;
   - inputs at known offsets, which must land in the stated windows;
@@ -187,7 +173,7 @@ npm run play-check -- http://127.0.0.1:4173/agent-suite-showcase bell-foundry --
   - master peak under 0.99 in the heaviest input burst;
   - every note released within 3 s of a round's end;
   - five restarts that build no Web Audio nodes and leak no three.js resources;
-  - a whole-song round;
+  - a whole-song round in Beat Check;
   - reduced motion;
   - the console gate.
 

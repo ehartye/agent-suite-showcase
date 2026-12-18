@@ -39,3 +39,24 @@ test('side rails keep pearls on the board, every switch has a path', () => {
     sources = [...next];
   }
 });
+
+test('patient row edits can light the entire garden without aiming at a beat', () => {
+  const m = create();
+  let now = 0;
+  const advance = (i, pressed) => {
+    const x = .5 + barX(i) / height(1);
+    const y = .5 - (barY(i) - 2.86) / height(1);
+    step(m, { x, y, aspect: 1, pressed }, 1/60, now, () => {});
+    now += 1/30;
+  };
+  // Leave each routing in place for two entire cycles of the four hoppers.
+  for (const direction of [-1, 1]) {
+    for (let i = 0; i < 12; i++) {
+      const tilt = (i % 2 ? -1 : 1) * direction;
+      if (m.tilt[i] !== tilt) advance(i, true);
+    }
+    for (let n = 0; n < 400; n++) advance(0, false);
+  }
+  assert.equal(m.progress.value, 16);
+  assert.ok(m.hit.every(beat => beat !== null));
+});
