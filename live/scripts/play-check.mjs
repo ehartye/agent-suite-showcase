@@ -391,10 +391,15 @@ try {
     const p = await c.newPage();
     p.on('console', m => (m.type() === 'error' || m.type() === 'warning') && consoleMsgs.push(m.type() + ': ' + m.text()));
     const root = base.replace(/\/$/, '') + '/';
-    await p.goto(root);
+    // The gallery starts its sky with a dynamic module import. Navigating away at
+    // 'load' can cancel that import in WebKit, even on a working gallery.
+    const main = await p.goto(root, { waitUntil: 'networkidle' });
+    const directSky = await p.locator('#sky').isVisible();
     await p.goto(root + 'play/');
-    await p.waitForURL(root);
-    await p.waitForLoadState('networkidle');
+    await p.waitForURL(root, { waitUntil: 'networkidle' });
+    const redirectedSky = await p.locator('#sky').isVisible();
+    check('gallery sky loads directly and through the legacy redirect',
+      main.status() === 200 && directSky && redirectedSky, { directSky, redirectedSky });
     const hub = await p.evaluate(() => ({
       title: document.title,
       heading: document.querySelector('h1')?.textContent,
@@ -424,10 +429,10 @@ try {
       await p.setViewportSize({ width: 390, height: 844 });
       for (const href of [flat[0] + '/', 'play/' + GAME_SLUGS[0] + '/']) {
         await p.locator('.play-games a[href="' + href + '"]').click();
-        await p.waitForURL(root + href);
+        await p.waitForURL(root + href, { waitUntil: 'networkidle' });
         const home = p.locator('a.home:visible').first();
         await home.click();
-        await p.waitForURL(root);
+        await p.waitForURL(root, { waitUntil: 'networkidle' });
         check(href + ' returns to the mixed gallery', await p.locator('.play-games a.card').count() === 11, p.url());
       }
     }
@@ -711,7 +716,8 @@ async function checkInstrument(page, s1) {
       await sleep(700);
       const next = await snap(page);
       check('double activation starts one fresh performance', next.round === ended.round + i+1 && next.audio.players === 1 &&
-        next.hud.value === 0 && next.audio.notes.hand === 0 && next.audio.notes.band > 0, { round:next.round, hud:next.hud, notes:next.audio.notes });
+        next.hud.value === 0 && next.audio.notes.hand === 0 && next.audio.notes.band > 0,
+        { round:next.round, hud:next.hud, inputs:next.inputs, notes:next.audio.notes });
       await page.keyboard.press('Space');
       await sleep(350);
       await page.click('.finish');
