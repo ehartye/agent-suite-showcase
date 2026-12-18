@@ -1,175 +1,221 @@
-// Marble Chime Run's 3D view: 100% agent-meshes GLBs (zero raw Three.js geometries).
-// Pegboard (`marble-chime-board`), 4 pooled rotatable chime blocks (`marble-chime-block`),
-// and 8 pooled falling glass marbles (`marble-chime-ball`), all reused across restarts.
-import { useCallback, useEffect, useMemo, useRef } from 'react';
-import { useFrame, useLoader } from '@react-three/fiber';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
 import { Model } from '../stage/Stage.jsx';
+import { Batch, Dust, Glow, seeded, Softboxes, usePainting } from '../scenery/Workshop.jsx';
+import { barX, barY, height, position } from './core.mjs';
 
-const BOARD_URL = `${import.meta.env.BASE_URL}models/marble-chime-board/model.glb`;
-const BLOCK_URL = `${import.meta.env.BASE_URL}models/marble-chime-block/model.glb`;
-const BALL_URL = `${import.meta.env.BASE_URL}models/marble-chime-ball/model.glb`;
-
-const BOARD_NEED = [
-  'frame', 'backboard',
-  'hopper_0', 'hopper_1', 'hopper_2', 'hopper_3',
-  'pegs',
-  'tier_0', 'tier_1', 'tier_2', 'tier_3',
-  'tray',
-];
-const BLOCK_NEED = ['chime_bar', 'mount_hub'];
-const BALL_NEED = ['marble_core', 'marble_shell'];
-
-const COL_X = [-1.5, -0.5, 0.5, 1.5];
-const STRIKE_Y = 1.65;
-const HOPPER_Y = 4.65;
-const TRAY_Y = 0.45;
-const PLAY_Z = 0.22;
-const SLANT_RAD = 0.45;
-const MARBLE_POOL = 8;
-const LEAD_BEATS = 3.0;
-const TRAIL_BEATS = 1.0;
-
-const CAM = { x: 0, y: 2.85, z: 7.4, look: [0, 2.55, 0] };
-
-function verifyNodes(scene, name, url, need) {
-  for (const n of need) {
-    if (!scene.getObjectByName(n)) throw new Error(`model ${name} (${url}) has no node "${n}"`);
+const base = import.meta.env.BASE_URL + 'models/';
+const palette = ['#ff8d7e', '#ffc86b', '#9dffc2', '#60eaf7'];
+const plants = [], petals = [], stems = [], stamens = [];
+const rand = seeded(327);
+for (const side of [-1, 1]) {
+  for (let i = 0; i < 72; i++) {
+    const x = side * (2.92 + rand() * 8);
+    const z = rand() * 7 - 4;
+    const h = .6 + rand() * 3;
+    const tilt = (rand() - .5) * 1.3;
+    plants.push({ p: [x, .1, z], s: [.08 + rand() * .31, h, .12], r: [.2, rand() - .5, tilt],
+      c: ['#146260', '#155345', '#1f8573', '#1b7479'][i%4] });
+    if (i % 6 === 0) {
+      stems.push({ p: [x, h / 2 - .6, z], s: [.025, h + .8, .025] });
+      const y = h - .2;
+      stamens.push({ p: [x, y, z], s: [.13,.15,.13] });
+      for (let j = 0; j < 12; j++) {
+        const a = j * Math.PI / 6;
+        petals.push({ p: [x + .21 * Math.sin(a), y, z + .21 * Math.cos(a)],
+          s: [.125, .31, .08], r: [.85 + .45*(j%2), a, 0, 'YXZ'], c: j%2 ? '#ff9989' : '#fff1bf' });
+      }
+    }
   }
 }
 
-export function MarbleScene({ game, stage }) {
-  const blockGltf = useLoader(GLTFLoader, BLOCK_URL);
-  const ballGltf = useLoader(GLTFLoader, BALL_URL);
-
-  const blockPool = useMemo(() => {
-    verifyNodes(blockGltf.scene, 'marble-chime-block', BLOCK_URL, BLOCK_NEED);
-    return Array.from({ length: 4 }, () => blockGltf.scene.clone(true));
-  }, [blockGltf]);
-
-  const ballPool = useMemo(() => {
-    verifyNodes(ballGltf.scene, 'marble-chime-ball', BALL_URL, BALL_NEED);
-    return Array.from({ length: MARBLE_POOL }, () => {
-      const clone = ballGltf.scene.clone(true);
-      clone.visible = false;
-      return clone;
-    });
-  }, [ballGltf]);
-
-  const boardReadyRef = useRef(false);
-  const boardPartsRef = useRef({ hoppers: [], tiers: [] });
-
-  const checkAssembled = useCallback(() => {
-    if (boardReadyRef.current && stage.models.includes('marble-chime-block') && stage.models.includes('marble-chime-ball')) {
-      game.markAssembled();
-    }
-  }, [game, stage]);
-
-  useEffect(() => {
-    if (!stage.models.includes('marble-chime-block')) stage.models.push('marble-chime-block');
-    if (!stage.models.includes('marble-chime-ball')) stage.models.push('marble-chime-ball');
-    checkAssembled();
-  }, [stage, checkAssembled]);
-
-  const onBoardReady = useCallback(
-    (scene) => {
-      const hoppers = [0, 1, 2, 3].map((i) => scene.getObjectByName(`hopper_${i}`));
-      const tiers = [0, 1, 2, 3].map((i) => scene.getObjectByName(`tier_${i}`));
-      boardPartsRef.current = { hoppers, tiers };
-      boardReadyRef.current = true;
-      checkAssembled();
-    },
-    [checkAssembled],
-  );
-
-  useFrame((state, delta) => {
-    game.audio?.pump();
-    const now = game.heardNow();
-    const beat = game.band?.score && now != null ? game.band.beatAt(now) : 0;
-    const phase = beat - Math.floor(beat);
-    const pulse = game.state === 'playing' || game.state === 'paused' ? Math.exp(-phase * 5) : 0.15;
-
-    // Subtle camera breathing (holds still under reduced motion).
-    const cam = state.camera;
-    const sway = stage.reducedMotion ? 0 : Math.sin(performance.now() * 0.00035) * 0.32;
-    cam.position.set(CAM.x + sway, CAM.y, CAM.z);
-    cam.lookAt(...CAM.look);
-
-    // Light unlocked pegboard tiers (tier_0..tier_3) and pulse hoppers.
-    const { hoppers, tiers } = boardPartsRef.current;
-    const unlocked = game.stats.barsUnlocked;
-    for (let i = 0; i < tiers.length; i++) {
-      const tier = tiers[i];
-      if (!tier) continue;
-      const lit = unlocked > i * 2 || (unlocked > 0 && i === 0);
-      tier.traverse((obj) => {
-        if (obj.isMesh && obj.material && 'emissiveIntensity' in obj.material) {
-          obj.material.emissiveIntensity = lit ? 1.4 + 0.4 * pulse : 0.12;
-        }
-      });
-    }
-    for (let c = 0; c < hoppers.length; c++) {
-      const h = hoppers[c];
-      if (h) h.scale.setScalar(1 + 0.03 * pulse);
-    }
-
-    // Rotate the 4 pooled chime blocks to their current slant (-0.45 rad for /, +0.45 rad for \).
-    const lerp = Math.min(1, delta * 18);
-    for (let c = 0; c < 4; c++) {
-      const block = blockPool[c];
-      if (!block) continue;
-      const targetRot = (game.view.colSlant[c] ?? game.stats.activeSlant) * SLANT_RAD;
-      block.rotation.z += (targetRot - block.rotation.z) * lerp;
-      const flash = game.view.colFlashAt[c] != null && now != null
-        ? Math.exp(-Math.max(0, now - game.view.colFlashAt[c]) * 8) * (game.view.colFlashGain[c] || 0)
-        : 0;
-      block.position.set(COL_X[c], STRIKE_Y - flash * 0.06, PLAY_Z);
-      block.scale.setScalar(1 + flash * 0.12);
-    }
-
-    // Position the 8 pooled falling marbles along the upcoming/recent targets.
-    const targets = game.targets;
-    let poolIdx = 0;
-    if ((game.state === 'playing' || game.state === 'paused') && now != null && targets.length) {
-      for (let i = 0; i < targets.length && poolIdx < MARBLE_POOL; i++) {
-        const t = targets[i];
-        const db = t.beat - beat;
-        if (db > LEAD_BEATS || db < -TRAIL_BEATS) continue;
-        const ball = ballPool[poolIdx++];
-        ball.visible = true;
-        const xBase = COL_X[t.meta.col];
-        if (db >= 0) {
-          // Falling from hopper to chime block.
-          const u = 1 - db / LEAD_BEATS;
-          const y = HOPPER_Y - (HOPPER_Y - STRIKE_Y) * (u * u);
-          ball.position.set(xBase, y, PLAY_Z);
-        } else {
-          // Deflected off the chime block toward the tray.
-          const u = Math.min(1, -db / TRAIL_BEATS);
-          const y = STRIKE_Y - (STRIKE_Y - TRAY_Y) * u;
-          const x = xBase + t.meta.slant * 0.45 * u;
-          ball.position.set(x, y, PLAY_Z + 0.05 * u);
-        }
+// A painted, mist-laden grove behind the foreground reeds.
+function bamboo(ctx, size) {
+  const random = seeded(13);
+  const g = ctx.createRadialGradient(430, 350, 10, 500, 500, 560);
+  g.addColorStop(0, '#fffab5');
+  g.addColorStop(.29, '#55c7a3');
+  g.addColorStop(.72, '#105767');
+  g.addColorStop(1, '#011f31');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, size, size);
+  for (let i = 0; i < 95; i++) {
+    ctx.save();
+    ctx.translate(random()*size, -random()*150);
+    ctx.rotate(random()*.38-.19);
+    ctx.globalAlpha = .045 + i * .0035;
+    ctx.fillStyle = '#032c39';
+    const w = 4 + random()*15;
+    for (let j = 0; j < 8; j++) {
+      ctx.fillRect(-w/2, j*150, w, 148);
+      ctx.fillRect(-w*.62, j*150, w*1.24, 5);
+      for (let k = 0; k < 5; k++) {
+        const a = random()*6;
+        ctx.beginPath();
+        ctx.ellipse(Math.cos(a)*27, j*150 + Math.sin(a)*27, 26, 3.8, a, 0, Math.PI*2);
+        ctx.fill();
       }
     }
-    for (let i = poolIdx; i < MARBLE_POOL; i++) {
-      ballPool[i].visible = false;
+    ctx.restore();
+  }
+  for (let i = 0; i < 900; i++) {
+    ctx.fillStyle = i % 4 ? '#ccffe61c' : '#66fbff16';
+    ctx.beginPath();
+    ctx.arc(random()*size, random()*size, random()*13, 0, Math.PI*2);
+    ctx.fill();
+  }
+}
+
+function engraving(ctx, size) {
+  ctx.scale(size/4.28, size/5);
+  const g = ctx.createLinearGradient(0, 0, 0, 5);
+  g.addColorStop(0, '#16414c');
+  g.addColorStop(.55, '#0d293e');
+  g.addColorStop(1, '#061727');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 4.28, 5);
+  ctx.strokeStyle = '#b6d6aa46';
+  ctx.lineWidth = .009;
+  for (let i = 0; i < 16; i++) {
+    const x = barX(i) + 2.14, y = 5.2 - barY(i);
+    for (const r of [.28, .37, .4]) {
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.stroke();
     }
+    ctx.beginPath();
+    ctx.moveTo(x, y - .47);
+    ctx.lineTo(x, y + .47);
+    ctx.stroke();
+    for (const dx of [-1, 1]) {
+      if (Math.abs(barX(i) + dx) < 2 && i < 12) {
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + dx, y + .95);
+        ctx.stroke();
+      }
+    }
+  }
+}
+
+const preview = [{ from: -1, to: 0, start: 0 }, { from: 6, to: 9, start: 0 }, { from: 11, to: 14, start: 0 }];
+
+export function MarbleScene({ game, stage }) {
+  const grove = usePainting(bamboo), board = usePainting(engraving);
+  const bars = useRef([]), lights = useRef([]), balls = useRef([]), cursor = useRef();
+  useFrame(({ camera }, dt) => {
+    const m = game.model;
+    const t = stage.reducedMotion ? 0 : game.time;
+    const title = ['title', 'starting'].includes(game.state);
+    const h = height(camera.aspect);
+    const x = title && camera.aspect > 1 ? -.165 * h * camera.aspect : 0;
+    const y = 2.86 - (title && camera.aspect <= 1 ? .126 * h : 0);
+    camera.position.set(x + Math.sin(t * .5) * .25, y + .22, .36 + h / .68865);
+    camera.lookAt(x, y, .36);
+    if (stage.models.length < 3) return;
+    if (!stage.assembled) game.markAssembled();
+    cursor.current.visible = m.selected >= 0;
+    cursor.current.position.set(barX(m.selected), barY(m.selected), .52);
+    bars.current.forEach(({ obj, bar }, i) => {
+      const lit = m.hit[i] !== null;
+      const flash = lit ? Math.exp(-6 * (game.beat - m.hit[i])) : 0;
+      const intensity = lit ? .52 : .075;
+      bar.material.emissiveIntensity = intensity + flash * 1.7 + (i === m.selected ? .4 : 0);
+      const target = -m.tilt[i] * .39;
+      if (game.state !== 'paused') obj.rotation.z += (target - obj.rotation.z) * (stage.reducedMotion ? 1 : 1 - Math.exp(-dt * 24));
+      lights.current[i].material.opacity = .12 + intensity * .25 + flash * .74;
+    });
+    const active = m.playing ? m.balls : preview;
+    balls.current.forEach((obj, i) => {
+      obj.visible = !!active[i];
+      if (obj.visible) obj.position.set(...position(active[i], m.playing ? game.beat : .6 + .22 * Math.sin(t * 1.5 + 2*i)));
+    });
   });
 
   return (
     <>
-      <color attach="background" args={['#140f0c']} />
-      <fog attach="fog" args={['#140f0c', 16, 48]} />
-      <hemisphereLight args={['#ffe8c8', '#221712', 1.1]} />
-      <directionalLight position={[4, 9, 8]} intensity={1.8} color="#fff1dc" />
-      <pointLight position={[0, 3.2, 3.2]} intensity={9} distance={14} color="#f4b860" />
-      <Model url={BOARD_URL} name="marble-chime-board" need={BOARD_NEED} stage={stage} onReady={onBoardReady} />
-      {blockPool.map((obj, c) => (
-        <primitive key={`block-${c}`} object={obj} position={[COL_X[c], STRIKE_Y, PLAY_Z]} />
+      <color attach="background" args={['#103647']} />
+      <Softboxes strength={.32} />
+      <hemisphereLight args={['#cbffed', '#622640', 1.3]} />
+      <directionalLight position={[-4, 6, 4]} intensity={2.6} color="#fff2c8" />
+      <pointLight position={[1, 4, -1]} intensity={30} color="#75ffcb" />
+      <pointLight position={[-2, .9, 2]} intensity={6} color="#6adeff" />
+      <mesh position={[0, 2, -6]}><planeGeometry args={[29, 25]} /><meshBasicMaterial map={grove} toneMapped={false} /></mesh>
+      <Dust game={game} stage={stage} position={[0, 3, -.8]} color="#d3fff1" width={21} height={21} depth={7} size={.059} />
+      <Batch items={plants}><sphereGeometry args={[1, 12, 10]} /><meshStandardMaterial roughness={.48} /></Batch>
+      <Batch items={stems}><cylinderGeometry args={[1, 1, 1, 6]} /><meshStandardMaterial color="#409874" /></Batch>
+      <Batch items={petals}><sphereGeometry args={[1, 8, 8]} /><meshStandardMaterial emissive="#801141" emissiveIntensity={.3} /></Batch>
+      <Batch items={stamens}><sphereGeometry args={[1, 12, 8]} /><meshBasicMaterial color="#ffbe37" /></Batch>
+      {[-2.29, 2.29].map(x => (
+        <group key={x}>
+          <mesh position={[x, -2, -.09]}>
+            <cylinderGeometry args={[.16, .24, 4, 16]} />
+            <meshStandardMaterial color="#0d3439" metalness={.62} />
+          </mesh>
+          <mesh position={[x, -.16, -.09]}>
+            <cylinderGeometry args={[.18, .21, .22, 16]} />
+            <meshStandardMaterial color="#dcb566" metalness={.85} />
+          </mesh>
+          <mesh position={[x, 2.7, .125]}>
+            <boxGeometry args={[.035, 5, .025]} />
+            <meshStandardMaterial color="#d9c185" metalness={.74} />
+          </mesh>
+        </group>
       ))}
-      {ballPool.map((obj, i) => (
-        <primitive key={`ball-${i}`} object={obj} />
+      <Model url={base+'marble-chime-board/model.glb'} name="marble-chime-board" stage={stage}
+        need={['frame', 'backboard', 'pegs', 'tray']} onReady={scene => {
+          scene.getObjectByName('frame_left').material.color.set('#104d58');
+          for (let i = 0; i < 4; i++) {
+            const tier = scene.getObjectByName('tier_' + i);
+            tier.scale.y = .21;
+            tier.material.emissiveIntensity = .38;
+          }
+        }} />
+      <mesh position={[0,2.7,.012]}>
+        <planeGeometry args={[4.28,5]} /><meshBasicMaterial toneMapped={false} map={board} />
+      </mesh>
+      <Model url={base+'marble-chime-block/model.glb'} name="marble-chime-block" stage={stage}
+        need={['chime_bar', 'mount_hub']} visible={false} onReady={scene => {
+          bars.current.forEach((item, i) => {
+            if (item.bar) return;
+            const clone = scene.clone();
+            clone.visible = true;
+            const bar = item.bar = clone.getObjectByName('chime_bar');
+            bar.material = bar.material.clone();
+            bar.material.color.set(palette[i % 4]);
+            bar.material.emissive.copy(bar.material.color);
+            item.obj.add(clone);
+          });
+        }} />
+      {game.model.tilt.map((_, i) => (
+        <group key={i} position={[barX(i),barY(i),.34]}>
+          <group ref={obj => { if (obj && !bars.current[i]) bars.current[i] = { obj }; }} />
+          <Glow color={palette[i % 4]} ref={el => lights.current[i] = el} scale={1.1} />
+        </group>
+      ))}
+      <mesh ref={cursor}>
+        <torusGeometry args={[.4,.015,8,48]} /><meshBasicMaterial color="#fffcb0" />
+      </mesh>
+      <Model url={base+'marble-chime-ball/model.glb'} name="marble-chime-ball" stage={stage}
+        need={['marble_shell', 'marble_core']} visible={false} onReady={scene => {
+          const shell = scene.getObjectByName('marble_shell').material;
+          shell.transparent = true;
+          shell.opacity = .76;
+          shell.color.set('#dfffee');
+          shell.roughness = .1;
+          shell.metalness = .58;
+          scene.getObjectByName('marble_core').material.emissive.set('#aaffef');
+          balls.current.forEach(obj => {
+            if (obj.children.length > 1) return;
+            const clone = scene.clone();
+            clone.visible = true;
+            obj.add(clone);
+          });
+        }} />
+      {[0,1,2,3].map(i => (
+        <group key={i} ref={el => balls.current[i] = el}>
+          <Glow color="#91fff2" scale={1} opacity={.7} />
+        </group>
       ))}
     </>
   );

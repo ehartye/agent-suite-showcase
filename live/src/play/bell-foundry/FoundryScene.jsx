@@ -26,6 +26,16 @@ for (const side of [-1, 1]) {
 for (const y of [3.06, 3.22, 3.31, 3.45]) inlay.push({ p: [0, y, .28], s: [4.88, .025, .025] });
 for (let i = -16; i <= 16; i++) inlay.push({ p: [i*.143, 3.38, .28], s: [.055, .055, .035], r: [0, 0, TAU / 8] });
 
+function shadow(ctx, size) {
+  const r = size/2;
+  const g = ctx.createRadialGradient(r,r,0,r,r,r);
+  g.addColorStop(0, '#000');
+  g.addColorStop(.48, '#000a');
+  g.addColorStop(1, '#0000');
+  ctx.fillStyle = g;
+  ctx.fillRect(0,0,size,size);
+}
+
 function rose(ctx, size) {
   ctx.translate(size/2, size/2);
   ctx.scale(size/2, size/2);
@@ -67,12 +77,12 @@ function Wheel({ game, stage, direction, ...props }) {
   });
   return (
     <group ref={ref} {...props}>
-      <Batch items={teeth}><boxGeometry /><meshStandardMaterial color="#ad5526" metalness={.88} roughness={.25} /></Batch>
+      <Batch items={teeth}><boxGeometry /><meshStandardMaterial color="#733c29" metalness={.88} roughness={.25} /></Batch>
       {[.98, .91, .36].map(r => (
-        <mesh key={r}><torusGeometry args={[r, .025, 8, 96]} /><meshStandardMaterial color="#efb84e" metalness={.84} roughness={.24} /></mesh>
+        <mesh key={r}><torusGeometry args={[r, .025, 8, 96]} /><meshStandardMaterial color="#925029" metalness={.84} roughness={.24} /></mesh>
       ))}
       {[0, 1, 2, 3, 4, 5].map(i => (
-        <mesh key={i} rotation-z={i * TAU / 12}><boxGeometry args={[1.85, .025, .05]} /><meshStandardMaterial color="#bb5723" metalness={.9} /></mesh>
+        <mesh key={i} rotation-z={i * TAU / 12}><boxGeometry args={[1.85, .025, .05]} /><meshStandardMaterial color="#743326" metalness={.9} /></mesh>
       ))}
     </group>
   );
@@ -81,7 +91,7 @@ function Wheel({ game, stage, direction, ...props }) {
 export function FoundryScene({ game, stage }) {
   const { bind, performer } = usePerformer(game, stage, 'bell-foundry-automaton', 'idle', 'forearm_r');
   const bells = useRef([]), beads = useRef([]), flares = useRef([]), rack = useRef(), previous = useRef(0);
-  const windowMap = usePainting(rose);
+  const windowMap = usePainting(rose), shade = usePainting(shadow, 128);
   useFrame(({ camera }) => {
     const t = stage.reducedMotion ? 0 : game.time;
     const m = game.model;
@@ -103,8 +113,8 @@ export function FoundryScene({ game, stage }) {
         bell.rotation.z = swing;
         clapper.rotation.z = -swing * 1.3;
         halo.material.emissiveIntensity = .45 + tail * 5 + (selected ? 2.5 : 0);
-        bell.material.emissiveIntensity = tail * .8 + (selected ? .22 : .025);
-        flares.current[i].material.opacity = .22 + tail + (selected ? .32 : 0);
+        bell.material.emissiveIntensity = tail * .36 + (selected ? .095 : .014);
+        flares.current[i].material.opacity = .1 + .55 * tail + (selected ? .18 : 0);
       }
     }
     beads.current.forEach((mesh, i) => {
@@ -138,13 +148,19 @@ export function FoundryScene({ game, stage }) {
         <group key={side}>
           <Wheel game={game} stage={stage} position={[side * 4.1, 1.3, -.45]} scale={1.35} direction={side} />
           <Wheel game={game} stage={stage} position={[side * 2.6, 3.65, -.3]} scale={.91} direction={-side} />
-          <Glow color="#ff4c13" scale={5} position={[side * 3.2, .4, .4]} opacity={.45} />
+          <Glow color="#ff4c13" scale={5} position={[side * 3.2, .4, .4]} opacity={.2} />
         </group>
       ))}
       <mesh rotation-x={-Math.PI / 2} position={[0, -.01, 0]}>
         <planeGeometry args={[55, 55]} /><meshStandardMaterial color="#251325" envMapIntensity={.015} metalness={.21} roughness={.91} />
       </mesh>
       <Dust game={game} stage={stage} position={[0, 1.4, 0]} color="#ffcf65" width={15} height={14} depth={7} size={.024} />
+      {[-2.05, 0, 2.05].map(x => (
+        <mesh key={x} rotation-x={-Math.PI/2} position={[x, .322, 0]}>
+          <planeGeometry args={[x ? .69 : 1.3, 1.54]} />
+          <meshBasicMaterial map={shade} transparent depthWrite={false} />
+        </mesh>
+      ))}
       <Model name="bell-foundry-automaton" url={base + 'bell-foundry-automaton/model.glb'} stage={stage}
         need={['forearm_r', 'head', 'torso']} onReady={bind} position={[0, .32, 0]} scale={.9} />
       <Glow color="#ffbe64" scale={.9} position={[0, 1.46, .41]} />

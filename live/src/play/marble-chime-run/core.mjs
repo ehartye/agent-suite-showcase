@@ -1,117 +1,63 @@
-// Marble Chime Run: pure headless chart & rule logic (no DOM, React, or three.js).
-export const SONG = Object.freeze({ index: 0, name: 'Pegboard Chimes', file: 'pegboard-chimes.live.json' });
-export const COUNT_IN = 4;
-export const SHORT_BEATS = 32; // 8 bars of 4/4 after count-in
-export const COLUMNS = 4;
+export const height = aspect => Math.max(7.36, 5.4 / aspect);
+export const barX = i => i % 4 - 1.5;
+export const barY = i => 4.1 - Math.floor(i / 4) * .95;
+export const initial = [1,-1,1,-1, 1,1,-1,-1, 1,-1,1,-1, 1,1,-1,-1];
 
-const SLANT_NEG_KEYS = Object.freeze(['Digit1', 'Digit2', 'Digit3', 'Digit4']);
-const SLANT_POS_KEYS = Object.freeze(['KeyD', 'KeyF', 'KeyJ', 'KeyK']);
-
-/**
- * Derive a deterministic 4-column pegboard chart from a felucca live-score.
- * Each beat after the count-in produces one marble target with `{ id, beat, col, slant, bar, meta }`.
- */
-export function chartFromScore(score, lengthMode = 'short') {
-  const meter = score?.meter || 4;
-  const totalBeats = score?.lengthBeats || COUNT_IN + SHORT_BEATS;
-  const last = lengthMode === 'full' ? totalBeats : Math.min(totalBeats, COUNT_IN + SHORT_BEATS);
-  const sampleRate = score?.sampleRate || 48000;
-  const bpm = score?.bpm || 112;
-  const framesPerBeat = (sampleRate * 60) / bpm;
-
-  // Bucket note-on events by nearest beat, preferring melodic parts (part >= 2).
-  const byBeatMelodic = new Map();
-  const byBeatAny = new Map();
-  if (Array.isArray(score?.events)) {
-    for (const ev of score.events) {
-      if (!Array.isArray(ev) || ev[1] !== 'on') continue;
-      const frame = ev[0];
-      const part = ev[2];
-      const note = ev[3];
-      if (!Number.isFinite(frame) || !Number.isFinite(note)) continue;
-      const b = Math.round(frame / framesPerBeat);
-      if (b < COUNT_IN || b >= last) continue;
-      if (!byBeatAny.has(b)) byBeatAny.set(b, note);
-      if (part >= 2 && !byBeatMelodic.has(b)) byBeatMelodic.set(b, note);
-    }
-  }
-
-  const targets = [];
-  for (let b = COUNT_IN; b < last; b++) {
-    const seed = byBeatMelodic.get(b) ?? byBeatAny.get(b) ?? (b * 7 + 3);
-    const col = ((seed % COLUMNS) + COLUMNS) % COLUMNS;
-    const slant = (Math.floor(seed / COLUMNS) + b) % 2 === 0 ? -1 : 1;
-    const bar = Math.floor((b - COUNT_IN) / meter);
-    targets.push({
-      id: b,
-      beat: b,
-      col,
-      slant,
-      bar,
-      meta: { col, slant, bar },
-    });
-  }
-  return targets;
-}
-
-/**
- * Accept callback for createJudge: a chime strike hits iff column and slant both match.
- */
-export function acceptInput(target, payload) {
-  const meta = target?.meta ?? target;
-  if (payload && payload.col === meta?.col && payload.slant === meta?.slant) {
-    return { hit: true, bonus: 0 };
-  }
-  return { hit: false, reason: 'wrong-action' };
-}
-
-/**
- * Canonical correct action (payload, key, and normalized stage pointer) for a target.
- */
-export function actionForTarget(target) {
-  const meta = target?.meta ?? target;
-  const col = meta.col;
-  const slant = meta.slant;
+export function create() {
   return {
-    payload: { col, slant },
-    key: slant < 0 ? SLANT_NEG_KEYS[col] : SLANT_POS_KEYS[col],
-    pointerNorm: [(col + 0.5) / COLUMNS, slant < 0 ? 0.3 : 0.7],
+    tilt: [...initial], hit: Array(16).fill(null), selected: -1, playing: false,
+    balls: [], drops: 0, lastBeat: -10,
+    progress: { label: 'Chimes lit', value: 0, goal: 16 },
   };
 }
 
-/**
- * Canonical wrong action: same column, opposite chime tilt (proves turning the block matters).
- */
-export function wrongActionForTarget(target) {
-  const meta = target?.meta ?? target;
-  const col = meta.col;
-  const slant = meta.slant;
-  return {
-    payload: { col, slant: -slant },
-    key: slant < 0 ? SLANT_POS_KEYS[col] : SLANT_NEG_KEYS[col],
-  };
+export function destination(index, tilt) {
+  // Rebound off a side rail if a vane sends a pearl out of bounds.
+  const col = index % 4;
+  const next = col + tilt;
+  return index + 4 + (next < 0 || next > 3 ? 0 : tilt);
 }
 
-/**
- * Count how many pegboard bars have every beat solved as perfect or good.
- */
-export function countUnlockedBars(targets, judgements) {
-  if (!targets?.length || !judgements?.length) return 0;
-  const barCounts = new Map();
-  for (const t of targets) {
-    const bar = t.meta?.bar ?? t.bar ?? 0;
-    barCounts.set(bar, (barCounts.get(bar) ?? 0) + 1);
+export function step(m, input, dt, beat, play) {
+  const h = height(input.aspect);
+  const x = (input.x - .5) * h * input.aspect;
+  const y = 2.86 + (.5 - input.y) * h;
+  const col = Math.min(3, Math.max(0, Math.floor(x + 2)));
+  const row = Math.min(3, Math.max(0, Math.round((4.1 - y) / .95)));
+  m.selected = row * 4 + col;
+  if (input.pressed) {
+    m.playing = true;
+    m.tilt[m.selected] *= -1;
+    play(col + (3 - row), 65, .18);
   }
-  const barHits = new Map();
-  for (const j of judgements) {
-    if (j.kind !== 'perfect' && j.kind !== 'good') continue;
-    const bar = j.meta?.bar;
-    if (bar == null) continue;
-    barHits.set(bar, (barHits.get(bar) ?? 0) + 1);
+  if (!m.playing) return;
+  if (beat >= m.lastBeat + 1.5 - 1e-6) {
+    m.balls.push({ from: -1, to: m.drops % 4, start: beat });
+    m.drops++;
+    m.lastBeat = beat;
   }
-  let unlocked = 0;
-  for (const [bar, total] of barCounts) {
-    if ((barHits.get(bar) ?? 0) >= total) unlocked++;
+  for (const ball of m.balls) {
+    if (beat < ball.start + 1 || ball.to >= 16) continue;
+    const i = ball.to;
+    if (m.hit[i] === null) m.progress.value++;
+    m.hit[i] = beat;
+    play(i % 4 + (3 - Math.floor(i / 4)), 88, .38);
+    ball.from = i;
+    ball.to = destination(i, m.tilt[i]);
+    ball.start += 1;
   }
-  return unlocked;
+  while (m.balls[0]?.to >= 16 && beat >= m.balls[0].start + 1) m.balls.shift();
+}
+
+// A ballistic arc between consecutive chimes. Keep a committed path in flight
+// so a switch can be changed for the next pearl without teleporting this one.
+export function position(ball, beat) {
+  const t = Math.min(1, Math.max(0, beat - ball.start));
+  const dropping = ball.from < 0;
+  const x = dropping ? barX(ball.to) : barX(ball.from);
+  const y = dropping ? 5.58 : barY(ball.from) + .2;
+  const end = ball.to >= 16 ? .48 : barY(ball.to) + .2;
+  const dx = barX(ball.to) - x;
+  const rebound = !dropping && !dx ? Math.sign(x) * .37 * Math.sin(Math.PI * t) : 0;
+  return [x + dx * t + rebound, y + (end - y) * t * t + (dropping ? 0 : t * (1 - t) * 1.1), .38];
 }
