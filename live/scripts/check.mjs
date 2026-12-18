@@ -150,6 +150,20 @@ for (const slug of slugs) {
   };
 
   try {
+    // Keep the narrow gallery round trip under the same console policy as
+    // the rest of this Phaser piece. play-check.mjs covers the 3D route.
+    if (slug === 'lantern-choir') {
+      const root = base.replace(/\/$/, '') + '/';
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(root, { waitUntil: 'networkidle' });
+      await page.locator('.play-games a[href="lantern-choir/"]').click();
+      await page.waitForURL(root + 'lantern-choir/', { waitUntil: 'networkidle' });
+      await page.locator('a.home:visible').first().click();
+      await page.waitForURL(root, { waitUntil: 'networkidle' });
+      check('Lantern Choir returns to the mixed gallery', await page.locator('.play-games a.card').count() === 11 &&
+        consoleErrors.length === 0, { url: page.url(), consoleErrors });
+      await page.setViewportSize({ width: 1280, height: 720 });
+    }
     await page.goto(`${base.replace(/\/$/, '')}/${slug}/?mute`);
     await page.waitForFunction(() => window.__vignette?.ready, null, { timeout: 30000 }).catch(async (err) => {
       throw new Error(`${err.message} (page errors: ${JSON.stringify(consoleErrors)}; probe: ${JSON.stringify(await probe(() => window.__vignette?.errors ?? null))})`);

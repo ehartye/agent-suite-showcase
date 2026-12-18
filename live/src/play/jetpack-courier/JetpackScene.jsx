@@ -1,308 +1,173 @@
-// Jetpack Courier's 3D stage: 100% agent-meshes GLBs (rigged spacewalker, ringed planet, and a fixed pool of 8
-// orbital beacon buoys reused across restarts). Drives ONE THREE.AnimationMixer on the spacewalker and updates
-// live world bone transforms for the probe. No raw Three.js geometries in JSX; no React state per frame.
-import { useCallback, useEffect, useMemo, useRef } from 'react';
-import { useFrame, useLoader } from '@react-three/fiber';
-import * as THREE from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
+import * as T from 'three';
 import { Model } from '../stage/Stage.jsx';
+import { Batch, Dust, Glow, seeded, Softboxes, usePainting, usePerformer } from '../scenery/Workshop.jsx';
+import { Cosmos, Trail } from '../scenery/Cosmos.jsx';
+import { heroX, star } from './core.mjs';
 
-const BASE = import.meta.env.BASE_URL;
-const WALKER_URL = `${BASE}models/jetpack-courier-walker/model.glb`;
-const PLANET_URL = `${BASE}models/jetpack-courier-planet/model.glb`;
-const BUOY_URL = `${BASE}models/jetpack-courier-buoy/model.glb`;
+const base = import.meta.env.BASE_URL + 'models/';
+const random = seeded(204);
+const rocks = Array.from({ length: 220 }, () => {
+  const x = (random() - .5) * 20;
+  const s = .05 + random() ** 3 * .76;
+  return { p: [x, -4.4 + random() * .94 + Math.sin(x)*.4, random() * 4 - 2],
+    r: [random()*4,random()*3,random()*2], s: [s * 1.5, s, s], c: random() < .5 ? '#332248' : '#28274a' };
+});
 
-const WALKER_NEED = ['root', 'hips', 'spine', 'head', 'arm_l', 'arm_r', 'thigh_l', 'shin_l', 'thigh_r', 'shin_r'];
-const PLANET_NEED = ['planet', 'planet_ring', 'orbital_marker_0', 'orbital_marker_1'];
-const BUOY_NEED = ['buoy_hull', 'landing_pad', 'solar_wings', 'beacon_lamp'];
+const starShape = new T.Shape();
+for (let i = 0; i < 10; i++) {
+  const a = i * Math.PI / 5;
+  const r = i % 2 ? .09 : .21;
+  starShape[i ? 'lineTo' : 'moveTo'](Math.sin(a) * r, Math.cos(a) * r);
+}
+starShape.closePath();
+const starGeo = new T.ExtrudeGeometry(starShape, { depth: .034, bevelSize: .019, bevelThickness: .035, bevelSegments: 2 });
 
-const BUOY_POOL_SIZE = 8;
-const LANE_X = [-3.3, -1.1, 1.1, 3.3];
-const BEAT_Z_SPACING = 3.2;
-const WALKER_Z = 2.6;
-const WALKER_BASE_Y = 0.55;
-const HOP_DURATION = 0.28;
+function bands(ctx, size) {
+  const g = ctx.createLinearGradient(0,0,0,size);
+  for (const [i,c] of ['#442952','#e16557','#ffc38c','#c46245','#f2c281','#d6756a','#622854','#df7a55','#f5d490','#9e4c65','#603155'].entries()) g.addColorStop(i/10,c);
+  ctx.fillStyle = g;
+  ctx.fillRect(0,0,size,size);
+  const rand = seeded(231);
+  for (let i = 0; i < 340; i++) {
+    const y = rand() * size;
+    ctx.beginPath();
+    ctx.moveTo(0,y);
+    ctx.bezierCurveTo(220,y-40,620,y+45,size,y-20);
+    ctx.lineWidth = 1 + rand()**4 * 16;
+    ctx.strokeStyle = rand() < .6 ? '#ffdfaf21' : '#74234f2a';
+    ctx.stroke();
+  }
+}
 
-const tmpPos = new THREE.Vector3();
-const tmpQuat = new THREE.Quaternion();
+function paintPlanet(scene, map) {
+  const planet = scene.getObjectByName('planet');
+  const pos = planet.geometry.attributes.position;
+  const uv = new T.BufferAttribute(new Float32Array(pos.count * 2), 2);
+  for (let i = 0; i < pos.count; i++) uv.setXY(i, .5 + pos.getX(i) / 4, .5 + pos.getY(i) / 3.7);
+  planet.geometry.setAttribute('uv', uv);
+  planet.material.vertexColors = false;
+  planet.material.map = map;
+  planet.material.needsUpdate = true;
+  const ring = scene.getObjectByName('planet_ring').material;
+  ring.color.set('#ffc8af');
+  ring.transparent = true;
+  ring.opacity = .26;
+  ring.depthWrite = false;
+}
 
-function BuoyPool({ game, stage, onPoolReady }) {
-  const gltf = useLoader(GLTFLoader, BUOY_URL);
-
-  const pool = useMemo(() => {
-    for (const n of BUOY_NEED) {
-      if (!gltf.scene.getObjectByName(n)) {
-        throw new Error(`model jetpack-courier-buoy (${BUOY_URL}) has no node "${n}"`);
-      }
-    }
-    const items = [];
-    for (let i = 0; i < BUOY_POOL_SIZE; i++) {
-      const root = gltf.scene.clone(true);
-      const lamp = root.getObjectByName('beacon_lamp');
-      let baseGlow = 1.2;
-      let ownedMat = null;
-      if (lamp && lamp.material) {
-        ownedMat = lamp.material.clone();
-        lamp.material = ownedMat;
-        baseGlow = ownedMat.emissiveIntensity ?? 1.2;
-      }
-      root.visible = false;
-      items.push({ root, lamp, ownedMat, baseGlow });
-    }
-    return items;
-  }, [gltf]);
-
-  useEffect(() => {
-    if (!stage.models.includes('jetpack-courier-buoy')) stage.models.push('jetpack-courier-buoy');
-    game.view.buoys = pool;
-    onPoolReady();
-    return () => {
-      for (const item of pool) item.ownedMat?.dispose();
-    };
-  }, [pool, game, stage, onPoolReady]);
-
-  return (
-    <group name="buoy-pool">
-      {pool.map((item, i) => (
-        <primitive key={i} object={item.root} />
-      ))}
-    </group>
-  );
+function sealJoints(scene) {
+  if (scene.getObjectByName('waistSeal')) return;
+  const geometry = new T.SphereGeometry(1, 16, 10);
+  const material = new T.MeshStandardMaterial({ color: '#34344c', metalness: .46, roughness: .34 });
+  for (const [name, scale, y] of [['spine', .164, -.046], ['head', .12, -.01], ['shin_l', .072, 0], ['shin_r', .072, 0]]) {
+    const seal = new T.Mesh(geometry, material);
+    seal.name = name === 'spine' ? 'waistSeal' : name + 'Seal';
+    seal.scale.set(scale, scale * .85, scale);
+    seal.position.y = y;
+    scene.getObjectByName(name).add(seal);
+  }
 }
 
 export function JetpackScene({ game, stage }) {
-  const readyRef = useRef({ walker: false, planet: false, buoys: false });
-  const mixerRef = useRef(null);
-  const actionsRef = useRef({});
-  const activeClipRef = useRef('float_idle');
-  const armBoneRef = useRef(null);
-  const walkerGroupRef = useRef(null);
-  const planetRootRef = useRef(null);
-
-  const checkAssembled = useCallback(() => {
-    const r = readyRef.current;
-    if (r.walker && r.planet && r.buoys) game.markAssembled();
-  }, [game]);
-
-  const onPlanetReady = useCallback(
-    (scene) => {
-      planetRootRef.current = scene;
-      readyRef.current.planet = true;
-      checkAssembled();
-    },
-    [checkAssembled],
-  );
-
-  const onPoolReady = useCallback(() => {
-    readyRef.current.buoys = true;
-    checkAssembled();
-  }, [checkAssembled]);
-
-  const onWalkerReady = useCallback(
-    (scene, gltf) => {
-      const mixer = new THREE.AnimationMixer(scene);
-      const actions = {};
-      const clipNames = [];
-      for (const clip of gltf.animations ?? []) {
-        const action = mixer.clipAction(clip);
-        actions[clip.name] = action;
-        clipNames.push(clip.name);
-      }
-      if (actions.float_idle) {
-        actions.float_idle.setLoop(THREE.LoopRepeat, Infinity);
-        actions.float_idle.play();
-        activeClipRef.current = 'float_idle';
-      }
-      if (actions.thrust_hop) {
-        actions.thrust_hop.setLoop(THREE.LoopOnce, 1);
-        actions.thrust_hop.clampWhenFinished = false;
-      }
-      if (actions.land_brace) {
-        actions.land_brace.setLoop(THREE.LoopOnce, 1);
-        actions.land_brace.clampWhenFinished = false;
-      }
-
-      mixer.addEventListener('finished', (ev) => {
-        const finishedName = ev.action?.getClip?.()?.name;
-        if (finishedName && finishedName !== 'float_idle' && actions.float_idle) {
-          actions.float_idle.reset().fadeIn(0.12).play();
-          activeClipRef.current = 'float_idle';
-        }
-      });
-
-      mixerRef.current = mixer;
-      actionsRef.current = actions;
-      armBoneRef.current = scene.getObjectByName('arm_r') ?? null;
-
-      const triggerClip = (name) => {
-        const next = actions[name];
-        if (!next) return;
-        const prev = actions[activeClipRef.current];
-        if (prev && prev !== next) prev.fadeOut(0.08);
-        next.reset().fadeIn(0.06).play();
-        activeClipRef.current = name;
-      };
-
-      game.view.triggerClip = triggerClip;
-      game.view.clips = clipNames;
-      game.rig = {
-        model: 'jetpack-courier-walker',
-        clips: clipNames,
-        activeClip: activeClipRef.current,
-        bone: 'arm_r',
-        bonePos: [0, 0, 0],
-        boneQuat: [0, 0, 0, 1],
-      };
-
-      readyRef.current.walker = true;
-      checkAssembled();
-    },
-    [game, checkAssembled],
-  );
-
-  useEffect(() => {
-    return () => {
-      if (mixerRef.current) {
-        mixerRef.current.stopAllAction();
-        mixerRef.current = null;
-      }
-    };
-  }, []);
-
-  useFrame((state, delta) => {
-    game.audio?.pump();
-    const dt = Math.min(delta, 0.1);
-    const paused = game.state === 'paused';
-
-    // 1. Advance skeletal animation mixer (paused when game is paused)
-    if (mixerRef.current && !paused) {
-      mixerRef.current.update(dt);
+  const { bind, performer } = usePerformer(game, stage, 'jetpack-courier-walker', 'float_idle', 'arm_r');
+  const walker = useRef(), stars = useRef([]), satellite = useRef(), plume = useRef(), planet = useRef();
+  const clouds = usePainting(bands);
+  const lamps = useRef([]), held = useRef(false), flare = useRef(), collected = useRef(), packet = useRef();
+  useFrame(({ camera }) => {
+    if (!stage.assembled && stage.models.length === 3) game.markAssembled();
+    const t = stage.reducedMotion ? 0 : game.time;
+    const w = camera.aspect * 8;
+    const m = game.model;
+    const title = ['title', 'starting'].includes(game.state);
+    camera.position.set(Math.sin(t * .46) * .22, Math.cos(t * .35) * .09, 11.62);
+    camera.lookAt(0, 0, 0);
+    planet.current.position.x = w * .44;
+    planet.current.scale.setScalar(Math.min(2.48, .99 + w * .14));
+    const y = m.launched ? m.y : .43 + .026 * Math.sin(t * 1.6);
+    walker.current.position.set((heroX - .5) * w, (.5 - y) * 8, 0);
+    walker.current.rotation.z = stage.reducedMotion ? -.2 : -.24 - .52 * m.v;
+    walker.current.scale.setScalar((title ? 1.22 : .91) * Math.min(1, .49 + w * .073));
+    if (held.current !== m.thrust && performer.current) {
+      performer.current.play(m.thrust ? 'thrust_hop' : 'land_brace');
+      held.current = m.thrust;
     }
-
-    // 2. Walker hop arc & touchdown trigger
-    const v = game.view;
-    const wg = walkerGroupRef.current;
-    if (wg) {
-      const targetX = LANE_X[game.stats.activeLane] ?? 0;
-      if (!paused) {
-        if (v.hopT < 1) {
-          v.hopT = Math.min(1, v.hopT + dt / HOP_DURATION);
-          const ease = 1 - (1 - v.hopT) * (1 - v.hopT);
-          v.walkerX = THREE.MathUtils.lerp(v.hopFromX, v.hopToX, ease);
-          const arc = Math.sin(v.hopT * Math.PI) * 1.15;
-          wg.position.set(v.walkerX, WALKER_BASE_Y + arc, WALKER_Z);
-          wg.rotation.z = -(v.hopToX - v.hopFromX) * 0.08 * Math.sin(v.hopT * Math.PI);
-          if (v.hopT >= 1 && !v.landed) {
-            v.landed = true;
-            v.triggerClip?.('land_brace');
-          }
-        } else {
-          v.walkerX = THREE.MathUtils.lerp(v.walkerX, targetX, Math.min(1, dt * 12));
-          const bob = stage.reducedMotion ? 0 : Math.sin(state.clock.elapsedTime * 2.4) * 0.08;
-          wg.position.set(v.walkerX, WALKER_BASE_Y + bob, WALKER_Z);
-          wg.rotation.z = THREE.MathUtils.lerp(wg.rotation.z, 0, Math.min(1, dt * 10));
-        }
-      }
-    }
-
-    // 3. Read live world bone transform of arm_r for the probe
-    if (armBoneRef.current && game.rig) {
-      armBoneRef.current.getWorldPosition(tmpPos);
-      armBoneRef.current.getWorldQuaternion(tmpQuat);
-      game.rig = {
-        model: 'jetpack-courier-walker',
-        clips: v.clips ?? [],
-        activeClip: activeClipRef.current,
-        bone: 'arm_r',
-        bonePos: [+tmpPos.x.toFixed(4), +tmpPos.y.toFixed(4), +tmpPos.z.toFixed(4)],
-        boneQuat: [+tmpQuat.x.toFixed(4), +tmpQuat.y.toFixed(4), +tmpQuat.z.toFixed(4), +tmpQuat.w.toFixed(4)],
-      };
-    }
-
-    // 4. Scroll pooled orbital buoys on the audio clock
-    const buoys = v.buoys;
-    if (buoys && buoys.length) {
-      const now = game.heardNow();
-      const beat = game.band?.score && now != null ? game.band.beatAt(now) : 0;
-      const phase = beat - Math.floor(beat);
-      const pulse = game.state === 'playing' || game.state === 'paused' ? Math.exp(-phase * 5) : 0.25;
-      const targets = game.targets;
-
-      if (targets.length && (game.state === 'playing' || game.state === 'paused')) {
-        // Find first target still visible (up to 1.5 beats behind the walker)
-        let firstIdx = 0;
-        while (firstIdx < targets.length && targets[firstIdx].beat < beat - 1.5) firstIdx++;
-
-        for (let i = 0; i < buoys.length; i++) {
-          const item = buoys[i];
-          const t = targets[firstIdx + i];
-          if (!t) {
-            item.root.visible = false;
-            continue;
-          }
-          const deltaBeats = t.beat - beat;
-          if (deltaBeats > 7.5) {
-            item.root.visible = false;
-            continue;
-          }
-          item.root.visible = true;
-          const x = LANE_X[t.lane] ?? 0;
-          const z = WALKER_Z - deltaBeats * BEAT_Z_SPACING;
-          item.root.position.set(x, -0.35, z);
-          if (item.ownedMat) {
-            const isLit = v.litTargets.has(t.id);
-            item.ownedMat.emissiveIntensity = isLit
-              ? item.baseGlow * 2.6
-              : item.baseGlow * (0.4 + 0.7 * pulse);
-          }
-        }
-      } else {
-        // Title/ended showcase: arrange 4 buoys in a neat orbital row in front of the walker
-        for (let i = 0; i < buoys.length; i++) {
-          const item = buoys[i];
-          if (i < 4) {
-            item.root.visible = true;
-            item.root.position.set(LANE_X[i], -0.35, WALKER_Z - 2.6 - (i % 2) * 1.4);
-            if (item.ownedMat) item.ownedMat.emissiveIntensity = item.baseGlow * (0.5 + 0.4 * pulse);
-          } else {
-            item.root.visible = false;
-          }
-        }
-      }
-    }
-
-    // 5. Gently rotate the ringed planet below and sway camera when motion is allowed
-    if (planetRootRef.current && !paused && !stage.reducedMotion) {
-      planetRootRef.current.rotation.y += dt * 0.04;
-    }
-    const cam = state.camera;
-    if (!cam.userData.basePos) cam.userData.basePos = cam.position.clone();
-    const base = cam.userData.basePos;
-    if (stage.reducedMotion) {
-      cam.position.copy(base);
-    } else {
-      const tWall = performance.now() / 1000;
-      cam.position.set(base.x + Math.sin(tWall * 0.45) * 0.45, base.y + Math.cos(tWall * 0.35) * 0.16, base.z);
-    }
+    plume.current.scale.y = m.thrust ? 1.9 + .12 * Math.cos(t * 24) : .65;
+    collected.current.material.opacity = .39 * m.glow;
+    const charged = m.delivery > .24 ? 3 : m.collected.length % 3;
+    lamps.current.forEach((lamp,i) => {
+      lamp.material.emissiveIntensity = i < charged ? 1.7 : .04;
+    });
+    satellite.current.position.set(.54 * w, 3.2 + Math.sin(t * 1.3) * .11, -5);
+    satellite.current.rotation.z = Math.sin(t * .73) * .24;
+    flare.current.material.opacity = .36 + (1 - m.delivery) * m.delivery * 3;
+    packet.current.visible = m.delivery > 0;
+    packet.current.position.lerpVectors(satellite.current.position, walker.current.position, m.delivery);
+    const first = Math.max(0, Math.floor(m.flight - 3));
+    stars.current.forEach((obj, idx) => {
+      const i = first + idx;
+      const p = star(i, m.flight);
+      obj.visible = !m.collected.includes(i);
+      obj.position.set((p.x - .5) * w, (.5 - p.y) * 8, 0);
+      obj.rotation.z = Math.sin(t * 1.8 + i) * .17;
+      obj.rotation.y = Math.sin(t * 1.5 + i * .5) * .71;
+      obj.scale.setScalar(Math.min(1, .57 + w * .045));
+    });
   });
-
   return (
     <>
-      <color attach="background" args={['#070b18']} />
-      <fog attach="fog" args={['#070b18', 22, 75]} />
-      <hemisphereLight args={['#a9d6ff', '#161028', 0.95]} />
-      <directionalLight position={[-6, 11, 7]} intensity={1.7} color="#e2f1ff" />
-      <pointLight position={[0, 3.5, 4.5]} intensity={6} distance={16} color="#6ce5ff" />
-
-      <group position={[0, -7.2, -16]} scale={3.6} rotation={[0.18, 0.25, -0.12]}>
-        <Model url={PLANET_URL} name="jetpack-courier-planet" need={PLANET_NEED} stage={stage} onReady={onPlanetReady} />
+      <Cosmos />
+      <Softboxes strength={.18} />
+      <hemisphereLight args={['#adb7ff', '#59357a', 1.17]} />
+      <directionalLight position={[-5, 6, -2]} intensity={3.4} color="#fff5c8" />
+      <pointLight position={[-2, 2, 3]} intensity={20} color="#fff3cc" />
+      <pointLight position={[2,-1,1]} intensity={15} color="#58c7ff" />
+      <group ref={planet} position={[4,-.08,-13]} rotation={[.02,.12,-.22]}>
+        <Glow position={[0,.3,-.8]} color="#ff9460" scale={10} opacity={.86} />
+        <Model name="jetpack-courier-planet" url={base+'jetpack-courier-planet/model.glb'} stage={stage}
+          need={['planet','planet_ring','orbital_marker_0','orbital_marker_1']} onReady={scene => paintPlanet(scene, clouds)} />
+        <group rotation={[.38,0,-.245,'ZXY']}>
+          {[2.49,2.58,2.84,2.89,3.2,3.57,3.62,3.78].map((r,i) => (
+            <mesh key={r} rotation-x={Math.PI/2}>
+              <torusGeometry args={[r,i%3 ? .009 : .024,6,144]} />
+              <meshBasicMaterial color="#ffd1af" transparent opacity={.53} depthWrite={false} />
+            </mesh>
+          ))}
+        </group>
       </group>
-
-      <group ref={walkerGroupRef} position={[LANE_X[0], WALKER_BASE_Y, WALKER_Z]} rotation={[0, Math.PI, 0]}>
-        <Model url={WALKER_URL} name="jetpack-courier-walker" need={WALKER_NEED} stage={stage} onReady={onWalkerReady} />
+      <group ref={satellite} rotation-x={.34} scale={.83}>
+        <Model name="jetpack-courier-buoy" url={base+'jetpack-courier-buoy/model.glb'} stage={stage}
+          need={['buoy_hull','landing_pad','solar_wings','beacon_lamp']} />
+        {[-1,0,1].map((x,i) => (
+          <mesh key={x} ref={el => lamps.current[i] = el} position={[x*.28, .12, .37]}>
+            <sphereGeometry args={[.098,12,10]} />
+            <meshStandardMaterial color="#8f4416" emissive="#ffb228" metalness={.5} />
+          </mesh>
+        ))}
+        <Glow ref={flare} position={[0,.05,.65]} color="#8dffff" scale={3.4} />
       </group>
-
-      <BuoyPool game={game} stage={stage} onPoolReady={onPoolReady} />
+      <Glow ref={packet} color="#ffcf61" scale={1.6} opacity={1} />
+      <Dust game={game} stage={stage} position={[0,0,-5]} color="#c1ccff" size={.031} count={900} width={28} height={28} depth={12} />
+      <Batch items={rocks}><dodecahedronGeometry /><meshStandardMaterial flatShading /></Batch>
+      <group ref={walker}>
+        <group rotation-y={.91}>
+          <Model name="jetpack-courier-walker" url={base+'jetpack-courier-walker/model.glb'} stage={stage}
+            need={['arm_r','root','hips','spine','head','boot_l','boot_r']} position={[0,-1.1,0]} onReady={(scene, gltf) => {
+              sealJoints(scene);
+              bind(scene, gltf);
+            }} />
+          <Glow ref={plume} color="#4aeaff" position={[0,-.42,-.34]} scale={[.56,1,1]} opacity={.92} />
+        </group>
+        <Glow ref={collected} position={[0,0,.4]} color="#ffd954" scale={2.3} />
+      </group>
+      <Trail game={game} stage={stage} target={walker} drift={[-3,-.95,0]} color="#62eaff" />
+      {Array.from({ length: 9 }, (_,i) => (
+        <group key={i} ref={el => stars.current[i] = el}>
+          <mesh geometry={starGeo}><meshStandardMaterial metalness={.7} roughness={.2} color="#ffd776" emissive="#ffac08" emissiveIntensity={.88} /></mesh>
+          <Glow position={[0,0,-.1]} color="#ffad11" scale={1.42} opacity={.98} />
+        </group>
+      ))}
     </>
   );
 }

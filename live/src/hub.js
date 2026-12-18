@@ -15,8 +15,8 @@ let focus = -1;
 let pointerX = 0.5;
 
 document.querySelectorAll('.card').forEach((card, i) => {
-  const on = () => (focus = i);
-  const off = () => (focus = focus === i ? -1 : focus);
+  const on = () => (focus = i % lit.length);
+  const off = () => (focus = focus === i % lit.length ? -1 : focus);
   card.addEventListener('pointerenter', on);
   card.addEventListener('pointerleave', off);
   card.addEventListener('focusin', on);
@@ -26,7 +26,7 @@ window.addEventListener('pointermove', (e) => (pointerX = e.clientX / window.inn
 
 try {
   const { VizardSource } = await vizard();
-  const viz = new VizardSource({ canvas, width: 240, height: 90, scene: 'Custom GLSL Shader', glsl });
+  const viz = new VizardSource({ canvas, width: canvas.width, height: canvas.height, scene: 'Custom GLSL Shader', glsl });
   if (viz.glslError) throw new Error(viz.glslError);
   const start = performance.now();
   let last = start;

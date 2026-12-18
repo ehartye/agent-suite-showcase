@@ -3,7 +3,7 @@
 // judgement), a pause panel, an end panel (result, local best, Restart) and a top bar (Pause, Mute, home link).
 // Fast values (score, combo) are written straight to DOM nodes; React never sees them.
 
-const el = (tag, attrs = {}, ...kids) => {
+export const el = (tag, attrs = {}, ...kids) => {
   const n = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) {
     if (k === 'class') n.className = v;
@@ -129,7 +129,7 @@ export function createShell(cfg, on) {
   const pauseBtn = el('button', { type: 'button', class: 'chip pause', 'aria-pressed': 'false', disabled: true, onclick: () => on.pause(pauseBtn.getAttribute('aria-pressed') !== 'true') }, 'Pause');
   const muteBtn = el('button', { type: 'button', class: 'chip mute', 'aria-pressed': 'false', onclick: () => on.mute() }, 'Mute');
   const bar = el('nav', { class: 'bar', 'aria-label': `${cfg.title} controls` },
-    el('a', { class: 'home', href: `${import.meta.env.BASE_URL}play/` }, '← Play'),
+    el('a', { class: 'home', href: import.meta.env.BASE_URL }, '← Gallery'),
     el('span', { class: 'bar-title' }, cfg.title),
     cfg.keys ? el('span', { class: 'keys' }, cfg.keys) : null,
     pauseBtn, muteBtn);
