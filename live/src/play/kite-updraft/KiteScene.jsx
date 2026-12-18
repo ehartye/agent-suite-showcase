@@ -126,9 +126,10 @@ export function KiteScene({ game, stage }) {
   }, [kite,world,game,stage]);
 
   useFrame(({camera}) => {
-    camera.lookAt(0,8,0);
     const m = game.model;
     const t = stage.reducedMotion ? 0 : game.time;
+    camera.position.set(.21*Math.sin(t*.53),8+.075*Math.sin(t*.87),15);
+    camera.lookAt(0,8,3);
     const height = 2*Math.tan(camera.fov*Math.PI/360)*12;
     const width = height*camera.aspect;
     const idle = game.state === 'title' || game.state === 'starting';

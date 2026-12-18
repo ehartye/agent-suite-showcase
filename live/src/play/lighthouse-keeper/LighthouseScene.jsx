@@ -68,6 +68,8 @@ export function LighthouseScene({ game, stage }) {
     const x = -Math.min(.22 * aspect * 16.7, 8);
     const idle = game.state === 'title' || game.state === 'starting';
     const scale = mobile ? 1.16 : idle ? 1.23 : 1.37;
+    // Drift with the swell, holding the harbor in the same frame.
+    camera.position.set(.18*Math.sin(t*.57),4.65+.06*Math.sin(t*.91),18);
     camera.lookAt(0, idle ? 3.08 : 4.25, 0);
     light.current.position.set(x,1,-3);
     light.current.scale.setScalar(scale);
