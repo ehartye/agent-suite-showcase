@@ -1,190 +1,180 @@
-// Kite Updraft's 3D view: 100% agent-meshes GLBs (kite, valley world with 4 wind-sock towers,
-// and a fixed pool of 8 pulsing updraft gust rings reused across rounds with zero leaks).
-import { useCallback, useEffect, useMemo, useRef } from 'react';
-import { useFrame, useLoader } from '@react-three/fiber';
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { useLoader, useFrame } from '@react-three/fiber';
+import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { Model } from '../stage/Stage.jsx';
-import { LANE_X } from './core.mjs';
+import { screen } from '../stage/atmosphere.js';
+import { valley, silk } from './sky.js';
 
-const KITE_URL = `${import.meta.env.BASE_URL}models/kite-updraft-kite/model.glb`;
-const WORLD_URL = `${import.meta.env.BASE_URL}models/kite-updraft-world/model.glb`;
-const GUST_URL = `${import.meta.env.BASE_URL}models/kite-updraft-gust/model.glb`;
+const assets = ['kite-updraft-kite','kite-updraft-world','kite-updraft-gust'];
+const urls = assets.map(n => import.meta.env.BASE_URL + 'models/' + n + '/model.glb');
+const braid = ['#ee321e', '#ffe286', '#08768a'];
+const samples = 150;
 
-const KITE_NEED = ['sail', 'spars', 'bridle', 'tail_0', 'tail_1', 'tail_2', 'tail_3', 'tail_4'];
-const WORLD_NEED = ['hills', 'tower_0', 'tower_1', 'tower_2', 'tower_3'];
-const GUST_NEED = ['gust_outer', 'gust_inner'];
-
-const GUST_POOL_SIZE = 8;
-const LOOKAHEAD_SEC = 2.4;
-const PAST_SEC = 0.25;
-const KITE_Z = 1.6;
-const KITE_BASE_Y = 4.6;
-
-/** Pooled gust ring instances from kite-updraft-gust GLB, allocated once at mount and reused across restarts. */
-function GustPool({ stage, onReady, poolRef }) {
-  const gltf = useLoader(GLTFLoader, GUST_URL);
-  const instances = useMemo(() => {
-    for (const n of GUST_NEED) {
-      if (!gltf.scene.getObjectByName(n)) {
-        throw new Error(`model kite-updraft-gust (${GUST_URL}) has no node "${n}"`);
+// A strip follows the last seconds of flight. Write the same vertices on
+// every frame so the music and ribbons can continue indefinitely.
+function Ribbons({ game, target, scale }) {
+  const strips = useRef();
+  const path = useMemo(() => Array.from({length:samples}, () => new THREE.Vector3()), []);
+  const step = useRef(-1), round = useRef(-1);
+  useFrame(() => {
+    const t = game.reducedMotion ? 0 : game.time;
+    if (!target.current || game.state === 'paused' || game.state === 'ended') return;
+    const index = Math.floor(game.time*60);
+    const width = scale.current;
+    const start = target.current.position;
+    if (round.current !== game.round) {
+      path.forEach(p => p.copy(start));
+      round.current = game.round;
+    }
+    if (step.current !== index) {
+      for (let j=samples-1;j>0;j--) path[j].copy(path[j-1]);
+      path[0].copy(start);
+      step.current=index;
+    }
+    strips.current.children.forEach((strip, k) => {
+      const pos = strip.geometry.attributes.position;
+      for (let j=0;j<samples;j++) {
+        const p = path[j];
+        const u = j/(samples-1);
+        const phase = 15*u-t*2.1+k*.42;
+        const x = p.x+width*(-5*u+.22*Math.sin(phase)+.12*(k-1));
+        const y = p.y-width*(.08+1.8*u+.36*Math.sin(phase*1.37)+.09*(k-1));
+        const radius = width*(1-u)*(.045+.02*Math.sin(phase)+.035*game.model.pulse);
+        for (let side=0;side<2;side++) {
+          pos.setXYZ(j*2+side, x, y+(side*2-1)*radius, p.z-.24-u-.04*k);
+        }
       }
-    }
-    const list = [];
-    for (let i = 0; i < GUST_POOL_SIZE; i++) {
-      const clone = gltf.scene.clone(true);
-      clone.visible = false;
-      list.push(clone);
-    }
-    return list;
-  }, [gltf]);
+      pos.needsUpdate = true;
+    });
+  });
+  return <group ref={strips}>{braid.map(color=>
+    <mesh key={color} frustumCulled={false}>
+      <planeGeometry args={[1,1,1,samples-1]} />
+      <meshBasicMaterial color={color} side={THREE.DoubleSide} toneMapped={false} />
+    </mesh>)}</group>;
+}
 
+function Meadow({ world }) {
+  const trees = useRef();
   useEffect(() => {
-    poolRef.current = instances;
-    if (!stage.models.includes('kite-updraft-gust')) stage.models.push('kite-updraft-gust');
-    onReady();
-  }, [instances, stage, onReady, poolRef]);
-
-  return (
-    <group name="gust-pool">
-      {instances.map((obj, i) => (
-        <primitive key={i} object={obj} />
-      ))}
-    </group>
-  );
+    const dummy = new THREE.Object3D();
+    const rand = THREE.MathUtils.seededRandom;
+    rand(216);
+    // Place every fir on the slope of the imported valley.
+    world.updateMatrixWorld(true);
+    const down = new THREE.Raycaster();
+    down.ray.direction.set(0,-1,0);
+    const hills = world.getObjectByName('hills');
+    for(let i=0;i<trees.current.count;i++) {
+      const x = (rand()-.5)*30, z = -11+rand()*12;
+      down.ray.origin.set(x,16,z);
+      const ground = down.intersectObject(hills)[0]?.point.y ?? 0;
+      const size = .18 + rand()*.62 + Math.abs(x)*.025;
+      dummy.position.set(x,ground+size*.35,z);
+      dummy.scale.set(size,size,size);
+      dummy.updateMatrix();
+      trees.current.setMatrixAt(i,dummy.matrix);
+      trees.current.setColorAt(i,new THREE.Color().setHSL(.42+rand()*.08,.56,.09+rand()*.19));
+    }
+    trees.current.instanceMatrix.needsUpdate = true;
+    trees.current.instanceColor.needsUpdate = true;
+  }, [world]);
+  return <instancedMesh ref={trees} args={[null,null,1300]}>
+    <latheGeometry args={[[[0,-.87],[.36,-.68],[.2,-.24],[.32,-.26],[.135,.22],[.23,.18],[0,.93]].map(([x,y])=>new THREE.Vector2(x,y)),7]} />
+    <meshStandardMaterial flatShading side={THREE.DoubleSide} />
+  </instancedMesh>;
 }
 
 export function KiteScene({ game, stage }) {
-  const readyRef = useRef({ kite: false, world: false, gust: false });
-  const kiteGroupRef = useRef(null);
-  const tailsRef = useRef([]);
-  const towersRef = useRef([]);
-  const gustPoolRef = useRef([]);
-  const kitePosRef = useRef({ x: LANE_X[1], y: KITE_BASE_Y, bank: 0 });
-
-  const checkAssembled = useCallback(() => {
-    const r = readyRef.current;
-    if (r.kite && r.world && r.gust) game.markAssembled();
-  }, [game]);
-
-  const onKiteReady = useCallback(
-    (scene) => {
-      tailsRef.current = [0, 1, 2, 3, 4].map((i) => scene.getObjectByName(`tail_${i}`));
-      readyRef.current.kite = true;
-      checkAssembled();
-    },
-    [checkAssembled],
-  );
-
-  const onWorldReady = useCallback(
-    (scene) => {
-      towersRef.current = [0, 1, 2, 3].map((i) => scene.getObjectByName(`tower_${i}`));
-      readyRef.current.world = true;
-      checkAssembled();
-    },
-    [checkAssembled],
-  );
-
-  const onGustReady = useCallback(() => {
-    readyRef.current.gust = true;
-    checkAssembled();
-  }, [checkAssembled]);
-
-  useFrame((state, delta) => {
-    game.audio?.pump();
-    const dt = Math.min(delta, 0.1);
-    const now = game.heardNow();
-    const tWall = performance.now() / 1000;
-    const reduced = stage.reducedMotion;
-
-    const beat = game.band?.score && now != null ? game.band.beatAt(now) : 0;
-    const phase = beat - Math.floor(beat);
-    const beatPulse = game.state === 'playing' || game.state === 'paused' ? Math.exp(-phase * 5) : 0.25;
-
-    // 1. Steer kite smoothly toward activeLane & altitude; sway articulated tail_0..4 in the wind.
-    const targetX = LANE_X[game.flight.activeLane] ?? 0;
-    const boostFlash = game.view.flashAt != null && now != null ? Math.exp(-Math.max(0, now - game.view.flashAt) * 6) * game.view.flashGain : 0;
-    const targetY = KITE_BASE_Y + Math.min(2.4, game.flight.altitude * 0.04) + boostFlash * 0.55;
-    const kp = kitePosRef.current;
-    const lerp = Math.min(1, dt * 14);
-    const dx = targetX - kp.x;
-    kp.x += dx * lerp;
-    kp.y += (targetY - kp.y) * Math.min(1, dt * 8);
-    const targetBank = reduced ? 0 : Math.max(-0.42, Math.min(0.42, -dx * 0.22));
-    kp.bank += (targetBank - kp.bank) * Math.min(1, dt * 12);
-
-    if (kiteGroupRef.current) {
-      const bob = reduced ? 0 : Math.sin(tWall * 2.4) * 0.12 + beatPulse * 0.14;
-      kiteGroupRef.current.position.set(kp.x, kp.y + bob, KITE_Z);
-      kiteGroupRef.current.rotation.set(0.18 + boostFlash * 0.15, 0, kp.bank);
+  const [kite,world,gust] = useLoader(GLTFLoader,urls);
+  const flyer = useRef(), sky = useRef(), scale = useRef(1);
+  const tails = useMemo(() => Array.from({length:5},(_,i)=>kite.scene.getObjectByName('tail_'+i)),[kite]);
+  const rings = useMemo(() => game.model.echoes.map(() => {
+    const ring = gust.scene.clone();
+    ring.traverse(node => {
+      if (node.isMesh) node.material = new THREE.MeshBasicMaterial({
+        color: node.name === 'gust_outer' ? '#fff8d0' : '#ffcc6b', transparent:true, depthWrite:false,
+      });
+    });
+    return ring;
+  }), [game,gust]);
+  useLayoutEffect(() => {
+    // Stretch four printed panels between the GLB spars, with a slight
+    // billow behind the bridle. The GLB sail has unfilled sections.
+    const sail = kite.scene.getObjectByName('sail');
+    const panels = new THREE.BufferGeometry();
+    panels.setAttribute('position',new THREE.Float32BufferAttribute([
+      0,.1,.2, 0,0,.95, -.65,0,.25, 0,0,-.73, .65,0,.25,
+    ],3));
+    panels.setIndex([0,1,2,0,2,3,0,3,4,0,4,1]);
+    sail.geometry = panels;
+    sail.material = new THREE.ShaderMaterial({
+      vertexShader: 'varying vec2 v; void main(){v=position.xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+      fragmentShader: silk, side: THREE.DoubleSide,
+    });
+    world.scene.getObjectByName('hill_center').scale.y=.42;
+    world.scene.getObjectByName('hill_west').scale.y=.57;
+    world.scene.getObjectByName('hill_east').scale.y=.57;
+    for (let i=0;i<4;i++) {
+      const tower = world.scene.getObjectByName('tower_'+i);
+      tower.position.x = [-6.2,-2.8,3.5,7.9][i];
+      tower.position.z = [-1,1,2,-1][i];
+      tower.scale.setScalar([.73,.51,.55,.82][i]);
     }
+    stage.models = [...assets];
+    game.markAssembled();
+  }, [kite,world,game,stage]);
 
-    const tails = tailsRef.current;
-    const swayAmp = reduced ? 0.04 : 0.26 + beatPulse * 0.12;
-    for (let i = 0; i < tails.length; i++) {
-      const tail = tails[i];
-      if (!tail) continue;
-      const lag = i * 0.65;
-      tail.rotation.z = Math.sin(tWall * 4.5 - lag) * swayAmp * (1 + i * 0.15) - kp.bank * 0.35;
-      tail.rotation.x = Math.cos(tWall * 3.2 - lag) * swayAmp * 0.45;
-    }
-
-    // 2. Pulse wind-sock towers slightly on the beat.
-    const towers = towersRef.current;
-    for (let i = 0; i < towers.length; i++) {
-      const tower = towers[i];
-      if (!tower) continue;
-      const active = i === game.flight.activeLane ? 1.06 : 1.0;
-      const s = active + beatPulse * 0.03;
-      tower.scale.set(s, 1 + beatPulse * 0.02, s);
-    }
-
-    // 3. Position pooled gust rings for upcoming targets on the audio clock.
-    const pool = gustPoolRef.current;
-    const targets = game.targets;
-    let used = 0;
-    if (now != null && (game.state === 'playing' || game.state === 'paused') && targets.length) {
-      for (let i = 0; i < targets.length && used < pool.length; i++) {
-        const tgt = targets[i];
-        const rem = tgt.time - now;
-        if (rem < -PAST_SEC) continue;
-        if (rem > LOOKAHEAD_SEC) break;
-        const ring = pool[used++];
-        const frac = 1 - rem / LOOKAHEAD_SEC; // 0 when entering, 1 on the beat
-        const lane = tgt.meta?.lane ?? 0;
-        const x = LANE_X[lane] ?? 0;
-        const y = 0.8 + frac * (kp.y - 0.8);
-        const z = -4.2 + frac * (KITE_Z + 4.2);
-        ring.visible = true;
-        ring.position.set(x, y, z);
-        ring.rotation.y = reduced ? 0 : tWall * 2.2 + i;
-        const pulseScale = (tgt.meta?.downbeat ? 1.12 : 0.96) * (0.65 + 0.45 * Math.min(1.15, Math.max(0, frac)));
-        ring.scale.setScalar(pulseScale);
-      }
-    }
-    for (let i = used; i < pool.length; i++) {
-      if (pool[i]) pool[i].visible = false;
-    }
-
-    // 4. Gentle camera framing (steady under reduced motion).
-    const cam = state.camera;
-    const camX = reduced ? 0 : kp.x * 0.14 + Math.sin(tWall * 0.45) * 0.45;
-    const camY = reduced ? 6.2 : 6.2 + Math.cos(tWall * 0.35) * 0.16;
-    cam.position.set(camX, camY, 13.8);
-    cam.lookAt(camX * 0.4, 4.4, -1.5);
-  });
-
-  return (
-    <>
-      <color attach="background" args={['#6ec3f0']} />
-      <fog attach="fog" args={['#8fd3f6', 18, 65]} />
-      <hemisphereLight args={['#dff4ff', '#4b7a42', 1.15]} />
-      <directionalLight position={[8, 14, 10]} intensity={1.7} color="#fff3d6" />
-      <directionalLight position={[-10, 6, -6]} intensity={0.55} color="#a9e2ff" />
-      <Model url={WORLD_URL} name="kite-updraft-world" need={WORLD_NEED} stage={stage} onReady={onWorldReady} />
-      <group ref={kiteGroupRef} position={[LANE_X[1], KITE_BASE_Y, KITE_Z]}>
-        <Model url={KITE_URL} name="kite-updraft-kite" need={KITE_NEED} stage={stage} onReady={onKiteReady} />
-      </group>
-      <GustPool stage={stage} onReady={onGustReady} poolRef={gustPoolRef} />
-    </>
-  );
+  useFrame(({camera}) => {
+    camera.lookAt(0,8,0);
+    const m = game.model;
+    const t = stage.reducedMotion ? 0 : game.time;
+    const height = 2*Math.tan(camera.fov*Math.PI/360)*12;
+    const width = height*camera.aspect;
+    const idle = game.state === 'title' || game.state === 'starting';
+    const s = scale.current = Math.min(1.8, width*.275);
+    const x = idle ? .61+.064*Math.sin(t*.84) : m.x;
+    const y = idle ? .347+.042*Math.cos(t*1.23) : m.y;
+    const bank = idle ? -.32+.17*Math.sin(t*.87) : m.bank;
+    flyer.current.position.set((width-1.1*s)*(x-.5),8+height*(.5-y),3);
+    flyer.current.scale.setScalar(s*(1+.055*m.pulse));
+    flyer.current.rotation.set(.11+.07*Math.sin(1.4*t),.28*Math.cos(t*1.3),bank);
+    sky.current.material.uniforms.t.value = t;
+    sky.current.material.uniforms.aspect.value = camera.aspect;
+    let px=0, py=-.73;
+    tails.forEach((tail,i)=>{
+      const bend = -.49+.47*Math.sin(t*3.8-i*.97) - bank*.45;
+      px+=.42*Math.sin(bend);
+      py-=.42*Math.cos(bend);
+      tail.position.set(px,py,0);
+      tail.rotation.z = bend;
+    });
+    rings.forEach((ring,i) => {
+      const echo = m.echoes[i];
+      const age = echo.age;
+      ring.position.set((width-1.1*s)*(echo.x-.5),8+height*(.5-echo.y),2.65);
+      ring.rotation.set(1.27,.23,age);
+      ring.scale.setScalar(s*(.31+age*.66));
+      ring.visible = age < 1.1;
+      ring.traverse(node => {
+        if (node.isMesh) node.material.opacity=Math.max(0,.72-age*.66);
+      });
+    });
+  },-1);
+  return <>
+    <mesh ref={sky} frustumCulled={false} renderOrder={-5}>
+      <planeGeometry args={[2,2]} />
+      <shaderMaterial uniforms={{t:{value:0},aspect:{value:1}}} vertexShader={screen} fragmentShader={valley} depthWrite={false} />
+    </mesh>
+    <fog attach="fog" args={['#ffa672',12,44]} />
+    <hemisphereLight args={['#fffceb','#804745',2]} />
+    <directionalLight color="#fff1ba" position={[-8,4,3]} intensity={3.2} />
+    <primitive object={world.scene} />
+    <Meadow world={world.scene} />
+    <group ref={flyer}>
+      <primitive object={kite.scene} />
+    </group>
+    <Ribbons game={game} target={flyer} scale={scale} />
+    {rings.map((ring,i)=><primitive object={ring} key={i} />)}
+  </>;
 }

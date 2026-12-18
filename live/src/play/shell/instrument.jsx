@@ -19,6 +19,7 @@ export function mountInstrument({ slug, song, title, accent, stageLabel, howTo, 
   const game = {
     model: create(), state: 'title', time: 0, beat: 0, round: 0, pausedBy: null,
     get input() { return control.input; },
+    get reducedMotion() { return probe.stage.reducedMotion; },
     markAssembled: () => probe.markAssembled(),
   };
   let muted = new URLSearchParams(location.search).has('mute') || store.get('muted', false);
