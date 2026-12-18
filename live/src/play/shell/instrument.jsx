@@ -97,6 +97,7 @@ export function mountInstrument({ slug, song, title, accent, stageLabel, howTo, 
     if (text !== progress.textContent) progress.textContent = text;
   }
   function play(degree, velocity = 90, seconds = 0.35, floor = 60) {
+    if (game.state !== 'playing') return;
     const pitch = band.degree(degree, floor, band.tonesAt(game.beat));
     audio.hand.note(0, pitch, velocity, seconds);
   }
@@ -133,6 +134,7 @@ export function mountInstrument({ slug, song, title, accent, stageLabel, howTo, 
       }
       await band.play(song.index, song.file);
       if (game.state === 'failed') return band.stop();
+      audio.handBus.gain.setTargetAtTime(1, audio.ctx.currentTime, .018);
       game.model = create();
       control = controls();
       resize();
@@ -149,7 +151,11 @@ export function mountInstrument({ slug, song, title, accent, stageLabel, howTo, 
   function end() {
     if (game.state !== 'playing') return;
     band.stop();
+    // Flushing cancels queued note-offs as well as queued attacks. Release
+    // active voices explicitly, and fade any remaining delay and reverb.
     audio.hand.flush();
+    audio.hand.panic();
+    audio.handBus.gain.setTargetAtTime(0, audio.ctx.currentTime, .035);
     session.paused = true;
     result.textContent = progress.textContent;
     display('ended');
