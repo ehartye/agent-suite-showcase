@@ -129,7 +129,7 @@ export function createShell(cfg, on) {
   const pauseBtn = el('button', { type: 'button', class: 'chip pause', 'aria-pressed': 'false', disabled: true, onclick: () => on.pause(pauseBtn.getAttribute('aria-pressed') !== 'true') }, 'Pause');
   const muteBtn = el('button', { type: 'button', class: 'chip mute', 'aria-pressed': 'false', onclick: () => on.mute() }, 'Mute');
   const bar = el('nav', { class: 'bar', 'aria-label': `${cfg.title} controls` },
-    el('a', { class: 'home', href: `${import.meta.env.BASE_URL}play/` }, '← Play'),
+    el('a', { class: 'home', href: import.meta.env.BASE_URL }, '← Gallery'),
     el('span', { class: 'bar-title' }, cfg.title),
     cfg.keys ? el('span', { class: 'keys' }, cfg.keys) : null,
     pauseBtn, muteBtn);

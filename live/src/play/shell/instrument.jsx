@@ -57,7 +57,7 @@ export function mountInstrument({ slug, song, title, accent, stageLabel, howTo, 
   const pauseButton = button('pause', 'Pause', () => pause(true));
   const finish = button('finish', 'Finish', end);
   const mute = button('mute', '', toggleMute);
-  const home = el('a', { href: '../' }, '← Gallery');
+  const home = el('a', { class: 'home', href: import.meta.env.BASE_URL }, '← Gallery');
   const progress = el('output', { class: 'progress' });
   const result = el('p', { class: 'result' });
   const nav = el('nav', {}, home, progress, pauseButton, finish, mute);

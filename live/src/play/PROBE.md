@@ -7,7 +7,7 @@ read it; nothing on the page depends on it. This is the interface each game buil
 
 | Field | Meaning |
 |---|---|
-| `slug` | The page's slug (`beat-check`, later each game's) |
+| `slug` | The page slug, including `beat-check` and each instrument |
 | `kind` | `game`, or `demo` for Beat Check (the foundation's calibration page, not one of the games) |
 | `versions` | The pinned versions the build was made with, read from `package.json` by Vite's `define` (`react`, `react-dom`, `three`, `@react-three/fiber`, `vite`) plus the runtime `threeRevision` (`THREE.REVISION`), `reactRuntime` (`React.version`) and `reactDomRuntime` (`ReactDOM.version`) |
 | `errors` | Window errors, unhandled rejections, a failed model load or assembly, and `webglcontextlost` |
@@ -37,7 +37,21 @@ Returns plain data, copied on demand (safe through `page.evaluate`).
 | `clock` | The input clock (`src/play/core/clock.mjs`): `via` (`currentTime-latency`: currentTime minus baseLatency and outputLatency), `mode` (`envelope`: the upper envelope of the last second of readings, once the clock has advanced steadily; `latest`: the latest reading alone, after a start, resume, latency change or drop; `stalled`: no advance for 120 ms), how many readings the sync holds (`readings`), how often it forgot them (`latencyResets`: baseLatency + outputLatency changed; `drops`: a stall left the envelope above what the clock can have reached; `resets`: the context was suspended or resumed), and per round the largest forward jump of the offset between two steps (`maxJumpMs`) and the longest wall-time gap between two steps (`maxStepGapMs`) |
 | `audio` | `state` of the AudioContext, `muted`, `contexts` created (1 for the life of the page), `players` (score players still running), `activeDeck`, `notes` heard (`band`, `hand`), `sampleRate`, `baseLatency`, `outputLatency` |
 
-## Test hooks (`window.__game.test`)
+## Instrument snapshots
+
+The six gallery instruments report the static and rendering fields above, along with `song`, `scoreFile`, `state`, `pausedBy`, `audio`, `round`, and `resultText`. The fields describing a timing judge (`result`, `rounds`, `clock`, `calibrationMs` and `best`) apply only to Beat Check. For each instrument, read these additional fields.
+
+| Field | Meaning |
+|---|---|
+| `stats` | Plain model for the current visit, including scene-specific progress. Reset by Play again. |
+| `hud` | Current progress as `{ label, value, goal }`. Reaching the goal leaves the instrument playable. Finish ends the visit. |
+| `beat` | Fractional beat on the live score's clock, continuing across loops |
+| `input`, `inputs` | Normalized pointer or keyboard position, held controls, surface aspect and activation state, plus a separate count of pointer positions and key activations |
+| `rig` | Optional animation state from a rigged character |
+
+The instruments support the observed `bandNotes`, `level`, `bandLevel`, `handLevel`, `peak` and `resetPeak` hooks below. Exercise them with real keyboard, pointer or touch events. Read `audio.notes.hand` to distinguish visitor notes from backing music.
+
+## Beat Check test hooks (`window.__game.test`)
 
 Labelled in the page as test hooks. An injected input carries the source `test-injection` and enters through
 `onInput`, the same entry point the key and pointer handlers call after stamping the event.

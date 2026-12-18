@@ -37,6 +37,7 @@ void main() {
 export const ocean = `
 varying vec3 world;
 uniform float t, beamX, aspect, towerX;
+uniform vec4 boats[3];
 ${noise}
 void main(){
   vec2 p=world.xz;
@@ -56,6 +57,17 @@ void main(){
   c+=vec3(1.,.43,.18)*exp(-abs(x-towerX/21.+(r-.5)*.1)*24.)*(.18+ridge*1.6);
   float halo=length((p-vec2(beamX,4.))*vec2(1.,1.4));
   c+=vec3(1.,.69,.25)*exp(-halo*.72)*(.42+ridge*2.);
+  for(int i=0;i<3;i++){
+    vec4 b=boats[i];
+    vec2 offset=(p-b.xy)/abs(b.z);
+    float aft=dot(offset,vec2(-.872*sign(b.z),-.489));
+    float side=abs(dot(offset,vec2(.489*sign(b.z),-.872)));
+    float hull=length(vec2(aft*.38,side));
+    c*=mix(.28,1.,smoothstep(.38,.96,hull));
+    float wake=mix(hull,side-.14*aft,b.w*smoothstep(0.,1.5,aft));
+    float foam=exp(-abs(wake+.18*wave-.8)*9.)*(1.-smoothstep(1.,4.,aft));
+    c+=vec3(.52,.94,.91)*foam*swell;
+  }
   c+=(hash(gl_FragCoord.xy)-.5)*.035;
   gl_FragColor=vec4(c,1.);
 }

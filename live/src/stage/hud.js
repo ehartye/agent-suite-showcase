@@ -57,7 +57,7 @@ export function createHud(cfg, handlers) {
   const rail = el(
     'nav',
     { class: 'rail', 'aria-label': `${cfg.title} controls`, hidden: true },
-    el('a', { class: 'home', href: import.meta.env.BASE_URL }, '← All pieces'),
+    el('a', { class: 'home', href: import.meta.env.BASE_URL }, '← Gallery'),
     tracks.node,
     worlds.node,
     knobs,
@@ -67,6 +67,7 @@ export function createHud(cfg, handlers) {
   const curtain = el(
     'section',
     { class: 'curtain', 'aria-labelledby': 'piece-title' },
+    el('a', { class: 'home', href: import.meta.env.BASE_URL }, '← Gallery'),
     el('p', { class: 'eyebrow' }, 'agent-sprites · agent-felucca · agent-vizard'),
     el('h1', { id: 'piece-title' }, cfg.title),
     el('p', { class: 'lede' }, cfg.lede),

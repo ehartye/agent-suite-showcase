@@ -27,18 +27,18 @@ function Glow({ map, color, position, size }) {
 
 export function LighthouseScene({ game, stage }) {
   const [tower, bay, ship] = useLoader(GLTFLoader, urls);
-  const light = useRef(), flotilla = useRef(), spotlight = useRef(), cliff = useRef();
+  const skyMesh = useRef(), seaMesh = useRef(), light = useRef(), flotilla = useRef(), spotlight = useRef(), cliff = useRef();
   const glow = useMemo(glowTexture, []);
   const boats = useMemo(() => game.model.boats.map(() => ship.scene.clone()), [ship,game]);
-  const uniforms = useMemo(() => ({ t:{value:0}, aspect:{value:1}, towerX:{value:0}, beamX:{value:0} }), []);
+  const uniforms = useMemo(() => ({ t:{value:0}, aspect:{value:1}, towerX:{value:0}, beamX:{value:0},
+    boats:{value:game.model.boats.map(()=>new THREE.Vector4())} }), []);
   useEffect(() => {
     bay.scene.getObjectByName('sea').visible = false;
     bay.scene.getObjectByName('beam_cone').visible = false;
     for (let i=0;i<4;i++) bay.scene.getObjectByName('marker_'+i).visible = false;
     const hull = ship.scene.getObjectByName('hull').material;
-    hull.color.set('#ae3721');
-    hull.side = THREE.DoubleSide;
-    hull.colorWrite = hull.depthWrite = false;
+    // Keep the imported deck above the new fairing.
+    hull.visible = false;
     tower.scene.getObjectByName('railing').visible = false;
     const lamp = tower.scene.getObjectByName('lamp');
     lamp.material.emissiveIntensity = 8;
@@ -83,15 +83,15 @@ export function LighthouseScene({ game, stage }) {
     uniforms.aspect.value=aspect;
     uniforms.towerX.value=x;
     uniforms.beamX.value=beamX;
-    for (const layer of [light.current.parent.getObjectByName('sky'), light.current.parent.getObjectByName('ocean')]) {
-      Object.assign(layer.material.uniforms, uniforms);
-    }
+    skyMesh.current.material.uniforms = uniforms;
+    seaMesh.current.material.uniforms = uniforms;
     flotilla.current.children.forEach((group, i) => {
       const b = model.boats[i];
       const z = [3.3, 4, 2.8][i] - (idle ? 1.7 : 0);
       const s = mobile ? .56 : .94;
       group.position.set((b.x-.5)*(18-z)*.82*aspect, .085+.056*Math.sin(t*2+i), z);
       group.scale.setScalar(s);
+      uniforms.boats.value[i].set(group.position.x,z,s*b.sign,Number(b.safe));
       group.rotation.set(.04*Math.cos(t*2+i),1.06*b.sign,.055*Math.sin(t*2+i));
       const lantern = group.children[1];
       group.children[5].intensity = b.charge*3 + model.horn*2;
@@ -100,11 +100,11 @@ export function LighthouseScene({ game, stage }) {
     });
   });
   return <>
-    <mesh name="sky" frustumCulled={false} renderOrder={-5}>
+    <mesh ref={skyMesh} name="sky" frustumCulled={false} renderOrder={-5}>
       <planeGeometry args={[2,2]} />
       <shaderMaterial uniforms={uniforms} vertexShader={screen} fragmentShader={sky} depthWrite={false} />
     </mesh>
-    <mesh name="ocean" rotation-x={-Math.PI/2} position-z={-39}>
+    <mesh ref={seaMesh} name="ocean" rotation-x={-Math.PI/2} position-z={-39}>
       <planeGeometry args={[300,120]} />
       <shaderMaterial uniforms={uniforms} vertexShader={`
         varying vec3 world;
@@ -148,7 +148,7 @@ export function LighthouseScene({ game, stage }) {
           <boxGeometry args={[.02,.21,.21]} /><meshBasicMaterial color="#ffdf84" />
         </mesh>)}
       </group>)}
-      <pointLight intensity={game.model.horn + 1} color="#ffdd70" position={[0,1,1]} distance={3} />
+      <pointLight intensity={0} color="#ffdd70" position={[0,1,1]} distance={3} />
     </group>)}</group>
   </>;
 }

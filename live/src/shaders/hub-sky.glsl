@@ -1,5 +1,5 @@
-// The hub's masthead sky, rendered live by vizard with no audio: a dusk horizon with five drifting glows, one per
-// piece in its accent colour. knob1..5 how lit each piece is (the one you point at brightens); knob6 pointer x.
+// The hub's masthead sky, rendered live by vizard with no audio: a dusk horizon with five drifting glows.
+// knob1..5 how lit each glow is (the one you point at brightens); knob6 pointer x.
 precision highp float;
 uniform vec2 u_res;
 uniform float u_time;
